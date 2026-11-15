@@ -6,3 +6,9 @@ dist
 !.dev.vars.example
 .DS_Store
 *.log
+
+# outils locaux de montage vidéo
+.tools/
+docs/video/tmp/
+docs/video/narration/
+docs/video/stills/

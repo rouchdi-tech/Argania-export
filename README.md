@@ -85,6 +85,24 @@ Sept entrées sont dégradées pour démontrer les garde-fous :
 | Réception avant l'arrivée | anomalie majeure de séquence |
 | Paiement 60 j sans LC | criticité 20 « critique », couverture 75 % |
 
+## Vidéo de démonstration
+
+**[`docs/video/chaine-ia-import-export.mp4`](docs/video/chaine-ia-import-export.mp4)** — 3 min 19, 1920 × 1080, commentée par une voix française de synthèse, sous-titrée (`docs/video/sous-titres.srt`).
+
+| Temps | Chapitre |
+| --- | --- |
+| 00:00 | Ouverture — l'opération EXP-2026-014 |
+| 00:17 | Le cockpit |
+| 00:44 | L0 — sourcing scoré |
+| 01:15 | Le jeu perturbé et le garde-fou |
+| 01:37 | L3 — douane |
+| 02:05 | L6 — performance |
+| 02:31 | Le dossier de preuves |
+| 02:52 | Conclusion — trois priorités |
+
+Le montage est reproductible : texte dans `docs/video/script.json`, voix par
+`tts.ps1`, assemblage par `build.py` (voir [`docs/video/README.md`](docs/video/README.md)).
+
 ## Documentation
 
 - **[`docs/presentation.html`](docs/presentation.html)** — support de soutenance,

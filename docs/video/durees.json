@@ -1,0 +1,69 @@
+{
+  "total_s": 199.04,
+  "segments": [
+    {
+      "id": "01-cover",
+      "titre": "Ouverture",
+      "texte": "Chaîne IA import-export. Sept étapes du commerce international transformées en une chaîne de traitement exécutable, appliquée à une seule opération : l'export de douze cents flacons d'huile d'argan bio vers Lyon.",
+      "debut": 0.0,
+      "fin": 17.128,
+      "video_s": 15.73
+    },
+    {
+      "id": "02-cockpit",
+      "titre": "Le cockpit",
+      "texte": "Le cockpit résume l'opération. Un identifiant unique, EXP 2026 014, alimente les sept étapes. En haut, les indicateurs du run : sept livrables produits, aucune anomalie bloquante, trois mille trois cents euros de coût complet et cinquante pour cent de marge nette. Chaque carte d'étape ouvre son livrable.",
+      "debut": 17.128,
+      "fin": 44.368,
+      "video_s": 25.84
+    },
+    {
+      "id": "03-sourcing",
+      "titre": "L0 — Sourcing scoré",
+      "texte": "Étape zéro, le sourcing. Six critères pondérés, une matrice scorée sur trois partenaires. Naturelle Distribution obtient quatre-vingt-treize virgule cinq, devant Botanique et Compagnie, quatre-vingt-quatre virgule un. Le classement est calculé par le moteur de règles ; l'IA rédige le commentaire, elle ne choisit pas. La décision humaine est consignée dans le journal.",
+      "debut": 44.368,
+      "fin": 74.937,
+      "video_s": 29.17
+    },
+    {
+      "id": "04-perturbe",
+      "titre": "Le jeu perturbé",
+      "texte": "Le jeu perturbé prouve les garde-fous. Si les poids des critères montent à cent dix pour cent, le score n'est plus calculé : un bandeau bloque l'étape et aucune recommandation n'est diffusée. Rien n'est inventé pour masquer l'incohérence, et le journal conserve la trace du blocage.",
+      "debut": 74.937,
+      "fin": 96.655,
+      "video_s": 20.32
+    },
+    {
+      "id": "05-douane",
+      "titre": "L3 — Douane",
+      "texte": "Étape trois, la douane. Valeur en douane : trois cent douze mille quatre cent quatre-vingts dirhams, calculée au taux estimatif de dix virgule huit cinq. Douze champs sur seize sont exploitables, et six contrôles vérifient la cohérence entre facture, colisage et poids. Aucune déclaration n'est déposée : le dossier reste préparatoire.",
+      "debut": 96.655,
+      "fin": 124.64,
+      "video_s": 26.59
+    },
+    {
+      "id": "06-performance",
+      "titre": "L6 — Performance",
+      "texte": "Étape six, la performance. Coût complet : trois mille trois cents euros vingt, soit un virgule deux pour cent au-dessus du budget. Marge nette : cinquante pour cent, deux virgule soixante-quinze euros par flacon. Le gain de temps estimé atteint quatre-vingt-six virgule neuf pour cent par rapport au traitement manuel.",
+      "debut": 124.64,
+      "fin": 150.109,
+      "video_s": 24.07
+    },
+    {
+      "id": "07-dossier",
+      "titre": "Le dossier de preuves",
+      "texte": "Le dossier rassemble les preuves : rapport professionnel, cartographie des sept étapes, dix-huit règles versionnées, sept prompts encadrés et vingt-six entrées de journal. Chaque pièce est exportable en Excel, en Word, en CSV, en JSON ou en PDF.",
+      "debut": 150.109,
+      "fin": 171.761,
+      "video_s": 20.25
+    },
+    {
+      "id": "08-conclusion",
+      "titre": "Conclusion",
+      "texte": "Trois priorités pour industrialiser : obtenir les visas CPNP et ONSSA avant les étiquettes, plafonner le BAF avec un départ camion fermé, et conserver chaque run comme preuve. Une chaîne où l'IA rédige et extrait, où les règles calculent et contrôlent, et où l'humain décide. Les données de cette démonstration sont estimatives et fictives.",
+      "debut": 171.761,
+      "fin": 199.044,
+      "video_s": 25.88
+    }
+  ]
+}
