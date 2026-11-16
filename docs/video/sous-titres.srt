@@ -1,61 +1,106 @@
 1
-00:00:00,000 --> 00:00:15,172
-Chaîne d'intelligence artificielle pour l'import-export. Sept
-étapes, sept livrables, une seule opération. L'export de douze cents
-flacons d'huile d'argan bio, de Casablanca vers Lyon.
+00:00:00,000 --> 00:00:20,712
+Casablanca, quai de chargement. Douze cents flacons d'huile
+d'argan quittent l'atelier. Avant d'atteindre Lyon, ils vont
+passer entre les mains de sept métiers, avec leurs fichiers,
+leurs règles et leur mémoire. Voici comment cette expédition
+devient une chaîne de décisions traçables.
 
 2
-00:00:15,172 --> 00:00:38,764
-Le cockpit résume l'opération. Un identifiant unique relie les sept
-étapes. En haut, les indicateurs. Sept livrables produits. Quatre
-anomalies, aucune bloquante. Coût complet : trois mille trois cents
-euros et vingt centimes. Marge nette : cinquante virgule deux pour
-cent.
+00:00:20,712 --> 00:00:50,148
+Une opération d'export, c'est seize heures de production
+documentaire. Des tableurs, des mails, des PDF. Environ six pour
+cent d'erreurs de calcul, parce que chacun refait les mêmes
+opérations avec son propre arrondi. Et aucun contrôle
+systématique avant que le dossier ne parte chez le client. Le
+désordre ne coûte pas cher à l'unité. Il coûte très cher le jour
+où il faut expliquer un chiffre.
 
 3
-00:00:38,764 --> 00:01:07,710
-Étape zéro : le sourcing. Six critères pondérés, trois partenaires
-notés. Naturelle Distribution arrive en tête, avec
-quatre-vingt-treize virgule cinq sur cent. Botanique et Compagnie
-suit, avec quatre-vingt-quatre virgule un. Les scores sont calculés
-par le moteur de règles. L'intelligence artificielle rédige le
-commentaire, elle ne choisit pas. La décision humaine est consignée.
+00:00:50,148 --> 00:01:12,374
+Voici l'opération. Vingt-huit mille huit cents euros, mille deux
+cents flacons, un incoterm au départ de Casablanca, un acheteur
+à Lyon. Un identifiant unique : EXP deux mille vingt-six, zéro
+quatorze. Tout ce qui suit sera calculé, contrôlé et journalisé
+sous ce même identifiant.
 
 4
-00:01:07,710 --> 00:01:26,497
-Le jeu perturbé prouve les garde-fous. La somme des poids passe à
-cent dix pour cent. Le score n'est alors plus calculé. Un bandeau
-bloque l'étape, et aucune recommandation n'est diffusée. Le journal
-conserve la trace du blocage.
+00:01:12,374 --> 00:01:36,525
+La règle du jeu tient en trois couches, sans chevauchement. Les
+règles calculent : dix-huit formules, mêmes entrées, mêmes
+sorties, à chaque exécution. L'intelligence artificielle rédige
+et extrait : elle commente, elle ne calcule pas et ne choisit
+pas. L'humain valide, et sa décision laisse une trace, avec un
+nom et une date.
 
 5
-00:01:26,497 --> 00:01:50,278
-Étape trois : la douane. Valeur en douane : trois cent douze mille
-quatre cent quatre-vingts dirhams, au taux estimatif de dix virgule
-quatre-vingt-cinq. Douze champs sur seize sont exploitables. Quatre
-contrôles sur six sont conformes. Aucune déclaration n'est déposée :
-ce dossier reste préparatoire.
+00:01:36,525 --> 00:01:59,622
+Sept étapes, sept livrables. Sourcing, conformité, logistique,
+douane, suivi, financement, performance. Chacune reçoit le
+travail de la précédente : aucune ressaisie, aucune divergence
+de chiffre. Et chacune peut arrêter la chaîne si une règle n'est
+pas satisfaite.
 
 6
-00:01:50,278 --> 00:02:10,430
-Étape six : la performance. Coût complet : trois mille trois cents
-euros et vingt centimes, soit un virgule deux pour cent au-dessus du
-budget. Marge nette : cinquante pour cent du prix de vente. Le gain
-de temps estimé atteint quatre-vingt-six virgule neuf pour cent.
+00:01:59,622 --> 00:02:23,398
+Premier arbitrage : trois fournisseurs, six critères pondérés.
+Naturelle Distribution obtient quatre-vingt-treize virgule cinq.
+Botanique et Compagnie suit à quatre-vingt-quatre virgule un.
+Neuf points d'écart. Le modèle rédige le commentaire et les
+vigilances ; il ne touche ni aux notes, ni au classement.
 
 7
-00:02:10,430 --> 00:02:31,941
-Le dossier rassemble les preuves. Le rapport professionnel, la
-cartographie des sept étapes, dix-huit règles numérotées, sept
-consignes encadrées pour l'intelligence artificielle, et vingt-six
-entrées de journal. Chaque pièce s'exporte en tableur, en document
-texte ou en fichier imprimable.
+00:02:23,398 --> 00:02:47,164
+Deuxième mur : la conformité. Huit obligations applicables, sept
+sourcées, deux confirmées. Puis la douane : trois cent douze
+mille quatre cent quatre-vingts dirhams de valeur, douze champs
+exploitables sur seize. Aucune déclaration n'est déposée. Le
+dossier reste préparatoire, et c'est assumé.
 
 8
-00:02:31,941 --> 00:02:59,187
-Trois priorités pour industrialiser. Obtenir les visas sanitaires
-avant l'impression des étiquettes. Plafonner la surcharge carburant,
-avec un départ camion fermé. Et conserver chaque exécution comme
-preuve. Une chaîne où l'intelligence artificielle rédige, où les
-règles calculent et contrôlent, et où l'humain décide. Les données
-sont estimatives et fictives.
+00:02:47,164 --> 00:03:09,501
+Le transport se joue sur un détail : deux mille trois cent
+trente et un kilos taxables, deux cotations, cent dix-sept euros
+d'écart. Atlas Freight l'emporte. Puis le suivi : dix-sept
+heures huit de retard, trois alertes. Le retard n'est pas
+raconté, il est comparé à l'arrivée prévue.
+
+9
+00:03:09,501 --> 00:03:33,277
+Reste l'argent. Vingt mille cent soixante euros exposés,
+quatre-vingt-un pour cent couverts, un crédit documentaire
+recommandé à soixante-douze euros. Et à l'arrivée, cinquante
+pour cent de marge nette, pour un virgule deux pour cent de
+dépassement budgétaire. Aucun paiement n'est exécuté : la chaîne
+recommande, l'humain signe.
+
+10
+00:03:33,277 --> 00:03:57,469
+Maintenant, cassons quelque chose. Les poids des critères
+passent à cent dix pour cent. Le score n'est plus calculé, aucun
+classement n'est diffusé. Le colisage contredit la facture : la
+douane bloque. Un événement arrive en double : il est ignoré. La
+chaîne s'arrête au lieu d'inventer une réponse plausible.
+
+11
+00:03:57,469 --> 00:04:17,751
+Et tout cela s'orchestre. Dix-sept nœuds, un garde-fou par
+étape, une validation humaine, un dossier de preuves. Le
+déclencheur peut être un script, un formulaire ou un collègue.
+Un seul chemin d'échec : la notification, et le code qui dit
+pourquoi.
+
+12
+00:04:17,751 --> 00:04:38,207
+Chaque exécution laisse dix-huit règles numérotées, sept
+consignes encadrées et vingt-six entrées de journal. Changer une
+donnée régénère les sept livrables en moins d'une seconde, au
+même identifiant. C'est ce qui rend la chaîne auditable : on
+peut rejouer une décision, pas seulement la raconter.
+
+13
+00:04:38,207 --> 00:04:57,704
+Des règles pour calculer. Une intelligence artificielle bornée
+pour rédiger. Un humain pour décider. C'est tout, et c'est
+vérifiable. Les données de cette démonstration sont estimatives
+et fictives : aucun système officiel n'est connecté.

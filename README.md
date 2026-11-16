@@ -124,7 +124,7 @@ Tout le dossier de soutenance est rangé dans [`docs/`](docs/README.md) :
 | --- | --- |
 | [`docs/presentation/index.html`](docs/presentation/index.html) | Support de soutenance, **21 diapositives** A4 paysage, imprimable en PDF |
 | [`docs/demo/GUIDE-DEMONSTRATION.md`](docs/demo/GUIDE-DEMONSTRATION.md) | Parcours de démonstration de 6 minutes, chiffres attendus, questions du jury |
-| [`docs/video/chaine-ia-import-export.mp4`](docs/video/chaine-ia-import-export.mp4) | Vidéo narrée de **2 min 59**, sous-titrée |
+| [`docs/video/chaine-ia-import-export.mp4`](docs/video/chaine-ia-import-export.mp4) | Vidéo narrée de **4 min 58**, 13 séquences animées, sous-titrée |
 | [`docs/workflow/`](docs/workflow/README.md) | Contrat d'API, statuts, workflow n8n, une fiche par étape |
 | [`docs/captures/`](docs/captures) | Six captures du run nominal |
 

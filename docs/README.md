@@ -9,7 +9,7 @@ et les preuves. L'application elle-même est décrite dans le
 | [`presentation/`](presentation/index.html) | Support de soutenance, 21 diapositives A4 paysage, imprimable en PDF | `presentation/index.html` |
 | [`demo/`](demo/GUIDE-DEMONSTRATION.md) | Guide de démonstration de 6 minutes, chiffres attendus, questions du jury | `demo/GUIDE-DEMONSTRATION.md` |
 | [`workflow/`](workflow/README.md) | Workflow automatisé : contrat d'API, statuts, n8n, une fiche par étape | `workflow/README.md` |
-| [`video/`](video/README.md) | Vidéo narrée de 2 min 59 et sa chaîne de production | `video/chaine-ia-import-export.mp4` |
+| [`video/`](video/README.md) | Vidéo narrée de 4 min 58, 13 séquences dessinées, et sa chaîne de production | `video/chaine-ia-import-export.mp4` |
 | [`captures/`](captures) | Six captures d'écran du run nominal (cockpit, L0, L1, L3, L6, dossier) | — |
 
 ## Lire le support de soutenance

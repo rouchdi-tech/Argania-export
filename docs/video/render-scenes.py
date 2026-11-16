@@ -1,0 +1,348 @@
+"""Rend les 13 séquences de la vidéo en images 1920x1080 avec ffmpeg.
+
+Aucune capture d'écran : chaque scène est dessinée (fonds, filets, typographie)
+directement par les filtres ffmpeg, ce qui garantit un rendu net au format vidéo
+et reproductible sans navigateur.
+
+Usage : python docs/video/render-scenes.py
+Sortie : docs/video/stills/scene-01.png … scene-13.png
+"""
+
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+VIDEO = ROOT / "docs" / "video"
+OUT = VIDEO / "stills"
+TMP = VIDEO / "tmp" / "txt"
+FFMPEG = ROOT / ".tools" / "bin" / "ffmpeg.exe"
+TMP.mkdir(parents=True, exist_ok=True)
+
+W, H = 1920, 1080
+
+# Polices copiées dans tmp/fonts pour n'utiliser que des chemins relatifs dans
+# les filtres ffmpeg (un « C: » dans un filtre est interprété comme séparateur).
+FONT_SRC = Path("C:/Windows/Fonts")
+FONT_DIR = VIDEO / "tmp" / "fonts"
+FONT_DIR.mkdir(parents=True, exist_ok=True)
+for _f in ("segoeui.ttf", "segoeuib.ttf", "segoeuil.ttf"):
+    if not (FONT_DIR / _f).exists():
+        shutil.copy(FONT_SRC / _f, FONT_DIR / _f)
+
+REG = FONT_DIR / "segoeui.ttf"
+BOLD = FONT_DIR / "segoeuib.ttf"
+LIGHT = FONT_DIR / "segoeuil.ttf"
+
+INK = "0x0b0b0d"
+PAPER = "0xf2f1ee"
+VIOLET = "0x141026"
+ACCENT = "0x7c5cff"
+GOLD = "0xffd166"
+BAD = "0xff8f86"
+MUTED_D = "0x9a9aa2"
+MUTED_L = "0x6f6f76"
+
+_txt_counter = [0]
+
+
+def t(value: str) -> Path:
+    """Écrit le texte dans un fichier : évite tout échappement dans le filtre."""
+    _txt_counter[0] += 1
+    path = TMP / f"{_txt_counter[0]:03d}.txt"
+    path.write_text(value, encoding="utf-8", newline="\n")
+    return path.relative_to(VIDEO)
+
+
+def text(x, y, size, color, content, font=BOLD, line_spacing=None):
+    opts = [
+        f"fontfile='{font.relative_to(VIDEO).as_posix()}'",
+        f"textfile='{t(content).as_posix()}'",
+        f"fontcolor={color}",
+        f"fontsize={size}",
+        f"x={x}",
+        f"y={y}",
+        "expansion=none",
+    ]
+    if line_spacing:
+        opts.append(f"line_spacing={line_spacing}")
+    return "drawtext=" + ":".join(opts)
+
+
+def box(x, y, w, h, color):
+    return f"drawbox=x={x}:y={y}:w={w}:h={h}:color={color}@1:t=fill"
+
+
+def build(scene: dict) -> str:
+    filters = [f"color=c={scene['bg']}:s={W}x{H}:d=1[base]"]
+    parts = []
+    if scene.get("accentbar"):
+        parts.append(box(96, scene["accentbar"], 10, 120, ACCENT))
+    for el in scene["elements"]:
+        parts.append(el)
+    if not parts:
+        return f"[base]null"
+    chain = ",".join(parts)
+    filters.append(f"[base]{chain}[out]")
+    return ";".join(filters)
+
+
+SCENES = []
+
+# — 01 · accroche ---------------------------------------------------------
+SCENES.append({
+    "bg": INK,
+    "accentbar": 250,
+    "elements": [
+        text(140, 210, 34, MUTED_D, "CASABLANCA  ·  02 NOVEMBRE", REG),
+        text(140, 330, 116, "0xf5f5f7", "Douze cents\nflacons quittent\nl'atelier.", BOLD, 6),
+        text(140, 800, 40, "0xb9b9c2", "Sept métiers décident de leur sort.", LIGHT),
+        box(140, 930, 1640, 2, "0x2a2a30"),
+        text(140, 960, 28, "0x6f6f76", "EXP-2026-014", REG),
+        text(1450, 960, 28, "0x6f6f76", "CHAÎNE IA IMPORT-EXPORT", REG),
+    ],
+})
+
+# — 02 · le coût du désordre ---------------------------------------------
+SCENES.append({
+    "bg": PAPER,
+    "accentbar": 200,
+    "elements": [
+        text(140, 170, 30, MUTED_L, "LE PROBLÈME", REG),
+        text(140, 260, 92, "0x0b0b0d", "Seize heures pour\nun seul dossier.", BOLD, 4),
+        text(140, 620, 54, "0x3a3a40", "6 % d'erreurs  ·  0 contrôle\navant diffusion", LIGHT, 10),
+        box(1100, 300, 2, 520, "0xd8d6d0"),
+        text(1180, 340, 96, ACCENT, "16 h", BOLD),
+        text(1180, 470, 30, MUTED_L, "de production documentaire", REG),
+        text(1180, 570, 96, ACCENT, "6 %", BOLD),
+        text(1180, 700, 30, MUTED_L, "d'erreurs de calcul", REG),
+        text(1180, 780, 96, ACCENT, "0", BOLD),
+        text(1180, 900, 30, MUTED_L, "contrôle bloquant", REG),
+    ],
+})
+
+# — 03 · l'opération ------------------------------------------------------
+SCENES.append({
+    "bg": VIOLET,
+    "accentbar": 210,
+    "elements": [
+        text(140, 180, 30, MUTED_D, "LE CAS  ·  EXP-2026-014", REG),
+        text(140, 270, 104, "0xf5f5f7", "28 800 €", BOLD),
+        text(140, 400, 44, "0xb9b9c2", "1 200 flacons d'huile d'argan bio", LIGHT),
+        box(140, 520, 1640, 2, "0x33304a"),
+        text(140, 580, 34, GOLD, "2 331 kg", BOLD),
+        text(140, 640, 28, MUTED_D, "poids taxable retenu", REG),
+        text(700, 580, 34, GOLD, "7", BOLD),
+        text(700, 640, 28, MUTED_D, "livrables produits", REG),
+        text(1100, 580, 34, GOLD, "FCA", BOLD),
+        text(1100, 640, 28, MUTED_D, "Casablanca → Lyon", REG),
+        box(140, 930, 1640, 2, "0x33304a"),
+        text(140, 960, 28, "0x7d7d8a", "Données estimatives et fictives", REG),
+    ],
+})
+
+# — 04 · le principe ------------------------------------------------------
+SCENES.append({
+    "bg": INK,
+    "elements": [
+        text(140, 150, 30, MUTED_D, "LA RÈGLE DU JEU", REG),
+        text(140, 230, 96, "0xf5f5f7", "Trois couches.", BOLD),
+        text(140, 360, 40, "0xb9b9c2", "Aucun chevauchement.", LIGHT),
+        box(140, 470, 500, 3, ACCENT),
+        text(140, 520, 44, "0xf5f5f7", "Les règles calculent", BOLD),
+        text(140, 580, 28, MUTED_D, "18 formules · mêmes entrées,\nmêmes sorties", REG, 10),
+        box(700, 470, 500, 3, ACCENT),
+        text(700, 520, 44, "0xf5f5f7", "L'IA rédige", BOLD),
+        text(700, 580, 28, MUTED_D, "7 consignes · commente,\nn'invente pas", REG, 10),
+        box(1260, 470, 500, 3, ACCENT),
+        text(1260, 520, 44, "0xf5f5f7", "L'humain décide", BOLD),
+        text(1260, 580, 28, MUTED_D, "partenaire, visa,\npaiement, écarts", REG, 10),
+        box(140, 930, 1640, 2, "0x2a2a30"),
+        text(140, 960, 28, "0x6f6f76", "Le déterminisme là où l'erreur coûte cher", REG),
+    ],
+})
+
+# — 05 · les sept étapes --------------------------------------------------
+SCENES.append({
+    "bg": PAPER,
+    "elements": [
+        text(140, 150, 30, MUTED_L, "LA CHAÎNE", REG),
+        text(140, 230, 88, "0x0b0b0d", "Sept étapes, sept livrables.", BOLD),
+    ] + [
+        text(150 + i * 232, 430, 26, ACCENT, f"L{i}", BOLD)
+        for i in range(7)
+    ] + [
+        text(150 + i * 232, 490, 30, "0x2a2a30", name, BOLD)
+        for i, name in enumerate(
+            ["Sourcing", "Conformité", "Logistique", "Douane", "Suivi", "Finance", "Performance"]
+        )
+    ] + [
+        text(150 + i * 232, 560, 24, MUTED_L, val, REG)
+        for i, val in enumerate(["93,5", "87,5 %", "2 501 €", "312 480", "17,8 h", "81,3 %", "50,2 %"])
+    ] + [
+        box(150 + i * 220, 620, 190, 3, "0xd8d6d0") for i in range(7)
+    ] + [
+        box(140, 930, 1640, 2, "0xd8d6d0"),
+        text(140, 960, 26, MUTED_L, "Chaque étape reçoit le travail de la précédente : aucune ressaisie", REG),
+    ],
+})
+
+# — 06 · sourcing ---------------------------------------------------------
+SCENES.append({
+    "bg": VIOLET,
+    "elements": [
+        text(140, 150, 30, MUTED_D, "ÉTAPE 0  ·  SOURCING", REG),
+        text(140, 230, 84, "0xf5f5f7", "Le classement est calculé.", BOLD),
+        text(140, 330, 84, "0x8f7bff", "La décision est humaine.", BOLD),
+        text(140, 500, 40, "0xf5f5f7", "Naturelle Distribution", REG),
+        text(1500, 490, 56, GOLD, "93,5", BOLD),
+        box(140, 560, 1300, 6, "0x7c5cff"),
+        text(140, 610, 40, "0xf5f5f7", "Botanique & Compagnie", REG),
+        text(1540, 600, 56, "0xb9b9c2", "84,1", BOLD),
+        box(140, 670, 1170, 6, "0x4a3f7a"),
+        text(140, 720, 40, "0xf5f5f7", "Maison du Levant", REG),
+        text(1560, 710, 56, "0x8a8a95", "62,7", BOLD),
+        box(140, 780, 870, 6, "0x4a3f7a"),
+        box(140, 930, 1640, 2, "0x33304a"),
+        text(140, 960, 26, "0x7d7d8a", "Six critères pondérés · 9,4 points d'écart", REG),
+    ],
+})
+
+# — 07 · conformité et douane --------------------------------------------
+SCENES.append({
+    "bg": PAPER,
+    "elements": [
+        text(140, 150, 30, MUTED_L, "ÉTAPES 1 ET 3  ·  CONFORMITÉ ET DOUANE", REG),
+        text(140, 230, 84, "0x0b0b0d", "Préparer un dossier.", BOLD),
+        text(140, 330, 84, "0x6b5bd6", "Jamais déclarer.", BOLD),
+        text(140, 500, 78, "0x0b0b0d", "312 480 MAD", BOLD),
+        text(140, 600, 30, MUTED_L, "valeur en douane · 12 champs sur 16 exploitables", REG),
+        text(140, 690, 30, MUTED_L, "8 obligations · 7 sourcées · 2 confirmées", REG),
+        text(140, 830, 34, "0xa8261d", "Aucune déclaration déposée : dossier préparatoire.", BOLD),
+        box(140, 930, 1640, 2, "0xd8d6d0"),
+    ],
+})
+
+# — 08 · transport et suivi ----------------------------------------------
+SCENES.append({
+    "bg": INK,
+    "elements": [
+        text(140, 150, 30, MUTED_D, "ÉTAPES 2 ET 4  ·  TRANSPORT ET SUIVI", REG),
+        text(140, 230, 90, "0xf5f5f7", "Deux cotations.", BOLD),
+        text(140, 330, 90, "0x9d8cff", "Un écart qui compte.", BOLD),
+        text(140, 500, 90, GOLD, "−117 €", BOLD),
+        text(140, 600, 28, MUTED_D, "Atlas Freight 2 501,70 € contre 2 618,67 €", REG),
+        text(900, 500, 90, "0xf5f5f7", "17,8 h", BOLD),
+        text(900, 600, 28, MUTED_D, "de retard mesuré sur l'arrivée prévue", REG),
+        box(140, 700, 1640, 2, "0x2a2a30"),
+        text(140, 750, 34, "0xb9b9c2", "2 331 kg taxables · 3 alertes calculées, pas déclarées", LIGHT),
+        text(140, 960, 26, "0x6f6f76", "Le retard est comparé, jamais raconté", REG),
+    ],
+})
+
+# — 09 · finance et performance ------------------------------------------
+SCENES.append({
+    "bg": PAPER,
+    "elements": [
+        text(140, 150, 30, MUTED_L, "ÉTAPES 5 ET 6  ·  FINANCE ET PERFORMANCE", REG),
+        text(140, 230, 90, "0x0b0b0d", "50,2 % de marge.", BOLD),
+        text(140, 340, 40, MUTED_L, "14 459,80 € sur une opération de 28 800 €.", LIGHT),
+        box(140, 470, 1640, 2, "0xd8d6d0"),
+        text(140, 540, 34, "0x0b0b0d", "+1,2 %", BOLD),
+        text(140, 600, 26, MUTED_L, "d'écart budgétaire", REG),
+        text(700, 540, 34, "0x0b0b0d", "81,3 %", BOLD),
+        text(700, 600, 26, MUTED_L, "d'exposition couverte", REG),
+        text(1260, 540, 34, "0x0b0b0d", "72 €", BOLD),
+        text(1260, 600, 26, MUTED_L, "coût du crédit documentaire", REG),
+        text(140, 800, 30, MUTED_L, "Aucun paiement exécuté : la chaîne recommande, l'humain signe.", REG),
+    ],
+})
+
+# — 10 · le garde-fou -----------------------------------------------------
+SCENES.append({
+    "bg": INK,
+    "elements": [
+        text(140, 150, 30, MUTED_D, "LE TEST", REG),
+        text(140, 230, 104, "0xf5f5f7", "Cassons quelque chose.", BOLD),
+        text(140, 400, 150, BAD, "110 %", BOLD),
+        text(660, 470, 38, "0xb9b9c2", "de poids au lieu de 100", LIGHT),
+        box(140, 660, 1640, 8, "0xff8f86"),
+        text(140, 720, 40, "0xf5f5f7", "Le score n'est plus calculé. Aucun classement n'est diffusé.", REG),
+        text(140, 810, 32, "0x9a9aa2", "Colisage incohérent → douane bloquée · doublon → ignoré", REG),
+        box(140, 930, 1640, 2, "0x2a2a30"),
+        text(140, 960, 26, "0x6f6f76", "La chaîne s'arrête au lieu d'inventer", REG),
+    ],
+})
+
+# — 11 · automatisation ---------------------------------------------------
+SCENES.append({
+    "bg": VIOLET,
+    "elements": [
+        text(140, 150, 30, MUTED_D, "AUTOMATISATION", REG),
+        text(140, 230, 88, "0xf5f5f7", "Le cockpit montre.", BOLD),
+        text(140, 330, 88, "0x8f7bff", "L'orchestrateur pilote.", BOLD),
+        text(140, 500, 44, "0xf5f5f7", "17 nœuds  ·  7 garde-fous  ·  1 validation", BOLD),
+        text(140, 580, 30, MUTED_D, "Déclencheur → moteur → contrôle → sept étapes → dossier", REG),
+        box(140, 660, 1640, 2, "0x33304a"),
+        text(140, 710, 32, "0xb9b9c2", "Un seul chemin d'échec : la notification, et la règle en cause.", LIGHT),
+        text(140, 960, 26, "0x7d7d8a", "API : POST /api/chain · GET /api/chain/:step", REG),
+    ],
+})
+
+# — 12 · la preuve --------------------------------------------------------
+SCENES.append({
+    "bg": PAPER,
+    "elements": [
+        text(140, 150, 30, MUTED_L, "LA PREUVE", REG),
+        text(140, 230, 90, "0x0b0b0d", "Chaque décision laisse une trace.", BOLD),
+        text(140, 430, 120, "0x6b5bd6", "18", BOLD),
+        text(140, 570, 28, MUTED_L, "règles numérotées", REG),
+        text(620, 430, 120, "0x6b5bd6", "26", BOLD),
+        text(620, 570, 28, MUTED_L, "entrées de journal", REG),
+        text(1100, 430, 120, "0x6b5bd6", "< 1 s", BOLD),
+        text(1100, 570, 28, MUTED_L, "pour tout régénérer", REG),
+        box(140, 700, 1640, 2, "0xd8d6d0"),
+        text(140, 750, 34, "0x3a3a40", "Même entrée, même sortie — à chaque exécution.", LIGHT),
+    ],
+})
+
+# — 13 · conclusion ------------------------------------------------------
+SCENES.append({
+    "bg": INK,
+    "elements": [
+        text(140, 160, 30, MUTED_D, "CONCLUSION", REG),
+        text(140, 300, 104, "0xf5f5f7", "Des règles.", BOLD),
+        text(140, 430, 104, "0xf5f5f7", "Une IA bornée.", BOLD),
+        text(140, 560, 104, "0x9d8cff", "Un humain qui décide.", BOLD),
+        box(140, 780, 1640, 2, "0x2a2a30"),
+        text(140, 820, 30, "0x6f6f76", "Données estimatives et fictives · aucun système officiel connecté", REG),
+        text(140, 960, 26, "0x4d4d55", "Projet professionnel de fin de module · 2026", REG),
+    ],
+})
+
+
+def main() -> None:
+    TMP.mkdir(parents=True, exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
+    if not FFMPEG.exists():
+        raise SystemExit(f"ffmpeg introuvable : {FFMPEG}")
+
+    for i, scene in enumerate(SCENES, start=1):
+        graph = build(scene)
+        target = OUT / f"scene-{i:02d}.png"
+        cmd = [
+            str(FFMPEG), "-y", "-v", "error",
+            "-f", "lavfi", "-i", f"color=c={scene['bg']}:s={W}x{H}:d=1",
+            "-filter_complex", graph.replace("[base]null", "[base]null[out]"),
+            "-map", "[out]", "-frames:v", "1", target.relative_to(VIDEO).as_posix(),
+        ]
+        proc = subprocess.run(cmd, capture_output=True, text=True, cwd=VIDEO)
+        if proc.returncode != 0:
+            sys.stderr.write(proc.stderr[-1200:])
+            raise SystemExit(f"échec du rendu de la scène {i}")
+        print(f"scene-{i:02d}.png  →  {target.stat().st_size // 1024} Ko")
+
+
+if __name__ == "__main__":
+    main()

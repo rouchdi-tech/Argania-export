@@ -1,12 +1,14 @@
-"""Assemble la vidéo explicative : narration WAV + captures d'écran → MP4.
+"""Assemble la vidéo explicative : séquences rendues + narration → MP4.
+
+Prérequis
+  1. python docs/video/render-scenes.py   (13 images 1920x1080, via ffmpeg)
+  2. powershell -File docs/video/tts.ps1  (une narration WAV par séquence)
+  3. .tools/bin/ffmpeg.exe (voir docs/video/README.md)
 
 Usage : python docs/video/build.py
-Prérequis : .tools/bin/ffmpeg.exe (voir docs/video/README.md) et les WAV
-produits par docs/video/tts.ps1.
 """
 
 import json
-import struct
 import subprocess
 import sys
 import wave
@@ -19,20 +21,7 @@ FFMPEG = ROOT / ".tools" / "bin" / "ffmpeg.exe"
 FFPROBE = ROOT / ".tools" / "bin" / "ffprobe.exe"
 
 W, H, FPS = 1920, 1080, 30
-BG = "0xE9E9EC"
-PRE, POST = 0.5, 0.9
-
-# visuel, filtre appliqué avant la mise à l'échelle
-VISUALS = {
-    "01-cover": (VIDEO / "stills" / "deck-01-slide.png", "crop=1400:875:200:28"),
-    "02-cockpit": (VIDEO / "stills" / "screen-cockpit.png", None),
-    "03-sourcing": (ROOT / "docs" / "captures" / "02-sourcing.png", "crop=1779:1112:0:1000"),
-    "04-perturbe": (VIDEO / "stills" / "raw-perturbe.png", "crop=1779:1112:0:520"),
-    "05-douane": (ROOT / "docs" / "captures" / "04-douane.png", None),
-    "06-performance": (ROOT / "docs" / "captures" / "05-performance.png", None),
-    "07-dossier": (ROOT / "docs" / "captures" / "06-dossier.png", None),
-    "08-conclusion": (VIDEO / "stills" / "deck-13-slide.png", "crop=1400:875:200:28"),
-}
+PRE, POST = 0.6, 1.0  # silence avant / après chaque phrase
 
 
 def wav_duration(path: Path) -> float:
@@ -40,11 +29,11 @@ def wav_duration(path: Path) -> float:
         return w.getnframes() / w.getframerate()
 
 
-def run(cmd: list[str]) -> None:
-    proc = subprocess.run(cmd, capture_output=True, text=True)
+def run(cmd: list[str], cwd: Path | None = None) -> None:
+    proc = subprocess.run(cmd, capture_output=True, text=True, cwd=cwd)
     if proc.returncode != 0:
-        sys.stderr.write(proc.stderr[-3000:])
-        raise SystemExit(f"ffmpeg a échoué ({proc.returncode}) : {' '.join(cmd[:6])}...")
+        sys.stderr.write(proc.stderr[-2500:])
+        raise SystemExit(f"ffmpeg a échoué ({proc.returncode}) : {' '.join(cmd[:6])}…")
 
 
 def srt_time(t: float) -> str:
@@ -55,7 +44,7 @@ def srt_time(t: float) -> str:
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
-def wrap(text: str, width: int = 68) -> str:
+def wrap(text: str, width: int = 64) -> str:
     lines, line = [], ""
     for word in text.split():
         if len(line) + len(word) + 1 > width:
@@ -74,43 +63,56 @@ def main() -> None:
     segs, cursor = [], 0.0
 
     for i, seg in enumerate(data["segments"]):
-        image, pre_filter = VISUALS[seg["id"]]
+        scene = VIDEO / "stills" / f"scene-{int(seg['scene']):02d}.png"
         wav = VIDEO / "narration" / f"{seg['id']}.wav"
+        if not scene.exists():
+            raise SystemExit(f"séquence manquante : {scene.name} — lancer render-scenes.py")
+        if not wav.exists():
+            raise SystemExit(f"narration manquante : {wav.name} — lancer tts.ps1")
+
         voice = wav_duration(wav)
         dur = round(PRE + voice + POST, 3)
         out = TMP / f"{i:02d}.mp4"
 
-        chain = f"[0:v]{pre_filter + ',' if pre_filter else ''}"
-        chain += (
-            f"scale={W - 192}:{H}:force_original_aspect_ratio=decrease,"
-            f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:{BG},"
+        # Fondu au noir très court entre deux idées, zoom lent pour donner du
+        # mouvement à une image fixe (aucune capture d'écran n'est utilisée).
+        video_chain = (
+            f"[0:v]scale={W}:{H},"
+            "zoompan=z='min(1+0.00009*on,1.06)'"
+            ":x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+            f":d=1:s={W}x{H}:fps={FPS},"
             f"fade=t=in:st=0:d=0.45,fade=t=out:st={dur - 0.55:.2f}:d=0.55,"
-            "setsar=1,format=yuv420p[v];"
+            "format=yuv420p[v];"
         )
-        chain += (
-            f"[1:a]aresample=44100,pan=stereo|c0=c0|c1=c0,"
+        # Normalisation : la voix reste audible et constante d'un segment à l'autre.
+        audio_chain = (
+            "[1:a]aresample=48000,pan=stereo|c0=c0|c1=c0,"
+            "loudnorm=I=-16:LRA=11:TP=-1.5,"
             f"adelay={int(PRE * 1000)}|{int(PRE * 1000)},apad,atrim=0:{dur}[a]"
         )
 
         run([
-            str(FFMPEG), "-y", "-loop", "1", "-framerate", str(FPS),
-            "-t", str(dur), "-i", str(image), "-i", str(wav),
-            "-filter_complex", chain, "-map", "[v]", "-map", "[a]",
-            "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "20",
-            "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-t", str(dur),
-            str(out),
-        ])
+            str(FFMPEG), "-y", "-v", "error",
+            "-loop", "1", "-framerate", str(FPS), "-t", str(dur), "-i", str(scene),
+            "-i", str(wav),
+            "-filter_complex", video_chain + audio_chain,
+            "-map", "[v]", "-map", "[a]",
+            "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+            "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-t", str(dur),
+            out.relative_to(VIDEO).as_posix(),
+        ], cwd=VIDEO)
 
         segs.append({
             "id": seg["id"],
             "titre": seg["titre"],
             "texte": seg["texte"],
+            "scene": seg["scene"],
             "debut": round(cursor, 3),
             "fin": round(cursor + dur, 3),
-            "video_s": round(voice, 2),
+            "voix_s": round(voice, 2),
         })
         cursor += dur
-        print(f"{seg['id']}  narration {voice:5.1f}s  segment {dur:5.1f}s")
+        print(f"{seg['id']:18} voix {voice:5.1f}s   segment {dur:5.1f}s")
 
     liste = TMP / "liste.txt"
     liste.write_text(
@@ -118,26 +120,29 @@ def main() -> None:
         encoding="utf-8",
     )
     final = VIDEO / "chaine-ia-import-export.mp4"
-    run([str(FFMPEG), "-y", "-f", "concat", "-safe", "0", "-i", str(liste),
-         "-c", "copy", "-movflags", "+faststart", str(final)])
+    run([str(FFMPEG), "-y", "-v", "error", "-f", "concat", "-safe", "0",
+         "-i", liste.as_posix(), "-c", "copy", "-movflags", "+faststart",
+         final.name], cwd=VIDEO)
 
     (VIDEO / "durees.json").write_text(
         json.dumps({"total_s": round(cursor, 2), "segments": segs}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
 
-    cues = []
-    for n, seg in enumerate(segs, start=1):
-        cues.append(f"{n}\n{srt_time(seg['debut'])} --> {srt_time(seg['fin'])}\n{wrap(seg['texte'])}\n")
+    cues = [
+        f"{n}\n{srt_time(s['debut'])} --> {srt_time(s['fin'])}\n{wrap(s['texte'])}\n"
+        for n, s in enumerate(segs, start=1)
+    ]
     (VIDEO / "sous-titres.srt").write_text("\n".join(cues), encoding="utf-8")
 
     probe = subprocess.run(
         [str(FFPROBE), "-v", "error", "-show_entries",
-         "format=duration,size:stream=codec_name,width,height", "-of", "json", str(final)],
+         "format=duration,size:stream=codec_name,width,height", "-of", "json", final.as_posix()],
         capture_output=True, text=True,
     )
     print(probe.stdout)
     print(f"vidéo : {final}")
+    print(f"durée : {cursor / 60:.2f} min")
 
 
 if __name__ == "__main__":

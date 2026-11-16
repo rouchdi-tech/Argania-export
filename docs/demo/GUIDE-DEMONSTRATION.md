@@ -138,23 +138,29 @@ l'application.
 
 ## 9. Vidéo de démonstration
 
-`docs/video/chaine-ia-import-export.mp4` — 2 min 59, voix française de synthèse,
-sous-titres dans `docs/video/sous-titres.srt`.
+`docs/video/chaine-ia-import-export.mp4` — 4 min 58, voix féminine de synthèse
+normalisée, sous-titres dans `docs/video/sous-titres.srt`. Aucune capture
+d'écran : treize séquences typographiques animées.
 
-| Temps | Chapitre | À montrer si l'on coupe le son |
+| Temps | Séquence | Message à retenir |
 | --- | --- | --- |
-| 00:00 | Ouverture | couverture du support, opération EXP-2026-014 |
-| 00:15 | Cockpit | 7 livrables, 4 anomalies dont 0 bloquante, coût 3 300,20 € |
-| 00:38 | L0 sourcing | matrice 93,5 / 84,1 / 62,7 et validation humaine |
-| 01:07 | Jeu perturbé | bandeau « Score multicritère bloqué » |
-| 01:26 | L3 douane | 312 480 MAD, 12/16 champs, 4/6 contrôles conformes |
-| 01:50 | L6 performance | écart +1,2 %, marge 50,2 %, 86,9 % de gain de temps |
-| 02:10 | Dossier | journal, règles, prompts, exports |
-| 02:31 | Conclusion | trois priorités d'industrialisation |
+| 00:00 | Accroche | douze cents flacons, sept métiers |
+| 00:20 | Le coût du désordre | 16 h, 6 % d'erreurs, 0 contrôle |
+| 00:50 | L'opération | 28 800 €, 2 331 kg, 7 livrables |
+| 01:12 | La règle du jeu | règles / IA bornée / humain |
+| 01:36 | Les sept étapes | une chaîne, sept valeurs clés |
+| 01:59 | L0 sourcing | 93,5 / 84,1 / 62,7 |
+| 02:23 | L1 et L3 | 312 480 MAD, 12/16 champs |
+| 02:47 | L2 et L4 | −117 €, 17,8 h de retard |
+| 03:09 | L5 et L6 | 50,2 % de marge, 81,3 % couvert |
+| 03:33 | Le garde-fou | 110 % → blocage |
+| 03:57 | L'automatisation | 17 nœuds, 7 garde-fous |
+| 04:17 | La preuve | 18 règles, 26 entrées, < 1 s |
+| 04:38 | Conclusion | des règles, une IA bornée, un humain |
 
-Utilisation : en ouverture de soutenance (3 minutes) ou en secours si la
-démonstration en direct échoue. À annoncer : voix de synthèse, montage d'écrans
-fixes, données estimatives.
+Utilisation : en ouverture de soutenance ou en secours si la démonstration en
+direct échoue. À annoncer : voix de synthèse, séquences animées (pas une capture
+d'usage), données estimatives.
 
 ## 10. Limites à annoncer en soutenance
 
