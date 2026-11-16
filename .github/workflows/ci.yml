@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Types et build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Installer les dépendances
+        run: npm install --no-audit --no-fund
+
+      - name: Contrôle des types
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+
+  docs:
+    name: Intégrité de la documentation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Vérifier les liens et fichiers cités
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+
+          racine = pathlib.Path('.')
+          texte = (racine / 'README.md').read_text(encoding='utf-8')
+          fautes = []
+
+          # liens Markdown relatifs vers un fichier du dépôt
+          for cible in re.findall(r'\]\((?!https?:)([^)#]+)', texte):
+              if not (racine / cible).exists():
+                  fautes.append(f'README.md → {cible}')
+
+          # images Markdown locales (les badges externes sont ignorés)
+          for image in re.findall(r'!\[[^\]]*\]\(([^)]+)\)', texte):
+              if image.startswith(('http://', 'https://')):
+                  continue
+              if not (racine / image).exists():
+                  fautes.append(f'image manquante : {image}')
+
+          # le workflow n8n doit rester du JSON valide de 7 étapes
+          import json
+          wf = json.loads((racine / 'docs/workflow/n8n/argania-export-7-etapes.json').read_text(encoding='utf-8'))
+          gardes = [n['name'] for n in wf['nodes'] if n['name'].endswith('· garde-fou')]
+          if len(gardes) != 7:
+              fautes.append(f"garde-fous : {len(gardes)} au lieu de 7")
+
+          if fautes:
+              print('\n'.join(fautes))
+              sys.exit(1)
+          print('Documentation cohérente : liens, images et workflow valides.')
+          PY

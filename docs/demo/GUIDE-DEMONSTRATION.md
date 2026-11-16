@@ -2,7 +2,7 @@
 
 Ce guide sert à présenter le projet en 6 minutes, sans préparation : ce qu'il faut
 ouvrir, ce qu'il faut cliquer, les chiffres attendus et ce que chaque écran démontre.
-Il complète le support [`presentation.html`](./presentation.html) (13 diapositives,
+Il complète le support [`presentation/index.html`](../presentation/index.html) (21 diapositives,
 imprimable en PDF A4 paysage).
 
 ## 1. Prérequis
