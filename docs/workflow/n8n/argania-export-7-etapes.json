@@ -17,7 +17,8 @@
         300
       ],
       "notes": "POST /webhook/argania-export { \"scenario\": \"nominal\" | \"perturbe\" }. Réponse renvoyée au demandeur (script, Teams, bouton interne).",
-      "notesInFlow": false
+      "notesInFlow": false,
+      "webhookId": "83a4552a-f468-51f3-bcf2-ddc2327eb4a1"
     },
     {
       "parameters": {
@@ -348,7 +349,8 @@
         620
       ],
       "notes": "Nécessite un identifiant SMTP (voir docs/workflow/n8n/README.md). Remplaçable par Slack, Teams ou un ticket Jira sans toucher au reste.",
-      "notesInFlow": false
+      "notesInFlow": false,
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -437,7 +439,8 @@
         180
       ],
       "notes": "Le métier reçoit les étapes à arbitrer, avec la règle en cause. La décision se consigne hors workflow (compte rendu, ERP) puis le run est relancé.",
-      "notesInFlow": false
+      "notesInFlow": false,
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {

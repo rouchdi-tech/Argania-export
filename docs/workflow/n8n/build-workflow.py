@@ -33,7 +33,7 @@ def uid(name: str) -> str:
     return str(uuid.uuid5(NS, name))
 
 
-def add(name, ntype, version, params, x, y, notes=None):
+def add(name, ntype, version, params, x, y, notes=None, extra=None):
     node = {
         "parameters": params,
         "id": uid(name),
@@ -45,6 +45,8 @@ def add(name, ntype, version, params, x, y, notes=None):
     if notes:
         node["notes"] = notes
         node["notesInFlow"] = False
+    if extra:
+        node.update(extra)
     nodes.append(node)
 
 
@@ -62,6 +64,7 @@ add(
     300,
     "POST /webhook/argania-export { \"scenario\": \"nominal\" | \"perturbe\" }. "
     "Réponse renvoyée au demandeur (script, Teams, bouton interne).",
+    extra={"webhookId": uid("webhook-path")},
 )
 
 add(
@@ -183,6 +186,7 @@ add(
     620,
     "Nécessite un identifiant SMTP (voir docs/workflow/n8n/README.md). "
     "Remplaçable par Slack, Teams ou un ticket Jira sans toucher au reste.",
+    extra={"onError": "continueRegularOutput"},
 )
 
 add(
@@ -285,6 +289,7 @@ add(
     180,
     "Le métier reçoit les étapes à arbitrer, avec la règle en cause. "
     "La décision se consigne hors workflow (compte rendu, ERP) puis le run est relancé.",
+    extra={"onError": "continueRegularOutput"},
 )
 
 add(
