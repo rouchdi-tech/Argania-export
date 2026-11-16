@@ -87,18 +87,18 @@ Sept entrées sont dégradées pour démontrer les garde-fous :
 
 ## Vidéo de démonstration
 
-**[`docs/video/chaine-ia-import-export.mp4`](docs/video/chaine-ia-import-export.mp4)** — 3 min 19, 1920 × 1080, commentée par une voix française de synthèse, sous-titrée (`docs/video/sous-titres.srt`).
+**[`docs/video/chaine-ia-import-export.mp4`](docs/video/chaine-ia-import-export.mp4)** — 2 min 59, 1920 × 1080, commentée par une voix française de synthèse, sous-titrée (`docs/video/sous-titres.srt`).
 
 | Temps | Chapitre |
 | --- | --- |
 | 00:00 | Ouverture — l'opération EXP-2026-014 |
-| 00:17 | Le cockpit |
-| 00:44 | L0 — sourcing scoré |
-| 01:15 | Le jeu perturbé et le garde-fou |
-| 01:37 | L3 — douane |
-| 02:05 | L6 — performance |
-| 02:31 | Le dossier de preuves |
-| 02:52 | Conclusion — trois priorités |
+| 00:15 | Le cockpit |
+| 00:38 | L0 — sourcing scoré |
+| 01:07 | Le jeu perturbé et le garde-fou |
+| 01:26 | L3 — douane |
+| 01:50 | L6 — performance |
+| 02:10 | Le dossier de preuves |
+| 02:31 | Conclusion — trois priorités |
 
 Le montage est reproductible : texte dans `docs/video/script.json`, voix par
 `tts.ps1`, assemblage par `build.py` (voir [`docs/video/README.md`](docs/video/README.md)).
@@ -138,6 +138,27 @@ src/lib/dataset.ts  →  engine.ts  →  pages L0…L6  →  exports XLSX / DOCX
                           ↓
                    journal + anomalies + alertes (StepTrace)
 ```
+
+## Workflow automatisé (n8n)
+
+Le cockpit montre la chaîne ; un orchestrateur la pilote. Le Worker expose le
+moteur (`POST /api/chain`, `GET /api/chain/:step`) et le workflow n8n enchaîne les
+sept étapes avec un garde-fou par étape, une validation humaine et un dossier
+archivable.
+
+```sh
+curl -s -X POST http://localhost:5305/api/chain \
+  -H 'content-type: application/json' -d '{"scenario":"perturbe"}' | head -c 400
+```
+
+- **[`docs/workflow/README.md`](docs/workflow/README.md)** — contrat d'API, statuts
+  (`valide` / `a_valider` / `bloque`), correspondance étapes ↔ nœuds, sécurité,
+  exploitation.
+- **[`docs/workflow/n8n/argania-export-7-etapes.json`](docs/workflow/n8n/argania-export-7-etapes.json)**
+  — workflow importable (17 nœuds) ; import et test dans
+  [`docs/workflow/n8n/README.md`](docs/workflow/n8n/README.md).
+- **`docs/workflow/etapes/`** — une fiche par étape : objectif, entrées, règles,
+  garde-fou, sortie, indicateurs, validation humaine, échecs connus, test.
 
 ## Limites
 

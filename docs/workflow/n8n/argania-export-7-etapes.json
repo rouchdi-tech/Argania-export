@@ -1,0 +1,695 @@
+{
+  "name": "Argania — chaîne d'export en 7 étapes",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "argania-export",
+        "httpMethod": "POST",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "1fe8fc44-50f3-5f2c-b09e-8278d101ce18",
+      "name": "Déclencher l'export",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "notes": "POST /webhook/argania-export { \"scenario\": \"nominal\" | \"perturbe\" }. Réponse renvoyée au demandeur (script, Teams, bouton interne).",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.ARGANIA_API_URL || 'http://localhost:5305' }}/api/chain",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-argania-token",
+              "value": "={{ $env.ARGANIA_TOKEN || '' }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ scenario: $json.body?.scenario === 'perturbe' ? 'perturbe' : 'nominal' }) }}",
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "c9cda498-536b-512e-a266-4e371b5ac36b",
+      "name": "Exécuter le moteur",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        300
+      ],
+      "notes": "Le moteur de règles reste la seule source de calcul : n8n n'orchestre que l'enchaînement, les validations et les notifications.",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "jsCode": "// Garde-fou d'orchestration : la chaîne doit renvoyer sept étapes.\nconst payload = $json;\nif (!payload || !Array.isArray(payload.etapes) || payload.etapes.length !== 7) {\n  throw new Error('Réponse inattendue du moteur : sept étapes attendues, reçu ' +\n    (payload && payload.etapes ? payload.etapes.length : 'aucune'));\n}\nconst ordre = ['L0', 'L1', 'L2', 'L3', 'L4', 'L5', 'L6'];\npayload.etapes.forEach((etape, i) => {\n  if (etape.id !== ordre[i]) {\n    throw new Error('Ordre des étapes incohérent : ' + etape.id + ' en position ' + i);\n  }\n});\nreturn [{ json: payload }];"
+      },
+      "id": "145bb5f3-1d0c-53bd-a71e-a88e02d6a523",
+      "name": "Contrôler la réponse",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ],
+      "notes": "Vérifie la forme du paquet avant d'ouvrir les garde-fous : une réponse incomplète arrête le run au lieu de produire un dossier partiel.",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6de406e4-e254-5a77-aabf-6c968d43f072",
+              "leftValue": "={{ $json.etapes[0].statut }}",
+              "rightValue": "bloque",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "cf38522b-50bb-57db-9bca-71f588d9b3f7",
+      "name": "L0 · garde-fou",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        660,
+        300
+      ],
+      "notes": "L0 — Sourcing scoré. Passage autorisé si : somme des poids = 100 %, score calculé.",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d18b9ddc-abfb-579d-a0fc-080f701aabaa",
+              "leftValue": "={{ $json.etapes[1].statut }}",
+              "rightValue": "bloque",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c835b2bc-8770-53f0-98db-2788260e260d",
+      "name": "L1 · garde-fou",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        860,
+        300
+      ],
+      "notes": "L1 — Conformité réglementaire. Passage autorisé si : obligations sourcées et datées.",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "453d489a-9812-5c82-bf13-f1ba30f684c3",
+              "leftValue": "={{ $json.etapes[2].statut }}",
+              "rightValue": "bloque",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a83bb45b-4388-5f1a-96bd-907f7cf41246",
+      "name": "L2 · garde-fou",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1060,
+        300
+      ],
+      "notes": "L2 — Logistique et documents. Passage autorisé si : offre retenue, pièces transport réunies.",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "bb3d0945-ed60-5e88-9920-94c62e64ecc5",
+              "leftValue": "={{ $json.etapes[3].statut }}",
+              "rightValue": "bloque",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a95b1e2b-9d96-5543-a6ec-ff008765bf23",
+      "name": "L3 · garde-fou",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1260,
+        300
+      ],
+      "notes": "L3 — Dossier douanier. Passage autorisé si : aucun contrôle bloquant, champs exploitables.",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b4e1c37c-7162-528a-812e-07691cba475a",
+              "leftValue": "={{ $json.etapes[4].statut }}",
+              "rightValue": "bloque",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e2b53cc2-0a0f-54b9-a2a8-a1548b18e2b8",
+      "name": "L4 · garde-fou",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1460,
+        300
+      ],
+      "notes": "L4 — Suivi de l'expédition. Passage autorisé si : événements ordonnés et dédoublonnés.",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "91bd5da1-b5d2-55fa-90fa-9d0ee31c5e5c",
+              "leftValue": "={{ $json.etapes[5].statut }}",
+              "rightValue": "bloque",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "428978ad-962c-5564-aee7-d353b288c454",
+      "name": "L5 · garde-fou",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1660,
+        300
+      ],
+      "notes": "L5 — Financement et risques. Passage autorisé si : exposition couverte, risque critique traité.",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b85872fa-d1e3-5bb9-ba62-bede978fd31a",
+              "leftValue": "={{ $json.etapes[6].statut }}",
+              "rightValue": "bloque",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "22f60aaf-0cbd-5f4d-89df-a88844123854",
+      "name": "L6 · garde-fou",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1860,
+        300
+      ],
+      "notes": "L6 — Performance. Passage autorisé si : écart budgétaire réconcilié.",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $json;\nconst bloquee = payload.etapes.find((e) => e.statut === 'bloque');\nreturn [{ json: {\n  statut: 'bloque',\n  runId: payload.runId,\n  etape: bloquee ? bloquee.id : payload.etape_bloquante,\n  libelle: bloquee ? bloquee.libelle : null,\n  motif: bloquee ? bloquee.motif : null,\n  anomalies_bloquantes: payload.synthese.anomalies_bloquantes,\n  journal: payload.journal.length,\n} }];"
+      },
+      "id": "aaa5df97-6e54-52ff-90a3-5e9f7d559b97",
+      "name": "Marquer le blocage",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        620
+      ],
+      "notes": "Aucun livrable n'est diffusé tant qu'une règle bloquante n'est pas levée : on notifie le métier avec la règle et l'étape concernées.",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $env.ARGANIA_SMTP_FROM || 'no-reply@argania.ma' }}",
+        "toEmail": "={{ $env.ARGANIA_VALIDATION_EMAIL || 'responsable.export@argania.ma' }}",
+        "subject": "=[Argania] Chaîne bloquée à {{ $json.etape }} — {{ $json.runId }}",
+        "emailFormat": "text",
+        "text": "=La chaîne d'export s'est arrêtée à l'étape {{ $json.etape }} ({{ $json.libelle }}).\n\nMotif : {{ $json.motif }}\n\nRun : {{ $json.runId }}\nAnomalies bloquantes : {{ $json.anomalies_bloquantes }}\n\nAucun livrable n'a été diffusé. Corrigez la donnée source puis relancez le run.\n",
+        "options": {}
+      },
+      "id": "d3398b09-71b6-5008-baab-e2a330426b0d",
+      "name": "Notifier le blocage",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.6,
+      "position": [
+        880,
+        620
+      ],
+      "notes": "Nécessite un identifiant SMTP (voir docs/workflow/n8n/README.md). Remplaçable par Slack, Teams ou un ticket Jira sans toucher au reste.",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, statut: $json.statut, runId: $json.runId, etape: $json.etape, motif: $json.motif } }}",
+        "options": {
+          "responseCode": 409
+        }
+      },
+      "id": "a992f307-d8a9-5c41-9bb5-ffd8223e3090",
+      "name": "Réponse : chaîne bloquée",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        620
+      ],
+      "notes": "Le demandeur reçoit 409 et la règle en cause : l'échec est explicite, pas silencieux.",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "jsCode": "const p = $json;\nconst aValider = p.etapes.filter((e) => e.statut === 'a_valider');\nconst dossier = {\n  runId: p.runId,\n  runAt: p.runAt,\n  scenario: p.scenario,\n  operation: p.operation,\n  executable: p.executable,\n  synthese: p.synthese,\n  etapes: p.etapes.map((e) => ({\n    id: e.id,\n    libelle: e.libelle,\n    metier: e.metier,\n    statut: e.statut,\n    livrables: e.livrables,\n    indicateurs: e.indicateurs,\n    motif: e.motif,\n    suivante: e.suivant ? e.suivant.id + ' — ' + e.suivant.condition : 'fin de chaîne',\n  })),\n  anomalies: p.anomalies,\n  alertes: p.alertes,\n  journal: p.journal,\n};\nreturn [{ json: {\n  runId: p.runId,\n  dossier,\n  dossier_json: JSON.stringify(dossier, null, 2),\n  a_valider: aValider.map((e) => ({ id: e.id, libelle: e.libelle, motif: e.motif })),\n  livrables: p.etapes.map((e) => e.id + ' : ' + e.livrables.join(' / ')).join('\\n'),\n  synthese: p.synthese,\n} }];"
+      },
+      "id": "d1adb2d1-2b8d-543f-bc36-d203b94e6162",
+      "name": "Consolider le dossier",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2060,
+        300
+      ],
+      "notes": "Assemble le dossier de preuves : sept fiches, anomalies, alertes et journal. C'est l'objet à archiver dans le stockage de l'entreprise.",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1f685f54-e90d-5f54-985c-59da7555f929",
+              "leftValue": "={{ $json.a_valider.length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "3d7f7ced-bf33-5194-bd51-ba1115769da7",
+      "name": "Validations humaines ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2280,
+        300
+      ],
+      "notes": "Une étape « à valider » n'arrête pas la chaîne mais exige une décision humaine consignée avant diffusion externe.",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $env.ARGANIA_SMTP_FROM || 'no-reply@argania.ma' }}",
+        "toEmail": "={{ $env.ARGANIA_VALIDATION_EMAIL || 'responsable.export@argania.ma' }}",
+        "subject": "=[Argania] {{ $json.a_valider.length }} validation(s) requise(s) — {{ $json.runId }}",
+        "emailFormat": "text",
+        "text": "=Le run {{ $json.runId }} a produit ses sept livrables.\n\nÀ valider :\n{{ $json.a_valider.map(v => '- ' + v.id + ' — ' + v.libelle + '\\n  ' + (v.motif || 'aucun motif')).join('\\n') }}\n\nLivrables :\n{{ $json.livrables }}\n\nDossier joint à la réponse du workflow (dossier_json).\n",
+        "options": {}
+      },
+      "id": "5bc92abc-9338-5cea-85d1-d58740577836",
+      "name": "Demander les validations",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.6,
+      "position": [
+        2500,
+        180
+      ],
+      "notes": "Le métier reçoit les étapes à arbitrer, avec la règle en cause. La décision se consigne hors workflow (compte rendu, ERP) puis le run est relancé.",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, runId: $json.runId, synthese: $json.synthese, a_valider: $json.a_valider, dossier: $json.dossier } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "0343233e-6dc6-5665-bf54-8968fa36cc6f",
+      "name": "Réponse : run terminé",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2720,
+        300
+      ],
+      "notes": "La réponse contient le dossier complet : l'appelant peut l'archiver, l'envoyer au client ou le rejouer dans le cockpit.",
+      "notesInFlow": false
+    }
+  ],
+  "connections": {
+    "Déclencher l'export": {
+      "main": [
+        [
+          {
+            "node": "Exécuter le moteur",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Exécuter le moteur": {
+      "main": [
+        [
+          {
+            "node": "Contrôler la réponse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contrôler la réponse": {
+      "main": [
+        [
+          {
+            "node": "L0 · garde-fou",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "L0 · garde-fou": {
+      "main": [
+        [
+          {
+            "node": "L1 · garde-fou",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Marquer le blocage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "L1 · garde-fou": {
+      "main": [
+        [
+          {
+            "node": "L2 · garde-fou",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Marquer le blocage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "L2 · garde-fou": {
+      "main": [
+        [
+          {
+            "node": "L3 · garde-fou",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Marquer le blocage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "L3 · garde-fou": {
+      "main": [
+        [
+          {
+            "node": "L4 · garde-fou",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Marquer le blocage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "L4 · garde-fou": {
+      "main": [
+        [
+          {
+            "node": "L5 · garde-fou",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Marquer le blocage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "L5 · garde-fou": {
+      "main": [
+        [
+          {
+            "node": "L6 · garde-fou",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Marquer le blocage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "L6 · garde-fou": {
+      "main": [
+        [
+          {
+            "node": "Consolider le dossier",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Marquer le blocage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marquer le blocage": {
+      "main": [
+        [
+          {
+            "node": "Notifier le blocage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notifier le blocage": {
+      "main": [
+        [
+          {
+            "node": "Réponse : chaîne bloquée",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consolider le dossier": {
+      "main": [
+        [
+          {
+            "node": "Validations humaines ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validations humaines ?": {
+      "main": [
+        [
+          {
+            "node": "Demander les validations",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Réponse : run terminé",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Demander les validations": {
+      "main": [
+        [
+          {
+            "node": "Réponse : run terminé",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "pinData": {},
+  "meta": {
+    "instanceId": "argania-demo",
+    "description": "Orchestration des sept étapes EXP-2026-014 : moteur déterministe appelé par API, garde-fous par étape, validation humaine, dossier de preuves."
+  }
+}
