@@ -1,18 +1,18 @@
 # Vidéo explicative — comment elle est fabriquée
 
-`chaine-ia-import-export.mp4` — 3 min 19, 1920 × 1080, H.264 + AAC, voix de
+`chaine-ia-import-export.mp4` — 2 min 59, 1920 × 1080, H.264 + AAC, voix de
 synthèse française (Microsoft Hortense), sous-titres dans `sous-titres.srt`.
 
 | Temps | Chapitre |
 | --- | --- |
 | 00:00 | Ouverture — l'opération EXP-2026-014 |
-| 00:17 | Le cockpit |
-| 00:44 | L0 — sourcing scoré |
-| 01:15 | Le jeu perturbé et le garde-fou |
-| 01:37 | L3 — douane |
-| 02:05 | L6 — performance |
-| 02:31 | Le dossier de preuves |
-| 02:52 | Conclusion — trois priorités |
+| 00:15 | Le cockpit |
+| 00:38 | L0 — sourcing scoré |
+| 01:07 | Le jeu perturbé et le garde-fou |
+| 01:26 | L3 — douane |
+| 01:50 | L6 — performance |
+| 02:10 | Le dossier de preuves |
+| 02:31 | Conclusion — trois priorités |
 
 ## Chaîne de production
 

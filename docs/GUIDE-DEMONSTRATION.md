@@ -138,19 +138,19 @@ l'application.
 
 ## 9. Vidéo de démonstration
 
-`docs/video/chaine-ia-import-export.mp4` — 3 min 19, voix française de synthèse,
+`docs/video/chaine-ia-import-export.mp4` — 2 min 59, voix française de synthèse,
 sous-titres dans `docs/video/sous-titres.srt`.
 
 | Temps | Chapitre | À montrer si l'on coupe le son |
 | --- | --- | --- |
 | 00:00 | Ouverture | couverture du support, opération EXP-2026-014 |
-| 00:17 | Cockpit | 7 livrables, 4 anomalies dont 0 bloquante, coût 3 300,20 € |
-| 00:44 | L0 sourcing | matrice 93,5 / 84,1 / 62,7 et validation humaine |
-| 01:15 | Jeu perturbé | bandeau « Score multicritère bloqué » |
-| 01:37 | L3 douane | 312 480 MAD, 12/16 champs, 4/6 contrôles conformes |
-| 02:05 | L6 performance | écart +1,2 %, marge 50,2 %, 86,9 % de gain de temps |
-| 02:31 | Dossier | journal, règles, prompts, exports |
-| 02:52 | Conclusion | trois priorités d'industrialisation |
+| 00:15 | Cockpit | 7 livrables, 4 anomalies dont 0 bloquante, coût 3 300,20 € |
+| 00:38 | L0 sourcing | matrice 93,5 / 84,1 / 62,7 et validation humaine |
+| 01:07 | Jeu perturbé | bandeau « Score multicritère bloqué » |
+| 01:26 | L3 douane | 312 480 MAD, 12/16 champs, 4/6 contrôles conformes |
+| 01:50 | L6 performance | écart +1,2 %, marge 50,2 %, 86,9 % de gain de temps |
+| 02:10 | Dossier | journal, règles, prompts, exports |
+| 02:31 | Conclusion | trois priorités d'industrialisation |
 
 Utilisation : en ouverture de soutenance (3 minutes) ou en secours si la
 démonstration en direct échoue. À annoncer : voix de synthèse, montage d'écrans

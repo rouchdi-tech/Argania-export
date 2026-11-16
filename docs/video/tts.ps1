@@ -9,7 +9,7 @@ $json = Get-Content -Raw -Encoding UTF8 $script | ConvertFrom-Json
 
 $synth = New-Object System.Speech.Synthesis.SpeechSynthesizer
 $synth.SelectVoice($json.voix)
-$synth.Rate = -1
+$synth.Rate = 0
 $synth.Volume = 100
 
 foreach ($seg in $json.segments) {

@@ -1,63 +1,61 @@
 1
-00:00:00,000 --> 00:00:17,128
-Chaîne IA import-export. Sept étapes du commerce international
-transformées en une chaîne de traitement exécutable, appliquée à une
-seule opération : l'export de douze cents flacons d'huile d'argan
-bio vers Lyon.
+00:00:00,000 --> 00:00:15,172
+Chaîne d'intelligence artificielle pour l'import-export. Sept
+étapes, sept livrables, une seule opération. L'export de douze cents
+flacons d'huile d'argan bio, de Casablanca vers Lyon.
 
 2
-00:00:17,128 --> 00:00:44,368
-Le cockpit résume l'opération. Un identifiant unique, EXP 2026 014,
-alimente les sept étapes. En haut, les indicateurs du run : sept
-livrables produits, aucune anomalie bloquante, trois mille trois
-cents euros de coût complet et cinquante pour cent de marge nette.
-Chaque carte d'étape ouvre son livrable.
+00:00:15,172 --> 00:00:38,764
+Le cockpit résume l'opération. Un identifiant unique relie les sept
+étapes. En haut, les indicateurs. Sept livrables produits. Quatre
+anomalies, aucune bloquante. Coût complet : trois mille trois cents
+euros et vingt centimes. Marge nette : cinquante virgule deux pour
+cent.
 
 3
-00:00:44,368 --> 00:01:14,937
-Étape zéro, le sourcing. Six critères pondérés, une matrice scorée
-sur trois partenaires. Naturelle Distribution obtient
-quatre-vingt-treize virgule cinq, devant Botanique et Compagnie,
-quatre-vingt-quatre virgule un. Le classement est calculé par le
-moteur de règles ; l'IA rédige le commentaire, elle ne choisit pas.
-La décision humaine est consignée dans le journal.
+00:00:38,764 --> 00:01:07,710
+Étape zéro : le sourcing. Six critères pondérés, trois partenaires
+notés. Naturelle Distribution arrive en tête, avec
+quatre-vingt-treize virgule cinq sur cent. Botanique et Compagnie
+suit, avec quatre-vingt-quatre virgule un. Les scores sont calculés
+par le moteur de règles. L'intelligence artificielle rédige le
+commentaire, elle ne choisit pas. La décision humaine est consignée.
 
 4
-00:01:14,937 --> 00:01:36,655
-Le jeu perturbé prouve les garde-fous. Si les poids des critères
-montent à cent dix pour cent, le score n'est plus calculé : un
-bandeau bloque l'étape et aucune recommandation n'est diffusée. Rien
-n'est inventé pour masquer l'incohérence, et le journal conserve la
-trace du blocage.
+00:01:07,710 --> 00:01:26,497
+Le jeu perturbé prouve les garde-fous. La somme des poids passe à
+cent dix pour cent. Le score n'est alors plus calculé. Un bandeau
+bloque l'étape, et aucune recommandation n'est diffusée. Le journal
+conserve la trace du blocage.
 
 5
-00:01:36,655 --> 00:02:04,640
-Étape trois, la douane. Valeur en douane : trois cent douze mille
-quatre cent quatre-vingts dirhams, calculée au taux estimatif de dix
-virgule huit cinq. Douze champs sur seize sont exploitables, et six
-contrôles vérifient la cohérence entre facture, colisage et poids.
-Aucune déclaration n'est déposée : le dossier reste préparatoire.
+00:01:26,497 --> 00:01:50,278
+Étape trois : la douane. Valeur en douane : trois cent douze mille
+quatre cent quatre-vingts dirhams, au taux estimatif de dix virgule
+quatre-vingt-cinq. Douze champs sur seize sont exploitables. Quatre
+contrôles sur six sont conformes. Aucune déclaration n'est déposée :
+ce dossier reste préparatoire.
 
 6
-00:02:04,640 --> 00:02:30,109
-Étape six, la performance. Coût complet : trois mille trois cents
-euros vingt, soit un virgule deux pour cent au-dessus du budget.
-Marge nette : cinquante pour cent, deux virgule soixante-quinze
-euros par flacon. Le gain de temps estimé atteint quatre-vingt-six
-virgule neuf pour cent par rapport au traitement manuel.
+00:01:50,278 --> 00:02:10,430
+Étape six : la performance. Coût complet : trois mille trois cents
+euros et vingt centimes, soit un virgule deux pour cent au-dessus du
+budget. Marge nette : cinquante pour cent du prix de vente. Le gain
+de temps estimé atteint quatre-vingt-six virgule neuf pour cent.
 
 7
-00:02:30,109 --> 00:02:51,761
-Le dossier rassemble les preuves : rapport professionnel,
-cartographie des sept étapes, dix-huit règles versionnées, sept
-prompts encadrés et vingt-six entrées de journal. Chaque pièce est
-exportable en Excel, en Word, en CSV, en JSON ou en PDF.
+00:02:10,430 --> 00:02:31,941
+Le dossier rassemble les preuves. Le rapport professionnel, la
+cartographie des sept étapes, dix-huit règles numérotées, sept
+consignes encadrées pour l'intelligence artificielle, et vingt-six
+entrées de journal. Chaque pièce s'exporte en tableur, en document
+texte ou en fichier imprimable.
 
 8
-00:02:51,761 --> 00:03:19,044
-Trois priorités pour industrialiser : obtenir les visas CPNP et
-ONSSA avant les étiquettes, plafonner le BAF avec un départ camion
-fermé, et conserver chaque run comme preuve. Une chaîne où l'IA
-rédige et extrait, où les règles calculent et contrôlent, et où
-l'humain décide. Les données de cette démonstration sont estimatives
-et fictives.
+00:02:31,941 --> 00:02:59,187
+Trois priorités pour industrialiser. Obtenir les visas sanitaires
+avant l'impression des étiquettes. Plafonner la surcharge carburant,
+avec un départ camion fermé. Et conserver chaque exécution comme
+preuve. Une chaîne où l'intelligence artificielle rédige, où les
+règles calculent et contrôlent, et où l'humain décide. Les données
+sont estimatives et fictives.
