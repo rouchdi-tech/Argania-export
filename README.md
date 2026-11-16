@@ -1,4 +1,4 @@
-# Chaîne IA import-export — Argania Cosmétique
+# Chaîne IA  -export — Argania Cosmétique
 
 [![CI](https://github.com/rouchdi-tech/Argania-chaine-import-export/actions/workflows/ci.yml/badge.svg)](https://github.com/rouchdi-tech/Argania-chaine-import-export/actions/workflows/ci.yml)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
