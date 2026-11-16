@@ -214,7 +214,7 @@
 
 <div class="toolbar">
   <strong>Argania</strong>
-  <span>support de soutenance · 21 diapositives · A4 paysage · 16:10</span>
+  <span>support de soutenance · 24 diapositives · A4 paysage · 16:10</span>
   <span class="spacer"></span>
   <span id="hint">défilement vertical, une diapositive par écran</span>
   <button onclick="window.print()">Imprimer / PDF</button>
@@ -224,7 +224,7 @@
 
   <!-- 01 ----------------------------------------------------------------->
   <section class="slide">
-    <div class="page-no">01 / 21</div>
+    <div class="page-no">01 / 24</div>
     <div class="kicker"><span class="dot"></span>Argania Cosmétique — Casablanca</div>
     <h1>Chaîne IA<br>import-export</h1>
     <p class="lede">
@@ -257,23 +257,23 @@
 
   <!-- 02 ----------------------------------------------------------------->
   <section class="slide light">
-    <div class="page-no">02 / 21</div>
+    <div class="page-no">02 / 24</div>
     <div class="kicker"><span class="dot"></span>Sommaire</div>
     <h2>Ce que ce support démontre</h2>
     <div class="grid g2" style="margin-top:8px">
-      <div class="card"><h4>01 · Problème et cas</h4><p>Sept métiers, des données dispersées, aucun contrôle systématique avant diffusion. Cas fil rouge : Argania expédie 1 200 flacons d'huile d'argan à Lyon.</p></div>
+      <div class="card"><h4>01 · Marché, problème et cas</h4><p>Un marché étroit et cher (526 t exportées, 37 % pour la France), sept métiers et des données dispersées. Cas fil rouge : Argania expédie 1 200 flacons d'huile d'argan à Lyon, avec trois arbitrages chiffrés.</p></div>
       <div class="card"><h4>02 · Réponse et architecture</h4><p>Règles déterministes, IA bornée à la rédaction, validation humaine consignée. Un moteur unique, une interface, une API.</p></div>
       <div class="card"><h4>03 · Les sept étapes</h4><p>Une fiche technique par étape, un livrable natif, des contrôles et des chiffres reproductibles.</p></div>
       <div class="card"><h4>04 · Garde-fous</h4><p>Le jeu perturbé : sept entrées dégradées, deux blocages, aucune recommandation inventée.</p></div>
       <div class="card"><h4>05 · Automatisation n8n</h4><p>Dix-sept nœuds, un garde-fou par étape, validation humaine, notification, dossier de preuves.</p></div>
       <div class="card"><h4>06 · Preuves et limites</h4><p>Journal, règles, comparatif manuel/automatisé, hypothèses, ce que le dispositif ne prouve pas.</p></div>
     </div>
-    <div class="foot"><span>Support complet : 21 diapositives</span><span>Chiffres issus du run nominal EXP-2026-014</span></div>
+    <div class="foot"><span>Support complet : 24 diapositives</span><span>Chiffres issus du run nominal EXP-2026-014</span></div>
   </section>
 
   <!-- 03 ----------------------------------------------------------------->
   <section class="slide">
-    <div class="page-no">03 / 21</div>
+    <div class="page-no">03 / 24</div>
     <div class="kicker"><span class="dot"></span>Le problème</div>
     <h2>Sept métiers, sept façons de travailler</h2>
     <p class="lede">Sur une seule expédition, l'information change sept fois de support, de format et de propriétaire. Personne ne peut dire, à la fin, quelle règle a produit quel chiffre.</p>
@@ -289,12 +289,12 @@
       <div class="kpi"><div class="label">Contrôles bloquants</div><div class="value">0</div><div class="note">avant diffusion</div></div>
       <div class="kpi"><div class="label">Traçabilité</div><div class="value">Partielle</div><div class="note">mémoire des personnes</div></div>
     </div>
-    <div class="foot"><span>Problématique : rendre la chaîne reproductible, contrôlée et auditable</span><span>Benchmark détaillé en diapositive 18</span></div>
+    <div class="foot"><span>Problématique : rendre la chaîne reproductible, contrôlée et auditable</span><span>Benchmark détaillé en diapositive 20</span></div>
   </section>
 
   <!-- 04 ----------------------------------------------------------------->
   <section class="slide light">
-    <div class="page-no">04 / 21</div>
+    <div class="page-no">04 / 24</div>
     <div class="kicker"><span class="dot"></span>Cas fil rouge</div>
     <h2>Argania expédie 1 200 flacons à Lyon</h2>
     <div class="grid g2" style="margin-top:6px; align-items:start">
@@ -319,12 +319,91 @@
         <div class="card" style="border-left:3px solid var(--accent)"><h4>Données</h4><p>Prix, cotations, notes, taux de change et coûts sont <strong>estimés et fictifs</strong>. Le taux retenu, 1 EUR = 10,85 MAD, est une hypothèse de travail, pas un cours officiel.</p></div>
       </div>
     </div>
-    <div class="foot"><span>Un seul jeu de données transactionnel, deux scénarios : nominal et perturbé</span><span>04 / 21</span></div>
+    <div class="foot"><span>Un seul jeu de données transactionnel, deux scénarios : nominal et perturbé</span><span>04 / 24</span></div>
   </section>
 
   <!-- 05 ----------------------------------------------------------------->
   <section class="slide">
-    <div class="page-no">05 / 21</div>
+    <div class="page-no">05 / 24</div>
+    <div class="kicker"><span class="dot"></span>Étude de marché</div>
+    <h2>Un marché étroit, une valeur élevée</h2>
+    <p class="lede">La France absorbe plus du tiers des exportations marocaines d'huile d'argan, sur un marché dont les volumes se contractent alors que la valeur résiste. C'est ce déséquilibre qui commande le positionnement de l'opération.</p>
+    <div class="grid g4" style="margin-top:16px">
+      <div class="kpi"><div class="label">Exportations 2025</div><div class="value">526 <span class="unit">t</span></div><div class="note">−65 % vs le pic de 1 506 t (2019)</div></div>
+      <div class="kpi"><div class="label">Part de la France</div><div class="value">37 <span class="unit">%</span></div><div class="note">des exportations marocaines</div></div>
+      <div class="kpi"><div class="label">Marché marocain</div><div class="value">7,2 <span class="unit">%/an</span></div><div class="note">95,4 → 142,0 M USD de 2025 à 2031</div></div>
+      <div class="kpi"><div class="label">Objectif filière 2030</div><div class="value">5 000 <span class="unit">t</span></div><div class="note">contre 526 t en 2025</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px; align-items:start">
+      <div class="card"><h4>Ce que disent les chiffres</h4><p>Le vrac part à <strong>19 EUR/kg</strong> à l'export ; le même litre, mis en flacon fini, se vend <strong>240 EUR</strong>. Les cosmétiques représentent 62 % de la valeur du marché mondial, l'Europe 34 %. Un intermédiaire concentre environ 70 % des volumes internationaux : la concurrence par le prix du vrac est perdue d'avance.</p></div>
+      <div class="card"><h4>Ce qu'on en fait</h4><p>Peu de volume, beaucoup de valeur : 1 200 flacons, 28 800 EUR, marge nette 50,2 %. Destination France, acheteur spécialisé, preuve documentaire (origine EUR.1, bio, lot) comme argument de vente. Conséquence directe : chaque euro de logistique, d'assurance et de paiement doit être justifié — c'est l'objet des deux diapositives suivantes.</p></div>
+    </div>
+    <div class="foot"><span>Sources : Morocco Foodex (2024), Import Promotion Desk (2024), LesEco (05/2026), Mordor (2026), Médias24 (2025)</span><span>05 / 24</span></div>
+  </section>
+
+  <!-- 06 ----------------------------------------------------------------->
+  <section class="slide light">
+    <div class="page-no">06 / 24</div>
+    <div class="kicker"><span class="dot"></span>Arbitrage 1 et 2 · transport et assurance</div>
+    <h2>Deux coûts certains contre deux pertes possibles</h2>
+    <div class="grid g2" style="grid-template-columns: 1.15fr 1fr; align-items:start; margin-top:8px">
+      <div>
+        <h3>Le mode de transport</h3>
+        <table>
+          <thead><tr><th>Mode</th><th class="num">Coût complet</th><th>Transit</th><th>Décision</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Routier groupé</strong><br><span class="small muted">Tanger Med / Algeciras</span></td><td class="num"><strong>2 501,70 €</strong><br><span class="small muted">cotation</span></td><td>6 à 8 j</td><td><span class="pill ok">retenu</span></td></tr>
+            <tr><td>Aérien<br><span class="small muted">1 169 kg taxables</span></td><td class="num">~4 100 €<br><span class="small muted">estimation</span></td><td>1 à 2 j</td><td><span class="pill warn">urgence</span></td></tr>
+            <tr><td>Maritime LCL<br><span class="small muted">7 m³ / 7 t</span></td><td class="num">~2 100 €<br><span class="small muted">estimation</span></td><td>18 à 25 j</td><td><span class="pill bad">écarté</span></td></tr>
+          </tbody>
+        </table>
+        <p class="small muted" style="margin-top:10px">Le délai contractuel est de 8 jours : le routier le tient. L'aérien coûte 1 600 EUR de plus pour 5 jours gagnés ; le maritime économise 400 EUR mais ajoute 10 à 17 jours et deux ruptures de charge. L'aérien reste réservé au réassort d'urgence.</p>
+      </div>
+      <div>
+        <h3>L'assurance</h3>
+        <div class="grid g2" style="gap:10px">
+          <div class="kpi"><div class="label">Prime ad valorem</div><div class="value">0,35 <span class="unit">%</span></div><div class="note">100,80 EUR sur 28 800 EUR</div></div>
+          <div class="kpi"><div class="label">Plafond CMR</div><div class="value">18 <span class="unit">%</span></div><div class="note">8,33 DTS/kg × 500 kg</div></div>
+        </div>
+        <div class="card" style="margin-top:10px"><h4>Pourquoi assurer</h4><p>Le transporteur n'indemniserait qu'environ 5 300 EUR : <strong>23 500 EUR resteraient à charge</strong> en cas de perte totale. La police coûte 100,80 EUR, soit 0,7 % de la marge nette, et son certificat est exigé par la banque pour la levée documentaire.</p></div>
+        <div class="callout" style="margin-top:12px"><strong>Retenu</strong> : routier groupé Atlas Freight, 2 501,70 EUR, et police ad valorem 0,35 % avec certificat joint au dossier.</div>
+      </div>
+    </div>
+    <div class="foot"><span>Révision : volume &gt; 15 m³, délai &lt; 5 jours, BAF &gt; 6 %, ou passage en CIF/CIP</span><span>06 / 24</span></div>
+  </section>
+
+  <!-- 07 ----------------------------------------------------------------->
+  <section class="slide">
+    <div class="page-no">07 / 24</div>
+    <div class="kicker"><span class="dot"></span>Arbitrage 3 · paiement</div>
+    <h2>0,36 % de l'exposition pour un engagement bancaire</h2>
+    <div class="grid g2" style="grid-template-columns: 1.1fr 1fr; align-items:start; margin-top:8px">
+      <div>
+        <table>
+          <thead><tr><th>Instrument</th><th class="num">Coût</th><th>Sécurité</th><th>Décision</th></tr></thead>
+          <tbody>
+            <tr><td>Virement à 30 jours</td><td class="num">0 €</td><td>faible</td><td><span class="pill bad">écarté</span></td></tr>
+            <tr><td>Remise documentaire</td><td class="num">43,20 €</td><td>moyenne</td><td><span class="pill warn">repli</span></td></tr>
+            <tr><td><strong>Crédit documentaire confirmé</strong></td><td class="num"><strong>72,00 €</strong></td><td>élevée</td><td><span class="pill ok">retenu</span></td></tr>
+          </tbody>
+        </table>
+        <p class="small muted" style="margin-top:10px">Acompte de 30 % (8 640 EUR) à la commande, solde de 70 % (20 160 EUR) exposé. Criticité de l'impayé : 2 × 5 = 10, au-dessus du seuil de la règle <code>RG-L5-02</code> (≥ 25 000 EUR et impayé ≥ 10).</p>
+      </div>
+      <div>
+        <div class="grid g2" style="gap:10px">
+          <div class="kpi"><div class="label">Exposition</div><div class="value">20 160 <span class="unit">€</span></div><div class="note">solde de 70 %</div></div>
+          <div class="kpi"><div class="label">Coût de la LC</div><div class="value">0,36 <span class="unit">%</span></div><div class="note">de l'exposition, 0,25 % du montant</div></div>
+        </div>
+        <div class="card" style="margin-top:10px"><h4>La justification</h4><p>La LC coûte 28,80 EUR de plus que la remise documentaire : le prix d'un engagement de banque au lieu d'une simple transmission de documents. Une perte sèche de 20 160 EUR représenterait 1,4 fois la marge nette ; la couverture coûte 280 fois moins.</p></div>
+        <div class="callout" style="margin-top:12px"><strong>Retenu</strong> : 30 % à la commande, 70 % par crédit documentaire irrévocable confirmé à vue. La chaîne recommande, le directeur financier signe, aucun ordre n'est émis.</div>
+      </div>
+    </div>
+    <div class="foot"><span>Repli si refus de la LC : remise documentaire + assurance-crédit (0,4 à 0,8 %, soit 115 à 230 EUR)</span><span>07 / 24</span></div>
+  </section>
+
+  <!-- 08 ----------------------------------------------------------------->
+  <section class="slide light">
+    <div class="page-no">08 / 24</div>
     <div class="kicker"><span class="dot"></span>Réponse</div>
     <h2>Hybride : des règles, une IA bornée, un humain</h2>
     <p class="lede">Le calcul n'est jamais confié au modèle, et la décision n'est jamais confiée à la machine. Chaque couche a un rôle unique et vérifiable.</p>
@@ -348,12 +427,12 @@
     <div class="callout" style="margin-top:18px">
       Le fil qui relie les sept étapes est l'identifiant d'opération <strong>EXP-2026-014</strong> : il apparaît dans chaque livrable, chaque règle exécutée et chaque ligne de journal — c'est ce qui rend la chaîne auditable.
     </div>
-    <div class="foot"><span>Principe : le déterminisme là où l'erreur coûte cher, l'IA là où il faut rédiger</span><span>05 / 21</span></div>
+    <div class="foot"><span>Principe : le déterminisme là où l'erreur coûte cher, l'IA là où il faut rédiger</span><span>08 / 24</span></div>
   </section>
 
   <!-- 06 ----------------------------------------------------------------->
   <section class="slide light">
-    <div class="page-no">06 / 21</div>
+    <div class="page-no">09 / 24</div>
     <div class="kicker"><span class="dot"></span>Architecture</div>
     <h2>Un moteur, trois surfaces</h2>
     <div class="flow" style="margin:10px 0 18px">
@@ -373,12 +452,12 @@
       <div class="kpi"><div class="label">Build</div><div class="value">3 s</div><div class="note">typecheck strict inclus dans la CI</div></div>
       <div class="kpi"><div class="label">Régénération</div><div class="value">&lt; 1 s</div><div class="note">changement d'entrée → sept livrables</div></div>
     </div>
-    <div class="foot"><span>Même moteur côté navigateur et côté API : une seule vérité de calcul</span><span>06 / 21</span></div>
+    <div class="foot"><span>Même moteur côté navigateur et côté API : une seule vérité de calcul</span><span>09 / 24</span></div>
   </section>
 
   <!-- 07 ----------------------------------------------------------------->
   <section class="slide">
-    <div class="page-no">07 / 21</div>
+    <div class="page-no">10 / 24</div>
     <div class="kicker"><span class="dot"></span>La chaîne</div>
     <h2>Sept étapes, un livrable par étape</h2>
     <div class="steps" style="margin-top:14px">
@@ -395,12 +474,12 @@
       <div class="card"><h4>Chaque étape produit</h4><p>Un livrable natif dans son format métier, un statut de validation et ses lignes de journal.</p></div>
       <div class="card"><h4>Chaque étape peut arrêter</h4><p>Quatre contrôles bloquants : poids des critères, quantités facture/colisage, cohérence poids, réconciliation des coûts.</p></div>
     </div>
-    <div class="foot"><span>Une seule opération, sept métiers, sept preuves</span><span>07 / 21</span></div>
+    <div class="foot"><span>Une seule opération, sept métiers, sept preuves</span><span>10 / 24</span></div>
   </section>
 
   <!-- 08 ----------------------------------------------------------------->
   <section class="slide light">
-    <div class="page-no">08 / 21</div>
+    <div class="page-no">11 / 24</div>
     <div class="kicker"><span class="dot"></span>Détail des livrables</div>
     <h2>Ce que reçoit chaque métier</h2>
     <table style="margin-top:8px">
@@ -416,12 +495,12 @@
       </tbody>
     </table>
     <div class="callout" style="margin-top:16px">Statuts produits par le moteur à partir des seules anomalies : <strong>valide</strong> (rien de bloquant ni de majeur), <strong>à valider</strong> (anomalie majeure), <strong>bloqué</strong> (anomalie bloquante ou garde-fou déclenché).</div>
-    <div class="foot"><span>Sept livrables, cinq formats, un identifiant</span><span>08 / 21</span></div>
+    <div class="foot"><span>Sept livrables, cinq formats, un identifiant</span><span>11 / 24</span></div>
   </section>
 
   <!-- 09 ----------------------------------------------------------------->
   <section class="slide light">
-    <div class="page-no">09 / 21</div>
+    <div class="page-no">12 / 24</div>
     <div class="kicker"><span class="dot"></span>L0 · Sourcing</div>
     <h2>Scores calculés, décision humaine</h2>
     <div class="grid g2" style="grid-template-columns: 1.05fr 1fr; align-items:start; margin-top:6px">
@@ -439,12 +518,12 @@
       </div>
       <div class="frame" style="height:330px"><img src="../captures/02-sourcing.png" alt="Matrice de sélection L0"><div class="cap">L0.2 — matrice scorée, recommandation du moteur, validation humaine consignée</div></div>
     </div>
-    <div class="foot"><span>Garde-fou : si Σ poids ≠ 100 %, aucun score n'est calculé</span><span>09 / 21</span></div>
+    <div class="foot"><span>Garde-fou : si Σ poids ≠ 100 %, aucun score n'est calculé</span><span>12 / 24</span></div>
   </section>
 
   <!-- 10 ----------------------------------------------------------------->
   <section class="slide light">
-    <div class="page-no">10 / 21</div>
+    <div class="page-no">13 / 24</div>
     <div class="kicker"><span class="dot"></span>L1 · L3 · Conformité et douane</div>
     <h2>Préparer un dossier, jamais déclarer</h2>
     <div class="grid g3" style="margin-top:8px">
@@ -453,12 +532,12 @@
       <div class="card"><h4>Garde-fou L3</h4><p class="big">4 contrôles</p><p class="small muted">quantité facture / colisage · poids brut / net · cohérence valeur · statut « préparatoire »</p><p class="small" style="margin-top:8px">Un écart de quantité arrête la chaîne : le dossier n'est pas diffusé.</p></div>
     </div>
     <div class="frame" style="height:272px; margin-top:14px"><img src="../captures/04-douane.png" alt="Préparation douanière L3"><div class="cap">L3 — valeur en douane, champs exploitables, contrôles de cohérence et garde-fou « aucune DUM déposée »</div></div>
-    <div class="foot"><span>DOCX natif paginé pour L1 et L3, avec en-tête d'opération et mention « données estimatives »</span><span>10 / 21</span></div>
+    <div class="foot"><span>DOCX natif paginé pour L1 et L3, avec en-tête d'opération et mention « données estimatives »</span><span>13 / 24</span></div>
   </section>
 
   <!-- 11 ----------------------------------------------------------------->
   <section class="slide">
-    <div class="page-no">11 / 21</div>
+    <div class="page-no">14 / 24</div>
     <div class="kicker"><span class="dot"></span>L2 · L4 · Transport et suivi</div>
     <h2>Arbitrer sur le coût complet, suivre sur les faits</h2>
     <div class="grid g2" style="margin-top:8px">
@@ -487,12 +566,12 @@
         <div class="callout" style="margin-top:14px">Chaque événement est ingéré une seule fois, horodaté, et comparé à l'ETA : le retard n'est pas déclaré, il est calculé. Une réception datée avant l'arrivée déclenche une anomalie majeure.</div>
       </div>
     </div>
-    <div class="foot"><span>L2 arbitre le coût, L4 vérifie ce qui s'est réellement passé</span><span>11 / 21</span></div>
+    <div class="foot"><span>L2 arbitre le coût, L4 vérifie ce qui s'est réellement passé</span><span>14 / 24</span></div>
   </section>
 
   <!-- 12 ----------------------------------------------------------------->
   <section class="slide light">
-    <div class="page-no">12 / 21</div>
+    <div class="page-no">15 / 24</div>
     <div class="kicker"><span class="dot"></span>L5 · L6 · Finance et performance</div>
     <h2>Ce que l'opération a rapporté, et ce qu'elle a coûté</h2>
     <div class="grid g2" style="margin-top:8px">
@@ -508,12 +587,12 @@
       </div>
       <div class="frame" style="height:330px"><img src="../captures/05-performance.png" alt="Analyse post-opérationnelle L6"><div class="cap">L6 — KPI, écart budgétaire, coûts par ligne et plan d'amélioration</div></div>
     </div>
-    <div class="foot"><span>Aucun paiement, aucune assurance, aucun ordre bancaire n'est exécuté par la chaîne</span><span>12 / 21</span></div>
+    <div class="foot"><span>Aucun paiement, aucune assurance, aucun ordre bancaire n'est exécuté par la chaîne</span><span>15 / 24</span></div>
   </section>
 
   <!-- 13 ----------------------------------------------------------------->
   <section class="slide">
-    <div class="page-no">13 / 21</div>
+    <div class="page-no">16 / 24</div>
     <div class="kicker"><span class="dot"></span>Garde-fous</div>
     <h2>Le jeu perturbé prouve la chaîne</h2>
     <p class="lede">Sept entrées dégradées, un seul clic : les sept livrables et le journal sont recalculés au même identifiant. Résultat : 12 anomalies dont 2 bloquantes, 7 alertes, chaîne non exécutable.</p>
@@ -535,12 +614,12 @@
       <div class="kpi"><div class="label">Anomalies</div><div class="value">12</div><div class="note">dont 2 bloquantes</div></div>
       <div class="kpi"><div class="label">Exécutable</div><div class="value">Non</div><div class="note">executable: false</div></div>
     </div>
-    <div class="foot"><span>Rien n'est inventé pour masquer une incohérence : la chaîne s'arrête et le journal garde la trace</span><span>13 / 21</span></div>
+    <div class="foot"><span>Rien n'est inventé pour masquer une incohérence : la chaîne s'arrête et le journal garde la trace</span><span>16 / 24</span></div>
   </section>
 
   <!-- 14 ----------------------------------------------------------------->
   <section class="slide light">
-    <div class="page-no">14 / 21</div>
+    <div class="page-no">17 / 24</div>
     <div class="kicker"><span class="dot"></span>Automatisation · n8n</div>
     <h2>Le cockpit montre, l'orchestrateur pilote</h2>
     <div class="flow" style="margin:10px 0 14px">
@@ -565,12 +644,12 @@
         <tr><td><span class="pill bad">bloqué</span></td><td>Anomalie bloquante ou garde-fou moteur</td><td>Run interrompu, notification, réponse 409</td></tr>
       </tbody>
     </table>
-    <div class="foot"><span>Workflow importable : docs/workflow/n8n/argania-export-7-etapes.json</span><span>14 / 21</span></div>
+    <div class="foot"><span>Workflow importable : docs/workflow/n8n/argania-export-7-etapes.json</span><span>17 / 24</span></div>
   </section>
 
   <!-- 15 ----------------------------------------------------------------->
   <section class="slide">
-    <div class="page-no">15 / 21</div>
+    <div class="page-no">18 / 24</div>
     <div class="kicker"><span class="dot"></span>Contrat d'API</div>
     <h2>Deux routes, une vérité de calcul</h2>
     <div class="grid g2" style="align-items:start; margin-top:8px">
@@ -603,12 +682,12 @@
         <div class="callout" style="margin-top:14px">Le moteur ne décide pas : il calcule et qualifie. L'autorisation de diffuser reste une décision humaine, matérialisée par la validation du workflow.</div>
       </div>
     </div>
-    <div class="foot"><span>Testé sur les deux scénarios : nominal exécutable, perturbé bloqué à L0</span><span>15 / 21</span></div>
+    <div class="foot"><span>Testé sur les deux scénarios : nominal exécutable, perturbé bloqué à L0</span><span>18 / 24</span></div>
   </section>
 
   <!-- 16 ----------------------------------------------------------------->
   <section class="slide light">
-    <div class="page-no">16 / 21</div>
+    <div class="page-no">19 / 24</div>
     <div class="kicker"><span class="dot"></span>Traçabilité</div>
     <h2>Ce qui rend la chaîne auditable</h2>
     <div class="grid g4" style="margin-top:8px">
@@ -637,12 +716,12 @@
         <p class="small muted" style="margin-top:10px">Gains estimés, non instrumentés en conditions réelles : à lire comme des ordres de grandeur.</p>
       </div>
     </div>
-    <div class="foot"><span>Chaque décision laisse une trace : règle, donnée, auteur, date</span><span>16 / 21</span></div>
+    <div class="foot"><span>Chaque décision laisse une trace : règle, donnée, auteur, date</span><span>19 / 24</span></div>
   </section>
 
   <!-- 17 ----------------------------------------------------------------->
   <section class="slide light">
-    <div class="page-no">17 / 21</div>
+    <div class="page-no">20 / 24</div>
     <div class="kicker"><span class="dot"></span>Comparatif</div>
     <h2>Manuel contre automatisé</h2>
     <table style="margin-top:10px">
@@ -661,12 +740,12 @@
       <div class="card"><h4>Ce qui est estimé</h4><p>Le temps manuel de référence (16 h), le taux d'erreur initial (6 %) et le coût horaire chargé (250 MAD/h).</p></div>
       <div class="card"><h4>Ce qui reste à faire</h4><p>Instrumenter ces gains sur plusieurs opérations réelles et comparer dans le temps.</p></div>
     </div>
-    <div class="foot"><span>Ordres de grandeur assumés, hypothèses listées en diapositive 20</span><span>17 / 21</span></div>
+    <div class="foot"><span>Ordres de grandeur assumés, hypothèses listées en diapositive 22</span><span>20 / 24</span></div>
   </section>
 
   <!-- 18 ----------------------------------------------------------------->
   <section class="slide">
-    <div class="page-no">18 / 21</div>
+    <div class="page-no">21 / 24</div>
     <div class="kicker"><span class="dot"></span>Le dépôt</div>
     <h2>Sept livrables, et tout ce qui les explique</h2>
     <div class="grid g2" style="margin-top:6px; align-items:start">
@@ -674,16 +753,16 @@
       <div class="grid" style="gap:10px">
         <div class="card"><h4>Application</h4><p>Cockpit, sept pages d'étape, dossier de preuves, exports XLSX / DOCX / CSV / JSON / Markdown, impression PDF.</p></div>
         <div class="card"><h4>Workflow</h4><p>API d'orchestration, workflow n8n de 17 nœuds, une fiche par étape (entrées, règles, garde-fou, sortie, échecs, test).</p></div>
-        <div class="card"><h4>Support et vidéo</h4><p>Ce jeu de 21 diapositives imprimable, une vidéo narrée de 4 min 58 sous-titrée, un guide de démonstration de 6 minutes.</p></div>
+        <div class="card"><h4>Support, étude et vidéo</h4><p>Ce jeu de 24 diapositives imprimable, l'étude de marché sourcée, une vidéo narrée de 5 min 22 sous-titrée, un guide de démonstration de 6 minutes.</p></div>
         <div class="card"><h4>Code</h4><p>TypeScript strict, 18 règles et 7 prompts dans un jeu de données unique, contrôle de types et build en intégration continue.</p></div>
       </div>
     </div>
-    <div class="foot"><span>Dépôt : github.com/rouchdi-tech/Argania-chaine-import-export</span><span>18 / 21</span></div>
+    <div class="foot"><span>Dépôt : github.com/rouchdi-tech/Argania-chaine-import-export</span><span>21 / 24</span></div>
   </section>
 
   <!-- 19 ----------------------------------------------------------------->
   <section class="slide light">
-    <div class="page-no">19 / 21</div>
+    <div class="page-no">22 / 24</div>
     <div class="kicker"><span class="dot"></span>Limites</div>
     <h2>Ce que le dispositif ne prouve pas</h2>
     <div class="grid g2" style="margin-top:8px; align-items:start">
@@ -704,18 +783,20 @@
           <li>Poids taxable routier : 1 m³ = 333 kg.</li>
           <li>Assurance ad valorem 0,35 % · possession 8 %/an.</li>
           <li>Frais de LC 0,25 % du montant.</li>
+          <li>Conversion 1 DTS ≈ 1,27 EUR (plafond CMR).</li>
+          <li>Cotations aérienne et maritime : estimations internes, non cotées.</li>
           <li>Coût horaire chargé : 250 MAD/h.</li>
           <li>Classement tarifaire et base de taxation soumis à revue experte.</li>
         </ul>
       </div>
     </div>
     <div class="callout" style="margin-top:16px">Le workflow n8n a été validé par contrôle structurel et par exécution de ses nœuds de code sur les réponses réelles de l'API ; son import dans une instance n8n reste à faire côté exploitant.</div>
-    <div class="foot"><span>Dire ce qui n'est pas prouvé fait partie de la démonstration</span><span>19 / 21</span></div>
+    <div class="foot"><span>Dire ce qui n'est pas prouvé fait partie de la démonstration</span><span>22 / 24</span></div>
   </section>
 
   <!-- 20 ----------------------------------------------------------------->
   <section class="slide">
-    <div class="page-no">20 / 21</div>
+    <div class="page-no">23 / 24</div>
     <div class="kicker"><span class="dot"></span>Feuille de route</div>
     <h2>Trois priorités pour industrialiser</h2>
     <div class="grid g3" style="margin-top:14px">
@@ -732,12 +813,12 @@
         <tr><td><strong>3 · Extension</strong></td><td>Import, autres produits, autres incoterms</td><td>Nouveau jeu d'étapes et de règles, même socle</td></tr>
       </tbody>
     </table>
-    <div class="foot"><span>De la démonstration à l'exploitation : quatre phases, pas un grand soir</span><span>20 / 21</span></div>
+    <div class="foot"><span>De la démonstration à l'exploitation : quatre phases, pas un grand soir</span><span>23 / 24</span></div>
   </section>
 
   <!-- 21 ----------------------------------------------------------------->
   <section class="slide">
-    <div class="page-no">21 / 21</div>
+    <div class="page-no">24 / 24</div>
     <div class="kicker"><span class="dot"></span>Conclusion</div>
     <h1 style="font-size:46px">Des règles,<br>une IA bornée,<br>un humain qui décide.</h1>
     <p class="lede" style="margin-top:18px">

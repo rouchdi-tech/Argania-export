@@ -321,6 +321,58 @@ SCENES.append({
     ],
 })
 
+# — 14 · l'étude de marché ------------------------------------------------
+SCENES.append({
+    "bg": PAPER,
+    "accentbar": 200,
+    "elements": [
+        text(140, 170, 30, MUTED_L, "ÉTUDE DE MARCHÉ  ·  MAROC  →  FRANCE", REG),
+        text(140, 250, 88, "0x0b0b0d", "Un marché étroit.", BOLD),
+        text(140, 350, 88, "0x6b5bd6", "Une valeur élevée.", BOLD),
+        text(140, 510, 96, ACCENT, "526 t", BOLD),
+        text(140, 620, 26, MUTED_L, "exportées en 2025, contre 1 506 au plus haut", REG),
+        text(740, 510, 96, ACCENT, "37 %", BOLD),
+        text(740, 620, 26, MUTED_L, "de la France dans les exportations marocaines", REG),
+        text(1340, 510, 96, ACCENT, "7,2 %", BOLD),
+        text(1340, 620, 26, MUTED_L, "de croissance par an sur le marché marocain", REG),
+        box(140, 720, 1640, 2, "0xd8d6d0"),
+        text(140, 770, 44, "0x0b0b0d", "19 €/kg en vrac   ·   240 €/L en flacon fini", BOLD),
+        text(140, 850, 30, "0x3a3a40", "Peu de volume, beaucoup de valeur, un acheteur exigeant.", LIGHT),
+        text(140, 960, 24, MUTED_L, "Sources : Morocco Foodex, Import Promotion Desk, LesEco 2026, Mordor", REG),
+    ],
+})
+
+# — 15 · les trois arbitrages --------------------------------------------
+SCENES.append({
+    "bg": VIOLET,
+    "accentbar": 210,
+    "elements": [
+        text(140, 170, 30, MUTED_D, "TRANSPORT  ·  ASSURANCE  ·  PAIEMENT", REG),
+        text(140, 250, 84, "0xf5f5f7", "Ce que coûte la couverture.", BOLD),
+        text(140, 345, 84, "0x9d8cff", "Ce qu'elle évite.", BOLD),
+        box(140, 500, 3, 330, ACCENT),
+        text(200, 500, 26, GOLD, "TRANSPORT", BOLD),
+        text(200, 550, 60, "0xf5f5f7", "Routier groupé", BOLD),
+        text(200, 630, 30, MUTED_D, "6 à 8 jours · 2 502 €", REG),
+        text(200, 680, 26, "0x7d7d8a", "aérien +1 600 € · maritime +15 j", REG),
+        text(200, 760, 26, "0xb9b9c2", "Le délai contractuel est tenu", REG),
+        box(760, 500, 3, 330, ACCENT),
+        text(820, 500, 26, GOLD, "ASSURANCE", BOLD),
+        text(820, 550, 60, "0xf5f5f7", "Ad valorem", BOLD),
+        text(820, 630, 30, MUTED_D, "0,35 % · 101 €", REG),
+        text(820, 680, 26, "0x7d7d8a", "le transporteur plafonne à 18 %", REG),
+        text(820, 760, 26, "0xb9b9c2", "23 500 € resteraient à charge", REG),
+        box(1380, 500, 3, 330, ACCENT),
+        text(1440, 500, 26, GOLD, "PAIEMENT", BOLD),
+        text(1440, 550, 60, "0xf5f5f7", "Crédit doc.", BOLD),
+        text(1440, 630, 30, MUTED_D, "0,25 % · 72 €", REG),
+        text(1440, 680, 26, "0x7d7d8a", "0,36 % de l'exposition", REG),
+        text(1440, 760, 26, "0xb9b9c2", "garantie de la banque", REG),
+        box(140, 930, 1640, 2, "0x33304a"),
+        text(140, 960, 26, "0x7d7d8a", "Trois choix, un seul raisonnement : un coût certain contre une perte possible", REG),
+    ],
+})
+
 
 def main() -> None:
     TMP.mkdir(parents=True, exist_ok=True)

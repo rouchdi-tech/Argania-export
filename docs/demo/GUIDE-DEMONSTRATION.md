@@ -2,8 +2,10 @@
 
 Ce guide sert à présenter le projet en 6 minutes, sans préparation : ce qu'il faut
 ouvrir, ce qu'il faut cliquer, les chiffres attendus et ce que chaque écran démontre.
-Il complète le support [`presentation/index.html`](../presentation/index.html) (21 diapositives,
-imprimable en PDF A4 paysage).
+Il complète le support [`presentation/index.html`](../presentation/index.html) (24 diapositives,
+imprimable en PDF A4 paysage) et l'étude de marché
+[`etude-marche/ETUDE-MARCHE.md`](../etude-marche/ETUDE-MARCHE.md), qui justifie les
+choix de transport, d'assurance et de paiement.
 
 ## 1. Prérequis
 
@@ -100,10 +102,30 @@ L'IA rédige les synthèses, propose des champs et classe les incidents, sur des
 données bornées. Les scores, conversions, arbitrages et contrôles sont des règles
 versionnées : c'est ce qui rend les livrables auditables.
 
+**Pourquoi le routier plutôt que le maritime ou l'aérien ?**
+Parce que le délai contractuel est de 8 jours : le routier groupé le tient pour
+2 501,70 EUR. L'aérien coûte environ 1 600 EUR de plus pour 5 jours gagnés, et le
+maritime économise 400 EUR mais ajoute 10 à 17 jours et deux ruptures de charge.
+L'aérien reste réservé au réassort d'urgence. Détail des calculs :
+[`etude-marche/ETUDE-MARCHE.md`](../etude-marche/ETUDE-MARCHE.md).
+
+**Pourquoi assurer à 0,35 % et payer par crédit documentaire ?**
+Parce que la responsabilité du transporteur plafonne à 8,33 DTS/kg, soit environ
+18 % de la marchandise : 23 500 EUR resteraient à charge en cas de perte totale,
+contre 100,80 EUR de prime. Le crédit documentaire confirmé coûte 72 EUR, soit
+0,36 % de l'exposition de 20 160 EUR : un engagement de banque pour 28,80 EUR de
+plus qu'une remise documentaire.
+
 **Pourquoi deux positions tarifaires ?**
 Parce que le produit est une huile végétale présentée en cosmétique : la frontière
 entre 1515 90 90 et 3304 99 00 ne peut pas être tranchée par un modèle. Le dossier
 laisse le champ « à valider » et signale l'impact fiscal.
+
+**Les chiffres de marché sont-ils vérifiables ?**
+Oui, chaque donnée de l'étude est suivie de sa source et de son année (Morocco
+Foodex, Import Promotion Desk, LesEco, Mordor, Médias24). En revanche, les coûts
+aérien et maritime sont des **estimations internes**, non cotées : seules les deux
+cotations routières sont des données du jeu de test.
 
 **Le workflow peut-il déposer une déclaration ou payer ?**
 Non. Il prépare, contrôle et chiffre. Aucune DUM, aucun paiement, aucun contrat
@@ -138,25 +160,27 @@ l'application.
 
 ## 9. Vidéo de démonstration
 
-`docs/video/chaine-ia-import-export.mp4` — 4 min 58, voix féminine de synthèse
+`docs/video/chaine-ia-import-export.mp4` — 5 min 22, voix féminine de synthèse
 normalisée, sous-titres dans `docs/video/sous-titres.srt`. Aucune capture
-d'écran : treize séquences typographiques animées.
+d'écran : quinze séquences typographiques animées.
 
 | Temps | Séquence | Message à retenir |
 | --- | --- | --- |
 | 00:00 | Accroche | douze cents flacons, sept métiers |
-| 00:20 | Le coût du désordre | 16 h, 6 % d'erreurs, 0 contrôle |
-| 00:50 | L'opération | 28 800 €, 2 331 kg, 7 livrables |
-| 01:12 | La règle du jeu | règles / IA bornée / humain |
-| 01:36 | Les sept étapes | une chaîne, sept valeurs clés |
-| 01:59 | L0 sourcing | 93,5 / 84,1 / 62,7 |
-| 02:23 | L1 et L3 | 312 480 MAD, 12/16 champs |
-| 02:47 | L2 et L4 | −117 €, 17,8 h de retard |
-| 03:09 | L5 et L6 | 50,2 % de marge, 81,3 % couvert |
-| 03:33 | Le garde-fou | 110 % → blocage |
-| 03:57 | L'automatisation | 17 nœuds, 7 garde-fous |
-| 04:17 | La preuve | 18 règles, 26 entrées, < 1 s |
-| 04:38 | Conclusion | des règles, une IA bornée, un humain |
+| 00:19 | Le coût du désordre | 16 h, 6 % d'erreurs, 0 contrôle |
+| 00:42 | L'étude de marché | 526 t exportées, 37 % pour la France, 19 €/kg en vrac |
+| 01:09 | L'opération | 28 800 €, 2 331 kg, 7 livrables |
+| 01:31 | La règle du jeu | règles / IA bornée / humain |
+| 01:53 | Les sept étapes | une chaîne, sept valeurs clés |
+| 02:15 | L0 sourcing | 93,5 / 84,1 / 62,7 |
+| 02:35 | L1 et L3 | 312 480 MAD, 12/16 champs |
+| 02:57 | L2 et L4 | −117 €, 17,8 h de retard |
+| 03:16 | Les trois arbitrages | routier 2 502 €, assurance 101 €, LC 72 € |
+| 03:47 | L5 et L6 | 50,2 % de marge, 81,3 % couvert |
+| 04:08 | Le garde-fou | 110 % → blocage |
+| 04:30 | L'automatisation | 17 nœuds, 7 garde-fous |
+| 04:50 | La preuve | 18 règles, 26 entrées, < 1 s |
+| 05:04 | Conclusion | des règles, une IA bornée, un humain |
 
 Utilisation : en ouverture de soutenance ou en secours si la démonstration en
 direct échoue. À annoncer : voix de synthèse, séquences animées (pas une capture

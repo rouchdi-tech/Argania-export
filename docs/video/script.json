@@ -2,86 +2,98 @@
   "titre": "Argania — chaîne IA import-export",
   "operation": "EXP-2026-014",
   "voix": "Microsoft Hortense Desktop",
-  "duree_cible_s": 300,
+  "duree_cible_s": 320,
   "note": "Texte écrit pour la synthèse vocale : sigles évités, nombres en toutes lettres, phrases courtes.",
   "segments": [
     {
       "id": "01-accroche",
       "titre": "Accroche",
       "scene": 1,
-      "texte": "Casablanca, quai de chargement. Douze cents flacons d'huile d'argan quittent l'atelier. Avant d'atteindre Lyon, ils vont passer entre les mains de sept métiers, avec leurs fichiers, leurs règles et leur mémoire. Voici comment cette expédition devient une chaîne de décisions traçables."
+      "texte": "Casablanca, quai de chargement. Douze cents flacons d'huile d'argan quittent l'atelier. Avant Lyon, sept métiers vont décider de leur sort, avec leurs fichiers et leurs règles. Voici comment cette expédition devient une chaîne de décisions traçables."
     },
     {
       "id": "02-probleme",
       "titre": "Le coût du désordre",
       "scene": 2,
-      "texte": "Une opération d'export, c'est seize heures de production documentaire. Des tableurs, des mails, des PDF. Environ six pour cent d'erreurs de calcul, parce que chacun refait les mêmes opérations avec son propre arrondi. Et aucun contrôle systématique avant que le dossier ne parte chez le client. Le désordre ne coûte pas cher à l'unité. Il coûte très cher le jour où il faut expliquer un chiffre."
+      "texte": "Un export, c'est seize heures de documents. Des tableurs, des mails, des PDF. Six pour cent d'erreurs de calcul, chacun refaisant les mêmes opérations avec son propre arrondi. Et aucun contrôle avant l'envoi. Le désordre coûte peu à l'unité ; il coûte cher le jour où il faut expliquer un chiffre."
     },
     {
-      "id": "03-operation",
+      "id": "03-marche",
+      "titre": "L'étude de marché",
+      "scene": 14,
+      "texte": "Un marché étroit, et cher. La France absorbe trente-sept pour cent des exportations marocaines. Cinq cent vingt-six tonnes en deux mille vingt-cinq, contre quinze cents au plus haut. La valeur résiste : dix-neuf euros le kilo en vrac, deux cent quarante le litre en flacon. Peu de volume, beaucoup de valeur : chaque euro de logistique devra se justifier."
+    },
+    {
+      "id": "04-operation",
       "titre": "L'opération",
       "scene": 3,
-      "texte": "Voici l'opération. Vingt-huit mille huit cents euros, mille deux cents flacons, un incoterm au départ de Casablanca, un acheteur à Lyon. Un identifiant unique : EXP deux mille vingt-six, zéro quatorze. Tout ce qui suit sera calculé, contrôlé et journalisé sous ce même identifiant."
+      "texte": "Voici l'opération. Vingt-huit mille huit cents euros, mille deux cents flacons, un incoterm au départ de Casablanca, un acheteur à Lyon. Un identifiant unique : EXP deux mille vingt-six, zéro quatorze. Tout sera calculé, contrôlé et journalisé sous ce même identifiant."
     },
     {
-      "id": "04-principe",
+      "id": "05-principe",
       "titre": "La règle du jeu",
       "scene": 4,
-      "texte": "La règle du jeu tient en trois couches, sans chevauchement. Les règles calculent : dix-huit formules, mêmes entrées, mêmes sorties, à chaque exécution. L'intelligence artificielle rédige et extrait : elle commente, elle ne calcule pas et ne choisit pas. L'humain valide, et sa décision laisse une trace, avec un nom et une date."
+      "texte": "Trois couches, sans chevauchement. Les règles calculent : dix-huit formules, mêmes entrées, mêmes sorties. L'intelligence artificielle rédige et extrait : elle commente, elle ne calcule pas et ne choisit pas. L'humain valide, et sa décision laisse une trace, avec un nom et une date."
     },
     {
-      "id": "05-chaine",
+      "id": "06-chaine",
       "titre": "Les sept étapes",
       "scene": 5,
-      "texte": "Sept étapes, sept livrables. Sourcing, conformité, logistique, douane, suivi, financement, performance. Chacune reçoit le travail de la précédente : aucune ressaisie, aucune divergence de chiffre. Et chacune peut arrêter la chaîne si une règle n'est pas satisfaite."
+      "texte": "Sept étapes, sept livrables. Sourcing, conformité, logistique, douane, suivi, financement, performance. Chacune reçoit le travail de la précédente : aucune ressaisie, aucune divergence. Et chacune peut arrêter la chaîne si une règle n'est pas satisfaite."
     },
     {
-      "id": "06-sourcing",
+      "id": "07-sourcing",
       "titre": "L0 — sourcing",
       "scene": 6,
-      "texte": "Premier arbitrage : trois fournisseurs, six critères pondérés. Naturelle Distribution obtient quatre-vingt-treize virgule cinq. Botanique et Compagnie suit à quatre-vingt-quatre virgule un. Neuf points d'écart. Le modèle rédige le commentaire et les vigilances ; il ne touche ni aux notes, ni au classement."
+      "texte": "Trois fournisseurs, six critères pondérés. Naturelle Distribution obtient quatre-vingt-treize virgule cinq, Botanique et Compagnie quatre-vingt-quatre virgule un. Neuf points d'écart. Le modèle rédige le commentaire ; il ne touche ni aux notes, ni au classement."
     },
     {
-      "id": "07-douane",
+      "id": "08-douane",
       "titre": "L1 et L3 — conformité et douane",
       "scene": 7,
-      "texte": "Deuxième mur : la conformité. Huit obligations applicables, sept sourcées, deux confirmées. Puis la douane : trois cent douze mille quatre cent quatre-vingts dirhams de valeur, douze champs exploitables sur seize. Aucune déclaration n'est déposée. Le dossier reste préparatoire, et c'est assumé."
+      "texte": "Deuxième mur : la conformité. Huit obligations, sept sourcées, deux confirmées. Puis la douane : trois cent douze mille quatre cent quatre-vingts dirhams, douze champs exploitables sur seize. Aucune déclaration déposée : le dossier reste préparatoire, et c'est assumé."
     },
     {
-      "id": "08-transport",
+      "id": "09-transport",
       "titre": "L2 et L4 — transport et suivi",
       "scene": 8,
-      "texte": "Le transport se joue sur un détail : deux mille trois cent trente et un kilos taxables, deux cotations, cent dix-sept euros d'écart. Atlas Freight l'emporte. Puis le suivi : dix-sept heures huit de retard, trois alertes. Le retard n'est pas raconté, il est comparé à l'arrivée prévue."
+      "texte": "Deux mille trois cent trente et un kilos taxables, deux cotations, cent dix-sept euros d'écart : Atlas Freight l'emporte. Puis le suivi : dix-sept heures huit de retard, trois alertes. Le retard n'est pas raconté, il est comparé à l'arrivée prévue."
     },
     {
-      "id": "09-finance",
+      "id": "10-arbitrages",
+      "titre": "Les trois arbitrages",
+      "scene": 15,
+      "texte": "Trois arbitrages. Le routier groupé livre en six à huit jours pour deux mille cinq cent deux euros ; l'aérien coûte seize cents euros de plus, le maritime économise quatre cents euros mais prend trois semaines. L'assurance ad valorem coûte cent un euros, là où le transporteur plafonne à dix-huit pour cent de la valeur. Le crédit documentaire, lui, coûte soixante-douze euros. Chaque fois : un coût certain contre une perte possible."
+    },
+    {
+      "id": "11-finance",
       "titre": "L5 et L6 — finance et performance",
       "scene": 9,
-      "texte": "Reste l'argent. Vingt mille cent soixante euros exposés, quatre-vingt-un pour cent couverts, un crédit documentaire recommandé à soixante-douze euros. Et à l'arrivée, cinquante pour cent de marge nette, pour un virgule deux pour cent de dépassement budgétaire. Aucun paiement n'est exécuté : la chaîne recommande, l'humain signe."
+      "texte": "Vingt mille cent soixante euros exposés, quatre-vingt-un pour cent couverts, un crédit documentaire à soixante-douze euros. À l'arrivée, cinquante pour cent de marge nette, pour un virgule deux pour cent de dépassement. Aucun paiement exécuté : la chaîne recommande, l'humain signe."
     },
     {
-      "id": "10-garde-fou",
+      "id": "12-garde-fou",
       "titre": "Le garde-fou",
       "scene": 10,
-      "texte": "Maintenant, cassons quelque chose. Les poids des critères passent à cent dix pour cent. Le score n'est plus calculé, aucun classement n'est diffusé. Le colisage contredit la facture : la douane bloque. Un événement arrive en double : il est ignoré. La chaîne s'arrête au lieu d'inventer une réponse plausible."
+      "texte": "Maintenant, cassons quelque chose. Les poids passent à cent dix pour cent : plus de score, aucun classement diffusé. Le colisage contredit la facture : la douane bloque. Un événement arrive en double : il est ignoré. La chaîne s'arrête au lieu d'inventer une réponse plausible."
     },
     {
-      "id": "11-automatisation",
+      "id": "13-automatisation",
       "titre": "L'automatisation",
       "scene": 11,
-      "texte": "Et tout cela s'orchestre. Dix-sept nœuds, un garde-fou par étape, une validation humaine, un dossier de preuves. Le déclencheur peut être un script, un formulaire ou un collègue. Un seul chemin d'échec : la notification, et le code qui dit pourquoi."
+      "texte": "Et tout cela s'orchestre. Dix-sept nœuds, un garde-fou par étape, une validation humaine, un dossier de preuves. Un seul chemin d'échec : la notification, et le code qui dit pourquoi."
     },
     {
-      "id": "12-preuves",
+      "id": "14-preuves",
       "titre": "La preuve",
       "scene": 12,
-      "texte": "Chaque exécution laisse dix-huit règles numérotées, sept consignes encadrées et vingt-six entrées de journal. Changer une donnée régénère les sept livrables en moins d'une seconde, au même identifiant. C'est ce qui rend la chaîne auditable : on peut rejouer une décision, pas seulement la raconter."
+      "texte": "Chaque exécution laisse dix-huit règles numérotées, sept consignes encadrées, vingt-six entrées de journal. Changer une donnée régénère les sept livrables en moins d'une seconde, au même identifiant. On peut rejouer une décision, pas seulement la raconter."
     },
     {
-      "id": "13-conclusion",
+      "id": "15-conclusion",
       "titre": "Conclusion",
       "scene": 13,
-      "texte": "Des règles pour calculer. Une intelligence artificielle bornée pour rédiger. Un humain pour décider. C'est tout, et c'est vérifiable. Les données de cette démonstration sont estimatives et fictives : aucun système officiel n'est connecté."
+      "texte": "Des règles pour calculer. Une intelligence artificielle bornée pour rédiger. Un humain pour décider. C'est tout, et c'est vérifiable. Les données sont estimatives et fictives : aucun système officiel n'est connecté."
     }
   ]
 }

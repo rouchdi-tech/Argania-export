@@ -122,9 +122,10 @@ Tout le dossier de soutenance est rangé dans [`docs/`](docs/README.md) :
 
 | Document | Contenu |
 | --- | --- |
-| [`docs/presentation/index.html`](docs/presentation/index.html) | Support de soutenance, **21 diapositives** A4 paysage, imprimable en PDF |
+| [`docs/etude-marche/ETUDE-MARCHE.md`](docs/etude-marche/ETUDE-MARCHE.md) | Étude de marché sourcée et **trois arbitrages justifiés** : transport, assurance, paiement |
+| [`docs/presentation/index.html`](docs/presentation/index.html) | Support de soutenance, **24 diapositives** A4 paysage, imprimable en PDF |
 | [`docs/demo/GUIDE-DEMONSTRATION.md`](docs/demo/GUIDE-DEMONSTRATION.md) | Parcours de démonstration de 6 minutes, chiffres attendus, questions du jury |
-| [`docs/video/chaine-ia-import-export.mp4`](docs/video/chaine-ia-import-export.mp4) | Vidéo narrée de **4 min 58**, 13 séquences animées, sous-titrée |
+| [`docs/video/chaine-ia-import-export.mp4`](docs/video/chaine-ia-import-export.mp4) | Vidéo narrée de **5 min 22**, 15 séquences animées, sous-titrée |
 | [`docs/workflow/`](docs/workflow/README.md) | Contrat d'API, statuts, workflow n8n, une fiche par étape |
 | [`docs/captures/`](docs/captures) | Six captures du run nominal |
 
@@ -148,6 +149,7 @@ src/lib/dataset.ts   →  engine.ts  →  pages L0…L6  →  exports XLSX / DOC
 │  ├─ components/   coquille, interface, panneau de traçabilité, contexte de scénario
 │  └─ worker/       Worker Hono : /api/health, /api/chain, /api/chain/:step, assets
 ├─ docs/
+│  ├─ etude-marche/ étude de marché sourcée + arbitrages transport / assurance / paiement
 │  ├─ presentation/ support de soutenance (HTML autonome, impression PDF)
 │  ├─ demo/         guide de démonstration
 │  ├─ workflow/     README, etapes/L0…L6, n8n/ (workflow importable + générateur)

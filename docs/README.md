@@ -1,15 +1,17 @@
 # Documentation
 
-Tout ce qui entoure la chaîne : la démonstration, les livrables, l'automatisation
-et les preuves. L'application elle-même est décrite dans le
+Tout ce qui entoure la chaîne : le marché, la démonstration, les livrables,
+l'automatisation et les preuves. L'application elle-même est décrite dans le
 [README principal](../README.md).
 
 | Dossier | Contenu | Point d'entrée |
 | --- | --- | --- |
-| [`presentation/`](presentation/index.html) | Support de soutenance, 21 diapositives A4 paysage, imprimable en PDF | `presentation/index.html` |
+| [`DOSSIER-ARGANIA.docx`](DOSSIER-ARGANIA.docx) | Dossier de soutenance regroupant marché, arbitrages, chaîne, architecture, preuves et limites | `DOSSIER-ARGANIA.docx` |
+| [`etude-marche/`](etude-marche/ETUDE-MARCHE.md) | Étude de marché sourcée et trois arbitrages justifiés : transport, assurance, paiement | `etude-marche/ETUDE-MARCHE.md` |
+| [`presentation/`](presentation/index.html) | Support de soutenance, 24 diapositives A4 paysage, imprimable en PDF | `presentation/index.html` |
 | [`demo/`](demo/GUIDE-DEMONSTRATION.md) | Guide de démonstration de 6 minutes, chiffres attendus, questions du jury | `demo/GUIDE-DEMONSTRATION.md` |
 | [`workflow/`](workflow/README.md) | Workflow automatisé : contrat d'API, statuts, n8n, une fiche par étape | `workflow/README.md` |
-| [`video/`](video/README.md) | Vidéo narrée de 4 min 58, 13 séquences dessinées, et sa chaîne de production | `video/chaine-ia-import-export.mp4` |
+| [`video/`](video/README.md) | Vidéo narrée de 5 min 22, 15 séquences dessinées, et sa chaîne de production | `video/chaine-ia-import-export.mp4` |
 | [`captures/`](captures) | Six captures d'écran du run nominal (cockpit, L0, L1, L3, L6, dossier) | — |
 
 ## Lire le support de soutenance
@@ -27,15 +29,19 @@ diapositive par page.
 
 ## Ordre de lecture conseillé
 
-1. **Présentation** — la démonstration en 21 diapositives, du problème à la feuille de route.
-2. **Guide** — le parcours à jouer en soutenance, avec les chiffres à annoncer et les pièges à éviter.
-3. **Workflow** — comment la chaîne devient un processus déclenché, contrôlé et audité.
-4. **Fiches d'étape** (`workflow/etapes/L0.md` … `L6.md`) — le détail opérationnel de chaque livrable.
-5. **Vidéo** — la version commentée, utile quand la démonstration en direct n'est pas possible.
+1. **Étude de marché** — sur quel marché l'opération est construite, et pourquoi ce transport, cette assurance, ce paiement.
+2. **Présentation** — la démonstration en 24 diapositives, du marché à la feuille de route.
+3. **Guide** — le parcours à jouer en soutenance, avec les chiffres à annoncer et les pièges à éviter.
+4. **Workflow** — comment la chaîne devient un processus déclenché, contrôlé et audité.
+5. **Fiches d'étape** (`workflow/etapes/L0.md` … `L6.md`) — le détail opérationnel de chaque livrable.
+6. **Vidéo** — la version commentée, utile quand la démonstration en direct n'est pas possible.
 
 ## Règle de vérité
 
-Toutes les données sont **estimatives et fictives**. Aucun système officiel
-(PortNet, ADII, CPNP, ONSSA) n'est connecté, aucune déclaration n'est déposée,
-aucun paiement ni contrat d'assurance n'est exécuté. Les documents de ce dossier
-décrivent une préparation, pas une conformité.
+Les **données de marché** de l'étude sont publiques et sourcées, avec leur date et
+leur périmètre ; elles donnent des ordres de grandeur, pas une vérité comptable.
+Les **données de l'opération** sont en revanche **estimatives et fictives** :
+prix, cotations, notes, taux et coûts. Aucun système officiel (PortNet, ADII,
+CPNP, ONSSA) n'est connecté, aucune déclaration n'est déposée, aucun paiement ni
+contrat d'assurance n'est exécuté. Les documents de ce dossier décrivent une
+préparation, pas une conformité.
