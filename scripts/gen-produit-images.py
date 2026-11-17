@@ -51,12 +51,10 @@ VISUELS = [
         '03-rituel-argan',
         1216,
         832,
-        8013,
-        'lifestyle beauty photography, a single dark amber glass dropper bottle of argan oil as '
-        'the main subject, placed beside a brass Moroccan lantern and a small terracotta bowl of '
-        'argan nuts on a zellige mosaic surface, riad courtyard with a blurred fountain in the '
-        'background, warm afternoon light, cinematic, premium skincare campaign, no text, no '
-        'watermark',
+        9071,
+        'a single dark amber glass dropper bottle of argan oil, centered and sharp, standing on a '
+        'blue and white zellige mosaic tile, warm golden light, shallow depth of field, premium '
+        'beauty product photography, no text, no watermark',
     ),
     (
         '04-packaging',

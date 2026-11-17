@@ -92,7 +92,7 @@ Voir `images/prompts.md` pour les prompts et la reproduction.
 | --- | --- |
 | `images/01-flacon-hero.png` | Packshot marketing du flacon ambré 100 ml sur zellige, touche marocaine |
 | `images/02-etiquette-detail.png` | Macro du flacon ambré et d'une goutte d'huile d'argan |
-| `images/03-rituel-argan.png` | Ambiance riad : lanterne marocaine et cour intérieure |
+| `images/03-rituel-argan.png` | Flacon d'huile d'argan sur carreau de zellige, lumière dorée |
 | `images/04-packaging.png` | Déballage premium : carton kraft, 12 flacons, textile marocain |
 | `images/05-palette-expedition.png` | Palette filmée en entrepôt d'export |
 | `images/06-huile-texture.png` | Texture de l'huile d'argan dorée (éclaboussure en étoile) |
