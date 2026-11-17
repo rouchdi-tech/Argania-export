@@ -1,0 +1,14 @@
+niveau;code;désignation;spécification;matière;qté par flacon;qté pour 1200;unité;prix unitaire EUR;total EUR;fournisseur;étape concernée
+1;PRD-01;Flacon verre ambré 100 ml;verre sodocalcique, col 18 mm, corps cylindrique, épaule arrondie;verre;1;1200;flacon;0,42;504,00;verrier partenaire (Essaouira);L0
+1;PRD-02;Bouchon compte-gouttes 18 mm;pipette verre + tétine nitrile + capuchon noir, col 18 mm;verre + polymère;1;1200;unité;0,28;336,00;fournisseur bouchages (Casablanca);L0
+1;PRD-03;Étiquette adhésive 60×40 mm;couchée mate, quadri + vernis sélectif, adhésif permanent;papier;1;1200;étiquette;0,06;72,00;imprimeur (Casablanca);L1
+1;PRD-04;Huile d'argan bio;pressée à froid, filtrée, qualité cosmétique, INCI Argania Spinosa Kernel Oil;huile végétale;0,100;1200;litre;1,73;2076,00;coopérative partenaire (Essaouira);L0
+2;PKG-01;Carton d'expédition 12 flacons;double cannelure, alvéoles carton, 320×220×200 mm;carton ondulé;0,0833;100;carton;0,95;95,00;cartonnier (Casablanca);L4
+2;PKG-02;Calage et intercalaires;protection anti-choc, carton recyclé;carton;0,0833;100;carton;0,10;10,00;cartonnier (Casablanca);L4
+2;PKG-03;Palette bois 1200×800;traitement NIMP-15, 20 cartons par palette;bois;0,0042;5;palette;12,00;60,00;palettier (Casablanca);L4
+2;PKG-04;Film étirable + cornières;stabilisation du chargement, 5 palettes;polymère;0,0042;5;palette;3,50;17,50;fournisseur emballage (Casablanca);L4
+2;PKG-05;Étiquetage logistique;étiquette lot + SSCC par carton;adhésif;0,0833;100;carton;0,05;5,00;imprimeur (Casablanca);L4
+2;PKG-06;Fiche lot / certificat d'analyse;document papier accompagnant le carton;papier;1;1200;feuille;0,02;24,00;impression interne;L1
+2;PKG-07;Consommables de conditionnement;gants, alcool, contrôle visuel, forfait;divers;1;1200;flacon;0,03;36,00;interne;L5
+3;FAB-01;Conditionnement, contrôle qualité et frais de structure;main-d'œuvre de remplissage et bouchage, contrôle, amortissement, forfait;service;1;1200;flacon;6,50;7800,00;interne (atelier);L5
+TOTAUX;;;;;1200;1200;flacons;9,20;11035,50;;;
