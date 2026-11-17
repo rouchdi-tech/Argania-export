@@ -2,9 +2,9 @@ Manifeste de génération — dossier de livrables
 
 Opération        : EXP-2026-014
 Entreprise       : Argania Cosmétique SARL
-Run nominal      : RUN-20261117211506-N (2026-11-17T21:15:06.614Z)
-Run perturbé     : RUN-20261117211506-P (2026-11-17T21:15:06.628Z)
-Généré le        : 2026-11-17T21:15:06.808Z
+Run nominal      : RUN-20261117213349-N (2026-11-17T21:33:49.957Z)
+Run perturbé     : RUN-20261117213349-P (2026-11-17T21:33:49.982Z)
+Généré le        : 2026-11-17T21:33:50.161Z
 Source           : src/lib/engine.ts + src/lib/dataset.ts (compilés par Vite, exécutés par Node)
 
 Anomalies nominal : 4 (0 bloquante(s))
@@ -13,9 +13,9 @@ Journal nominal   : 26 entrées
 
 Fichiers :
   docs/livrables/01_RAPPORT_PROFESSIONNEL.docx  114234 o  — Rapport professionnel (Word)
-  docs/livrables/01_RAPPORT_PROFESSIONNEL.pdf  89851 o  — Rapport professionnel (PDF)
+  docs/livrables/01_RAPPORT_PROFESSIONNEL.pdf  92149 o  — Rapport professionnel (PDF)
   docs/livrables/02_CARTOGRAPHIE_7_ETAPES.docx  75284 o  — Cartographie des sept étapes et flux
-  docs/livrables/02_CARTOGRAPHIE_7_ETAPES.pdf  57359 o  — Cartographie (PDF)
+  docs/livrables/02_CARTOGRAPHIE_7_ETAPES.pdf  58409 o  — Cartographie (PDF)
   docs/livrables/03_FICHES_TECHNIQUES_AUTOMATISATION.xlsx  46038 o  — Fiches techniques L0–L6
   docs/livrables/04_LIVRABLES/EXP-2026-014_L0_nominal.xlsx  28440 o  — L0 — sourcing scoré
   docs/livrables/04_LIVRABLES/EXP-2026-014_L1_nominal.xlsx  23227 o  — L1 — conformité (classeur)
@@ -28,7 +28,7 @@ Fichiers :
   docs/livrables/04_LIVRABLES/EXP-2026-014_L4_nominal.csv  1248 o  — L4 — journal CSV (Excel FR)
   docs/livrables/04_LIVRABLES/EXP-2026-014_L5_nominal.xlsx  24575 o  — L5 — registre de risques
   docs/livrables/04_LIVRABLES/EXP-2026-014_L6_nominal.xlsx  21367 o  — L6 — tableau de bord des coûts
-  docs/livrables/04_LIVRABLES/EXP-2026-014_L6_nominal.pdf  24956 o  — L6 — tableau de bord (PDF)
+  docs/livrables/04_LIVRABLES/EXP-2026-014_L6_nominal.pdf  24974 o  — L6 — tableau de bord (PDF)
   docs/livrables/04_LIVRABLES/EXP-2026-014_L6_regeneration.xlsx  35004 o  — L6 — preuve de régénération (entrée modifiée)
   docs/livrables/05_DATASETS_ENTREE.xlsx  88534 o  — Jeux nominal et perturbé + dictionnaire
   docs/livrables/06_PROMPTS_REGLES_WORKFLOW.xlsx  35430 o  — Prompts, règles, paramètres et workflow

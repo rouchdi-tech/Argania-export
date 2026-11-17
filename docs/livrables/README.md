@@ -1,6 +1,6 @@
 # Livrables — chaîne IA import-export (Argania Cosmétique)
 
-Opération **EXP-2026-014** · run nominal **RUN-20261117211506-N** · 1 200 flacons · 28 800,00 EUR · Casablanca → Lyon.
+Opération **EXP-2026-014** · run nominal **RUN-20261117213349-N** · 1 200 flacons · 28 800,00 EUR · Casablanca → Lyon.
 
 Ces fichiers sont **générés depuis le code** par `npm run livrables` : ils reprennent les résultats du moteur
 de règles (`src/lib/engine.ts`), pas une saisie manuelle. Les données sont estimatives et fictives ;
@@ -71,9 +71,9 @@ ces fichiers. Le journal, les anomalies et les montants suivent donc automatique
 | Fichier | Rôle | Taille |
 | --- | --- | --- |
 | `01_RAPPORT_PROFESSIONNEL.docx` | Rapport professionnel (Word) | 111.6 Ko |
-| `01_RAPPORT_PROFESSIONNEL.pdf` | Rapport professionnel (PDF) | 87.7 Ko |
+| `01_RAPPORT_PROFESSIONNEL.pdf` | Rapport professionnel (PDF) | 90.0 Ko |
 | `02_CARTOGRAPHIE_7_ETAPES.docx` | Cartographie des sept étapes et flux | 73.5 Ko |
-| `02_CARTOGRAPHIE_7_ETAPES.pdf` | Cartographie (PDF) | 56.0 Ko |
+| `02_CARTOGRAPHIE_7_ETAPES.pdf` | Cartographie (PDF) | 57.0 Ko |
 | `03_FICHES_TECHNIQUES_AUTOMATISATION.xlsx` | Fiches techniques L0–L6 | 45.0 Ko |
 | `04_LIVRABLES/EXP-2026-014_L0_nominal.xlsx` | L0 — sourcing scoré | 27.8 Ko |
 | `04_LIVRABLES/EXP-2026-014_L1_nominal.xlsx` | L1 — conformité (classeur) | 22.7 Ko |

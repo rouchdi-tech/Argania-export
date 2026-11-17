@@ -16,7 +16,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 6 0 obj
-<< /Length 2192 >>
+<< /Length 2204 >>
 stream
 BT 0.043 0.043 0.047 rg /F2 22 Tf 1 0 0 1 56.00 728.39 Tm (Cha\356ne IA import-export) Tj ET
 BT 0.4 0.4 0.44 rg /F1 10.5 Tf 1 0 0 1 56.00 708.64 Tm (Rapport professionnel \227 op\351ration EXP-2026-014) Tj ET
@@ -28,8 +28,8 @@ BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 628.90 Tm (Le dispositif poursu
 BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 615.55 Tm (d\351terministes et versionn\351s ; l\222intelligence artificielle est cantonn\351e \340 la r\351daction et \340 l\222extraction ; l\222humain valide) Tj ET
 BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 602.20 Tm (les d\351cisions sensibles. Aucun syst\350me officiel n\222est connect\351, aucune d\351claration n\222est d\351pos\351e.) Tj ET
 q 0.259 0.027 0.769 rg  56.00 563.20 2.00 34.00 re f Q
-BT 0.15 0.15 0.17 /F1 8.6 Tf 1 0 0 1 66.00 581.20 Tm (Toutes les donn\351es de l\222op\351ration sont estimatives et fictives. Les donn\351es de march\351 cit\351es dans le dossier de) Tj ET
-BT 0.15 0.15 0.17 /F1 8.6 Tf 1 0 0 1 66.00 569.20 Tm (soutenance sont publiques et sourc\351es. Ce rapport d\351crit une pr\351paration, jamais une conformit\351 acquise.) Tj ET
+BT 0.043 0.043 0.047 rg /F1 8.6 Tf 1 0 0 1 66.00 581.20 Tm (Toutes les donn\351es de l\222op\351ration sont estimatives et fictives. Les donn\351es de march\351 cit\351es dans le dossier de) Tj ET
+BT 0.043 0.043 0.047 rg /F1 8.6 Tf 1 0 0 1 66.00 569.20 Tm (soutenance sont publiques et sourc\351es. Ce rapport d\351crit une pr\351paration, jamais une conformit\351 acquise.) Tj ET
 BT 0.45 0.45 0.49 rg /F1 7 Tf 1 0 0 1 56 38 Tm (EXP-2026-014 \267 RAPPORT PROFESSIONNEL) Tj ET
 BT 0.45 0.45 0.49 rg /F1 7 Tf 1 0 0 1 507.37 38 Tm (Page 1 / 7) Tj ET
 q 0.85 0.85 0.88 RG 0.5 w 56 48 m 539.28 48 l S Q
@@ -39,7 +39,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
 endobj
 8 0 obj
-<< /Length 12612 >>
+<< /Length 13127 >>
 stream
 BT 0.259 0.027 0.769 rg /F2 13.5 Tf 1 0 0 1 56.00 767.89 Tm (Sommaire) Tj ET
 q 0.72 0.72 0.76 RG 0.5 w 56.00 761.89 m 539.28 761.89 l S Q
@@ -178,6 +178,12 @@ q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 200.98 96.37 212.64 15.73 re S Q
 BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 203.98 102.56 Tm (Garde-fous L0, L3, L6 + statuts d\351riv\351s des anomalies) Tj ET
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 413.63 96.37 125.65 15.73 re S Q
 BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 416.63 102.56 Tm (0 dossier incoh\351rent diffus\351) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 80.64 144.98 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 86.83 Tm (O4 \227 Une IA born\351e) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 200.98 80.64 212.64 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 203.98 86.83 Tm (7 prompts encadr\351s, aucune donn\351e invent\351e) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 413.63 80.64 125.65 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 416.63 86.83 Tm (0 score recalcul\351 par le mod\350le) Tj ET
 BT 0.45 0.45 0.49 rg /F1 7 Tf 1 0 0 1 56 38 Tm (EXP-2026-014 \267 RAPPORT PROFESSIONNEL) Tj ET
 BT 0.45 0.45 0.49 rg /F1 7 Tf 1 0 0 1 507.37 38 Tm (Page 2 / 7) Tj ET
 q 0.85 0.85 0.88 RG 0.5 w 56 48 m 539.28 48 l S Q
@@ -187,14 +193,17 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
 endobj
 10 0 obj
-<< /Length 18199 >>
+<< /Length 17426 >>
 stream
+q 0.937 0.918 0.976 rg  56.00 770.16 144.98 15.73 re f Q
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 770.16 144.98 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 776.35 Tm (O4 \227 Une IA born\351e) Tj ET
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 59.00 776.35 Tm (Objectif sp\351cifique) Tj ET
+q 0.937 0.918 0.976 rg  200.98 770.16 212.64 15.73 re f Q
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 200.98 770.16 212.64 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 203.98 776.35 Tm (7 prompts encadr\351s, aucune donn\351e invent\351e) Tj ET
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 203.98 776.35 Tm (R\351ponse apport\351e) Tj ET
+q 0.937 0.918 0.976 rg  413.63 770.16 125.65 15.73 re f Q
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 413.63 770.16 125.65 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 416.63 776.35 Tm (0 score recalcul\351 par le mod\350le) Tj ET
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 416.63 776.35 Tm (Indicateur et cible) Tj ET
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 754.43 144.98 15.73 re S Q
 BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 760.63 Tm (O5 \227 Des livrables natifs) Tj ET
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 200.98 754.43 212.64 15.73 re S Q
@@ -386,18 +395,6 @@ q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 452.29 103.11 43.50 15.22 re S Q
 BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 455.29 109.13 Tm (valid\351) Tj ET
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 495.78 103.11 43.50 15.22 re S Q
 BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 498.78 109.13 Tm (\340 valider) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 87.89 33.83 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 59.00 93.92 Tm (L5) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 89.83 87.89 91.82 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 92.83 93.92 Tm (Responsable financier) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 181.65 87.89 183.65 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 184.65 93.92 Tm (Registre de risques + contr\364le paiement) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 365.30 87.89 86.99 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 368.30 93.92 Tm (XLSX + PDF) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 452.29 87.89 43.50 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 455.29 93.92 Tm (valid\351) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 495.78 87.89 43.50 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 498.78 93.92 Tm (\340 valider) Tj ET
 BT 0.45 0.45 0.49 rg /F1 7 Tf 1 0 0 1 56 38 Tm (EXP-2026-014 \267 RAPPORT PROFESSIONNEL) Tj ET
 BT 0.45 0.45 0.49 rg /F1 7 Tf 1 0 0 1 507.37 38 Tm (Page 3 / 7) Tj ET
 q 0.85 0.85 0.88 RG 0.5 w 56 48 m 539.28 48 l S Q
@@ -407,138 +404,168 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
 endobj
 12 0 obj
-<< /Length 12369 >>
+<< /Length 14481 >>
 stream
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 761.46 33.83 24.43 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 59.00 776.70 Tm (L6) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 89.83 761.46 91.82 24.43 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 92.83 776.70 Tm (Direction logistique) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 181.65 761.46 183.65 24.43 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 184.65 776.70 Tm (Tableau de bord + rapport d\222\351carts) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 365.30 761.46 86.99 24.43 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 368.30 776.70 Tm (XLSX / dashboard +) Tj ET
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 368.30 767.48 Tm (PDF) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 452.29 761.46 43.50 24.43 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 455.29 776.70 Tm (valid\351) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 495.78 761.46 43.50 24.43 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 498.78 776.70 Tm (valid\351) Tj ET
-BT 0.043 0.043 0.047 rg /F2 10.5 Tf 1 0 0 1 56.00 741.46 Tm (4.3 Trois couches, aucune confusion) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 56.00 723.46 Tm (\225) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 68.00 723.46 Tm (R\350gles \(18 formules versionn\351es\) : scores, poids taxable, valeur en douane, criticit\351, r\351conciliation. M\352mes) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 68.00 710.46 Tm (entr\351es, m\352mes sorties, \340 l\222octet pr\350s.) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 56.00 695.46 Tm (\225) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 68.00 695.46 Tm (IA \(7 prompts \340 garde-fous\) : commentaires, check-lists, notes de synth\350se. Interdiction explicite de recalculer, de) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 68.00 682.46 Tm (confirmer une conformit\351 ou d\222inventer une donn\351e.) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 56.00 667.46 Tm (\225) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 68.00 667.46 Tm (Humain : choix du partenaire, visa tarifaire, instrument de paiement, lecture des \351carts. La d\351cision est consign\351e) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 68.00 654.46 Tm (avec auteur, date et justification.) Tj ET
-BT 0.043 0.043 0.047 rg /F2 10.5 Tf 1 0 0 1 56.00 637.46 Tm (4.4 Ex\351cution et orchestrateur) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 619.11 Tm (Le cockpit montre la cha\356ne ; le Worker la expose et l\222orchestrateur la pilote. Le moteur Hono r\351pond sur POST) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 605.76 Tm (/api/chain \(sept \351tapes, statuts, anomalies, journal\) et GET /api/chain/:step. Le workflow n8n encha\356ne 17 n\234uds, un) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 592.41 Tm (garde-fou par \351tape, un chemin de blocage unique, une validation humaine et deux notifications SMTP optionnelles.) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 579.07 Tm (Le moteur reste la seule source de calcul : l\222orchestrateur ne recalcule rien, il contr\364le et journalise.) Tj ET
-q 0.937 0.918 0.976 rg  56.00 558.34 67.66 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 558.34 67.66 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 59.00 564.53 Tm (Statut) Tj ET
-q 0.937 0.918 0.976 rg  123.66 558.34 251.31 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 123.66 558.34 251.31 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 126.66 564.53 Tm (R\350gle de calcul) Tj ET
-q 0.937 0.918 0.976 rg  374.96 558.34 164.32 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 374.96 558.34 164.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 377.96 564.53 Tm (Effet dans l\222orchestrateur) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 542.61 67.66 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 548.80 Tm (bloqu\351) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 123.66 542.61 251.31 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 126.66 548.80 Tm (Anomalie de s\351v\351rit\351 bloquante ou garde-fou du moteur d\351clench\351) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 374.96 542.61 164.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 377.96 548.80 Tm (Arr\352t du run, notification, r\351ponse 409) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 517.15 67.66 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 533.07 Tm (\340 valider) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 123.66 517.15 251.31 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 126.66 533.07 Tm (Au moins une anomalie majeure) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 374.96 517.15 164.32 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 377.96 533.07 Tm (Le run continue, validation humaine avant) Tj ET
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 377.96 523.35 Tm (diffusion) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 501.43 67.66 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 507.62 Tm (valid\351) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 123.66 501.43 251.31 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 126.66 507.62 Tm (Aucune anomalie bloquante ou majeure \(mineures tol\351r\351es\)) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 374.96 501.43 164.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 377.96 507.62 Tm (Passage direct \340 l\222\351tape suivante) Tj ET
-BT 0.259 0.027 0.769 rg /F2 13.5 Tf 1 0 0 1 56.00 475.43 Tm (5. Technologies) Tj ET
-q 0.72 0.72 0.76 RG 0.5 w 56.00 469.43 m 539.28 469.43 l S Q
-BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 448.08 Tm (La pile a \351t\351 choisie pour une contrainte simple : le dossier doit s\222ouvrir et se rejouer sur n\222importe quel poste, sans) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 434.73 Tm (serveur d\222application ni suite bureautique install\351e.) Tj ET
-q 0.937 0.918 0.976 rg  56.00 414.00 106.32 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 414.00 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 59.00 420.19 Tm (Brique) Tj ET
-q 0.937 0.918 0.976 rg  162.32 414.00 125.65 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 414.00 125.65 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 165.32 420.19 Tm (Technologie) Tj ET
-q 0.937 0.918 0.976 rg  287.97 414.00 251.31 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 287.97 414.00 251.31 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 290.97 420.19 Tm (Pourquoi ce choix) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 398.27 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 404.47 Tm (Interface) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 398.27 125.65 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 404.47 Tm (React 19 + React Router 8) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 287.97 398.27 251.31 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 290.97 404.47 Tm (Sept pages d\222\351tape + cockpit + dossier, un seul \351tat partag\351) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 382.55 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 388.74 Tm (Build) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 382.55 125.65 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 388.74 Tm (Vite 8 + TypeScript strict) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 287.97 382.55 251.31 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 290.97 388.74 Tm (Contr\364le des types avant build, d\351marrage imm\351diat en local) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 357.09 106.32 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 373.01 Tm (API / h\351bergement) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 357.09 125.65 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 373.01 Tm (Hono sur Cloudflare Workers) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 287.97 357.09 251.31 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 290.97 373.01 Tm (M\352me code en local et en ligne, latence minimale, co\373t nul \340 l\222\351chelle du) Tj ET
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 290.97 363.28 Tm (projet) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 331.63 106.32 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 347.55 Tm (Style) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 331.63 125.65 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 347.55 Tm (Tailwind 4) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 287.97 331.63 251.31 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 290.97 347.55 Tm (Densit\351 d\222information \351lev\351e \(tableaux, statuts\) sans feuille de style) Tj ET
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 290.97 337.83 Tm (lourde) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 306.18 106.32 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 322.10 Tm (Exports XLSX / DOCX) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 306.18 125.65 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 322.10 Tm (\311crivains OOXML internes \(ZIP +) Tj ET
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 312.37 Tm (XML\)) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 287.97 306.18 251.31 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 290.97 322.10 Tm (Aucune d\351pendance, fichiers r\351ellement natifs, g\351n\351ration c\364t\351) Tj ET
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 290.97 312.37 Tm (navigateur) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 280.72 106.32 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 296.64 Tm (PDF) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 280.72 125.65 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 296.64 Tm (Impression navigateur + rapport) Tj ET
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 286.91 Tm (g\351n\351r\351) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 287.97 280.72 251.31 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 290.97 296.64 Tm (Pas de moteur de rendu \340 installer) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 264.99 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 271.19 Tm (Automatisation) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 264.99 125.65 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 271.19 Tm (n8n \(workflow JSON importable\)) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 287.97 264.99 251.31 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 290.97 271.19 Tm (Garde-fous visibles, validation humaine, rejeu et archivage) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 249.27 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 255.46 Tm (Qualit\351) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 249.27 125.65 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 255.46 Tm (CI GitHub Actions) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 287.97 249.27 251.31 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 290.97 255.46 Tm (Types, build et int\351grit\351 documentaire \340 chaque push) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 227.92 Tm (Deux choix m\351ritent d\222\352tre explicit\351s. D\222abord, les exports ne d\351pendent d\222aucune biblioth\350que : un classeur XLSX) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 214.57 Tm (et un document DOCX sont assembl\351s \340 partir de ZIP et de XML, ce qui garantit que le livrable est bien un fichier) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 201.22 Tm (natif et non un tableau HTML renomm\351. Ensuite, aucune IA n\222est appel\351e en ligne : les prompts sont document\351s et) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 187.87 Tm (leur sortie est encadr\351e, mais le moteur reste seul \340 produire des chiffres.) Tj ET
-BT 0.259 0.027 0.769 rg /F2 13.5 Tf 1 0 0 1 56.00 164.87 Tm (6. M\351thode) Tj ET
-q 0.72 0.72 0.76 RG 0.5 w 56.00 158.87 m 539.28 158.87 l S Q
-BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 137.53 Tm (La d\351marche s\222est d\351roul\351e en cinq phases, chacune avec une sortie v\351rifiable. L\222ordre importe : les r\350gles ont \351t\351) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 124.18 Tm (\351crites avant l\222interface, et le jeu perturb\351 avant les exports.) Tj ET
+q 0.937 0.918 0.976 rg  56.00 770.67 33.83 15.22 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 770.67 33.83 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.2 Tf 1 0 0 1 59.00 776.70 Tm (\311tape) Tj ET
+q 0.937 0.918 0.976 rg  89.83 770.67 91.82 15.22 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 89.83 770.67 91.82 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.2 Tf 1 0 0 1 92.83 776.70 Tm (M\351tier) Tj ET
+q 0.937 0.918 0.976 rg  181.65 770.67 183.65 15.22 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 181.65 770.67 183.65 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.2 Tf 1 0 0 1 184.65 776.70 Tm (Livrable) Tj ET
+q 0.937 0.918 0.976 rg  365.30 770.67 86.99 15.22 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 365.30 770.67 86.99 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.2 Tf 1 0 0 1 368.30 776.70 Tm (Formats) Tj ET
+q 0.937 0.918 0.976 rg  452.29 770.67 43.50 15.22 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 452.29 770.67 43.50 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.2 Tf 1 0 0 1 455.29 776.70 Tm (Nominal) Tj ET
+q 0.937 0.918 0.976 rg  495.78 770.67 43.50 15.22 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 495.78 770.67 43.50 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.2 Tf 1 0 0 1 498.78 776.70 Tm (Perturb\351) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 755.46 33.83 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 59.00 761.48 Tm (L5) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 89.83 755.46 91.82 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 92.83 761.48 Tm (Responsable financier) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 181.65 755.46 183.65 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 184.65 761.48 Tm (Registre de risques + contr\364le paiement) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 365.30 755.46 86.99 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 368.30 761.48 Tm (XLSX + PDF) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 452.29 755.46 43.50 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 455.29 761.48 Tm (valid\351) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 495.78 755.46 43.50 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 498.78 761.48 Tm (\340 valider) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 731.03 33.83 24.43 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 59.00 746.27 Tm (L6) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 89.83 731.03 91.82 24.43 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 92.83 746.27 Tm (Direction logistique) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 181.65 731.03 183.65 24.43 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 184.65 746.27 Tm (Tableau de bord + rapport d\222\351carts) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 365.30 731.03 86.99 24.43 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 368.30 746.27 Tm (XLSX / dashboard +) Tj ET
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 368.30 737.05 Tm (PDF) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 452.29 731.03 43.50 24.43 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 455.29 746.27 Tm (valid\351) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 495.78 731.03 43.50 24.43 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 498.78 746.27 Tm (valid\351) Tj ET
+BT 0.043 0.043 0.047 rg /F2 10.5 Tf 1 0 0 1 56.00 711.03 Tm (4.3 Trois couches, aucune confusion) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 56.00 693.03 Tm (\225) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 68.00 693.03 Tm (R\350gles \(18 formules versionn\351es\) : scores, poids taxable, valeur en douane, criticit\351, r\351conciliation. M\352mes) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 68.00 680.03 Tm (entr\351es, m\352mes sorties, \340 l\222octet pr\350s.) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 56.00 665.03 Tm (\225) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 68.00 665.03 Tm (IA \(7 prompts \340 garde-fous\) : commentaires, check-lists, notes de synth\350se. Interdiction explicite de recalculer, de) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 68.00 652.03 Tm (confirmer une conformit\351 ou d\222inventer une donn\351e.) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 56.00 637.03 Tm (\225) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 68.00 637.03 Tm (Humain : choix du partenaire, visa tarifaire, instrument de paiement, lecture des \351carts. La d\351cision est consign\351e) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 68.00 624.03 Tm (avec auteur, date et justification.) Tj ET
+BT 0.043 0.043 0.047 rg /F2 10.5 Tf 1 0 0 1 56.00 607.03 Tm (4.4 Ex\351cution et orchestrateur) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 588.68 Tm (Le cockpit montre la cha\356ne ; le Worker la expose et l\222orchestrateur la pilote. Le moteur Hono r\351pond sur POST) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 575.33 Tm (/api/chain \(sept \351tapes, statuts, anomalies, journal\) et GET /api/chain/:step. Le workflow n8n encha\356ne 17 n\234uds, un) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 561.98 Tm (garde-fou par \351tape, un chemin de blocage unique, une validation humaine et deux notifications SMTP optionnelles.) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 548.63 Tm (Le moteur reste la seule source de calcul : l\222orchestrateur ne recalcule rien, il contr\364le et journalise.) Tj ET
+q 0.937 0.918 0.976 rg  56.00 527.91 67.66 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 527.91 67.66 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 59.00 534.10 Tm (Statut) Tj ET
+q 0.937 0.918 0.976 rg  123.66 527.91 251.31 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 123.66 527.91 251.31 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 126.66 534.10 Tm (R\350gle de calcul) Tj ET
+q 0.937 0.918 0.976 rg  374.96 527.91 164.32 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 374.96 527.91 164.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 377.96 534.10 Tm (Effet dans l\222orchestrateur) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 512.18 67.66 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 518.37 Tm (bloqu\351) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 123.66 512.18 251.31 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 126.66 518.37 Tm (Anomalie de s\351v\351rit\351 bloquante ou garde-fou du moteur d\351clench\351) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 374.96 512.18 164.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 377.96 518.37 Tm (Arr\352t du run, notification, r\351ponse 409) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 486.72 67.66 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 502.64 Tm (\340 valider) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 123.66 486.72 251.31 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 126.66 502.64 Tm (Au moins une anomalie majeure) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 374.96 486.72 164.32 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 377.96 502.64 Tm (Le run continue, validation humaine avant) Tj ET
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 377.96 492.91 Tm (diffusion) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 470.99 67.66 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 477.19 Tm (valid\351) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 123.66 470.99 251.31 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 126.66 477.19 Tm (Aucune anomalie bloquante ou majeure \(mineures tol\351r\351es\)) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 374.96 470.99 164.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 377.96 477.19 Tm (Passage direct \340 l\222\351tape suivante) Tj ET
+BT 0.259 0.027 0.769 rg /F2 13.5 Tf 1 0 0 1 56.00 444.99 Tm (5. Technologies) Tj ET
+q 0.72 0.72 0.76 RG 0.5 w 56.00 438.99 m 539.28 438.99 l S Q
+BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 417.65 Tm (La pile a \351t\351 choisie pour une contrainte simple : le dossier doit s\222ouvrir et se rejouer sur n\222importe quel poste, sans) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 404.30 Tm (serveur d\222application ni suite bureautique install\351e.) Tj ET
+q 0.937 0.918 0.976 rg  56.00 383.57 106.32 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 383.57 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 59.00 389.76 Tm (Brique) Tj ET
+q 0.937 0.918 0.976 rg  162.32 383.57 125.65 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 383.57 125.65 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 165.32 389.76 Tm (Technologie) Tj ET
+q 0.937 0.918 0.976 rg  287.97 383.57 251.31 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 287.97 383.57 251.31 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 290.97 389.76 Tm (Pourquoi ce choix) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 367.84 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 374.03 Tm (Interface) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 367.84 125.65 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 374.03 Tm (React 19 + React Router 8) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 287.97 367.84 251.31 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 290.97 374.03 Tm (Sept pages d\222\351tape + cockpit + dossier, un seul \351tat partag\351) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 352.11 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 358.31 Tm (Build) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 352.11 125.65 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 358.31 Tm (Vite 8 + TypeScript strict) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 287.97 352.11 251.31 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 290.97 358.31 Tm (Contr\364le des types avant build, d\351marrage imm\351diat en local) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 326.66 106.32 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 342.58 Tm (API / h\351bergement) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 326.66 125.65 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 342.58 Tm (Hono sur Cloudflare Workers) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 287.97 326.66 251.31 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 290.97 342.58 Tm (M\352me code en local et en ligne, latence minimale, co\373t nul \340 l\222\351chelle du) Tj ET
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 290.97 332.85 Tm (projet) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 301.20 106.32 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 317.12 Tm (Style) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 301.20 125.65 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 317.12 Tm (Tailwind 4) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 287.97 301.20 251.31 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 290.97 317.12 Tm (Densit\351 d\222information \351lev\351e \(tableaux, statuts\) sans feuille de style) Tj ET
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 290.97 307.39 Tm (lourde) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 275.75 106.32 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 291.67 Tm (Exports XLSX / DOCX) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 275.75 125.65 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 291.67 Tm (\311crivains OOXML internes \(ZIP +) Tj ET
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 281.94 Tm (XML\)) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 287.97 275.75 251.31 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 290.97 291.67 Tm (Aucune d\351pendance, fichiers r\351ellement natifs, g\351n\351ration c\364t\351) Tj ET
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 290.97 281.94 Tm (navigateur) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 250.29 106.32 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 266.21 Tm (PDF) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 250.29 125.65 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 266.21 Tm (Impression navigateur + rapport) Tj ET
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 256.48 Tm (g\351n\351r\351) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 287.97 250.29 251.31 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 290.97 266.21 Tm (Pas de moteur de rendu \340 installer) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 234.56 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 240.75 Tm (Automatisation) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 234.56 125.65 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 240.75 Tm (n8n \(workflow JSON importable\)) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 287.97 234.56 251.31 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 290.97 240.75 Tm (Garde-fous visibles, validation humaine, rejeu et archivage) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 218.83 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 225.03 Tm (Qualit\351) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 218.83 125.65 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 225.03 Tm (CI GitHub Actions) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 287.97 218.83 251.31 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 290.97 225.03 Tm (Types, build et int\351grit\351 documentaire \340 chaque push) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 197.49 Tm (Deux choix m\351ritent d\222\352tre explicit\351s. D\222abord, les exports ne d\351pendent d\222aucune biblioth\350que : un classeur XLSX) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 184.14 Tm (et un document DOCX sont assembl\351s \340 partir de ZIP et de XML, ce qui garantit que le livrable est bien un fichier) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 170.79 Tm (natif et non un tableau HTML renomm\351. Ensuite, aucune IA n\222est appel\351e en ligne : les prompts sont document\351s et) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 157.44 Tm (leur sortie est encadr\351e, mais le moteur reste seul \340 produire des chiffres.) Tj ET
+BT 0.259 0.027 0.769 rg /F2 13.5 Tf 1 0 0 1 56.00 134.44 Tm (6. M\351thode) Tj ET
+q 0.72 0.72 0.76 RG 0.5 w 56.00 128.44 m 539.28 128.44 l S Q
+BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 107.09 Tm (La d\351marche s\222est d\351roul\351e en cinq phases, chacune avec une sortie v\351rifiable. L\222ordre importe : les r\350gles ont \351t\351) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 93.75 Tm (\351crites avant l\222interface, et le jeu perturb\351 avant les exports.) Tj ET
 BT 0.45 0.45 0.49 rg /F1 7 Tf 1 0 0 1 56 38 Tm (EXP-2026-014 \267 RAPPORT PROFESSIONNEL) Tj ET
 BT 0.45 0.45 0.49 rg /F1 7 Tf 1 0 0 1 507.37 38 Tm (Page 4 / 7) Tj ET
 q 0.85 0.85 0.88 RG 0.5 w 56 48 m 539.28 48 l S Q
@@ -548,7 +575,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >>
 endobj
 14 0 obj
-<< /Length 13766 >>
+<< /Length 12269 >>
 stream
 q 0.937 0.918 0.976 rg  56.00 770.16 86.99 15.73 re f Q
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 770.16 86.99 15.73 re S Q
@@ -686,27 +713,6 @@ q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 144.94 202.98 15.73 re S Q
 BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 151.13 Tm (Tra\347abilit\351) Tj ET
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 258.98 144.94 280.30 15.73 re S Q
 BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 261.98 151.13 Tm (18 r\350gles \267 7 prompts \267 26 entr\351es de journal \267 4 anomalies) Tj ET
-BT 0.043 0.043 0.047 rg /F2 10.5 Tf 1 0 0 1 56.00 124.94 Tm (7.2 Les sept livrables g\351n\351r\351s) Tj ET
-q 0.937 0.918 0.976 rg  56.00 104.72 43.50 15.22 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 104.72 43.50 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.2 Tf 1 0 0 1 59.00 110.75 Tm (\311tape) Tj ET
-q 0.937 0.918 0.976 rg  99.50 104.72 289.97 15.22 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 99.50 104.72 289.97 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.2 Tf 1 0 0 1 102.50 110.75 Tm (Fichier produit) Tj ET
-q 0.937 0.918 0.976 rg  389.46 104.72 72.49 15.22 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 389.46 104.72 72.49 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.2 Tf 1 0 0 1 392.46 110.75 Tm (Format) Tj ET
-q 0.937 0.918 0.976 rg  461.96 104.72 77.32 15.22 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 461.96 104.72 77.32 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.2 Tf 1 0 0 1 464.96 110.75 Tm (Statut nominal) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 89.51 43.50 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 59.00 95.53 Tm (L0) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 99.50 89.51 289.97 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 102.50 95.53 Tm (EXP-2026-014_L0_nominal.xlsx) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 389.46 89.51 72.49 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 392.46 95.53 Tm (XLSX) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 461.96 89.51 77.32 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 464.96 95.53 Tm (valid\351) Tj ET
 BT 0.45 0.45 0.49 rg /F1 7 Tf 1 0 0 1 56 38 Tm (EXP-2026-014 \267 RAPPORT PROFESSIONNEL) Tj ET
 BT 0.45 0.45 0.49 rg /F1 7 Tf 1 0 0 1 507.37 38 Tm (Page 5 / 7) Tj ET
 q 0.85 0.85 0.88 RG 0.5 w 56 48 m 539.28 48 l S Q
@@ -716,227 +722,244 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R >>
 endobj
 16 0 obj
-<< /Length 17617 >>
+<< /Length 18736 >>
 stream
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 770.67 43.50 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 59.00 776.70 Tm (L1) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 99.50 770.67 289.97 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 102.50 776.70 Tm (EXP-2026-014_L1_nominal.docx + .xlsx) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 389.46 770.67 72.49 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 392.46 776.70 Tm (DOCX \267 XLSX) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 461.96 770.67 77.32 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 464.96 776.70 Tm (\340 valider) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 755.46 43.50 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 59.00 761.48 Tm (L2) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 99.50 755.46 289.97 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 102.50 761.48 Tm (EXP-2026-014_L2_nominal.xlsx) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 389.46 755.46 72.49 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 392.46 761.48 Tm (XLSX) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 461.96 755.46 77.32 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 464.96 761.48 Tm (valid\351) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 731.03 43.50 24.43 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 59.00 746.27 Tm (L3) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 99.50 731.03 289.97 24.43 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 102.50 746.27 Tm (EXP-2026-014_L3_nominal.docx + .xlsx + .json) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 389.46 731.03 72.49 24.43 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 392.46 746.27 Tm (DOCX \267 XLSX \267) Tj ET
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 392.46 737.05 Tm (JSON) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 461.96 731.03 77.32 24.43 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 464.96 746.27 Tm (\340 valider) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 715.81 43.50 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 59.00 721.83 Tm (L4) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 99.50 715.81 289.97 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 102.50 721.83 Tm (EXP-2026-014_L4_nominal.xlsx + .csv) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 389.46 715.81 72.49 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 392.46 721.83 Tm (XLSX \267 CSV) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 461.96 715.81 77.32 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 464.96 721.83 Tm (valid\351) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 700.59 43.50 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 59.00 706.62 Tm (L5) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 99.50 700.59 289.97 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 102.50 706.62 Tm (EXP-2026-014_L5_nominal.xlsx) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 389.46 700.59 72.49 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 392.46 706.62 Tm (XLSX) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 461.96 700.59 77.32 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 464.96 706.62 Tm (valid\351) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 685.38 43.50 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 59.00 691.40 Tm (L6) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 99.50 685.38 289.97 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 102.50 691.40 Tm (EXP-2026-014_L6_nominal.xlsx) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 389.46 685.38 72.49 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 392.46 691.40 Tm (XLSX) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 461.96 685.38 77.32 15.22 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 464.96 691.40 Tm (valid\351) Tj ET
-BT 0.043 0.043 0.047 rg /F2 10.5 Tf 1 0 0 1 56.00 665.38 Tm (7.3 Garde-fous : ce que le jeu perturb\351 d\351montre) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 647.03 Tm (Le jeu perturb\351 reprend les m\352mes identifiants avec sept entr\351es d\351grad\351es. La cha\356ne recalcule tout et produit 12) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 633.68 Tm (anomalies, dont 2 bloquantes ; l\222ex\351cution s\222arr\352te sur les \351tapes concern\351es au lieu de diffuser un dossier) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 620.33 Tm (incoh\351rent.) Tj ET
-q 0.937 0.918 0.976 rg  56.00 599.61 164.32 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 599.61 164.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 59.00 605.80 Tm (Entr\351e d\351grad\351e) Tj ET
-q 0.937 0.918 0.976 rg  220.32 599.61 251.31 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 599.61 251.31 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 223.32 605.80 Tm (R\351action du moteur) Tj ET
-q 0.937 0.918 0.976 rg  471.62 599.61 67.66 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 471.62 599.61 67.66 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 474.62 605.80 Tm (\311tape) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 583.88 164.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 590.07 Tm (Poids des crit\350res \340 110 %) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 583.88 251.31 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 590.07 Tm (Scores non calcul\351s, aucune recommandation diffus\351e) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 471.62 583.88 67.66 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 474.62 590.07 Tm (L0 bloqu\351) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 568.15 164.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 574.34 Tm (Surcharge Atlas \340 9 %) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 568.15 251.31 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 574.34 Tm (\311cart ramen\351 sous 2 % : la r\350gle retient Maghreb Logistique \(d\351lai\)) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 471.62 568.15 67.66 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 474.62 574.34 Tm (L2 arbitrage) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 552.42 164.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 558.61 Tm (Colisage 1 140 vs 1 200 factur\351s) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 552.42 251.31 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 558.61 Tm (Contr\364le bloquant, dossier douanier non valid\351) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 471.62 552.42 67.66 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 474.62 558.61 Tm (L3 bloqu\351) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 536.69 164.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 542.89 Tm (EUR.1 absent) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 536.69 251.31 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 542.89 Tm (Pr\351f\351rence tarifaire non invoquable, anomalie majeure) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 471.62 536.69 67.66 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 474.62 542.89 Tm (L3 / L5) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 520.97 164.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 527.16 Tm (Doublon d\222\351v\351nement) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 520.97 251.31 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 527.16 Tm (Seconde occurrence ignor\351e, anomalie mineure) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 471.62 520.97 67.66 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 474.62 527.16 Tm (L4) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 505.24 164.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 511.43 Tm (R\351ception avant arriv\351e) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 505.24 251.31 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 511.43 Tm (S\351quence incoh\351rente signal\351e \340 l\222acheteur) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 471.62 505.24 67.66 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 474.62 511.43 Tm (L4 \340 valider) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 489.51 164.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 495.70 Tm (Paiement 60 j sans LC) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 489.51 251.31 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 495.70 Tm (Criticit\351 au niveau critique, couverture insuffisante) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 471.62 489.51 67.66 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 474.62 495.70 Tm (L5 \340 valider) Tj ET
-q 0.937 0.918 0.976 rg  56.00 465.78 193.31 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 465.78 193.31 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 59.00 471.97 Tm (S\351v\351rit\351) Tj ET
-q 0.937 0.918 0.976 rg  249.31 465.78 144.98 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 249.31 465.78 144.98 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 252.31 471.97 Tm (Nominal) Tj ET
-q 0.937 0.918 0.976 rg  394.30 465.78 144.98 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 394.30 465.78 144.98 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 397.30 471.97 Tm (Perturb\351) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 450.05 193.31 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 456.25 Tm (Bloquantes) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 249.31 450.05 144.98 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 252.31 456.25 Tm (0) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 394.30 450.05 144.98 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 397.30 456.25 Tm (2) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 434.33 193.31 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 440.52 Tm (Majeures) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 249.31 434.33 144.98 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 252.31 440.52 Tm (2) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 394.30 434.33 144.98 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 397.30 440.52 Tm (6) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 418.60 193.31 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 424.79 Tm (Mineures) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 249.31 418.60 144.98 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 252.31 424.79 Tm (2) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 394.30 418.60 144.98 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 397.30 424.79 Tm (4) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 402.87 193.31 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 409.06 Tm (Total) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 249.31 402.87 144.98 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 252.31 409.06 Tm (4) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 394.30 402.87 144.98 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 397.30 409.06 Tm (12) Tj ET
-BT 0.043 0.043 0.047 rg /F2 10.5 Tf 1 0 0 1 56.00 382.87 Tm (7.4 Gains constat\351s sur le run nominal) Tj ET
-q 0.937 0.918 0.976 rg  56.00 362.14 164.32 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 362.14 164.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 59.00 368.33 Tm (Mesure) Tj ET
-q 0.937 0.918 0.976 rg  220.32 362.14 96.66 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 362.14 96.66 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 223.32 368.33 Tm (Manuel) Tj ET
-q 0.937 0.918 0.976 rg  316.97 362.14 115.99 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 316.97 362.14 115.99 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 319.97 368.33 Tm (Cha\356ne automatis\351e) Tj ET
-q 0.937 0.918 0.976 rg  432.96 362.14 106.32 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 432.96 362.14 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 435.96 368.33 Tm (\311cart) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 346.41 164.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 352.61 Tm (Production des 7 livrables) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 346.41 96.66 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 352.61 Tm (16,0 h) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 316.97 346.41 115.99 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 319.97 352.61 Tm (2,1 h) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 432.96 346.41 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 435.96 352.61 Tm (86,9 %) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 330.69 164.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 336.88 Tm (R\351g\351n\351ration apr\350s changement d\222entr\351e) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 330.69 96.66 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 336.88 Tm (2 \340 4 h) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 316.97 330.69 115.99 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 319.97 336.88 Tm (moins d\222une seconde) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 432.96 330.69 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 435.96 336.88 Tm (imm\351diat) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 314.96 164.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 321.15 Tm (Contr\364les bloquants avant diffusion) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 314.96 96.66 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 321.15 Tm (aucun syst\351matique) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 316.97 314.96 115.99 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 319.97 321.15 Tm (4 contr\364les) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 432.96 314.96 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 435.96 321.15 Tm (syst\351matique) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 299.23 164.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 305.42 Tm (Tra\347abilit\351) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 299.23 96.66 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 305.42 Tm (partielle) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 316.97 299.23 115.99 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 319.97 305.42 Tm (18 r\350gles + journal) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 432.96 299.23 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 435.96 305.42 Tm (exportable) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 283.50 164.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 289.69 Tm (Co\373t de production \(250 MAD/h\)) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 283.50 96.66 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 289.69 Tm (4 000 MAD) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 316.97 283.50 115.99 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 319.97 289.69 Tm (525 MAD) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 432.96 283.50 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 435.96 289.69 Tm (87 %) Tj ET
-BT 0.4 0.4 0.44 rg /F1 8 Tf 1 0 0 1 56.00 264.14 Tm (Ces \351carts sont des estimations document\351es, pas des mesures de productivit\351 en entreprise : le protocole et le relev\351 d\222hypoth\350ses) Tj ET
-BT 0.4 0.4 0.44 rg /F1 8 Tf 1 0 0 1 56.00 252.78 Tm (figurent dans le livrable 09.) Tj ET
-BT 0.259 0.027 0.769 rg /F2 13.5 Tf 1 0 0 1 56.00 231.78 Tm (8. Limites) Tj ET
-q 0.72 0.72 0.76 RG 0.5 w 56.00 225.78 m 539.28 225.78 l S Q
-q 0.937 0.918 0.976 rg  56.00 202.05 106.32 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 202.05 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 59.00 208.25 Tm (Famille) Tj ET
-q 0.937 0.918 0.976 rg  162.32 202.05 376.96 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 202.05 376.96 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 165.32 208.25 Tm (Limite assum\351e) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 176.60 106.32 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 192.52 Tm (P\351rim\350tre) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 176.60 376.96 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 192.52 Tm (Aucune connexion officielle \(PortNet, ADII, CPNP, ONSSA\) ; aucune d\351claration, aucun paiement, aucune) Tj ET
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 182.79 Tm (assurance ex\351cut\351s.) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 151.14 106.32 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 167.06 Tm (Donn\351es) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 151.14 376.96 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 167.06 Tm (Prix, cotations, notes, taux et co\373ts sont fictifs et estimatifs. Les cotations a\351rienne et maritime sont des) Tj ET
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 157.33 Tm (estimations internes.) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 125.69 106.32 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 141.61 Tm (Calculs) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 125.69 376.96 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 141.61 Tm (Le taux de change \(1 EUR = 10,85 MAD\) est une hypoth\350se, pas un cours ; la valeur en douane et la base de) Tj ET
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 131.88 Tm (taxation restent \340 viser par un expert.) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 109.96 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 116.15 Tm (Classement tarifaire) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 109.96 376.96 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 116.15 Tm (Deux positions candidates sont propos\351es ; le moteur ne tranche jamais l\222esp\350ce.) Tj ET
+BT 0.043 0.043 0.047 rg /F2 10.5 Tf 1 0 0 1 56.00 773.89 Tm (7.2 Les sept livrables g\351n\351r\351s) Tj ET
+q 0.937 0.918 0.976 rg  56.00 753.67 43.50 15.22 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 753.67 43.50 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.2 Tf 1 0 0 1 59.00 759.70 Tm (\311tape) Tj ET
+q 0.937 0.918 0.976 rg  99.50 753.67 289.97 15.22 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 99.50 753.67 289.97 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.2 Tf 1 0 0 1 102.50 759.70 Tm (Fichier produit) Tj ET
+q 0.937 0.918 0.976 rg  389.46 753.67 72.49 15.22 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 389.46 753.67 72.49 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.2 Tf 1 0 0 1 392.46 759.70 Tm (Format) Tj ET
+q 0.937 0.918 0.976 rg  461.96 753.67 77.32 15.22 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 461.96 753.67 77.32 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.2 Tf 1 0 0 1 464.96 759.70 Tm (Statut nominal) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 738.46 43.50 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 59.00 744.48 Tm (L0) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 99.50 738.46 289.97 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 102.50 744.48 Tm (EXP-2026-014_L0_nominal.xlsx) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 389.46 738.46 72.49 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 392.46 744.48 Tm (XLSX) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 461.96 738.46 77.32 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 464.96 744.48 Tm (valid\351) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 723.24 43.50 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 59.00 729.27 Tm (L1) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 99.50 723.24 289.97 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 102.50 729.27 Tm (EXP-2026-014_L1_nominal.docx + .xlsx) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 389.46 723.24 72.49 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 392.46 729.27 Tm (DOCX \267 XLSX) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 461.96 723.24 77.32 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 464.96 729.27 Tm (\340 valider) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 708.03 43.50 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 59.00 714.05 Tm (L2) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 99.50 708.03 289.97 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 102.50 714.05 Tm (EXP-2026-014_L2_nominal.xlsx) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 389.46 708.03 72.49 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 392.46 714.05 Tm (XLSX) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 461.96 708.03 77.32 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 464.96 714.05 Tm (valid\351) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 683.59 43.50 24.43 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 59.00 698.83 Tm (L3) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 99.50 683.59 289.97 24.43 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 102.50 698.83 Tm (EXP-2026-014_L3_nominal.docx + .xlsx + .json) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 389.46 683.59 72.49 24.43 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 392.46 698.83 Tm (DOCX \267 XLSX \267) Tj ET
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 392.46 689.62 Tm (JSON) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 461.96 683.59 77.32 24.43 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 464.96 698.83 Tm (\340 valider) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 668.38 43.50 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 59.00 674.40 Tm (L4) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 99.50 668.38 289.97 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 102.50 674.40 Tm (EXP-2026-014_L4_nominal.xlsx + .csv) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 389.46 668.38 72.49 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 392.46 674.40 Tm (XLSX \267 CSV) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 461.96 668.38 77.32 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 464.96 674.40 Tm (valid\351) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 653.16 43.50 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 59.00 659.19 Tm (L5) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 99.50 653.16 289.97 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 102.50 659.19 Tm (EXP-2026-014_L5_nominal.xlsx) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 389.46 653.16 72.49 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 392.46 659.19 Tm (XLSX) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 461.96 653.16 77.32 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 464.96 659.19 Tm (valid\351) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 637.95 43.50 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 59.00 643.97 Tm (L6) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 99.50 637.95 289.97 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 102.50 643.97 Tm (EXP-2026-014_L6_nominal.xlsx) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 389.46 637.95 72.49 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 392.46 643.97 Tm (XLSX) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 461.96 637.95 77.32 15.22 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.2 Tf 1 0 0 1 464.96 643.97 Tm (valid\351) Tj ET
+BT 0.043 0.043 0.047 rg /F2 10.5 Tf 1 0 0 1 56.00 617.95 Tm (7.3 Garde-fous : ce que le jeu perturb\351 d\351montre) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 599.60 Tm (Le jeu perturb\351 reprend les m\352mes identifiants avec sept entr\351es d\351grad\351es. La cha\356ne recalcule tout et produit 12) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 586.25 Tm (anomalies, dont 2 bloquantes ; l\222ex\351cution s\222arr\352te sur les \351tapes concern\351es au lieu de diffuser un dossier) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 572.90 Tm (incoh\351rent.) Tj ET
+q 0.937 0.918 0.976 rg  56.00 552.17 164.32 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 552.17 164.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 59.00 558.37 Tm (Entr\351e d\351grad\351e) Tj ET
+q 0.937 0.918 0.976 rg  220.32 552.17 251.31 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 552.17 251.31 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 223.32 558.37 Tm (R\351action du moteur) Tj ET
+q 0.937 0.918 0.976 rg  471.62 552.17 67.66 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 471.62 552.17 67.66 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 474.62 558.37 Tm (\311tape) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 536.45 164.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 542.64 Tm (Poids des crit\350res \340 110 %) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 536.45 251.31 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 542.64 Tm (Scores non calcul\351s, aucune recommandation diffus\351e) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 471.62 536.45 67.66 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 474.62 542.64 Tm (L0 bloqu\351) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 520.72 164.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 526.91 Tm (Surcharge Atlas \340 9 %) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 520.72 251.31 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 526.91 Tm (\311cart ramen\351 sous 2 % : la r\350gle retient Maghreb Logistique \(d\351lai\)) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 471.62 520.72 67.66 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 474.62 526.91 Tm (L2 arbitrage) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 504.99 164.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 511.18 Tm (Colisage 1 140 vs 1 200 factur\351s) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 504.99 251.31 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 511.18 Tm (Contr\364le bloquant, dossier douanier non valid\351) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 471.62 504.99 67.66 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 474.62 511.18 Tm (L3 bloqu\351) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 489.26 164.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 495.45 Tm (EUR.1 absent) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 489.26 251.31 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 495.45 Tm (Pr\351f\351rence tarifaire non invoquable, anomalie majeure) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 471.62 489.26 67.66 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 474.62 495.45 Tm (L3 / L5) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 473.53 164.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 479.73 Tm (Doublon d\222\351v\351nement) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 473.53 251.31 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 479.73 Tm (Seconde occurrence ignor\351e, anomalie mineure) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 471.62 473.53 67.66 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 474.62 479.73 Tm (L4) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 457.81 164.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 464.00 Tm (R\351ception avant arriv\351e) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 457.81 251.31 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 464.00 Tm (S\351quence incoh\351rente signal\351e \340 l\222acheteur) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 471.62 457.81 67.66 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 474.62 464.00 Tm (L4 \340 valider) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 442.08 164.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 448.27 Tm (Paiement 60 j sans LC) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 442.08 251.31 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 448.27 Tm (Criticit\351 au niveau critique, couverture insuffisante) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 471.62 442.08 67.66 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 474.62 448.27 Tm (L5 \340 valider) Tj ET
+q 0.937 0.918 0.976 rg  56.00 418.35 193.31 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 418.35 193.31 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 59.00 424.54 Tm (S\351v\351rit\351) Tj ET
+q 0.937 0.918 0.976 rg  249.31 418.35 144.98 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 249.31 418.35 144.98 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 252.31 424.54 Tm (Nominal) Tj ET
+q 0.937 0.918 0.976 rg  394.30 418.35 144.98 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 394.30 418.35 144.98 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 397.30 424.54 Tm (Perturb\351) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 402.62 193.31 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 408.81 Tm (Bloquantes) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 249.31 402.62 144.98 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 252.31 408.81 Tm (0) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 394.30 402.62 144.98 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 397.30 408.81 Tm (2) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 386.89 193.31 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 393.09 Tm (Majeures) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 249.31 386.89 144.98 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 252.31 393.09 Tm (2) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 394.30 386.89 144.98 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 397.30 393.09 Tm (6) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 371.17 193.31 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 377.36 Tm (Mineures) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 249.31 371.17 144.98 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 252.31 377.36 Tm (2) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 394.30 371.17 144.98 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 397.30 377.36 Tm (4) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 355.44 193.31 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 361.63 Tm (Total) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 249.31 355.44 144.98 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 252.31 361.63 Tm (4) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 394.30 355.44 144.98 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 397.30 361.63 Tm (12) Tj ET
+BT 0.043 0.043 0.047 rg /F2 10.5 Tf 1 0 0 1 56.00 335.44 Tm (7.4 Gains constat\351s sur le run nominal) Tj ET
+q 0.937 0.918 0.976 rg  56.00 314.71 164.32 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 314.71 164.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 59.00 320.90 Tm (Mesure) Tj ET
+q 0.937 0.918 0.976 rg  220.32 314.71 96.66 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 314.71 96.66 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 223.32 320.90 Tm (Manuel) Tj ET
+q 0.937 0.918 0.976 rg  316.97 314.71 115.99 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 316.97 314.71 115.99 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 319.97 320.90 Tm (Cha\356ne automatis\351e) Tj ET
+q 0.937 0.918 0.976 rg  432.96 314.71 106.32 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 432.96 314.71 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 435.96 320.90 Tm (\311cart) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 298.98 164.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 305.17 Tm (Production des 7 livrables) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 298.98 96.66 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 305.17 Tm (16,0 h) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 316.97 298.98 115.99 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 319.97 305.17 Tm (2,1 h) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 432.96 298.98 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 435.96 305.17 Tm (86,9 %) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 283.25 164.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 289.45 Tm (R\351g\351n\351ration apr\350s changement d\222entr\351e) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 283.25 96.66 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 289.45 Tm (2 \340 4 h) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 316.97 283.25 115.99 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 319.97 289.45 Tm (moins d\222une seconde) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 432.96 283.25 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 435.96 289.45 Tm (imm\351diat) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 267.53 164.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 273.72 Tm (Contr\364les bloquants avant diffusion) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 267.53 96.66 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 273.72 Tm (aucun syst\351matique) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 316.97 267.53 115.99 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 319.97 273.72 Tm (4 contr\364les) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 432.96 267.53 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 435.96 273.72 Tm (syst\351matique) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 251.80 164.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 257.99 Tm (Tra\347abilit\351) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 251.80 96.66 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 257.99 Tm (partielle) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 316.97 251.80 115.99 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 319.97 257.99 Tm (18 r\350gles + journal) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 432.96 251.80 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 435.96 257.99 Tm (exportable) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 236.07 164.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 242.26 Tm (Co\373t de production \(250 MAD/h\)) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 236.07 96.66 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 242.26 Tm (4 000 MAD) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 316.97 236.07 115.99 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 319.97 242.26 Tm (525 MAD) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 432.96 236.07 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 435.96 242.26 Tm (87 %) Tj ET
+BT 0.4 0.4 0.44 rg /F1 8 Tf 1 0 0 1 56.00 216.71 Tm (Ces \351carts sont des estimations document\351es, pas des mesures de productivit\351 en entreprise : le protocole et le relev\351 d\222hypoth\350ses) Tj ET
+BT 0.4 0.4 0.44 rg /F1 8 Tf 1 0 0 1 56.00 205.35 Tm (figurent dans le livrable 09.) Tj ET
+BT 0.259 0.027 0.769 rg /F2 13.5 Tf 1 0 0 1 56.00 184.35 Tm (8. Limites) Tj ET
+q 0.72 0.72 0.76 RG 0.5 w 56.00 178.35 m 539.28 178.35 l S Q
+q 0.937 0.918 0.976 rg  56.00 154.62 106.32 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 154.62 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 59.00 160.81 Tm (Famille) Tj ET
+q 0.937 0.918 0.976 rg  162.32 154.62 376.96 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 154.62 376.96 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 165.32 160.81 Tm (Limite assum\351e) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 129.17 106.32 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 145.09 Tm (P\351rim\350tre) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 129.17 376.96 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 145.09 Tm (Aucune connexion officielle \(PortNet, ADII, CPNP, ONSSA\) ; aucune d\351claration, aucun paiement, aucune) Tj ET
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 135.36 Tm (assurance ex\351cut\351s.) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 103.71 106.32 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 119.63 Tm (Donn\351es) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 103.71 376.96 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 119.63 Tm (Prix, cotations, notes, taux et co\373ts sont fictifs et estimatifs. Les cotations a\351rienne et maritime sont des) Tj ET
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 109.90 Tm (estimations internes.) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 78.25 106.32 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 94.17 Tm (Calculs) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 78.25 376.96 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 94.17 Tm (Le taux de change \(1 EUR = 10,85 MAD\) est une hypoth\350se, pas un cours ; la valeur en douane et la base de) Tj ET
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 84.45 Tm (taxation restent \340 viser par un expert.) Tj ET
 BT 0.45 0.45 0.49 rg /F1 7 Tf 1 0 0 1 56 38 Tm (EXP-2026-014 \267 RAPPORT PROFESSIONNEL) Tj ET
 BT 0.45 0.45 0.49 rg /F1 7 Tf 1 0 0 1 507.37 38 Tm (Page 6 / 7) Tj ET
 q 0.85 0.85 0.88 RG 0.5 w 56 48 m 539.28 48 l S Q
@@ -946,120 +969,130 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 18 0 R >>
 endobj
 18 0 obj
-<< /Length 10911 >>
+<< /Length 11721 >>
 stream
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 760.43 106.32 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 776.35 Tm (IA) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 760.43 376.96 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 776.35 Tm (Les prompts sont encadr\351s mais leur sortie n\222est pas \351valu\351e par un jeu de test : la cha\356ne ne mesurerait pas) Tj ET
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 766.63 Tm (une d\351rive r\351dactionnelle.) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 734.98 106.32 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 750.90 Tm (Orchestrateur) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 734.98 376.96 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 750.90 Tm (Le workflow n8n a \351t\351 valid\351 par contr\364le structurel et ex\351cution des n\234uds Code hors n8n ; il n\222a pas \351t\351) Tj ET
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 741.17 Tm (lanc\351 dans une instance install\351e.) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 719.25 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 725.44 Tm (Performance) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 719.25 376.96 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 725.44 Tm (Aucun test de charge au-del\340 d\222un run : le d\351bit et la concurrence ne sont pas qualifi\351s.) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 703.52 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 709.71 Tm (S\351curit\351) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 703.52 376.96 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 709.71 Tm (Jeton d\222API optionnel en d\351monstration, CORS ouvert : \340 restreindre avant toute mise en production.) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 682.17 Tm (Ce que le dispositif ne prouve pas : il ne d\351montre ni la conformit\351 r\351glementaire du produit, ni la validit\351 juridique) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 668.83 Tm (des documents produits, ni un gain de productivit\351 mesur\351 en conditions r\351elles. Il d\351montre qu\222une cha\356ne de) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 655.48 Tm (d\351cision peut \352tre rendue explicite, contr\364l\351e et rejouable.) Tj ET
-BT 0.259 0.027 0.769 rg /F2 13.5 Tf 1 0 0 1 56.00 632.48 Tm (9. Recommandations) Tj ET
-q 0.72 0.72 0.76 RG 0.5 w 56.00 626.48 m 539.28 626.48 l S Q
-q 0.937 0.918 0.976 rg  56.00 602.75 48.33 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 602.75 48.33 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 59.00 608.94 Tm (Priorit\351) Tj ET
-q 0.937 0.918 0.976 rg  104.33 602.75 280.30 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 104.33 602.75 280.30 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 107.33 608.94 Tm (Recommandation) Tj ET
-q 0.937 0.918 0.976 rg  384.63 602.75 154.65 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 384.63 602.75 154.65 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 387.63 608.94 Tm (Effet attendu) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 577.29 48.33 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 593.21 Tm (1) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 104.33 577.29 280.30 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 107.33 593.21 Tm (Obtenir l\222attestation ONSSA et le visa CPNP avant la production des \351tiquettes) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 384.63 577.29 154.65 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 387.63 593.21 Tm (Supprime le risque de blocage) Tj ET
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 387.63 583.49 Tm (documentaire le plus fr\351quent) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 551.84 48.33 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 567.76 Tm (2) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 104.33 551.84 280.30 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 107.33 567.76 Tm (Passer le registre des r\350gles en base versionn\351e avec auteur et date d\222effet) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 384.63 551.84 154.65 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 387.63 567.76 Tm (Rend les arbitrages opposables et) Tj ET
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 387.63 558.03 Tm (auditables) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 536.11 48.33 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 542.30 Tm (3) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 104.33 536.11 280.30 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 107.33 542.30 Tm (Restreindre le CORS et activer ARGANIA_TOKEN sur le Worker) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 384.63 536.11 154.65 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 387.63 542.30 Tm (Ferme l\222API avant toute exposition r\351seau) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 520.38 48.33 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 526.57 Tm (4) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 104.33 520.38 280.30 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 107.33 526.57 Tm (Archiver chaque run \(dossier JSON + livrables\) dans un stockage horodat\351) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 384.63 520.38 154.65 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 387.63 526.57 Tm (Constitue la preuve en cas de litige) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 494.93 48.33 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 510.85 Tm (5) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 104.33 494.93 280.30 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 107.33 510.85 Tm (Brancher un expert tarifaire sur L3 \(statut \253 \340 viser \273\)) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 384.63 494.93 154.65 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 387.63 510.85 Tm (Transforme la fiche pr\351paratoire en base de) Tj ET
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 387.63 501.12 Tm (d\351claration fiable) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 479.20 48.33 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 485.39 Tm (6) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 104.33 479.20 280.30 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 107.33 485.39 Tm (Mesurer le temps r\351el sur trois exp\351ditions et remplacer l\222estimation 16 h > 2,1 h) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 384.63 479.20 154.65 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 387.63 485.39 Tm (Remplace une hypoth\350se par une mesure) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 453.74 48.33 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 469.66 Tm (7) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 104.33 453.74 280.30 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 107.33 469.66 Tm (Ajouter une couverture de change et un suivi des encours clients) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 384.63 453.74 154.65 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 387.63 469.66 Tm (Traite les deux risques non couverts du) Tj ET
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 387.63 459.93 Tm (registre L5) Tj ET
-BT 0.043 0.043 0.047 rg /F2 10.5 Tf 1 0 0 1 56.00 433.74 Tm (Conditions de passage en production) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 56.00 415.74 Tm (\225) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 68.00 415.74 Tm (S\351curit\351 : jeton partag\351 obligatoire, CORS limit\351 \340 l\222orchestrateur, aucun secret dans le workflow.) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 56.00 400.74 Tm (\225) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 68.00 400.74 Tm (Donn\351es : source de v\351rit\351 unique pour l\222op\351ration, historisation des versions, purge document\351e.) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 56.00 385.74 Tm (\225) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 68.00 385.74 Tm (Validation : visa humain trac\351 pour L1, L3 et L5 avant toute diffusion externe.) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 56.00 370.74 Tm (\225) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 68.00 370.74 Tm (Exploitation : rejeu test\351, arr\352t d\222urgence document\351 \(d\351sactivation du workflow\), alerte en cas d\222\351chec.) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 56.00 355.74 Tm (\225) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 68.00 355.74 Tm (Conformit\351 : revue juridique des mentions et des documents avant tout usage r\351el.) Tj ET
-BT 0.043 0.043 0.047 rg /F2 10.5 Tf 1 0 0 1 56.00 338.74 Tm (Feuille de route propos\351e) Tj ET
-q 0.937 0.918 0.976 rg  56.00 318.01 86.99 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 318.01 86.99 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 59.00 324.21 Tm (Horizon) Tj ET
-q 0.937 0.918 0.976 rg  142.99 318.01 396.29 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 142.99 318.01 396.29 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 145.99 324.21 Tm (Contenu) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 302.29 86.99 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 308.48 Tm (Court terme \(0\2263 mois\)) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 142.99 302.29 396.29 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 145.99 308.48 Tm (S\351curisation de l\222API, archivage des runs, visa ONSSA/CPNP, mesure du temps r\351el) Tj ET
+q 0.937 0.918 0.976 rg  56.00 770.16 106.32 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 770.16 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 59.00 776.35 Tm (Famille) Tj ET
+q 0.937 0.918 0.976 rg  162.32 770.16 376.96 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 770.16 376.96 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 165.32 776.35 Tm (Limite assum\351e) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 754.43 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 760.63 Tm (Classement tarifaire) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 754.43 376.96 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 760.63 Tm (Deux positions candidates sont propos\351es ; le moteur ne tranche jamais l\222esp\350ce.) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 728.98 106.32 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 744.90 Tm (IA) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 728.98 376.96 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 744.90 Tm (Les prompts sont encadr\351s mais leur sortie n\222est pas \351valu\351e par un jeu de test : la cha\356ne ne mesurerait pas) Tj ET
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 735.17 Tm (une d\351rive r\351dactionnelle.) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 703.52 106.32 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 719.44 Tm (Orchestrateur) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 703.52 376.96 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 719.44 Tm (Le workflow n8n a \351t\351 valid\351 par contr\364le structurel et ex\351cution des n\234uds Code hors n8n ; il n\222a pas \351t\351) Tj ET
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 709.71 Tm (lanc\351 dans une instance install\351e.) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 687.79 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 693.99 Tm (Performance) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 687.79 376.96 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 693.99 Tm (Aucun test de charge au-del\340 d\222un run : le d\351bit et la concurrence ne sont pas qualifi\351s.) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 672.07 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 678.26 Tm (S\351curit\351) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 162.32 672.07 376.96 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 165.32 678.26 Tm (Jeton d\222API optionnel en d\351monstration, CORS ouvert : \340 restreindre avant toute mise en production.) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 650.72 Tm (Ce que le dispositif ne prouve pas : il ne d\351montre ni la conformit\351 r\351glementaire du produit, ni la validit\351 juridique) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 637.37 Tm (des documents produits, ni un gain de productivit\351 mesur\351 en conditions r\351elles. Il d\351montre qu\222une cha\356ne de) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 624.02 Tm (d\351cision peut \352tre rendue explicite, contr\364l\351e et rejouable.) Tj ET
+BT 0.259 0.027 0.769 rg /F2 13.5 Tf 1 0 0 1 56.00 601.02 Tm (9. Recommandations) Tj ET
+q 0.72 0.72 0.76 RG 0.5 w 56.00 595.02 m 539.28 595.02 l S Q
+q 0.937 0.918 0.976 rg  56.00 571.29 48.33 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 571.29 48.33 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 59.00 577.49 Tm (Priorit\351) Tj ET
+q 0.937 0.918 0.976 rg  104.33 571.29 280.30 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 104.33 571.29 280.30 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 107.33 577.49 Tm (Recommandation) Tj ET
+q 0.937 0.918 0.976 rg  384.63 571.29 154.65 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 384.63 571.29 154.65 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 387.63 577.49 Tm (Effet attendu) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 545.84 48.33 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 561.76 Tm (1) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 104.33 545.84 280.30 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 107.33 561.76 Tm (Obtenir l\222attestation ONSSA et le visa CPNP avant la production des \351tiquettes) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 384.63 545.84 154.65 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 387.63 561.76 Tm (Supprime le risque de blocage) Tj ET
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 387.63 552.03 Tm (documentaire le plus fr\351quent) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 520.38 48.33 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 536.30 Tm (2) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 104.33 520.38 280.30 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 107.33 536.30 Tm (Passer le registre des r\350gles en base versionn\351e avec auteur et date d\222effet) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 384.63 520.38 154.65 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 387.63 536.30 Tm (Rend les arbitrages opposables et) Tj ET
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 387.63 526.57 Tm (auditables) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 504.65 48.33 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 510.85 Tm (3) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 104.33 504.65 280.30 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 107.33 510.85 Tm (Restreindre le CORS et activer ARGANIA_TOKEN sur le Worker) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 384.63 504.65 154.65 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 387.63 510.85 Tm (Ferme l\222API avant toute exposition r\351seau) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 488.93 48.33 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 495.12 Tm (4) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 104.33 488.93 280.30 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 107.33 495.12 Tm (Archiver chaque run \(dossier JSON + livrables\) dans un stockage horodat\351) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 384.63 488.93 154.65 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 387.63 495.12 Tm (Constitue la preuve en cas de litige) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 463.47 48.33 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 479.39 Tm (5) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 104.33 463.47 280.30 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 107.33 479.39 Tm (Brancher un expert tarifaire sur L3 \(statut \253 \340 viser \273\)) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 384.63 463.47 154.65 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 387.63 479.39 Tm (Transforme la fiche pr\351paratoire en base de) Tj ET
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 387.63 469.66 Tm (d\351claration fiable) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 447.74 48.33 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 453.93 Tm (6) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 104.33 447.74 280.30 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 107.33 453.93 Tm (Mesurer le temps r\351el sur trois exp\351ditions et remplacer l\222estimation 16 h > 2,1 h) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 384.63 447.74 154.65 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 387.63 453.93 Tm (Remplace une hypoth\350se par une mesure) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 422.29 48.33 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 438.21 Tm (7) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 104.33 422.29 280.30 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 107.33 438.21 Tm (Ajouter une couverture de change et un suivi des encours clients) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 384.63 422.29 154.65 25.46 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 387.63 438.21 Tm (Traite les deux risques non couverts du) Tj ET
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 387.63 428.48 Tm (registre L5) Tj ET
+BT 0.043 0.043 0.047 rg /F2 10.5 Tf 1 0 0 1 56.00 402.29 Tm (Conditions de passage en production) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 56.00 384.29 Tm (\225) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 68.00 384.29 Tm (S\351curit\351 : jeton partag\351 obligatoire, CORS limit\351 \340 l\222orchestrateur, aucun secret dans le workflow.) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 56.00 369.29 Tm (\225) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 68.00 369.29 Tm (Donn\351es : source de v\351rit\351 unique pour l\222op\351ration, historisation des versions, purge document\351e.) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 56.00 354.29 Tm (\225) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 68.00 354.29 Tm (Validation : visa humain trac\351 pour L1, L3 et L5 avant toute diffusion externe.) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 56.00 339.29 Tm (\225) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 68.00 339.29 Tm (Exploitation : rejeu test\351, arr\352t d\222urgence document\351 \(d\351sactivation du workflow\), alerte en cas d\222\351chec.) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 56.00 324.29 Tm (\225) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.2 Tf 1 0 0 1 68.00 324.29 Tm (Conformit\351 : revue juridique des mentions et des documents avant tout usage r\351el.) Tj ET
+BT 0.043 0.043 0.047 rg /F2 10.5 Tf 1 0 0 1 56.00 307.29 Tm (Feuille de route propos\351e) Tj ET
+q 0.937 0.918 0.976 rg  56.00 286.56 86.99 15.73 re f Q
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 286.56 86.99 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 292.75 Tm (Moyen terme \(3\2269 mois\)) Tj ET
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 59.00 292.75 Tm (Horizon) Tj ET
+q 0.937 0.918 0.976 rg  142.99 286.56 396.29 15.73 re f Q
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 142.99 286.56 396.29 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 145.99 292.75 Tm (Connexion transitaire \(EDI\), base de r\350gles versionn\351e, tableau de bord multi-op\351rations) Tj ET
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 145.99 292.75 Tm (Contenu) Tj ET
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 270.83 86.99 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 277.02 Tm (Long terme \(9\22618 mois\)) Tj ET
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 277.02 Tm (Court terme \(0\2263 mois\)) Tj ET
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 142.99 270.83 396.29 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 145.99 277.02 Tm (Connexion PortNet en lecture, rapprochement bancaire, extension \340 l\222import) Tj ET
-q 0.259 0.027 0.769 rg  56.00 216.83 2.00 46.00 re f Q
-BT 0.15 0.15 0.17 /F1 8.6 Tf 1 0 0 1 66.00 246.83 Tm (Conclusion : la valeur du dispositif n\222est pas dans le nombre de documents produits, mais dans la possibilit\351 de r\351pondre) Tj ET
-BT 0.15 0.15 0.17 /F1 8.6 Tf 1 0 0 1 66.00 234.83 Tm (\340 trois questions pour chaque chiffre du dossier \227 d\222o\371 vient-il, quelle r\350gle l\222a produit, qui l\222a valid\351. C\222est cette propri\351t\351) Tj ET
-BT 0.15 0.15 0.17 /F1 8.6 Tf 1 0 0 1 66.00 222.83 Tm (qui rend l\222op\351ration auditable, et donc transmissible.) Tj ET
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 145.99 277.02 Tm (S\351curisation de l\222API, archivage des runs, visa ONSSA/CPNP, mesure du temps r\351el) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 255.10 86.99 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 261.29 Tm (Moyen terme \(3\2269 mois\)) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 142.99 255.10 396.29 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 145.99 261.29 Tm (Connexion transitaire \(EDI\), base de r\350gles versionn\351e, tableau de bord multi-op\351rations) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 239.37 86.99 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 245.57 Tm (Long terme \(9\22618 mois\)) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 142.99 239.37 396.29 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 145.99 245.57 Tm (Connexion PortNet en lecture, rapprochement bancaire, extension \340 l\222import) Tj ET
+q 0.259 0.027 0.769 rg  56.00 185.37 2.00 46.00 re f Q
+BT 0.043 0.043 0.047 rg /F1 8.6 Tf 1 0 0 1 66.00 215.37 Tm (Conclusion : la valeur du dispositif n\222est pas dans le nombre de documents produits, mais dans la possibilit\351 de r\351pondre) Tj ET
+BT 0.043 0.043 0.047 rg /F1 8.6 Tf 1 0 0 1 66.00 203.37 Tm (\340 trois questions pour chaque chiffre du dossier \227 d\222o\371 vient-il, quelle r\350gle l\222a produit, qui l\222a valid\351. C\222est cette propri\351t\351) Tj ET
+BT 0.043 0.043 0.047 rg /F1 8.6 Tf 1 0 0 1 66.00 191.37 Tm (qui rend l\222op\351ration auditable, et donc transmissible.) Tj ET
 BT 0.45 0.45 0.49 rg /F1 7 Tf 1 0 0 1 56 38 Tm (EXP-2026-014 \267 RAPPORT PROFESSIONNEL) Tj ET
 BT 0.45 0.45 0.49 rg /F1 7 Tf 1 0 0 1 507.37 38 Tm (Page 7 / 7) Tj ET
 q 0.85 0.85 0.88 RG 0.5 w 56 48 m 539.28 48 l S Q
@@ -1074,20 +1107,20 @@ xref
 0000000258 00000 n 
 0000000360 00000 n 
 0000000502 00000 n 
-0000002746 00000 n 
-0000002888 00000 n 
-0000015553 00000 n 
-0000015696 00000 n 
-0000033949 00000 n 
-0000034093 00000 n 
-0000046516 00000 n 
-0000046660 00000 n 
-0000060480 00000 n 
-0000060624 00000 n 
-0000078295 00000 n 
-0000078439 00000 n 
+0000002758 00000 n 
+0000002900 00000 n 
+0000016080 00000 n 
+0000016223 00000 n 
+0000033703 00000 n 
+0000033847 00000 n 
+0000048382 00000 n 
+0000048526 00000 n 
+0000060849 00000 n 
+0000060993 00000 n 
+0000079783 00000 n 
+0000079927 00000 n 
 trailer
 << /Size 19 /Root 1 0 R >>
 startxref
-89404
+91702
 %%EOF

@@ -334,7 +334,7 @@ const STYLES = `${HEAD}
 const A4 = { w: 595.28, h: 841.89 }
 const MARGIN = 56
 const CONTENT_W = A4.w - 2 * MARGIN
-const BOTTOM = MARGIN + 30
+const BOTTOM = MARGIN + 16
 
 const HELV = [
   278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556,
@@ -455,6 +455,39 @@ class PdfDoc {
   }
 }
 
+/** Colonnes, tailles et hauteurs de lignes d'un tableau PDF. */
+function tableMetrics(block: Extract<Block, { type: 'table' }>) {
+  const base = block.widths && block.widths.length === block.header.length ? block.widths : block.header.map(() => 1)
+  const sum = base.reduce((s, w) => s + w, 0) || 1
+  const cols = base.map((w) => (w / sum) * CONTENT_W)
+  const size = block.size ?? 7.6
+  const pad = 3
+  const lineH = size * 1.28
+  const rowHeight = (cells: (string | number)[], bold: boolean) =>
+    Math.max(
+      ...cells.map((cell, i) => wrap(String(cell ?? ''), size, bold, cols[i] - pad * 2).length),
+      1,
+    ) *
+      lineH +
+    pad * 2
+  return { cols, size, pad, lineH, rowHeight }
+}
+
+/**
+ * Hauteur à réserver après un titre pour qu'il ne reste pas seul en bas de page
+ * quand le tableau qui le suit commence sur la page suivante.
+ */
+function keepsWithNext(next: Block | undefined): number {
+  if (!next || next.type !== 'table') return 0
+  const { rowHeight } = tableMetrics(next)
+  const [premier, second] = next.rows
+  return (
+    rowHeight(next.header, true) +
+    (premier ? rowHeight(premier, false) : 0) +
+    (second ? rowHeight(second, false) : 0)
+  )
+}
+
 function renderPdf(blocks: Block[], meta: DocMeta) {
   const doc = new PdfDoc(meta)
 
@@ -467,7 +500,8 @@ function renderPdf(blocks: Block[], meta: DocMeta) {
     }
   }
 
-  for (const block of blocks) {
+  for (let index = 0; index < blocks.length; index++) {
+    const block = blocks[index]
     switch (block.type) {
       case 'title': {
         doc.ensure(46)
@@ -482,7 +516,7 @@ function renderPdf(blocks: Block[], meta: DocMeta) {
         break
       }
       case 'h1': {
-        doc.ensure(52)
+        doc.ensure(52 + keepsWithNext(blocks[index + 1]))
         doc.y -= 18
         doc.text(MARGIN, doc.y, block.text, 13.5, true, PURPLE)
         doc.y -= 6
@@ -491,7 +525,7 @@ function renderPdf(blocks: Block[], meta: DocMeta) {
         break
       }
       case 'h2': {
-        doc.ensure(34)
+        doc.ensure(34 + keepsWithNext(blocks[index + 1]))
         doc.y -= 12
         doc.text(MARGIN, doc.y, block.text, 10.5, true, BLACK)
         doc.y -= 5
@@ -517,19 +551,7 @@ function renderPdf(blocks: Block[], meta: DocMeta) {
         break
       }
       case 'table': {
-        const base = block.widths && block.widths.length === block.header.length ? block.widths : block.header.map(() => 1)
-        const sum = base.reduce((s, w) => s + w, 0) || 1
-        const cols = base.map((w) => ((w / sum) * CONTENT_W))
-        const size = block.size ?? 7.6
-        const pad = 3
-        const lineH = size * 1.28
-        const rowHeight = (cells: (string | number)[], bold: boolean) =>
-          Math.max(
-            ...cells.map((cell, i) => wrap(String(cell ?? ''), size, bold, cols[i] - pad * 2).length),
-            1,
-          ) *
-            lineH +
-          pad * 2
+        const { cols, size, pad, lineH, rowHeight } = tableMetrics(block)
 
         const drawRow = (cells: (string | number)[], bold: boolean, fill?: string) => {
           const height = rowHeight(cells, bold)
@@ -547,13 +569,27 @@ function renderPdf(blocks: Block[], meta: DocMeta) {
         }
 
         // L'en-tête ne doit jamais rester seul en bas de page : on réserve la
-        // hauteur de l'en-tête et de la première ligne avant de le dessiner.
+        // hauteur de l'en-tête et des deux premières lignes avant de le dessiner.
         const headerHeight = rowHeight(block.header, true)
-        const firstRowHeight = block.rows.length ? rowHeight(block.rows[0], false) : 0
-        doc.ensure(headerHeight + firstRowHeight)
+        const rowHeights = block.rows.map((row) => rowHeight(row, false))
+        doc.ensure(headerHeight + (rowHeights[0] ?? 0) + (rowHeights[1] ?? 0))
 
+        // Un tableau qui continue sur la page suivante reprend son en-tête, et
+        // on évite qu'une dernière ligne parte seule sur une page (veuves).
         drawRow(block.header, true, '0.937 0.918 0.976')
-        for (const row of block.rows) drawRow(row, false)
+        for (let index = 0; index < block.rows.length; index++) {
+          const hauteur = rowHeights[index]
+          const tient = doc.y - hauteur >= BOTTOM
+          const restantes = block.rows.length - index
+          const veuve =
+            restantes === 2 &&
+            !(tient && doc.y - (hauteur + rowHeights[index + 1]) >= BOTTOM)
+          if (!tient || veuve) {
+            doc.newPage()
+            drawRow(block.header, true, '0.937 0.918 0.976')
+          }
+          drawRow(block.rows[index], false)
+        }
         doc.y -= 8
         break
       }
@@ -605,11 +641,14 @@ function renderPdf(blocks: Block[], meta: DocMeta) {
       case 'callout': {
         const lines = wrap(block.text, 8.6, false, CONTENT_W - 22)
         const height = lines.length * 12 + 10
-        doc.ensure(height + 6)
+        // La marge interne du bloc fournit déjà l'espace avec le texte précédent :
+        // ne pas exiger 6 pt de plus, qui suffisent à rejeter une conclusion seule
+        // sur une dernière page presque vide.
+        doc.ensure(height + 2)
         doc.y -= height
         doc.rect(MARGIN, doc.y, 2, height, '0.259 0.027 0.769')
         lines.forEach((line, i) => {
-          doc.text(MARGIN + 10, doc.y + height - 16 - i * 12, line, 8.6, false, '0.15 0.15 0.17')
+          doc.text(MARGIN + 10, doc.y + height - 16 - i * 12, line, 8.6, false, BLACK)
         })
         doc.y -= 8
         break

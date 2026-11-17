@@ -16,17 +16,17 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 6 0 obj
-<< /Length 18918 >>
+<< /Length 18936 >>
 stream
 BT 0.043 0.043 0.047 rg /F2 22 Tf 1 0 0 1 56.00 728.39 Tm (Tableau de bord de performance) Tj ET
-BT 0.4 0.4 0.44 rg /F1 10.5 Tf 1 0 0 1 56.00 708.64 Tm (\311tape L6 \227 co\373ts, d\351lais, \351carts et plan d\222am\351lioration \267 EXP-2026-014 \267 run RUN-20261117211506-N) Tj ET
+BT 0.4 0.4 0.44 rg /F1 10.5 Tf 1 0 0 1 56.00 708.64 Tm (\311tape L6 \227 co\373ts, d\351lais, \351carts et plan d\222am\351lioration \267 EXP-2026-014 \267 run RUN-20261117213349-N) Tj ET
 BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 687.29 Tm (Co\373ts r\351alis\351s 3 300,20 EUR pour 3 262,00 EUR budg\351t\351s, soit un \351cart de 38,20 EUR \(1,2 %\) ; co\373t par flacon) Tj ET
 BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 673.94 Tm (2,75 EUR, marge nette 50,2 %. Transit r\351el de 8,1 jours pour 8 pr\351vus, 2 incidents et 3 alertes consolid\351s depuis) Tj ET
 BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 660.60 Tm (les \351tapes L0 \340 L5.) Tj ET
 q 0.259 0.027 0.769 rg  56.00 609.60 2.00 46.00 re f Q
-BT 0.15 0.15 0.17 /F1 8.6 Tf 1 0 0 1 66.00 639.60 Tm (R\351conciliation v\351rifi\351e : la somme des sept lignes de co\373t \351gale le total, au centime pr\350s. Le tableau de bord est) Tj ET
-BT 0.15 0.15 0.17 /F1 8.6 Tf 1 0 0 1 66.00 627.60 Tm (r\351g\351n\351r\351 \340 chaque ex\351cution du moteur, avec le runId et la version du jeu de donn\351es, puis vis\351 par la direction) Tj ET
-BT 0.15 0.15 0.17 /F1 8.6 Tf 1 0 0 1 66.00 615.60 Tm (\(RG-L6-01\).) Tj ET
+BT 0.043 0.043 0.047 rg /F1 8.6 Tf 1 0 0 1 66.00 639.60 Tm (R\351conciliation v\351rifi\351e : la somme des sept lignes de co\373t \351gale le total, au centime pr\350s. Le tableau de bord est) Tj ET
+BT 0.043 0.043 0.047 rg /F1 8.6 Tf 1 0 0 1 66.00 627.60 Tm (r\351g\351n\351r\351 \340 chaque ex\351cution du moteur, avec le runId et la version du jeu de donn\351es, puis vis\351 par la direction) Tj ET
+BT 0.043 0.043 0.047 rg /F1 8.6 Tf 1 0 0 1 66.00 615.60 Tm (\(RG-L6-01\).) Tj ET
 BT 0.043 0.043 0.047 rg /F2 10.5 Tf 1 0 0 1 56.00 589.60 Tm (KPI de co\373t, de d\351lai et de performance) Tj ET
 q 0.937 0.918 0.976 rg  56.00 568.87 144.98 15.73 re f Q
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 568.87 144.98 15.73 re S Q
@@ -339,10 +339,10 @@ xref
 0000000224 00000 n 
 0000000326 00000 n 
 0000000468 00000 n 
-0000019439 00000 n 
-0000019581 00000 n 
+0000019457 00000 n 
+0000019599 00000 n 
 trailer
 << /Size 9 /Root 1 0 R >>
 startxref
-24711
+24729
 %%EOF
