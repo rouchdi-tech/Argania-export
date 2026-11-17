@@ -1,0 +1,8 @@
+# Livrables binaires : aucune conversion de fin de ligne ni de diff texte.
+# Sans ces règles, un PDF contenant des octets CRLF serait normalisé au commit
+# et réécrit au checkout, ce qui corrompt le fichier.
+*.pdf   -text
+*.docx  -text
+*.xlsx  -text
+*.png   -text
+*.mp4   -text
