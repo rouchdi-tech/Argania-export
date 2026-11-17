@@ -452,7 +452,9 @@ export function l6Sheets(r: Result): SheetSpec[] {
 
 // ------------------------------------- preuve de régénération L6 (livrable 4b)
 
-export function l6RegenerationSheets(n: Result, p: Result): SheetSpec[] {
+export type SingleChange = { id: string; label: string; before: number; after: number }
+
+export function l6RegenerationSheets(n: Result, p: Result, v: Result, change: SingleChange): SheetSpec[] {
   const nOp = n.dataset.operation
   const pOp = p.dataset.operation
   const riskOf = (r: Result, id: string) => r.dataset.risks.find((x) => x.id === id)
@@ -493,19 +495,31 @@ export function l6RegenerationSheets(n: Result, p: Result): SheetSpec[] {
   const deltaNum = (a: number, b: number, unit: string) =>
     Math.abs(b - a) < 0.005 ? 'identique' : `${dec(b - a, 1)}${unit}`
 
-  const kpis: (string | number)[][] = [
-    ['Coûts réalisés', eur(n.l6.actualTotal), eur(p.l6.actualTotal), deltaMoney(n.l6.actualTotal, p.l6.actualTotal)],
-    ['Écart budgétaire', eur(n.l6.variance), eur(p.l6.variance), deltaMoney(n.l6.variance, p.l6.variance)],
-    ['Écart budgétaire (%)', pct(n.l6.variancePct), pct(p.l6.variancePct), deltaNum(n.l6.variancePct, p.l6.variancePct, ' pt')],
-    ['Coût par flacon', eur(n.l6.costPerUnit), eur(p.l6.costPerUnit), deltaMoney(n.l6.costPerUnit, p.l6.costPerUnit)],
-    ['Marge nette', eur(n.l6.margin), eur(p.l6.margin), deltaMoney(n.l6.margin, p.l6.margin)],
-    ['Marge nette (%)', pct(n.l6.marginPct), pct(p.l6.marginPct), deltaNum(n.l6.marginPct, p.l6.marginPct, ' pt')],
-    ['Transit réel (jours)', dec(n.l6.transitReal, 1), dec(p.l6.transitReal, 1), deltaNum(n.l6.transitReal, p.l6.transitReal, ' j')],
-    ['Incidents', String(n.l6.incidents), String(p.l6.incidents), deltaNum(n.l6.incidents, p.l6.incidents, '')],
-    ['Alertes', String(n.l6.alertCount), String(p.l6.alertCount), deltaNum(n.l6.alertCount, p.l6.alertCount, '')],
-    ['Lignes signalées', flagged(n), flagged(p), deltaNum(Number(flagged(n)), Number(flagged(p)), '')],
-    ['Réconciliation', n.l6.reconciled ? 'vérifiée' : 'refusée', p.l6.reconciled ? 'vérifiée' : 'refusée', '—'],
-    ['Statut du livrable', statutOf(n, 'L6'), statutOf(p, 'L6'), '—'],
+  const kpiRows = (other: Result): (string | number)[][] => [
+    ['Coûts réalisés', eur(n.l6.actualTotal), eur(other.l6.actualTotal), deltaMoney(n.l6.actualTotal, other.l6.actualTotal)],
+    ['Écart budgétaire', eur(n.l6.variance), eur(other.l6.variance), deltaMoney(n.l6.variance, other.l6.variance)],
+    ['Écart budgétaire (%)', pct(n.l6.variancePct), pct(other.l6.variancePct), deltaNum(n.l6.variancePct, other.l6.variancePct, ' pt')],
+    ['Coût par flacon', eur(n.l6.costPerUnit), eur(other.l6.costPerUnit), deltaMoney(n.l6.costPerUnit, other.l6.costPerUnit)],
+    ['Marge nette', eur(n.l6.margin), eur(other.l6.margin), deltaMoney(n.l6.margin, other.l6.margin)],
+    ['Marge nette (%)', pct(n.l6.marginPct), pct(other.l6.marginPct), deltaNum(n.l6.marginPct, other.l6.marginPct, ' pt')],
+    ['Transit réel (jours)', dec(n.l6.transitReal, 1), dec(other.l6.transitReal, 1), deltaNum(n.l6.transitReal, other.l6.transitReal, ' j')],
+    ['Incidents', String(n.l6.incidents), String(other.l6.incidents), deltaNum(n.l6.incidents, other.l6.incidents, '')],
+    ['Alertes', String(n.l6.alertCount), String(other.l6.alertCount), deltaNum(n.l6.alertCount, other.l6.alertCount, '')],
+    ['Lignes signalées', flagged(n), flagged(other), deltaNum(Number(flagged(n)), Number(flagged(other)), '')],
+    ['Réconciliation', n.l6.reconciled ? 'vérifiée' : 'refusée', other.l6.reconciled ? 'vérifiée' : 'refusée', '—'],
+    ['Statut du livrable', statutOf(n, 'L6'), statutOf(other, 'L6'), '—'],
+  ]
+
+  const kpis = kpiRows(p)
+
+  const variante: (string | number)[][] = [
+    [
+      `Entrée modifiée : ${change.id} — ${change.label}`,
+      eur(change.before),
+      eur(change.after),
+      eur(change.after - change.before),
+    ],
+    ...kpiRows(v),
   ]
 
   const lignes: (string | number)[][] = n.l6.lines.map((l) => {
@@ -523,7 +537,7 @@ export function l6RegenerationSheets(n: Result, p: Result): SheetSpec[] {
     ]
   })
 
-  const journal: (string | number)[][] = [n, p].flatMap((r) =>
+  const journal: (string | number)[][] = [n, p, v].flatMap((r) =>
     r.logs
       .filter((x) => x.step === 'L6')
       .map((x) => [r.runId, x.seq, dateFr(x.at), x.action, x.rule, x.status, x.detail]),
@@ -533,12 +547,13 @@ export function l6RegenerationSheets(n: Result, p: Result): SheetSpec[] {
     ['Livrable démontré', 'L6 — tableau de bord des coûts, délais et écarts, plan d’amélioration'],
     ['Preuve apportée', 'Régénération du tableau de bord après modification d’une donnée d’entrée'],
     ['Commande', 'npm run livrables'],
-    ['Moteur', 'src/lib/engine.ts — runChain(scenario), exécuté par Node après compilation Vite'],
+    ['Moteur', 'src/lib/engine.ts — runChain(scenario, dataset), exécuté par Node après compilation Vite'],
     ['Jeu de départ', `scénario nominal — ${n.runId} (${dateFr(n.runAt)})`],
-    ['Jeu modifié', `scénario perturbé — ${p.runId} (${dateFr(p.runAt)})`],
-    ['Données modifiées', `${entrees.length} entrées décrites dans la feuille « Entrées modifiées »`],
-    ['Journal L6', `${journal.length} lignes horodatées sur les deux runs`],
-    ['Réconciliation', n.l6.reconciled && p.l6.reconciled ? 'vérifiée sur les deux runs' : 'à vérifier'],
+    ['Rejeu 1 — entrées multiples', `scénario perturbé — ${p.runId} (${dateFr(p.runAt)})`],
+    ['Rejeu 2 — une seule entrée', `${change.id} ${change.label} : ${eur(change.before)} → ${eur(change.after)} — ${v.runId} (${dateFr(v.runAt)})`],
+    ['Données modifiées', `${entrees.length} entrées (feuille « Entrées modifiées ») et 1 entrée seule (feuille « Variante 1 entrée »)`],
+    ['Journal L6', `${journal.length} lignes horodatées sur les trois runs`],
+    ['Réconciliation', n.l6.reconciled && p.l6.reconciled && v.l6.reconciled ? 'vérifiée sur les trois runs' : 'à vérifier'],
     ['Saisie manuelle', 'aucune : montants, écarts et KPI sont recalculés par le moteur'],
     ['Généré le', dateFr(new Date().toISOString())],
     ['Mention', MENTION],
@@ -547,6 +562,7 @@ export function l6RegenerationSheets(n: Result, p: Result): SheetSpec[] {
   return [
     { name: 'Procédure', widths: [30, 90], header: ['Rubrique', 'Valeur'], rows: procedure },
     { name: 'Entrées modifiées', widths: [34, 30, 30, 52], header: ['Donnée d’entrée', 'Jeu nominal', 'Jeu perturbé', 'Effet sur L6'], rows: entrees },
+    { name: 'Variante 1 entrée', widths: [52, 20, 20, 20], header: ['Indicateur', 'Run nominal', 'Variante', 'Écart'], rows: variante },
     { name: 'L6 avant - après', widths: [30, 20, 20, 20], header: ['Indicateur', 'Nominal', 'Perturbé', 'Écart'], rows: kpis },
     {
       name: 'Budget vs réel',

@@ -16,28 +16,28 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 6 0 obj
-<< /Length 20186 >>
+<< /Length 18918 >>
 stream
 BT 0.043 0.043 0.047 rg /F2 22 Tf 1 0 0 1 56.00 728.39 Tm (Tableau de bord de performance) Tj ET
-BT 0.4 0.4 0.44 rg /F1 10.5 Tf 1 0 0 1 56.00 708.64 Tm (\311tape L6 \227 co\373ts, d\351lais, \351carts et plan d\222am\351lioration \267 EXP-2026-014 \267 run RUN-20261117210133-N) Tj ET
+BT 0.4 0.4 0.44 rg /F1 10.5 Tf 1 0 0 1 56.00 708.64 Tm (\311tape L6 \227 co\373ts, d\351lais, \351carts et plan d\222am\351lioration \267 EXP-2026-014 \267 run RUN-20261117211506-N) Tj ET
 BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 687.29 Tm (Co\373ts r\351alis\351s 3 300,20 EUR pour 3 262,00 EUR budg\351t\351s, soit un \351cart de 38,20 EUR \(1,2 %\) ; co\373t par flacon) Tj ET
 BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 673.94 Tm (2,75 EUR, marge nette 50,2 %. Transit r\351el de 8,1 jours pour 8 pr\351vus, 2 incidents et 3 alertes consolid\351s depuis) Tj ET
 BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 660.60 Tm (les \351tapes L0 \340 L5.) Tj ET
-q 0.259 0.027 0.769  56.00 609.60 2.00 46.00 re f Q
+q 0.259 0.027 0.769 rg  56.00 609.60 2.00 46.00 re f Q
 BT 0.15 0.15 0.17 /F1 8.6 Tf 1 0 0 1 66.00 639.60 Tm (R\351conciliation v\351rifi\351e : la somme des sept lignes de co\373t \351gale le total, au centime pr\350s. Le tableau de bord est) Tj ET
 BT 0.15 0.15 0.17 /F1 8.6 Tf 1 0 0 1 66.00 627.60 Tm (r\351g\351n\351r\351 \340 chaque ex\351cution du moteur, avec le runId et la version du jeu de donn\351es, puis vis\351 par la direction) Tj ET
 BT 0.15 0.15 0.17 /F1 8.6 Tf 1 0 0 1 66.00 615.60 Tm (\(RG-L6-01\).) Tj ET
 BT 0.043 0.043 0.047 rg /F2 10.5 Tf 1 0 0 1 56.00 589.60 Tm (KPI de co\373t, de d\351lai et de performance) Tj ET
-q 0.937 0.918 0.976  56.00 568.87 144.98 15.73 re f Q
+q 0.937 0.918 0.976 rg  56.00 568.87 144.98 15.73 re f Q
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 568.87 144.98 15.73 re S Q
 BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 59.00 575.06 Tm (KPI) Tj ET
-q 0.937 0.918 0.976  200.98 568.87 86.99 15.73 re f Q
+q 0.937 0.918 0.976 rg  200.98 568.87 86.99 15.73 re f Q
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 200.98 568.87 86.99 15.73 re S Q
 BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 203.98 575.06 Tm (Valeur) Tj ET
-q 0.937 0.918 0.976  287.97 568.87 67.66 15.73 re f Q
+q 0.937 0.918 0.976 rg  287.97 568.87 67.66 15.73 re f Q
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 287.97 568.87 67.66 15.73 re S Q
 BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 290.97 575.06 Tm (Cible) Tj ET
-q 0.937 0.918 0.976  355.63 568.87 183.65 15.73 re f Q
+q 0.937 0.918 0.976 rg  355.63 568.87 183.65 15.73 re f Q
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 355.63 568.87 183.65 15.73 re S Q
 BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 358.63 575.06 Tm (Lecture) Tj ET
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 553.14 144.98 15.73 re S Q
@@ -97,22 +97,22 @@ BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 290.97 464.96 Tm (\227) Tj ET
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 355.63 458.77 183.65 15.73 re S Q
 BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 358.63 464.96 Tm (16,0 h > 2,1 h, hypoth\350se du livrable 09) Tj ET
 BT 0.043 0.043 0.047 rg /F2 10.5 Tf 1 0 0 1 56.00 438.77 Tm (Budget contre r\351alis\351) Tj ET
-q 0.937 0.918 0.976  56.00 418.30 174.80 15.47 re f Q
+q 0.937 0.918 0.976 rg  56.00 418.30 174.80 15.47 re f Q
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 418.30 174.80 15.47 re S Q
 BT 0.043 0.043 0.047 rg /F2 7.4 Tf 1 0 0 1 59.00 424.41 Tm (Poste) Tj ET
-q 0.937 0.918 0.976  230.80 418.30 71.98 15.47 re f Q
+q 0.937 0.918 0.976 rg  230.80 418.30 71.98 15.47 re f Q
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 230.80 418.30 71.98 15.47 re S Q
 BT 0.043 0.043 0.047 rg /F2 7.4 Tf 1 0 0 1 233.80 424.41 Tm (Budget EUR) Tj ET
-q 0.937 0.918 0.976  302.78 418.30 71.98 15.47 re f Q
+q 0.937 0.918 0.976 rg  302.78 418.30 71.98 15.47 re f Q
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 302.78 418.30 71.98 15.47 re S Q
 BT 0.043 0.043 0.047 rg /F2 7.4 Tf 1 0 0 1 305.78 424.41 Tm (R\351el EUR) Tj ET
-q 0.937 0.918 0.976  374.76 418.30 71.98 15.47 re f Q
+q 0.937 0.918 0.976 rg  374.76 418.30 71.98 15.47 re f Q
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 374.76 418.30 71.98 15.47 re S Q
 BT 0.043 0.043 0.047 rg /F2 7.4 Tf 1 0 0 1 377.76 424.41 Tm (\311cart EUR) Tj ET
-q 0.937 0.918 0.976  446.74 418.30 51.41 15.47 re f Q
+q 0.937 0.918 0.976 rg  446.74 418.30 51.41 15.47 re f Q
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 446.74 418.30 51.41 15.47 re S Q
 BT 0.043 0.043 0.047 rg /F2 7.4 Tf 1 0 0 1 449.74 424.41 Tm (\311cart %) Tj ET
-q 0.937 0.918 0.976  498.15 418.30 41.13 15.47 re f Q
+q 0.937 0.918 0.976 rg  498.15 418.30 41.13 15.47 re f Q
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 498.15 418.30 41.13 15.47 re S Q
 BT 0.043 0.043 0.047 rg /F2 7.4 Tf 1 0 0 1 501.15 424.41 Tm (Signal\351) Tj ET
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 402.83 174.80 15.47 re S Q
@@ -202,22 +202,22 @@ BT 0.043 0.043 0.047 rg /F1 7.4 Tf 1 0 0 1 501.15 316.10 Tm () Tj ET
 BT 0.4 0.4 0.44 rg /F1 8 Tf 1 0 0 1 56.00 290.64 Tm (Total : 3 262,00 EUR budg\351t\351s, 3 300,20 EUR r\351alis\351s, 38,20 EUR d\222\351cart. 2 ligne\(s\) d\351passent le seuil de 10 % et portent une) Tj ET
 BT 0.4 0.4 0.44 rg /F1 8 Tf 1 0 0 1 56.00 279.28 Tm (anomalie mineure \(RG-L6-02\).) Tj ET
 BT 0.043 0.043 0.047 rg /F2 10.5 Tf 1 0 0 1 56.00 264.28 Tm (Plan d\222am\351lioration) Tj ET
-q 0.937 0.918 0.976  56.00 244.44 24.16 14.83 re f Q
+q 0.937 0.918 0.976 rg  56.00 244.44 24.16 14.83 re f Q
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 244.44 24.16 14.83 re S Q
 BT 0.043 0.043 0.047 rg /F2 6.9 Tf 1 0 0 1 59.00 250.34 Tm (Id) Tj ET
-q 0.937 0.918 0.976  80.16 244.44 91.82 14.83 re f Q
+q 0.937 0.918 0.976 rg  80.16 244.44 91.82 14.83 re f Q
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 80.16 244.44 91.82 14.83 re S Q
 BT 0.043 0.043 0.047 rg /F2 6.9 Tf 1 0 0 1 83.16 250.34 Tm (Levier) Tj ET
-q 0.937 0.918 0.976  171.99 244.44 193.31 14.83 re f Q
+q 0.937 0.918 0.976 rg  171.99 244.44 193.31 14.83 re f Q
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 171.99 244.44 193.31 14.83 re S Q
 BT 0.043 0.043 0.047 rg /F2 6.9 Tf 1 0 0 1 174.99 250.34 Tm (Action) Tj ET
-q 0.937 0.918 0.976  365.30 244.44 91.82 14.83 re f Q
+q 0.937 0.918 0.976 rg  365.30 244.44 91.82 14.83 re f Q
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 365.30 244.44 91.82 14.83 re S Q
 BT 0.043 0.043 0.047 rg /F2 6.9 Tf 1 0 0 1 368.30 250.34 Tm (Gain attendu) Tj ET
-q 0.937 0.918 0.976  457.12 244.44 43.50 14.83 re f Q
+q 0.937 0.918 0.976 rg  457.12 244.44 43.50 14.83 re f Q
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 457.12 244.44 43.50 14.83 re S Q
 BT 0.043 0.043 0.047 rg /F2 6.9 Tf 1 0 0 1 460.12 250.34 Tm (Responsable) Tj ET
-q 0.937 0.918 0.976  500.62 244.44 38.66 14.83 re f Q
+q 0.937 0.918 0.976 rg  500.62 244.44 38.66 14.83 re f Q
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 500.62 244.44 38.66 14.83 re S Q
 BT 0.043 0.043 0.047 rg /F2 6.9 Tf 1 0 0 1 503.62 250.34 Tm (\311ch\351ance) Tj ET
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 220.78 24.16 23.66 re S Q
@@ -260,21 +260,6 @@ q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 457.12 173.45 43.50 23.66 re S Q
 BT 0.043 0.043 0.047 rg /F1 6.9 Tf 1 0 0 1 460.12 188.18 Tm (Qualit\351) Tj ET
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 500.62 173.45 38.66 23.66 re S Q
 BT 0.043 0.043 0.047 rg /F1 6.9 Tf 1 0 0 1 503.62 188.18 Tm (2027-02-28) Tj ET
-BT 0.043 0.043 0.047 rg /F2 10.5 Tf 1 0 0 1 56.00 153.45 Tm (R\351g\351n\351ration apr\350s modification d\222une donn\351e d\222entr\351e) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 135.10 Tm (Le m\352me calcul rejou\351 sur le jeu perturb\351 \227 budgets identiques, surcharge Atlas Freight port\351e de 0,0 % \340 0,1 %,) Tj ET
-BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 121.76 Tm (colisage et suivi modifi\351s \227 produit un nouveau tableau de bord sans aucune saisie manuelle.) Tj ET
-q 0.937 0.918 0.976  56.00 101.03 164.32 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 101.03 164.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 59.00 107.22 Tm (Indicateur) Tj ET
-q 0.937 0.918 0.976  220.32 101.03 106.32 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 101.03 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 223.32 107.22 Tm (Run nominal) Tj ET
-q 0.937 0.918 0.976  326.64 101.03 106.32 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 326.64 101.03 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 329.64 107.22 Tm (Run perturb\351) Tj ET
-q 0.937 0.918 0.976  432.96 101.03 106.32 15.73 re f Q
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 432.96 101.03 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 435.96 107.22 Tm (\311cart) Tj ET
 BT 0.45 0.45 0.49 rg /F1 7 Tf 1 0 0 1 56 38 Tm (EXP-2026-014 \267 L6 \267 PERFORMANCE) Tj ET
 BT 0.45 0.45 0.49 rg /F1 7 Tf 1 0 0 1 507.37 38 Tm (Page 1 / 2) Tj ET
 q 0.85 0.85 0.88 RG 0.5 w 56 48 m 539.28 48 l S Q
@@ -284,44 +269,62 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
 endobj
 8 0 obj
-<< /Length 3214 >>
+<< /Length 5078 >>
 stream
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 770.16 164.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 776.35 Tm (Co\373ts r\351alis\351s) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 770.16 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 776.35 Tm (3 300,20 EUR) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 326.64 770.16 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 329.64 776.35 Tm (3 429,80 EUR) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 432.96 770.16 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 435.96 776.35 Tm (129,60 EUR) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 754.43 164.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 760.63 Tm (\311cart budg\351taire) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 754.43 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 760.63 Tm (1,2 %) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 326.64 754.43 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 329.64 760.63 Tm (5,1 %) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 432.96 754.43 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 435.96 760.63 Tm (3,9 pt) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 738.71 164.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 744.90 Tm (Marge nette) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 738.71 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 744.90 Tm (50,2 %) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 326.64 738.71 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 329.64 744.90 Tm (49,8 %) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 432.96 738.71 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 435.96 744.90 Tm (-0,4 pt) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 722.98 164.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 729.17 Tm (Co\373t par flacon) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 722.98 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 729.17 Tm (2,75 EUR) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 326.64 722.98 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 329.64 729.17 Tm (2,86 EUR) Tj ET
-q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 432.96 722.98 106.32 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 435.96 729.17 Tm (0,11 EUR) Tj ET
-BT 0.4 0.4 0.44 rg /F1 8 Tf 1 0 0 1 56.00 703.62 Tm (D\351tail complet \(entr\351es modifi\351es, avant/apr\350s, lignes recalcul\351es, journal L6 des deux runs\) :) Tj ET
-BT 0.4 0.4 0.44 rg /F1 8 Tf 1 0 0 1 56.00 692.26 Tm (`04_LIVRABLES/EXP-2026-014_L6_regeneration.xlsx`.) Tj ET
-BT 0.4 0.4 0.44 rg /F1 8 Tf 1 0 0 1 56.00 677.90 Tm (Statut de l\222\351tape : valid\351. R\351conciliation : v\351rifi\351e. Versionning : chaque tableau de bord porte le runId et l\222horodatage du moteur ; une) Tj ET
-BT 0.4 0.4 0.44 rg /F1 8 Tf 1 0 0 1 56.00 666.54 Tm (modification d\222entr\351e produit un nouveau run, jamais une correction \340 la main.) Tj ET
+BT 0.043 0.043 0.047 rg /F2 10.5 Tf 1 0 0 1 56.00 773.89 Tm (R\351g\351n\351ration apr\350s modification d\222une donn\351e d\222entr\351e) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 755.54 Tm (Le m\352me calcul rejou\351 sur le jeu perturb\351 \227 budgets identiques, surcharge Atlas Freight port\351e de 4,0 % \340 9,0 %,) Tj ET
+BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 742.19 Tm (colisage et suivi modifi\351s \227 produit un nouveau tableau de bord sans aucune saisie manuelle.) Tj ET
+q 0.937 0.918 0.976 rg  56.00 721.47 164.32 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 721.47 164.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 59.00 727.66 Tm (Indicateur) Tj ET
+q 0.937 0.918 0.976 rg  220.32 721.47 106.32 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 721.47 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 223.32 727.66 Tm (Run nominal) Tj ET
+q 0.937 0.918 0.976 rg  326.64 721.47 106.32 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 326.64 721.47 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 329.64 727.66 Tm (Run perturb\351) Tj ET
+q 0.937 0.918 0.976 rg  432.96 721.47 106.32 15.73 re f Q
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 432.96 721.47 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F2 7.6 Tf 1 0 0 1 435.96 727.66 Tm (\311cart) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 705.74 164.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 711.93 Tm (Co\373ts r\351alis\351s) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 705.74 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 711.93 Tm (3 300,20 EUR) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 326.64 705.74 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 329.64 711.93 Tm (3 429,80 EUR) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 432.96 705.74 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 435.96 711.93 Tm (129,60 EUR) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 690.01 164.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 696.20 Tm (\311cart budg\351taire) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 690.01 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 696.20 Tm (1,2 %) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 326.64 690.01 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 329.64 696.20 Tm (5,1 %) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 432.96 690.01 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 435.96 696.20 Tm (3,9 pt) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 674.28 164.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 680.47 Tm (Marge nette) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 674.28 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 680.47 Tm (50,2 %) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 326.64 674.28 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 329.64 680.47 Tm (49,8 %) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 432.96 674.28 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 435.96 680.47 Tm (-0,4 pt) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 658.55 164.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 664.75 Tm (Co\373t par flacon) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 658.55 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 664.75 Tm (2,75 EUR) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 326.64 658.55 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 329.64 664.75 Tm (2,86 EUR) Tj ET
+q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 432.96 658.55 106.32 15.73 re S Q
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 435.96 664.75 Tm (0,11 EUR) Tj ET
+BT 0.4 0.4 0.44 rg /F1 8 Tf 1 0 0 1 56.00 639.19 Tm (D\351tail complet \(entr\351es modifi\351es, avant/apr\350s, lignes recalcul\351es, journal L6 des trois runs\) :) Tj ET
+BT 0.4 0.4 0.44 rg /F1 8 Tf 1 0 0 1 56.00 627.83 Tm (`04_LIVRABLES/EXP-2026-014_L6_regeneration.xlsx`.) Tj ET
+BT 0.4 0.4 0.44 rg /F1 8 Tf 1 0 0 1 56.00 613.47 Tm (Variante plus stricte : une seule entr\351e change \227 B4 Transport local Casablanca \227 co\373t r\351alis\351 de 145,00 EUR \340 178,00 EUR \227 et le) Tj ET
+BT 0.4 0.4 0.44 rg /F1 8 Tf 1 0 0 1 56.00 602.11 Tm (tableau de bord se recalcule seul \340 3 333,20 EUR de co\373ts r\351alis\351s \(2,2 % d\222\351cart, 50,1 % de marge\). Feuille \253 Variante 1 entr\351e \273 du) Tj ET
+BT 0.4 0.4 0.44 rg /F1 8 Tf 1 0 0 1 56.00 590.75 Tm (classeur de r\351g\351n\351ration.) Tj ET
+BT 0.4 0.4 0.44 rg /F1 8 Tf 1 0 0 1 56.00 576.39 Tm (Statut de l\222\351tape : valid\351. R\351conciliation : v\351rifi\351e. Versionning : chaque tableau de bord porte le runId et l\222horodatage du moteur ; une) Tj ET
+BT 0.4 0.4 0.44 rg /F1 8 Tf 1 0 0 1 56.00 565.03 Tm (modification d\222entr\351e produit un nouveau run, jamais une correction \340 la main.) Tj ET
 BT 0.45 0.45 0.49 rg /F1 7 Tf 1 0 0 1 56 38 Tm (EXP-2026-014 \267 L6 \267 PERFORMANCE) Tj ET
 BT 0.45 0.45 0.49 rg /F1 7 Tf 1 0 0 1 507.37 38 Tm (Page 2 / 2) Tj ET
 q 0.85 0.85 0.88 RG 0.5 w 56 48 m 539.28 48 l S Q
@@ -336,10 +339,10 @@ xref
 0000000224 00000 n 
 0000000326 00000 n 
 0000000468 00000 n 
-0000020707 00000 n 
-0000020849 00000 n 
+0000019439 00000 n 
+0000019581 00000 n 
 trailer
 << /Size 9 /Root 1 0 R >>
 startxref
-24115
+24711
 %%EOF

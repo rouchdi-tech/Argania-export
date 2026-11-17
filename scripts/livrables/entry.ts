@@ -8,7 +8,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { runChain } from '../../src/lib/engine'
-import { COMPANY, PROMPTS, RULES } from '../../src/lib/dataset'
+import { COMPANY, PROMPTS, RULES, getDataset } from '../../src/lib/dataset'
 import { buildXlsx, type SheetSpec } from '../../src/lib/xlsx'
 import { buildDocxRich, buildPdf, type Block, type DocMeta } from './kit'
 import { cartographieBlocks, preuvesBlocks, reportBlocks, VALUES } from './docs'
@@ -38,6 +38,24 @@ const { eur, dec, int, pct, statutOf } = VALUES
 
 const nominal = runChain('nominal')
 const perturbe = runChain('perturbe')
+
+// Rejeu à une seule entrée modifiée : le coût réalisé du poste B4 change.
+const base = getDataset('nominal')
+const ligneB4 = base.budget.find((b) => b.id === 'B4')!
+const CHANGEMENT = {
+  id: 'B4',
+  label: `${ligneB4.label} — coût réalisé`,
+  before: typeof ligneB4.actual === 'number' ? ligneB4.actual : 0,
+  after: 178,
+}
+const variante = runChain(
+  'nominal',
+  {
+    ...base,
+    budget: base.budget.map((b) => (b.id === CHANGEMENT.id ? { ...b, actual: CHANGEMENT.after } : b)),
+  },
+  'V1',
+)
 const op = nominal.dataset.operation
 const RUN = nominal.runId
 
@@ -289,13 +307,15 @@ function l6Blocks(): Block[] {
       size: 6.9,
       rows: ds.improvement.map((a) => [a.id, a.lever, a.action, a.gain, a.owner, a.due]),
     },
+    // Page 2 : la preuve de régénération reste groupée avec son tableau.
+    { type: 'pagebreak' },
     { type: 'h2', text: 'Régénération après modification d’une donnée d’entrée' },
     {
       type: 'p',
       text:
         'Le même calcul rejoué sur le jeu perturbé — budgets identiques, ' +
         (surchargeFrom && surchargeTo
-          ? `surcharge ${surchargeTo.carrier} portée de ${pct(surchargeFrom.surchargeRate)} à ${pct(surchargeTo.surchargeRate)}, colisage et suivi modifiés — `
+          ? `surcharge ${surchargeTo.carrier} portée de ${dec(surchargeFrom.surchargeRate * 100, 1)} % à ${dec(surchargeTo.surchargeRate * 100, 1)} %, colisage et suivi modifiés — `
           : '') +
         'produit un nouveau tableau de bord sans aucune saisie manuelle.',
     },
@@ -312,8 +332,18 @@ function l6Blocks(): Block[] {
     },
     {
       type: 'p',
-      text: 'Détail complet (entrées modifiées, avant/après, lignes recalculées, journal L6 des deux runs) : ' +
+      text: 'Détail complet (entrées modifiées, avant/après, lignes recalculées, journal L6 des trois runs) : ' +
         `\`04_LIVRABLES/${op.id}_L6_regeneration.xlsx\`.`,
+      small: true,
+    },
+    {
+      type: 'p',
+      text:
+        'Variante plus stricte : une seule entrée change — ' +
+        `${CHANGEMENT.id} ${CHANGEMENT.label} de ${eur(CHANGEMENT.before)} à ${eur(CHANGEMENT.after)} — ` +
+        `et le tableau de bord se recalcule seul à ${eur(variante.l6.actualTotal)} de coûts réalisés ` +
+        `(${pct(variante.l6.variancePct)} d’écart, ${pct(variante.l6.marginPct)} de marge). ` +
+        'Feuille « Variante 1 entrée » du classeur de régénération.',
       small: true,
     },
     {
@@ -363,7 +393,7 @@ async function main() {
   )
   await writeXlsx(
     path.join(SUB, `${stem}_L6_regeneration.xlsx`),
-    l6RegenerationSheets(nominal, perturbe),
+    l6RegenerationSheets(nominal, perturbe, variante, CHANGEMENT),
     'L6 — preuve de régénération (entrée modifiée)',
   )
 
@@ -452,7 +482,8 @@ function indexMarkdown() {
     '| Capture d’écran du tableau de bord | `07_PREUVES_CAPTURES_JOURNAUX.docx` (écran L6 « analyse post-opérationnelle ») |',
     `| Export du workflow | \`06_PROMPTS_REGLES_WORKFLOW.xlsx\` et \`docs/workflow/n8n/argania-export-7-etapes.json\` |`,
     '| Journal d’exécution | `07_JOURNAL_nominal.xlsx` et `07_JOURNAL_perturbe.xlsx`, étape L6 |',
-    `| Régénération après modification d’une entrée | \`04_LIVRABLES/${op.id}_L6_regeneration.xlsx\` — ${eur(nominal.l6.actualTotal)} → ${eur(perturbe.l6.actualTotal)} |`,
+    `| Régénération après modification d’entrées | \`04_LIVRABLES/${op.id}_L6_regeneration.xlsx\` — ${eur(nominal.l6.actualTotal)} → ${eur(perturbe.l6.actualTotal)} |`,
+    `| Rejeu à une seule entrée modifiée | même classeur, feuille « Variante 1 entrée » — ${CHANGEMENT.id} ${eur(CHANGEMENT.before)} → ${eur(CHANGEMENT.after)}, ${eur(nominal.l6.actualTotal)} → ${eur(variante.l6.actualTotal)} |`,
     '',
     '## Chiffres du run nominal',
     '',

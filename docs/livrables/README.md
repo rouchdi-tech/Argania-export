@@ -1,6 +1,6 @@
 # Livrables — chaîne IA import-export (Argania Cosmétique)
 
-Opération **EXP-2026-014** · run nominal **RUN-20261117210133-N** · 1 200 flacons · 28 800,00 EUR · Casablanca → Lyon.
+Opération **EXP-2026-014** · run nominal **RUN-20261117211506-N** · 1 200 flacons · 28 800,00 EUR · Casablanca → Lyon.
 
 Ces fichiers sont **générés depuis le code** par `npm run livrables` : ils reprennent les résultats du moteur
 de règles (`src/lib/engine.ts`), pas une saisie manuelle. Les données sont estimatives et fictives ;
@@ -43,7 +43,8 @@ d’entrée changent, produit un second tableau de bord horodaté. Le détail es
 | Capture d’écran du tableau de bord | `07_PREUVES_CAPTURES_JOURNAUX.docx` (écran L6 « analyse post-opérationnelle ») |
 | Export du workflow | `06_PROMPTS_REGLES_WORKFLOW.xlsx` et `docs/workflow/n8n/argania-export-7-etapes.json` |
 | Journal d’exécution | `07_JOURNAL_nominal.xlsx` et `07_JOURNAL_perturbe.xlsx`, étape L6 |
-| Régénération après modification d’une entrée | `04_LIVRABLES/EXP-2026-014_L6_regeneration.xlsx` — 3 300,20 EUR → 3 429,80 EUR |
+| Régénération après modification d’entrées | `04_LIVRABLES/EXP-2026-014_L6_regeneration.xlsx` — 3 300,20 EUR → 3 429,80 EUR |
+| Rejeu à une seule entrée modifiée | même classeur, feuille « Variante 1 entrée » — B4 145,00 EUR → 178,00 EUR, 3 300,20 EUR → 3 333,20 EUR |
 
 ## Chiffres du run nominal
 
@@ -70,9 +71,9 @@ ces fichiers. Le journal, les anomalies et les montants suivent donc automatique
 | Fichier | Rôle | Taille |
 | --- | --- | --- |
 | `01_RAPPORT_PROFESSIONNEL.docx` | Rapport professionnel (Word) | 111.6 Ko |
-| `01_RAPPORT_PROFESSIONNEL.pdf` | Rapport professionnel (PDF) | 87.6 Ko |
+| `01_RAPPORT_PROFESSIONNEL.pdf` | Rapport professionnel (PDF) | 87.7 Ko |
 | `02_CARTOGRAPHIE_7_ETAPES.docx` | Cartographie des sept étapes et flux | 73.5 Ko |
-| `02_CARTOGRAPHIE_7_ETAPES.pdf` | Cartographie (PDF) | 55.9 Ko |
+| `02_CARTOGRAPHIE_7_ETAPES.pdf` | Cartographie (PDF) | 56.0 Ko |
 | `03_FICHES_TECHNIQUES_AUTOMATISATION.xlsx` | Fiches techniques L0–L6 | 45.0 Ko |
 | `04_LIVRABLES/EXP-2026-014_L0_nominal.xlsx` | L0 — sourcing scoré | 27.8 Ko |
 | `04_LIVRABLES/EXP-2026-014_L1_nominal.xlsx` | L1 — conformité (classeur) | 22.7 Ko |
@@ -85,8 +86,8 @@ ces fichiers. Le journal, les anomalies et les montants suivent donc automatique
 | `04_LIVRABLES/EXP-2026-014_L4_nominal.csv` | L4 — journal CSV (Excel FR) | 1.2 Ko |
 | `04_LIVRABLES/EXP-2026-014_L5_nominal.xlsx` | L5 — registre de risques | 24.0 Ko |
 | `04_LIVRABLES/EXP-2026-014_L6_nominal.xlsx` | L6 — tableau de bord des coûts | 20.9 Ko |
-| `04_LIVRABLES/EXP-2026-014_L6_nominal.pdf` | L6 — tableau de bord (PDF) | 23.8 Ko |
-| `04_LIVRABLES/EXP-2026-014_L6_regeneration.xlsx` | L6 — preuve de régénération (entrée modifiée) | 26.1 Ko |
+| `04_LIVRABLES/EXP-2026-014_L6_nominal.pdf` | L6 — tableau de bord (PDF) | 24.4 Ko |
+| `04_LIVRABLES/EXP-2026-014_L6_regeneration.xlsx` | L6 — preuve de régénération (entrée modifiée) | 34.2 Ko |
 | `05_DATASETS_ENTREE.xlsx` | Jeux nominal et perturbé + dictionnaire | 86.5 Ko |
 | `06_PROMPTS_REGLES_WORKFLOW.xlsx` | Prompts, règles, paramètres et workflow | 34.6 Ko |
 | `07_PREUVES_CAPTURES_JOURNAUX.docx` | Preuves : captures et journaux | 2164.6 Ko |

@@ -148,15 +148,23 @@ const clampScore = (n: number) => Math.round(Math.max(0, Math.min(5, n)) * 100) 
 const LEVEL = (criticality: number) =>
   criticality >= 17 ? 'critique' : criticality >= 10 ? 'élevé' : criticality >= 5 ? 'moyen' : 'faible'
 
-export function runChain(scenario: Scenario): Result {
-  const dataset = getDataset(scenario)
+/**
+ * Exécute la chaîne sur un scénario.
+ *
+ * `datasetOverride` permet de rejouer le moteur sur un jeu dérivé (une entrée
+ * modifiée, un test) sans dupliquer les règles : le calcul reste le même code.
+ * `runSuffix` distingue ces rejeux dans l’identifiant de run, qui reste unique
+ * et traçable (par exemple « V1 » pour une variante à une seule entrée).
+ */
+export function runChain(scenario: Scenario, datasetOverride?: Dataset, runSuffix?: string): Result {
+  const dataset = datasetOverride ?? getDataset(scenario)
   const op = dataset.operation
   const invoiceTotal = op.invoiceQty * op.unitPrice
   const anomalies: Anomaly[] = []
   const alerts: Alert[] = []
   const logs: LogRow[] = []
   const runAt = new Date().toISOString()
-  const runId = `RUN-${runAt.replace(/[-:TZ.]/g, '').slice(0, 14)}-${scenario === 'nominal' ? 'N' : 'P'}`
+  const runId = `RUN-${runAt.replace(/[-:TZ.]/g, '').slice(0, 14)}-${scenario === 'nominal' ? 'N' : 'P'}${runSuffix ? `-${runSuffix}` : ''}`
 
   const log = (step: string, action: string, rule: string, detail: string, status: LogRow['status'] = 'ok') =>
     logs.push({ seq: logs.length + 1, at: new Date(Date.parse(runAt) + logs.length * 140).toISOString(), step, action, rule, status, detail })

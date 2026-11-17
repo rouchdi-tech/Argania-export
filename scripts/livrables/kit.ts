@@ -442,8 +442,11 @@ class PdfDoc {
 
   rect(x: number, y: number, w: number, h: number, fill?: string, stroke?: string) {
     const paint = `${fill ? 'f' : ''}${stroke ? 'S' : ''}` || 'n'
+    // `fill` est soit une couleur complète (« 0.9 0.9 0.9 rg »), soit trois
+    // composantes : sans le opérateur « rg », le PDF retombait sur du noir.
+    const fillOp = fill ? (/[a-z]\s*$/.test(fill) ? fill : `${fill} rg`) : '0 0 0 rg'
     this.ops.push(
-      `q ${fill ?? '0 0 0 rg'} ${stroke ? `0.55 0.55 0.6 RG 0.5 w` : ''} ${x.toFixed(2)} ${y.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re ${paint} Q`,
+      `q ${fillOp} ${stroke ? `0.55 0.55 0.6 RG 0.5 w` : ''} ${x.toFixed(2)} ${y.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re ${paint} Q`,
     )
   }
 
@@ -542,6 +545,12 @@ function renderPdf(blocks: Block[], meta: DocMeta) {
             x += cols[i]
           })
         }
+
+        // L'en-tête ne doit jamais rester seul en bas de page : on réserve la
+        // hauteur de l'en-tête et de la première ligne avant de le dessiner.
+        const headerHeight = rowHeight(block.header, true)
+        const firstRowHeight = block.rows.length ? rowHeight(block.rows[0], false) : 0
+        doc.ensure(headerHeight + firstRowHeight)
 
         drawRow(block.header, true, '0.937 0.918 0.976')
         for (const row of block.rows) drawRow(row, false)
