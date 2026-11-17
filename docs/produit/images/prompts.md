@@ -1,23 +1,26 @@
 # Visuels produit — prompts et reproduction
 
-Les 5 images du dossier sont générées par IA (Pollinations, modèle `flux`,
+Les 6 images du dossier sont générées par IA (Pollinations, modèle `flux`,
 aucune clé requise) puis recadrées de 48 px en bas pour retirer la signature du
-service. Le script `scripts/gen-produit-images.py` reproduit l'ensemble.
+service. Le script `scripts/gen-produit-images.py` reproduit l'ensemble. Style :
+photographie marketing haut de gamme, touche marocaine (zellige, laiton, argan,
+terracotta, riad).
 
 | Fichier | Modèle | Graine | Prompt |
 | --- | --- | --- | --- |
-| `01-flacon-produit.png` | flux | 4242 | packshot d'un flacon cosmétique de 100 ml en verre ambré foncé avec bouchon compte-gouttes noir, étiquette blanche vierge sans texte, huile d'argan dorée visible, fond beige chaud, lumière studio douce |
-| `02-etiquette-detail.png` | flux | 4243 | macro de l'étiquette vierge crème d'un flacon d'huile ambré, papier non couché texturé, sans texte ni lettre, goutte d'huile d'argan brillante coulant sur le verre, lumière de fenêtre |
-| `03-carton-12-flacons.png` | flux | 501 | carton d'expédition kraft à rabats ouverts, grille carton contenant douze flacons en verre ambré, vue de dessus à 45°, table d'emballage, lumière naturelle |
-| `04-palette-expedition.png` | flux | 4245 | palette en bois chargée de cartons kraft filmés, étiquettes logistiques vierges, entrepôt d'export, lumière froide |
-| `05-huile-texture.png` | flux | 4246 | macro extrême d'une goutte d'huile d'argan dorée tombant d'une pipette en verre dans une coupelle, lumière de contre-jour, fond sombre |
+| `01-flacon-hero.png` | flux | 8011 | packshot premium d'un flacon compte-gouttes en verre ambré de 100 ml posé sur un carreau de zellige bleu et blanc, entouré de noix d'argan et d'un plateau en laiton marocain, lumière dorée de golden hour, ombres douces, faible profondeur de champ, campagne cosmétique de luxe |
+| `02-etiquette-detail.png` | flux | 9022 | macro d'un flacon en verre ambré d'huile d'argan, une goutte dorée sur le verre, lumière de fenêtre, fond chaud avec bokeh |
+| `03-rituel-argan.png` | flux | 9033 | ambiance riad : lanterne marocaine en laiton et cour intérieure, lumière chaude, atmosphère premium |
+| `04-packaging.png` | flux | 9055 | vue de dessus d'un carton kraft ouvert avec douze flacons en verre ambré à compte-gouttes en grille, sur un carreau de zellige, lumière naturelle douce, emballage d'export de luxe |
+| `05-palette-expedition.png` | flux | 7005 | entrepôt d'export propre, palette en bois chargée de cartons kraft filmés, étiquettes logistiques vierges, sol en béton beige chaud, lumière naturelle douce, photographie logistique professionnelle |
+| `06-huile-texture.png` | flux | 8016 | macro extrême d'une goutte d'huile d'argan dorée tombant d'une pipette en verre, l'huile formant une éclaboussure en étoile marocaine à huit branches sur un carreau de zellige en dessous, contre-jour chaud, fond sombre, photographie beauté haut de gamme |
 
 Régénération :
 
 ```sh
 python scripts/gen-produit-images.py            # visuels manquants
 python scripts/gen-produit-images.py --force    # tout régénérer
-python scripts/gen-produit-images.py --only 01-flacon-produit
+python scripts/gen-produit-images.py --only 01-flacon-hero
 ```
 
 Note : les images sont des visuels d'illustration générés par IA ; elles ne

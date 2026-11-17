@@ -90,16 +90,19 @@ Voir `images/prompts.md` pour les prompts et la reproduction.
 
 | Fichier | Description |
 | --- | --- |
-| `images/01-flacon-produit.png` | Packshot du flacon ambré 100 ml |
-| `images/02-etiquette-detail.png` | Macro de l'étiquette vierge et de l'huile |
-| `images/03-carton-12-flacons.png` | Carton d'expédition ouvert, 12 flacons |
-| `images/04-palette-expedition.png` | Palette filmée en entrepôt d'export |
-| `images/05-huile-texture.png` | Texture de l'huile d'argan dorée |
+| `images/01-flacon-hero.png` | Packshot marketing du flacon ambré 100 ml sur zellige, touche marocaine |
+| `images/02-etiquette-detail.png` | Macro du flacon ambré et d'une goutte d'huile d'argan |
+| `images/03-rituel-argan.png` | Ambiance riad : lanterne marocaine et cour intérieure |
+| `images/04-packaging.png` | Déballage premium : carton kraft, 12 flacons, textile marocain |
+| `images/05-palette-expedition.png` | Palette filmée en entrepôt d'export |
+| `images/06-huile-texture.png` | Texture de l'huile d'argan dorée (éclaboussure en étoile) |
 
-![Flacon ambré 100 ml](images/01-flacon-produit.png)
-![Carton 12 flacons](images/03-carton-12-flacons.png)
-![Palette expédition](images/04-palette-expedition.png)
-![Texture huile](images/05-huile-texture.png)
+![Packshot marketing](images/01-flacon-hero.png)
+![Macro étiquette](images/02-etiquette-detail.png)
+![Rituel argan](images/03-rituel-argan.png)
+![Déballage premium](images/04-packaging.png)
+![Palette expédition](images/05-palette-expedition.png)
+![Texture huile](images/06-huile-texture.png)
 
 ## 7. Données de l'opération EXP-2026-014
 

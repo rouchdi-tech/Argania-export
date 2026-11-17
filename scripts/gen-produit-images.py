@@ -1,12 +1,12 @@
 """Génère les visuels du produit (flacon 100 ml) avec un modèle d'image IA.
 
 Les images sont téléchargées depuis l'API publique Pollinations (modèle `flux`,
-aucune clé requise), puis recadrées en bas pour retirer la signature du service.
-Le recadrage passe par Chrome headless, comme `gen-logigramme.py`.
+aucune clé requise), puis recadrées de 48 px en bas pour retirer la signature du
+service. Le recadrage passe par Chrome headless, comme `gen-logigramme.py`.
 
     python scripts/gen-produit-images.py            # génère les visuels manquants
     python scripts/gen-produit-images.py --force    # régénère tout
-    python scripts/gen-produit-images.py --only 01-flacon-produit
+    python scripts/gen-produit-images.py --only 01-flacon-hero
 """
 
 from __future__ import annotations
@@ -29,50 +29,61 @@ MARGE_BASSE = 48  # pixels retirés en bas : signature « pollinations.ai »
 # (fichier, largeur, hauteur, graine, prompt)
 VISUELS = [
     (
-        '01-flacon-produit',
+        '01-flacon-hero',
         832,
         1216,
-        4242,
-        'photorealistic packshot of a 100 ml dark amber glass cosmetic bottle with a black dropper '
-        'cap, a plain blank cream paper label with no text and no letters, golden argan oil visible '
-        'through the glass, three quarter view, centred, soft studio lighting, seamless warm beige '
-        'background, 85mm lens, sharp focus, catalogue product photo',
+        8011,
+        'a single dark amber glass dropper bottle of argan oil, centered and sharp, standing on a '
+        'blue and white zellige mosaic tile, a small brass Moroccan tray and golden argan nuts '
+        'softly blurred in the background, warm golden hour light, shallow depth of field, premium '
+        'beauty product photography, no text, no watermark, no letters',
     ),
     (
         '02-etiquette-detail',
         1216,
         832,
-        4243,
-        'macro photography of the blank cream paper label of an amber glass oil bottle, textured '
-        'uncoated paper, no text and no letters, a single glossy drop of golden argan oil running '
-        'down the glass, soft window light, warm neutral background, 100mm macro lens',
+        9022,
+        'macro photography of an amber glass oil bottle, a single golden drop of argan oil on the '
+        'glass, soft window light, warm bokeh background, luxury beauty detail, no text, no '
+        'watermark',
     ),
     (
-        '03-carton-12-flacons',
+        '03-rituel-argan',
         1216,
         832,
-        501,
-        'kraft cardboard shipping box with open flaps, inside a cardboard grid holding twelve dark '
-        'amber glass bottles, top view at forty five degrees, packing table, soft daylight, '
-        'photorealistic, no text',
+        8013,
+        'lifestyle beauty photography, a single dark amber glass dropper bottle of argan oil as '
+        'the main subject, placed beside a brass Moroccan lantern and a small terracotta bowl of '
+        'argan nuts on a zellige mosaic surface, riad courtyard with a blurred fountain in the '
+        'background, warm afternoon light, cinematic, premium skincare campaign, no text, no '
+        'watermark',
     ),
     (
-        '04-palette-expedition',
+        '04-packaging',
         1216,
         832,
-        4245,
-        'photorealistic warehouse photo of a wooden euro pallet stacked with plain kraft cartons '
-        'wrapped in transparent stretch film, blank white logistic labels with no text, clean export '
-        'warehouse, forklift blurred in the background, cool daylight',
+        9055,
+        'top-down view of an open brown cardboard box with cardboard dividers, inside twelve small '
+        'dark amber glass bottles with black dropper caps, the bottles are glass not candy, on a '
+        'zellige tile, soft daylight, premium export packaging photography, no text, no watermark',
     ),
     (
-        '05-huile-texture',
+        '05-palette-expedition',
         1216,
         832,
-        4246,
-        'extreme macro of a drop of golden argan oil falling from a glass pipette into a small '
-        'glass dish, warm honey coloured liquid, soft backlight, dark neutral background, high '
-        'detail, commercial beauty photography',
+        7005,
+        'clean export warehouse, a wooden euro pallet stacked with kraft cartons wrapped in '
+        'transparent stretch film, blank white logistic labels with no text, warm beige concrete '
+        'floor, soft daylight, professional logistics photography, no watermark',
+    ),
+    (
+        '06-huile-texture',
+        1216,
+        832,
+        8016,
+        'extreme macro photograph of a single drop of golden argan oil falling from a glass '
+        'pipette, the oil drop is the main subject, warm backlight, dark neutral background, '
+        'high-end beauty photography, no flowers, no petals, no text, no watermark',
     ),
 ]
 
@@ -101,7 +112,7 @@ def telecharger(prompt: str, largeur: int, hauteur: int, graine: int, cible: pat
                 with urllib.request.urlopen(demande, timeout=180) as reponse:
                     cible.write_bytes(reponse.read())
                 return modele
-            except Exception as erreur:  # 503, coupure, délai…
+            except Exception as erreur:
                 derniere_erreur = erreur
                 time.sleep(4 * (tentative + 1))
     raise SystemExit(f'téléchargement impossible ({derniere_erreur})')
