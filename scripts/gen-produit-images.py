@@ -32,38 +32,39 @@ VISUELS = [
         '01-flacon-hero',
         832,
         1216,
-        8011,
-        'a single dark amber glass dropper bottle of argan oil, centered and sharp, standing on a '
-        'blue and white zellige mosaic tile, a small brass Moroccan tray and golden argan nuts '
-        'softly blurred in the background, warm golden hour light, shallow depth of field, premium '
-        'beauty product photography, no text, no watermark, no letters',
+        9101,
+        'a single dark amber glass dropper bottle of argan oil, centered, with a white rectangular '
+        'label on the front bearing decorative text and a mandala emblem, on a zellige tile, warm '
+        'golden light, premium beauty product photography, no watermark',
     ),
     (
         '02-etiquette-detail',
         1216,
         832,
-        9022,
-        'macro photography of an amber glass oil bottle, a single golden drop of argan oil on the '
-        'glass, soft window light, warm bokeh background, luxury beauty detail, no text, no '
+        9102,
+        'extreme macro of a white rectangular label on an amber glass bottle, the label bears a '
+        'golden mandala emblem and decorative text, a single glossy drop of golden argan oil on '
+        'the glass, soft window light, warm terracotta background, luxury beauty detail, no '
         'watermark',
     ),
     (
         '03-rituel-argan',
         1216,
         832,
-        9071,
-        'a single dark amber glass dropper bottle of argan oil, centered and sharp, standing on a '
-        'blue and white zellige mosaic tile, warm golden light, shallow depth of field, premium '
-        'beauty product photography, no text, no watermark',
+        9103,
+        'a single dark amber glass dropper bottle of argan oil with a white label bearing a mandala '
+        'emblem and decorative text, centered on a blue and white zellige mosaic tile, warm golden '
+        'light, premium beauty product photography, no watermark',
     ),
     (
         '04-packaging',
         1216,
         832,
-        9055,
+        9104,
         'top-down view of an open brown cardboard box with cardboard dividers, inside twelve small '
-        'dark amber glass bottles with black dropper caps, the bottles are glass not candy, on a '
-        'zellige tile, soft daylight, premium export packaging photography, no text, no watermark',
+        'dark amber glass bottles with black dropper caps and white labels, the bottles are glass '
+        'not candy, on a zellige tile, soft daylight, premium export packaging photography, no '
+        'watermark',
     ),
     (
         '05-palette-expedition',
