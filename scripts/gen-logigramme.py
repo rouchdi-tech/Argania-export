@@ -1,20 +1,37 @@
 #!/usr/bin/env python3
-"""Génère docs/images/logigramme-workflow.svg : logigramme du workflow d'export.
+"""Génère le logigramme du workflow d'export : SVG + PNG.
 
 Le graphe suit docs/workflow/README.md : déclencheur webhook, moteur déterministe,
 sept garde-fous successifs (un par étape L0…L6), chemin de blocage unique,
 consolidation du dossier, validation humaine conditionnelle, réponse 200.
 
-SVG écrit à la main : aucune dépendance, textes rendus par le navigateur.
+Sorties :
+  docs/images/logigramme-workflow.svg   document source, vectoriel
+  docs/images/logigramme-workflow.png   rendu 2× (3000 × 3804) pour le support et la vidéo
 
-Usage : python scripts/gen-logigramme.py
+Le SVG est écrit à la main (aucune dépendance). Le PNG est produit en rasterisant
+ce SVG dans un navigateur Chromium/Edge headless déjà installé sur la machine.
+
+Usage :
+  python scripts/gen-logigramme.py                # SVG + PNG 2×
+  python scripts/gen-logigramme.py --scale 1      # PNG taille écran
+  python scripts/gen-logigramme.py --svg-only     # pas de rasterisation
+  python scripts/gen-logigramme.py --browser '/chemin/chrome'
 """
 
+import argparse
+import os
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "images" / "logigramme-workflow.svg"
+OUT_PNG = ROOT / "docs" / "images" / "logigramme-workflow.png"
 
 W = 1500
 CX = 400                 # axe de la colonne principale
@@ -247,3 +264,78 @@ head = (
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(head + "\n".join(parts) + "\n</svg>\n", encoding="utf-8")
 print(f"Écrit : {OUT} ({OUT.stat().st_size // 1024} Ko, {W}×{H})")
+
+
+BROWSERS = (
+    r"C:/Program Files/Google/Chrome/Application/chrome.exe",
+    r"C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
+    r"C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+    r"C:/Program Files/Microsoft/Edge/Application/msedge.exe",
+    "/usr/bin/google-chrome",
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+)
+
+
+def png_size(path: Path) -> tuple[int, int]:
+    return struct.unpack(">II", path.read_bytes()[16:24])
+
+
+def find_browser(explicit: str | None) -> str | None:
+    for candidat in (explicit, os.environ.get("CHROME_PATH"), shutil.which("chrome"), shutil.which("msedge"), *BROWSERS):
+        if candidat and Path(candidat).exists():
+            return str(candidat)
+    return None
+
+
+def rasterise(browser: str, scale: int) -> bool:
+    """Capture le SVG dans un navigateur headless, à la taille exacte du dessin."""
+    with tempfile.TemporaryDirectory() as profil:
+        commande = [
+            browser,
+            "--headless",
+            "--disable-gpu",
+            "--no-sandbox",
+            "--hide-scrollbars",
+            f"--user-data-dir={profil}",
+            f"--force-device-scale-factor={scale}",
+            f"--window-size={W},{H}",
+            f"--screenshot={OUT_PNG}",
+            OUT.as_uri(),
+        ]
+        resultat = subprocess.run(commande, capture_output=True, text=True, timeout=180)
+    if not OUT_PNG.exists() or OUT_PNG.stat().st_size == 0:
+        erreur = (resultat.stderr or resultat.stdout).strip().splitlines()
+        print(f"Échec de la rasterisation{' : ' + erreur[-1] if erreur else ''}", file=sys.stderr)
+        return False
+    largeur, hauteur = png_size(OUT_PNG)
+    print(f"Écrit : {OUT_PNG} ({OUT_PNG.stat().st_size // 1024} Ko, {largeur}×{hauteur})")
+    return True
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Logigramme du workflow : SVG + PNG")
+    parser.add_argument("--scale", type=int, default=2, help="facteur de résolution du PNG (défaut 2)")
+    parser.add_argument("--svg-only", action="store_true", help="ne pas produire le PNG")
+    parser.add_argument("--browser", help="navigateur Chromium/Edge à utiliser")
+    args = parser.parse_args()
+
+    if args.svg_only:
+        return 0
+
+    navigateur = find_browser(args.browser)
+    if not navigateur:
+        print(
+            "PNG non généré : aucun Chrome/Edge trouvé."
+            " Passer --browser ou définir CHROME_PATH, ou utiliser --svg-only.",
+            file=sys.stderr,
+        )
+        return 1
+
+    return 0 if rasterise(navigateur, args.scale) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

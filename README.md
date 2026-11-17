@@ -118,7 +118,7 @@ curl -s -X POST http://localhost:5305/api/chain \
 
 ![Logigramme du workflow : sept étapes, sept garde-fous, un seul chemin de blocage](docs/images/logigramme-workflow.svg)
 
-*Logigramme complet : [`docs/images/logigramme-workflow.svg`](docs/images/logigramme-workflow.svg) — régénérable avec `python scripts/gen-logigramme.py`.*
+*Logigramme complet : [`docs/images/logigramme-workflow.svg`](docs/images/logigramme-workflow.svg) (vectoriel) et [`docs/images/logigramme-workflow.png`](docs/images/logigramme-workflow.png) (3000 × 3804, pour le support et la vidéo) — les deux régénérés par `python scripts/gen-logigramme.py`.*
 
 ## Documentation
 

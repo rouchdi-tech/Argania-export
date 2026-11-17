@@ -12,7 +12,7 @@ l'automatisation et les preuves. L'application elle-même est décrite dans le
 | [`demonstration/`](demonstration/GUIDE-DEMONSTRATION.md) | Guide de démonstration de 6 minutes, chiffres attendus, questions courantes | `demonstration/GUIDE-DEMONSTRATION.md` |
 | [`workflow/`](workflow/README.md) | Workflow automatisé : contrat d'API, statuts, n8n, une fiche par étape | `workflow/README.md` |
 | [`video/`](video/README.md) | Vidéo narrée de 5 min 22, 15 séquences dessinées, et sa chaîne de production | `video/chaine-ia-import-export.mp4` |
-| [`images/`](images) | Six captures d'écran du run nominal et le logigramme du workflow | `images/logigramme-workflow.svg` |
+| [`images/`](images) | Six captures d'écran du run nominal et le logigramme du workflow (SVG vectoriel + PNG 3000 × 3804) | `images/logigramme-workflow.svg` |
 | [`livrables/`](livrables/README.md) | Les neuf livrables générés depuis le moteur : rapport, cartographie, fiches techniques, XLSX/DOCX/PDF, datasets, journal, benchmark | `livrables/README.md` |
 
 ## Lire le support de soutenance
