@@ -1,0 +1,11 @@
+﻿id;horodatage;lieu;statut;source;type;note;retard_h;signal
+EVT-001;2026-11-02T09:15:00Z;Casablanca — Aïn Sebaâ;Enlèvement effectué, scellés posés;Transitaire;pickup;;;
+EVT-002;2026-11-02T14:40:00Z;Casablanca — Port Tanger Med;Arrivée terminal, mise à quai;Transitaire;transit;;;
+EVT-003;2026-11-03T08:05:00Z;Tanger Med;Départ ferry, embarquement confirmé;Armateur;transit;;;
+EVT-004;2026-11-03T21:30:00Z;Algeciras;Arrivée port, débarquement;Armateur;transit;;;
+EVT-005;2026-11-04T11:20:00Z;Algeciras;Attente de départ camion;Transitaire;transit;Attente de 4 h 20 au terminal;;
+EVT-006;2026-11-05T06:50:00Z;Algeciras;Chargement camion, départ vers Lyon;Transporteur;transit;;;
+EVT-007;2026-11-06T19:10:00Z;Burgos (Espagne);Passage relais chauffeur;Transporteur;transit;;;
+EVT-008;2026-11-08T08:30:00Z;Lyon — entrepôt transporteur;Arrivée entrepôt, déchargement;Transporteur;transit;;;
+EVT-009;2026-11-09T10:00:00Z;Lyon — Botanique & Co;Livraison tentée, réceptionnaire absent;Transporteur;incident;;;Livraison non aboutie
+EVT-010;2026-11-10T11:45:00Z;Lyon — Botanique & Co;Livraison effective, réserves mineures;Acheteur;delivery;2 cartons écrasés — réserves consignées sur le CMR;17.8;Retard 17,8 h

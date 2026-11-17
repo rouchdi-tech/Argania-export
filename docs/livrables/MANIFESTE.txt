@@ -1,0 +1,39 @@
+Manifeste de génération — dossier de livrables
+
+Opération        : EXP-2026-014
+Entreprise       : Argania Cosmétique SARL
+Run nominal      : RUN-20261117202109-N (2026-11-17T20:21:09.797Z)
+Run perturbé     : RUN-20261117202109-P (2026-11-17T20:21:09.825Z)
+Généré le        : 2026-11-17T20:21:09.986Z
+Source           : src/lib/engine.ts + src/lib/dataset.ts (compilés par Vite, exécutés par Node)
+
+Anomalies nominal : 4 (0 bloquante(s))
+Anomalies perturbé: 12 (2 bloquante(s))
+Journal nominal   : 26 entrées
+
+Fichiers :
+  docs/livrables/01_RAPPORT_PROFESSIONNEL.docx  114234 o  — Rapport professionnel (Word)
+  docs/livrables/01_RAPPORT_PROFESSIONNEL.pdf  89672 o  — Rapport professionnel (PDF)
+  docs/livrables/02_CARTOGRAPHIE_7_ETAPES.docx  75284 o  — Cartographie des sept étapes et flux
+  docs/livrables/02_CARTOGRAPHIE_7_ETAPES.pdf  57236 o  — Cartographie (PDF)
+  docs/livrables/03_FICHES_TECHNIQUES_AUTOMATISATION.xlsx  46038 o  — Fiches techniques L0–L6
+  docs/livrables/04_LIVRABLES/EXP-2026-014_L0_nominal.xlsx  28440 o  — L0 — sourcing scoré
+  docs/livrables/04_LIVRABLES/EXP-2026-014_L1_nominal.xlsx  23227 o  — L1 — conformité (classeur)
+  docs/livrables/04_LIVRABLES/EXP-2026-014_L1_nominal.docx  34426 o  — L1 — fiche réglementaire
+  docs/livrables/04_LIVRABLES/EXP-2026-014_L2_nominal.xlsx  24739 o  — L2 — comparateur transport
+  docs/livrables/04_LIVRABLES/EXP-2026-014_L3_nominal.xlsx  24211 o  — L3 — préparation douanière (classeur)
+  docs/livrables/04_LIVRABLES/EXP-2026-014_L3_nominal.docx  38209 o  — L3 — fiche douanière
+  docs/livrables/04_LIVRABLES/EXP-2026-014_L3_nominal.json  5280 o  — L3 — export JSON déclarant
+  docs/livrables/04_LIVRABLES/EXP-2026-014_L4_nominal.xlsx  23839 o  — L4 — journal d’expédition
+  docs/livrables/04_LIVRABLES/EXP-2026-014_L4_nominal.csv  1248 o  — L4 — journal CSV (Excel FR)
+  docs/livrables/04_LIVRABLES/EXP-2026-014_L5_nominal.xlsx  24575 o  — L5 — registre de risques
+  docs/livrables/04_LIVRABLES/EXP-2026-014_L6_nominal.xlsx  21367 o  — L6 — tableau de bord des coûts
+  docs/livrables/05_DATASETS_ENTREE.xlsx  88534 o  — Jeux nominal et perturbé + dictionnaire
+  docs/livrables/06_PROMPTS_REGLES_WORKFLOW.xlsx  35430 o  — Prompts, règles, paramètres et workflow
+  docs/livrables/07_PREUVES_CAPTURES_JOURNAUX.docx  2216529 o  — Preuves : captures et journaux
+  docs/livrables/07_JOURNAL_nominal.xlsx  28111 o  — Journal du run nominal
+  docs/livrables/07_JOURNAL_perturbe.xlsx  33948 o  — Journal du run perturbé
+  docs/livrables/09_BENCHMARK_MANUEL_AUTOMATISE.xlsx  18501 o  — Comparatif et hypothèses
+  docs/livrables/README.md  4856 o  — Index des livrables
+
+Mention : données estimatives et fictives ; aucun système officiel connecté, aucun dépôt, aucun paiement.

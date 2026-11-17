@@ -1,0 +1,24 @@
+{
+  "offres": [
+    {
+      "transitaire": "Atlas Freight Logistics",
+      "mode": "routier groupé",
+      "poids_charge_kg": 2331,
+      "cout_eur": 2501.7,
+      "detail": "deux transbordements (Tanger/Tanger Med), livraison Lyon"
+    },
+    {
+      "transitaire": "Maghreb Logistique",
+      "mode": "routier direct",
+      "poids_charge_kg": 2331,
+      "cout_eur": 2331,
+      "detail": "transbordement unique, livraison Casablanca → Lyon"
+    }
+  ],
+  "decision": {
+    "offre_retenue": "Atlas Freight Logistics",
+    "motif": "l'écart est inférieur à 2 % (−4,5 %) ; délai transport 6-8 j est respecté",
+    "prix_maroc_2025": 249,
+    "volume_annuel_export_t": 526
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "declaration": {
+    "numero": "EXP-2026-014",
+    "codeproduit": "1515 90 90",
+    "intitule": "Huile d'argan purifiée, extraite de l'arganier",
+    "pays_exp": "Maroc",
+    "pays_imp": "France",
+    "valeur_fob_eur": 28800,
+    "valeur_total_douane_mad": 312480,
+    "valeur_frete_eur": 2501.7,
+    "valeur_assurance_eur": 100.8,
+    "regime_domicile": "Régime de franchise en douane",
+    "sous_regime": "Exportateur du Maroc (toutes marchandises)"
+  },
+  "positions": [
+    {
+      "position": "1515 90 90",
+      "intitule": "Huile d'argan purifiée",
+      "taux_base": "Frais de mise en place – 0,8 EUR/kg",
+      "fac_rot": "/",
+      "description": "Position présentée pour l'huile végétale"
+    },
+    {
+      "position": "3304 99 00",
+      "intitule": "Huile d'argan cosmétique",
+      "taux_base": "Prestations de soins corporels – 5,5 %",
+      "fac_rot": "+",
+      "description": "Position alternative en tant que produit cosmétique"
+    }
+  ],
+  "decisions": {
+    "position_presentee": "1515 90 90",
+    "position_alternative": "3304 99 00",
+    "impact": "La frontière entre 1515 90 90 et 3304 99 00 ne peut pas être tranchée par un modèle",
+    "action": "Champs requis soumis à vérification experte ; à valider avant dépôt"
+  }
+}

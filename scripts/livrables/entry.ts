@@ -1,0 +1,377 @@
+/**
+ * Génère les neuf livrables du dossier dans docs/livrables/.
+ *
+ * Toutes les valeurs proviennent de src/lib/engine.ts exécuté ici : les
+ * documents, classeurs et journaux sont donc strictement cohérents avec
+ * l’application. Usage : npm run livrables
+ */
+import fs from 'node:fs'
+import path from 'node:path'
+import { runChain } from '../../src/lib/engine'
+import { COMPANY, PROMPTS, RULES } from '../../src/lib/dataset'
+import { buildXlsx, type SheetSpec } from '../../src/lib/xlsx'
+import { buildDocxRich, buildPdf, type Block, type DocMeta } from './kit'
+import { cartographieBlocks, preuvesBlocks, reportBlocks, VALUES } from './docs'
+import {
+  automationSheets,
+  benchmarkSheets,
+  datasetSheets,
+  fichesSheets,
+  journalSheets,
+  l0Sheets,
+  l1Sheets,
+  l2Sheets,
+  l3Json,
+  l3Sheets,
+  l4Csv,
+  l4Sheets,
+  l5Sheets,
+  l6Sheets,
+} from './livrables'
+
+const ROOT = process.cwd()
+const OUT = path.join(ROOT, 'docs', 'livrables')
+const SUB = path.join(OUT, '04_LIVRABLES')
+
+const { eur, dec, int, pct, statutOf } = VALUES
+
+const nominal = runChain('nominal')
+const perturbe = runChain('perturbe')
+const op = nominal.dataset.operation
+const RUN = nominal.runId
+
+const written: { file: string; size: number; role: string }[] = []
+
+function save(file: string, data: Uint8Array | string, role: string) {
+  const buffer = typeof data === 'string' ? Buffer.from(data, 'utf8') : Buffer.from(data)
+  fs.writeFileSync(file, buffer)
+  written.push({ file: path.relative(ROOT, file).replace(/\\/g, '/'), size: buffer.length, role })
+}
+
+async function writeXlsx(file: string, sheets: SheetSpec[], role: string) {
+  const blob = buildXlsx(sheets)
+  save(file, new Uint8Array(await blob.arrayBuffer()), role)
+}
+
+const docMeta: DocMeta = {
+  title: 'Chaîne IA import-export — livrables',
+  operationId: op.id,
+  mention: 'DONNÉES ESTIMATIVES',
+  footerLeft: `${COMPANY.name} · chaîne IA import-export · document préparatoire`,
+}
+
+function writeDocx(file: string, blocks: Block[], meta: DocMeta, role: string) {
+  save(file, buildDocxRich(blocks, meta), role)
+}
+
+function writePdf(file: string, blocks: Block[], meta: DocMeta, role: string) {
+  save(file, buildPdf(blocks, meta), role)
+}
+
+function csv(header: string[], rows: (string | number)[][]) {
+  const quote = (v: string | number) => {
+    const text = String(v ?? '')
+    return /[";\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
+  }
+  return `\uFEFF${[header.map(quote).join(';'), ...rows.map((r) => r.map(quote).join(';'))].join('\r\n')}`
+}
+
+// ------------------------------------------------------------ documents
+
+const metaRapport: DocMeta = { ...docMeta, title: 'Rapport professionnel — chaîne IA import-export', mention: 'RAPPORT PROFESSIONNEL' }
+const metaCarto: DocMeta = { ...docMeta, title: 'Cartographie des sept étapes', mention: 'CARTOGRAPHIE · 7 ÉTAPES' }
+const metaPreuves: DocMeta = { ...docMeta, title: 'Dossier de preuves', mention: 'PREUVES · CAPTURES ET JOURNAUX', footerLeft: `${COMPANY.name} · dossier de preuves · ${RUN}` }
+
+// ------------------------------------------------- livrables L1 et L3 (DOCX)
+
+function l1Blocks(): Block[] {
+  const r = nominal
+  const ds = r.dataset
+  return [
+    { type: 'title', text: 'Fiche réglementaire sourcée' },
+    { type: 'subtitle', text: `Étape L1 — conformité à l’import UE · ${op.id} · run ${RUN}` },
+    {
+      type: 'p',
+      text:
+        'Cette fiche liste les obligations applicables à la mise sur le marché française d’une huile d’argan cosmétique ' +
+        `conditionnée en flacon de 100 ml. ${r.l1.sourced} obligations sur ${r.l1.applicable} sont sourcées et datées ` +
+        `(${pct(r.l1.sourcedPct)}) ; ${r.l1.toVerify} restent à vérifier. Elle prépare une check-list, elle n’affirme aucune conformité.`,
+    },
+    {
+      type: 'table',
+      header: ['Id', 'Obligation', 'Autorité', 'Source et date', 'Statut'],
+      widths: [6, 44, 20, 20, 10],
+      size: 6.9,
+      rows: ds.compliance
+        .filter((c) => c.status !== 'non applicable')
+        .map((c) => [c.id, c.obligation, c.authority, `${c.source}\n(${c.sourceDate || 'non datée'})`, c.status]),
+    },
+    { type: 'h2', text: 'Check-list documentaire' },
+    {
+      type: 'table',
+      header: ['Id', 'Pièce', 'Obligatoire', 'Fournie', 'Propriétaire', 'Observation'],
+      widths: [6, 34, 10, 9, 14, 27],
+      size: 7,
+      rows: ds.complianceDocs.map((d) => [
+        d.id,
+        d.label,
+        d.required ? 'oui' : 'non',
+        d.provided ? 'oui' : 'non',
+        d.owner,
+        d.note ?? '',
+      ]),
+    },
+    { type: 'h2', text: 'Résultat du contrôle' },
+    {
+      type: 'table',
+      header: ['Indicateur', 'Valeur'],
+      widths: [60, 40],
+      rows: [
+        ['Obligations applicables', String(r.l1.applicable)],
+        ['Obligations sourcées et datées', `${r.l1.sourced} (${pct(r.l1.sourcedPct)})`],
+        ['Obligations confirmées', String(r.l1.confirmed)],
+        ['Obligations à vérifier', String(r.l1.toVerify)],
+        ['Pièces obligatoires disponibles', `${r.l1.docsProvided}/${r.l1.docsRequired}`],
+        ['Pièces manquantes', r.l1.missingDocs.map((d) => d.label).join(' · ') || 'aucune'],
+        ['Statut de l’étape', statutOf(r, 'L1')],
+      ],
+    },
+    { type: 'h2', text: 'Ce que l’IA a fait, ce qu’elle n’a pas fait' },
+    {
+      type: 'bullets',
+      items: [
+        `Rédaction assistée (${PROMPTS[1].id}) : reformulation des obligations et des actions de vérification, à partir des extraits fournis.`,
+        'Interdiction appliquée : aucune conformité affirmée, aucune source inventée ; une obligation sans source datée porte le statut « non sourcé ».',
+        'Calculs et statuts produits par les règles RG-L1-01 et RG-L1-02, jamais par le modèle.',
+      ],
+    },
+    {
+      type: 'callout',
+      text:
+        'Validation humaine requise : le responsable conformité vise chaque obligation. Sans visa, la fiche reste un document ' +
+        'de travail et ne peut pas être jointe au dossier d’expédition.',
+    },
+  ]
+}
+
+function l3Blocks(): Block[] {
+  const r = nominal
+  const ds = r.dataset
+  return [
+    { type: 'title', text: 'Fiche douanière préparatoire' },
+    { type: 'subtitle', text: `Étape L3 — espèce, valeur, origine · ${op.id} · run ${RUN}` },
+    {
+      type: 'p',
+      text:
+        `Valeur en douane calculée : ${VALUES.mad(r.l3.customsValueMad)} (${eur(r.l3.invoiceTotal)} × ${dec(ds.operation.rate)} MAD/EUR). ` +
+        `${r.l3.fieldsCorrect} champs sur ${r.l3.fieldsTotal} sont exploitables ; ` +
+        `${r.l3.checks.filter((c) => c.status === 'conforme').length} contrôles sur ${r.l3.checks.length} sont conformes.`,
+    },
+    {
+      type: 'callout',
+      text:
+        'Document de travail interne. Aucune déclaration en douane n’est déposée (RG-L3-03) ; l’espèce tarifaire et la base ' +
+        'de taxation restent soumises au visa d’un expert.',
+    },
+    { type: 'h2', text: 'Champs déclaratifs préparés' },
+    {
+      type: 'table',
+      header: ['Libellé', 'Valeur', 'Origine', 'Statut'],
+      widths: [30, 38, 20, 12],
+      size: 7,
+      rows: ds.customs.map((f) => [f.label, f.value, f.origin, f.status]),
+    },
+    { type: 'h2', text: 'Contrôles de cohérence' },
+    {
+      type: 'table',
+      header: ['Id', 'Contrôle', 'Statut', 'Détail', 'Règle'],
+      widths: [6, 30, 9, 45, 10],
+      size: 6.9,
+      rows: r.l3.checks.map((c) => [c.id, c.label, c.status, c.detail, c.rule]),
+    },
+    { type: 'h2', text: 'Positions tarifaires candidates' },
+    {
+      type: 'table',
+      header: ['Position', 'Statut', 'Commentaire'],
+      widths: [22, 18, 60],
+      rows: r.l3.hsCandidates.map((h) => [h, 'à valider', 'Arbitrage expert requis avant toute déclaration']),
+    },
+    { type: 'h2', text: 'Visa' },
+    {
+      type: 'table',
+      header: ['Rôle', 'Nom', 'Date', 'Réserve éventuelle'],
+      widths: [26, 26, 16, 32],
+      rows: [
+        ['Déclarant en douane', '', '', ''],
+        ['Expert tarifaire', '', '', ''],
+        ['Responsable export', '', '', ''],
+      ],
+    },
+    {
+      type: 'p',
+      text: `Statut de l’étape : ${statutOf(r, 'L3')}. Anomalies : ${
+        r.anomalies.filter((a) => a.step === 'L3').length
+      } — voir le journal d’exécution (livrable 07).`,
+      small: true,
+    },
+  ]
+}
+
+// ---------------------------------------------------------------- exécution
+
+async function main() {
+  fs.mkdirSync(SUB, { recursive: true })
+
+  // 01 — rapport professionnel
+  writeDocx(path.join(OUT, '01_RAPPORT_PROFESSIONNEL.docx'), reportBlocks(nominal, perturbe), metaRapport, 'Rapport professionnel (Word)')
+  writePdf(path.join(OUT, '01_RAPPORT_PROFESSIONNEL.pdf'), reportBlocks(nominal, perturbe), metaRapport, 'Rapport professionnel (PDF)')
+
+  // 02 — cartographie
+  writeDocx(path.join(OUT, '02_CARTOGRAPHIE_7_ETAPES.docx'), cartographieBlocks(nominal, perturbe), metaCarto, 'Cartographie des sept étapes et flux')
+  writePdf(path.join(OUT, '02_CARTOGRAPHIE_7_ETAPES.pdf'), cartographieBlocks(nominal, perturbe), metaCarto, 'Cartographie (PDF)')
+
+  // 03 — fiches techniques d'automatisation
+  await writeXlsx(path.join(OUT, '03_FICHES_TECHNIQUES_AUTOMATISATION.xlsx'), fichesSheets(nominal, perturbe), 'Fiches techniques L0–L6')
+
+  // 04 — sept livrables métier
+  const stem = `${op.id}`
+  await writeXlsx(path.join(SUB, `${stem}_L0_nominal.xlsx`), l0Sheets(nominal), 'L0 — sourcing scoré')
+  await writeXlsx(path.join(SUB, `${stem}_L1_nominal.xlsx`), l1Sheets(nominal), 'L1 — conformité (classeur)')
+  writeDocx(path.join(SUB, `${stem}_L1_nominal.docx`), l1Blocks(), { ...docMeta, title: 'Fiche réglementaire sourcée L1', mention: 'L1 · CONFORMITÉ' }, 'L1 — fiche réglementaire')
+  await writeXlsx(path.join(SUB, `${stem}_L2_nominal.xlsx`), l2Sheets(nominal), 'L2 — comparateur transport')
+  await writeXlsx(path.join(SUB, `${stem}_L3_nominal.xlsx`), l3Sheets(nominal), 'L3 — préparation douanière (classeur)')
+  writeDocx(path.join(SUB, `${stem}_L3_nominal.docx`), l3Blocks(), { ...docMeta, title: 'Fiche douanière préparatoire L3', mention: 'L3 · DOUANE — PRÉPARATOIRE' }, 'L3 — fiche douanière')
+  save(path.join(SUB, `${stem}_L3_nominal.json`), JSON.stringify(l3Json(nominal), null, 2), 'L3 — export JSON déclarant')
+  await writeXlsx(path.join(SUB, `${stem}_L4_nominal.xlsx`), l4Sheets(nominal), 'L4 — journal d’expédition')
+  const c = l4Csv(nominal)
+  save(path.join(SUB, `${stem}_L4_nominal.csv`), csv(c.header, c.rows), 'L4 — journal CSV (Excel FR)')
+  await writeXlsx(path.join(SUB, `${stem}_L5_nominal.xlsx`), l5Sheets(nominal), 'L5 — registre de risques')
+  await writeXlsx(path.join(SUB, `${stem}_L6_nominal.xlsx`), l6Sheets(nominal), 'L6 — tableau de bord des coûts')
+
+  // 05 — jeux de données
+  await writeXlsx(path.join(OUT, '05_DATASETS_ENTREE.xlsx'), datasetSheets(nominal), 'Jeux nominal et perturbé + dictionnaire')
+
+  // 06 — prompts, règles, workflow
+  const workflowPath = path.join(ROOT, 'docs', 'workflow', 'n8n', 'argania-export-7-etapes.json')
+  const workflow = JSON.parse(fs.readFileSync(workflowPath, 'utf8')) as { nodes: { name: string; type: string }[] }
+  await writeXlsx(
+    path.join(OUT, '06_PROMPTS_REGLES_WORKFLOW.xlsx'),
+    automationSheets(nominal, workflow.nodes),
+    'Prompts, règles, paramètres et workflow',
+  )
+
+  // 07 — preuves et journaux
+  writeDocx(path.join(OUT, '07_PREUVES_CAPTURES_JOURNAUX.docx'), preuvesBlocks(nominal, perturbe), metaPreuves, 'Preuves : captures et journaux')
+  await writeXlsx(path.join(OUT, '07_JOURNAL_nominal.xlsx'), journalSheets(nominal), 'Journal du run nominal')
+  await writeXlsx(path.join(OUT, '07_JOURNAL_perturbe.xlsx'), journalSheets(perturbe), 'Journal du run perturbé')
+
+  // 09 — comparatif manuel / automatisé
+  await writeXlsx(path.join(OUT, '09_BENCHMARK_MANUEL_AUTOMATISE.xlsx'), benchmarkSheets(nominal), 'Comparatif et hypothèses')
+
+  // index du dossier
+  save(path.join(OUT, 'README.md'), indexMarkdown(), 'Index des livrables')
+
+  // manifeste technique
+  save(
+    path.join(OUT, 'MANIFESTE.txt'),
+    manifest(),
+    'Manifeste de génération',
+  )
+
+  const total = written.reduce((s, w) => s + w.size, 0)
+  console.log(`Livrables générés : ${written.length} fichiers, ${(total / 1024).toFixed(0)} Ko`)
+  console.log(`Run nominal ${RUN} · ${nominal.anomalies.length} anomalies · ${nominal.logs.length} entrées de journal`)
+  console.log(`Run perturbé ${perturbe.runId} · ${perturbe.anomalies.length} anomalies`)
+  written.forEach((w) => console.log(`  ${w.file.padEnd(62)} ${String(w.size).padStart(8)} o  ${w.role}`))
+}
+
+function indexMarkdown() {
+  const roles = written.filter((w) => w.file.startsWith('docs/livrables/'))
+  const lines = [
+    '# Livrables — chaîne IA import-export (Argania Cosmétique)',
+    '',
+    `Opération **${op.id}** · run nominal **${RUN}** · ${int.format(op.qty)} flacons · ${eur(op.invoiceQty * op.unitPrice)} · Casablanca → Lyon.`,
+    '',
+    'Ces fichiers sont **générés depuis le code** par `npm run livrables` : ils reprennent les résultats du moteur',
+    'de règles (`src/lib/engine.ts`), pas une saisie manuelle. Les données sont estimatives et fictives ;',
+    'aucun système officiel n’est connecté, aucun document n’est déposé.',
+    '',
+    '## Ce que contient ce dossier',
+    '',
+    '| # | Livrable | Fichiers |',
+    '| --- | --- | --- |',
+    '| 1 | Rapport professionnel : contexte, objectifs, diagnostic, architecture, technologies, méthode, résultats, limites, recommandations | `01_RAPPORT_PROFESSIONNEL.docx` · `.pdf` |',
+    '| 2 | Cartographie complète des sept étapes et schéma des flux de données | `02_CARTOGRAPHIE_7_ETAPES.docx` · `.pdf` |',
+    '| 3 | Fiches techniques d’automatisation L0 à L6 | `03_FICHES_TECHNIQUES_AUTOMATISATION.xlsx` |',
+    '| 4 | Sept livrables métier effectivement générés | `04_LIVRABLES/` |',
+    '| 5 | Jeux de données nominal et perturbé, dictionnaire des champs | `05_DATASETS_ENTREE.xlsx` |',
+    '| 6 | Prompts, scripts, paramétrages, règles, workflow exportable | `06_PROMPTS_REGLES_WORKFLOW.xlsx` + `docs/workflow/n8n/` |',
+    '| 7 | Captures d’écran et journaux d’exécution | `07_PREUVES_CAPTURES_JOURNAUX.docx` · `07_JOURNAL_*.xlsx` |',
+    '| 9 | Tableau comparatif manuel / automatisé et hypothèses | `09_BENCHMARK_MANUEL_AUTOMATISE.xlsx` |',
+    '',
+    '## Livrables métier (étape par étape)',
+    '',
+    '| Étape | Métier | Fichier | Statut nominal |',
+    '| --- | --- | --- | --- |',
+    `| L0 | Achats | \`04_LIVRABLES/${op.id}_L0_nominal.xlsx\` | ${statutOf(nominal, 'L0')} |`,
+    `| L1 | Conformité | \`04_LIVRABLES/${op.id}_L1_nominal.docx\` + \`.xlsx\` | ${statutOf(nominal, 'L1')} |`,
+    `| L2 | Transport | \`04_LIVRABLES/${op.id}_L2_nominal.xlsx\` | ${statutOf(nominal, 'L2')} |`,
+    `| L3 | Douane | \`04_LIVRABLES/${op.id}_L3_nominal.docx\` + \`.xlsx\` + \`.json\` | ${statutOf(nominal, 'L3')} |`,
+    `| L4 | Exploitation | \`04_LIVRABLES/${op.id}_L4_nominal.xlsx\` + \`.csv\` | ${statutOf(nominal, 'L4')} |`,
+    `| L5 | Finance | \`04_LIVRABLES/${op.id}_L5_nominal.xlsx\` | ${statutOf(nominal, 'L5')} |`,
+    `| L6 | Direction | \`04_LIVRABLES/${op.id}_L6_nominal.xlsx\` | ${statutOf(nominal, 'L6')} |`,
+    '',
+    '## Chiffres du run nominal',
+    '',
+    '| Indicateur | Valeur |',
+    '| --- | --- |',
+    `| Sourcing | ${nominal.l0.ranking.map((s) => `${s.name} ${dec(s.final ?? 0, 1)}`).join(' · ')} |`,
+    `| Transport retenu | ${nominal.l2.recommended.carrier} — ${eur(nominal.l2.recommended.landed)} |`,
+    `| Valeur en douane | ${VALUES.mad(nominal.l3.customsValueMad)} |`,
+    `| Risques | couverture ${pct(nominal.l5.coveragePct)} · ${nominal.l5.recommendedOption.label} |`,
+    `| Coûts | ${eur(nominal.l6.actualTotal)} réalisés pour ${eur(nominal.l6.budgetTotal)} budgétés · marge ${pct(nominal.l6.marginPct)} |`,
+    `| Traçabilité | ${RULES.length} règles · ${PROMPTS.length} prompts · ${nominal.logs.length} entrées de journal |`,
+    '',
+    '## Régénérer',
+    '',
+    '```sh',
+    'npm run livrables',
+    '```',
+    '',
+    'Le script compile `scripts/livrables/` avec Vite, exécute le moteur sur les deux scénarios puis réécrit',
+    'ces fichiers. Le journal, les anomalies et les montants suivent donc automatiquement toute évolution des règles.',
+    '',
+    '## Fichiers produits',
+    '',
+    '| Fichier | Rôle | Taille |',
+    '| --- | --- | --- |',
+    ...roles.map((w) => `| \`${w.file.replace('docs/livrables/', '')}\` | ${w.role} | ${(w.size / 1024).toFixed(1)} Ko |`),
+    '',
+  ]
+  return lines.join('\n')
+}
+
+function manifest() {
+  return [
+    'Manifeste de génération — dossier de livrables',
+    '',
+    `Opération        : ${op.id}`,
+    `Entreprise       : ${COMPANY.name}`,
+    `Run nominal      : ${nominal.runId} (${nominal.runAt})`,
+    `Run perturbé     : ${perturbe.runId} (${perturbe.runAt})`,
+    `Généré le        : ${new Date().toISOString()}`,
+    `Source           : src/lib/engine.ts + src/lib/dataset.ts (compilés par Vite, exécutés par Node)`,
+    '',
+    `Anomalies nominal : ${nominal.anomalies.length} (${nominal.anomalies.filter((a) => a.severity === 'bloquant').length} bloquante(s))`,
+    `Anomalies perturbé: ${perturbe.anomalies.length} (${perturbe.anomalies.filter((a) => a.severity === 'bloquant').length} bloquante(s))`,
+    `Journal nominal   : ${nominal.logs.length} entrées`,
+    '',
+    'Fichiers :',
+    ...written.map((w) => `  ${w.file}  ${w.size} o  — ${w.role}`),
+    '',
+    'Mention : données estimatives et fictives ; aucun système officiel connecté, aucun dépôt, aucun paiement.',
+    '',
+  ].join('\n')
+}
+
+await main()

@@ -1,0 +1,183 @@
+{
+  "operation": "EXP-2026-014",
+  "run": "RUN-20261117202109-N",
+  "nature": "Fiche douanière préparatoire — document de travail interne, aucune DUM déposée",
+  "statut": "à valider",
+  "valeur": {
+    "facture_eur": 28800,
+    "taux_mad_eur": 10.85,
+    "valeur_douane_mad": 312480
+  },
+  "champs": [
+    {
+      "cle": "operation",
+      "libelle": "Identifiant d’opération",
+      "valeur": "EXP-2026-014",
+      "origine": "Référentiel interne",
+      "statut": "confirmé"
+    },
+    {
+      "cle": "regime",
+      "libelle": "Régime douanier",
+      "valeur": "Exportation définitive",
+      "origine": "Choix métier",
+      "statut": "confirmé"
+    },
+    {
+      "cle": "office",
+      "libelle": "Bureau de douane",
+      "valeur": "Casablanca — Aïn Sebaâ",
+      "origine": "Lieu d’enlèvement FCA",
+      "statut": "confirmé"
+    },
+    {
+      "cle": "incoterm",
+      "libelle": "Incoterm® 2020",
+      "valeur": "FCA Casablanca (Aïn Sebaâ)",
+      "origine": "Contrat de vente",
+      "statut": "confirmé"
+    },
+    {
+      "cle": "hs",
+      "libelle": "Espèce tarifaire proposée",
+      "valeur": "1515 90 90 — autres huiles végétales",
+      "origine": "Suggestion assistée, à revoir",
+      "statut": "à valider"
+    },
+    {
+      "cle": "hsAlt",
+      "libelle": "Position alternative examinée",
+      "valeur": "3304 99 00 — préparations de beauté",
+      "origine": "Suggestion assistée",
+      "statut": "à valider"
+    },
+    {
+      "cle": "origin",
+      "libelle": "Origine déclarée",
+      "valeur": "Maroc (MA)",
+      "origine": "Fiche produit / coopérative",
+      "statut": "confirmé"
+    },
+    {
+      "cle": "preference",
+      "libelle": "Preuve d’origine préférentielle",
+      "valeur": "EUR.1 — à obtenir",
+      "origine": "Transitaire",
+      "statut": "manquant"
+    },
+    {
+      "cle": "invoiceValue",
+      "libelle": "Valeur facture (FCA)",
+      "valeur": "28 800,00 EUR",
+      "origine": "Facture commerciale",
+      "statut": "dérivé"
+    },
+    {
+      "cle": "rate",
+      "libelle": "Taux de conversion retenu",
+      "valeur": "10,85 MAD / EUR (estimatif)",
+      "origine": "Hypothèse de travail",
+      "statut": "à valider"
+    },
+    {
+      "cle": "customsValue",
+      "libelle": "Valeur en douane",
+      "valeur": "312 480 MAD",
+      "origine": "Calcul : valeur FCA × taux",
+      "statut": "dérivé"
+    },
+    {
+      "cle": "qty",
+      "libelle": "Quantité déclarée",
+      "valeur": "1 200 flacons",
+      "origine": "Facture + liste de colisage",
+      "statut": "dérivé"
+    },
+    {
+      "cle": "netWeight",
+      "libelle": "Poids net",
+      "valeur": "360 kg",
+      "origine": "Calcul : quantité × poids unitaire",
+      "statut": "dérivé"
+    },
+    {
+      "cle": "grossWeight",
+      "libelle": "Poids brut",
+      "valeur": "500 kg",
+      "origine": "Liste de colisage",
+      "statut": "dérivé"
+    },
+    {
+      "cle": "packages",
+      "libelle": "Colis",
+      "valeur": "100 cartons sur 5 palettes",
+      "origine": "Liste de colisage",
+      "statut": "dérivé"
+    },
+    {
+      "cle": "destination",
+      "libelle": "Pays de destination",
+      "valeur": "France (FR)",
+      "origine": "Commande",
+      "statut": "confirmé"
+    }
+  ],
+  "controles": [
+    {
+      "id": "CH1",
+      "label": "Cohérence quantité facture / liste de colisage",
+      "status": "conforme",
+      "detail": "1200 flacons facturés = 1200 flacons colisagés",
+      "rule": "RG-L3-01"
+    },
+    {
+      "id": "CH2",
+      "label": "Cohérence poids net / poids brut",
+      "status": "conforme",
+      "detail": "Poids net recalculé 360 kg, poids brut déclaré 500 kg (emballage 140 kg)",
+      "rule": "RG-L3-02"
+    },
+    {
+      "id": "CH3",
+      "label": "Incoterm renseigné et cohérent avec le régime",
+      "status": "conforme",
+      "detail": "FCA Casablanca (Aïn Sebaâ) — Incoterms® 2020 — vente au départ, dédouanement export à la charge du vendeur",
+      "rule": "RG-L3-03"
+    },
+    {
+      "id": "CH4",
+      "label": "Preuve d’origine préférentielle disponible",
+      "status": "alerte",
+      "detail": "EUR.1 absent du dossier au moment du calcul : préférence tarifaire non justifiée.",
+      "rule": "RG-L1-01"
+    },
+    {
+      "id": "CH5",
+      "label": "Espèce tarifaire unique et validée",
+      "status": "alerte",
+      "detail": "2 positions candidates (1515 90 90 — autres huiles végétales / 3304 99 00 — préparations de beauté) : arbitrage expert requis avant déclaration.",
+      "rule": "RG-L3-03"
+    },
+    {
+      "id": "CH6",
+      "label": "Valeur en douane convertible et positive",
+      "status": "conforme",
+      "detail": "28800.00 EUR × 10.85 = 312 480 MAD",
+      "rule": "RG-L3-01"
+    }
+  ],
+  "positions_candidates": [
+    "1515 90 90 — autres huiles végétales",
+    "3304 99 00 — préparations de beauté"
+  ],
+  "anomalies": [
+    {
+      "id": "AN-L3-02",
+      "step": "L3",
+      "severity": "majeur",
+      "message": "Preuve d’origine EUR.1 absente : la préférence tarifaire ne peut pas être invoquée.",
+      "rule": "RG-L1-01"
+    }
+  ],
+  "mention": "Données estimatives et fictives ; aucune conformité affirmée."
+}

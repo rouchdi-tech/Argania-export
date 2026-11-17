@@ -1,4 +1,4 @@
-# Chaîne IA  -export — Argania Cosmétique
+# Chaîne IA import-export — Argania Cosmétique
 
 [![CI](https://github.com/rouchdi-tech/Argania-chaine-import-export/actions/workflows/ci.yml/badge.svg)](https://github.com/rouchdi-tech/Argania-chaine-import-export/actions/workflows/ci.yml)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
@@ -11,7 +11,7 @@ dix-huit règles versionnées et une IA cantonnée à la rédaction.
 **Cas fil rouge** — Argania Cosmétique SARL expédie 1 200 flacons d'huile
 d'argan bio de Casablanca à Lyon, en Incoterms® 2020 FCA, pour 28 800 EUR.
 
-![Cockpit de la chaîne](docs/captures/01-cockpit.png)
+![Cockpit de la chaîne](docs/images/01-cockpit.png)
 
 > Toutes les données sont **estimatives et fictives**. Aucun système officiel
 > (PortNet, ADII, CPNP, ONSSA) n'est connecté, aucune déclaration n'est déposée,
@@ -28,7 +28,7 @@ d'argan bio de Casablanca à Lyon, en Incoterms® 2020 FCA, pour 28 800 EUR.
 - [Documentation](#documentation)
 - [Architecture et arborescence](#architecture-et-arborescence)
 - [Exports](#exports)
-- [Limites](#limites)
+
 
 ## Démarrage rapide
 
@@ -64,11 +64,11 @@ horodaté. Les PDF s'obtiennent par impression ; L1 et L3 disposent en plus d'un
 
 | Sourcing scoré | Préparation douanière |
 | --- | --- |
-| ![Matrice de sourcing](docs/captures/02-sourcing.png) | ![Préparation douanière](docs/captures/04-douane.png) |
+| ![Matrice de sourcing](docs/images/02-sourcing.png) | ![Préparation douanière](docs/images/04-douane.png) |
 
 | Performance finale | Dossier de livraison |
 | --- | --- |
-| ![Analyse post-opérationnelle](docs/captures/05-performance.png) | ![Dossier de livraison](docs/captures/06-dossier.png) |
+| ![Analyse post-opérationnelle](docs/images/05-performance.png) | ![Dossier de livraison](docs/images/06-dossier.png) |
 
 ## Chiffres du run nominal
 
@@ -116,18 +116,24 @@ curl -s -X POST http://localhost:5305/api/chain \
 - Workflow n8n **17 nœuds**, un garde-fou par étape, chemin de blocage unique,
   validation humaine, dossier archivable : [`docs/workflow/`](docs/workflow/README.md).
 
+![Logigramme du workflow : sept étapes, sept garde-fous, un seul chemin de blocage](docs/images/logigramme-workflow.svg)
+
+*Logigramme complet : [`docs/images/logigramme-workflow.svg`](docs/images/logigramme-workflow.svg) — régénérable avec `python scripts/gen-logigramme.py`.*
+
 ## Documentation
 
 Tout le dossier de soutenance est rangé dans [`docs/`](docs/README.md) :
 
 | Document | Contenu |
 | --- | --- |
-| [`docs/etude-marche/ETUDE-MARCHE.md`](docs/etude-marche/ETUDE-MARCHE.md) | Étude de marché sourcée et **trois arbitrages justifiés** : transport, assurance, paiement |
+| [`docs/marche/ETUDE-MARCHE.md`](docs/marche/ETUDE-MARCHE.md) | Étude de marché sourcée et **trois arbitrages justifiés** : transport, assurance, paiement |
 | [`docs/presentation/index.html`](docs/presentation/index.html) | Support de soutenance, **24 diapositives** A4 paysage, imprimable en PDF |
-| [`docs/demo/GUIDE-DEMONSTRATION.md`](docs/demo/GUIDE-DEMONSTRATION.md) | Parcours de démonstration de 6 minutes, chiffres attendus, questions du jury |
+| [`docs/demonstration/GUIDE-DEMONSTRATION.md`](docs/demonstration/GUIDE-DEMONSTRATION.md) | Parcours de démonstration de 6 minutes, chiffres attendus, questions courantes |
 | [`docs/video/chaine-ia-import-export.mp4`](docs/video/chaine-ia-import-export.mp4) | Vidéo narrée de **5 min 22**, 15 séquences animées, sous-titrée |
 | [`docs/workflow/`](docs/workflow/README.md) | Contrat d'API, statuts, workflow n8n, une fiche par étape |
-| [`docs/captures/`](docs/captures) | Six captures du run nominal |
+| [`docs/images/`](docs/images) | Six captures du run nominal et le logigramme du workflow |
+| [`docs/livrables/`](docs/livrables/README.md) | Les neuf livrables générés depuis le moteur (Word, PDF, Excel) : rapport, cartographie, fiches techniques, livrables L0→L6, datasets, preuves, benchmark |
+| [`docs/dossier/DOSSIER-ARGANIA.docx`](docs/dossier/DOSSIER-ARGANIA.docx) | Dossier de soutenance Word : marché, arbitrages, chaîne, preuves |
 
 GitHub affiche le HTML comme du code : pour voir le support en diapositives,
 `python -m http.server 8099 --directory docs` puis
@@ -149,14 +155,16 @@ src/lib/dataset.ts   →  engine.ts  →  pages L0…L6  →  exports XLSX / DOC
 │  ├─ components/   coquille, interface, panneau de traçabilité, contexte de scénario
 │  └─ worker/       Worker Hono : /api/health, /api/chain, /api/chain/:step, assets
 ├─ docs/
-│  ├─ etude-marche/ étude de marché sourcée + arbitrages transport / assurance / paiement
-│  ├─ presentation/ support de soutenance (HTML autonome, impression PDF)
-│  ├─ demo/         guide de démonstration
-│  ├─ workflow/     README, etapes/L0…L6, n8n/ (workflow importable + générateur)
-│  ├─ video/        MP4, sous-titres, script, voix et montage reproductibles
-│  └─ captures/     captures d'écran du run nominal
+│  ├─ livrables/     neuf livrables générés (DOCX, PDF, XLSX) + manifeste
+│  ├─ marche/        étude de marché sourcée + arbitrages transport / assurance / paiement
+│  ├─ presentation/  support de soutenance (HTML autonome, impression PDF)
+│  ├─ demonstration/ guide de démonstration
+│  ├─ workflow/      README, etapes/L0…L6, n8n/ (workflow importable + générateur)
+│  ├─ video/         MP4, sous-titres, script, voix et montage reproductibles
+│  ├─ images/        captures d'écran du run nominal + logigramme du workflow (SVG)
+│  └─ dossier/       dossier de soutenance Word (.docx)
 ├─ .github/workflows/ci.yml   types, build et intégrité de la documentation
-└─ scripts/postbuild.mjs       nettoyage du build (compatible Windows)
+└─ scripts/                    livrables, logigramme, dossier, nettoyage du build (Windows)
 ```
 
 Technique : React 19, Vite 8, TypeScript strict, Hono sur Worker Cloudflare,
@@ -172,15 +180,6 @@ sur un socle ZIP/XML interne (`src/lib/office.ts`).
 | CSV | `;` avec BOM, ouvrable directement dans Excel français |
 | JSON | fiche structurée (douane, orchestration) |
 | Markdown / PDF | synthèse lisible, impression navigateur |
-
-## Limites
-
-- Données estimatives ; sources réglementaires à re-télécharger et dater.
-- Espèce tarifaire, valeur en douane et base de taxation soumises à un expert.
-- Aucune DUM, aucun paiement, aucune assurance : livrables préparatoires.
-- Gains de temps et taux d'erreur estimés, non instrumentés.
-- L'API est ouverte par défaut en local (`ARGANIA_TOKEN` à définir) et le CORS
-  est permissif pour la démonstration.
 
 ## Auteur
 

@@ -1,0 +1,63 @@
+{
+  "evenements": [
+    {
+      "id": "EVT-001",
+      "type": "expedition",
+      "description": "Expédition enregistrée — Casablanca Aïn Sebaâ",
+      "date": "28/10/2026 09:15",
+      "statut": "effectue"
+    },
+    {
+      "id": "EVT-002",
+      "type": "traversee",
+      "description": "Transbordement Tanger Med → Algeciras",
+      "date": "29/10/2026 22:10",
+      "statut": "effectue"
+    },
+    {
+      "id": "EVT-003",
+      "type": "route",
+      "description": "Livraison Lyon, arrivée à Botanic",
+      "date": "09/11/2026 18:00",
+      "statut": "effectue"
+    },
+    {
+      "id": "EVT-004",
+      "type": "retard",
+      "description": "Retard de livraison : 17,8 heures",
+      "statut": "alerte"
+    },
+    {
+      "id": "EVT-005",
+      "type": "incident",
+      "description": "Colis endommagé : carton 1"
+    },
+    {
+      "id": "EVT-006",
+      "type": "doublon",
+      "description": "Colis réexpédié suite à erreur de saisie"
+    },
+    {
+      "id": "EVT-007",
+      "type": "incident",
+      "description": "Panne moteur sur châssis 42-AB-11"
+    },
+    {
+      "id": "EVT-008",
+      "type": "incident",
+      "description": "Retard livraison +2h00 sur destination"
+    },
+    {
+      "id": "EVT-009",
+      "type": "incident",
+      "description": "Panne freinage catastrophique"
+    }
+  ],
+  "resume": {
+    "total_evenements": 9,
+    "doublons_ignores": 1,
+    "alertes": 1,
+    "incidents_signales": 3,
+    "retard_heures": 17.8
+  }
+}

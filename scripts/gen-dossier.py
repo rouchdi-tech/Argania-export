@@ -1,7 +1,7 @@
 """Génère le dossier de soutenance au format Word (.docx).
 
 Usage : python scripts/gen-dossier.py
-Sortie : docs/DOSSIER-ARGANIA.docx
+Sortie : docs/dossier/DOSSIER-ARGANIA.docx
 
 Aucune dépendance externe : le fichier est assemblé avec le module standard
 zipfile et du XML WordprocessingML. Reproductible et ouvrable dans Word,
@@ -12,7 +12,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "docs" / "DOSSIER-ARGANIA.docx"
+OUT = ROOT / "docs" / "dossier" / "DOSSIER-ARGANIA.docx"
+OUT.parent.mkdir(parents=True, exist_ok=True)
 
 NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 RNS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
@@ -364,9 +365,9 @@ blocks.append(table(
         ["API d'orchestration", "src/worker/index.ts", "TS"],
         ["Workflow n8n (17 nœuds)", "docs/workflow/n8n/argania-export-7-etapes.json", "JSON"],
         ["Fiches d'étape", "docs/workflow/etapes/L0.md … L6.md", "MD"],
-        ["Étude de marché", "docs/etude-marche/ETUDE-MARCHE.md", "MD"],
+        ["Étude de marché", "docs/marche/ETUDE-MARCHE.md", "MD"],
         ["Support de soutenance", "docs/presentation/index.html", "HTML/PDF"],
-        ["Guide de démonstration", "docs/demo/GUIDE-DEMONSTRATION.md", "MD"],
+        ["Guide de démonstration", "docs/demonstration/GUIDE-DEMONSTRATION.md", "MD"],
         ["Vidéo narrée", "docs/video/chaine-ia-import-export.mp4", "MP4"],
         ["Sous-titres", "docs/video/sous-titres.srt", "SRT"],
         ["CI", ".github/workflows/ci.yml", "YAML"],

@@ -1,0 +1,38 @@
+{
+  "montant_solde_eur": 20160,
+  "taux_mad_eur": 10.85,
+  "options": [
+    {
+      "instrument": "Virement différé",
+      "duree_jours": 30,
+      "cout_eur": 0,
+      "assurance": "Aucun",
+      "criticité_impaye": 1,
+      "exposition_solde_eur": 20160
+    },
+    {
+      "instrument": "Remise documentaire",
+      "duree_jours": 30,
+      "cout_eur": 43.2,
+      "assurance": "Aucun",
+      "criticité_impaye": 1,
+      "exposition_solde_eur": 20160
+    },
+    {
+      "instrument": "Crédit documentaire confirmé",
+      "duree_jours": 60,
+      "cout_eur": 72,
+      "assurance": "Banque confirmatrice",
+      "criticité_impaye": 5,
+      "exposition_solde_eur": 20160
+    }
+  ],
+  "decision": {
+    "mode_retenu": "Crédit documentaire confirmé",
+    "cout_retenu_eur": 72,
+    "cout_remise_eur": 43.2,
+    "ecart_eur": 28.8,
+    "risque_intrinsèque": "impayé de 20 160 EUR, seuil de criticité 5 dépassé",
+    "raison": "un engagement de banque pour 28,80 EUR de plus qu'une remise documentaire"
+  }
+}

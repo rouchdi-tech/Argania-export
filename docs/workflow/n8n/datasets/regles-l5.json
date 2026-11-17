@@ -1,0 +1,50 @@
+{
+  "operation": "EXP-2026-014",
+  "règles": [
+    {
+      "id": "RG-L5-01",
+      "type": "garde-fou",
+      "condition": "taux_impayé >= 15 %",
+      "consequence": "statut = à valider, alerte",
+      "justificatif": "risque d'impayé trop élevé pour un engagement sans garantie"
+    },
+    {
+      "id": "RG-L5-02",
+      "type": "calcul",
+      "formule": "criticité = exposition_solde / cout_par_erreur",
+      "seuil": 5,
+      "commentaire": "20 160 / 100 = 20,16, seuil 5 → critique"
+    },
+    {
+      "id": "RG-L5-03",
+      "type": "calcul",
+      "formule": "couverture = 1 - (cout_assurance + cout_paiement) / (valeur_couvert + cout_assurance + cout_paiement)",
+      "commentaire": "des dépenses de couverture : assurance 100,80 EUR + paiement 72 EUR"
+    },
+    {
+      "id": "RG-L5-04",
+      "type": "calcul",
+      "formule": "cout_par_erreur = exposition totale si perte totale",
+      "commentaire": "23 500 EUR restant à charge en cas de perte totale, hors assurance partielle"
+    },
+    {
+      "id": "RG-L5-05",
+      "type": "calcul",
+      "formule": "couverture = (1 - coût_total_couverture / (valeur_totale + coût_total_couverture)) × 100",
+      "commentaire": "81,3 % : couverture financière réelle"
+    }
+  ],
+  "scénarios_testés": {
+    "nominal": {
+      "taux_impayé": 0.35,
+      "cout_assurance_eur": 100.8,
+      "cout_paiement_eur": 72,
+      "exposition_solde_eur": 20160
+    },
+    "perturbé": {
+      "taux_impayé": 0.6,
+      "cout_paiements_eur": 0,
+      "exposition_solde_eur": 20160
+    }
+  }
+}

@@ -82,7 +82,7 @@ seuls le MP4, le SRT, le script et les programmes sont versionnés.
 - Les chiffres sont ceux du jeu nominal, sauf la séquence « garde-fou » qui
   montre le blocage du scénario perturbé.
 - Les données de marché sont publiques et sourcées (voir
-  [`../etude-marche/ETUDE-MARCHE.md`](../etude-marche/ETUDE-MARCHE.md)) ; les
+  [`../marche/ETUDE-MARCHE.md`](../marche/ETUDE-MARCHE.md)) ; les
   coûts de transport, d'assurance et de paiement sont des estimations du jeu de
   test, pas des cotations réelles.
-- Aucune donnée n'est réelle : voir les limites du README principal.
+- Données estimatives et fictives (dossier de préparation, non conformité).

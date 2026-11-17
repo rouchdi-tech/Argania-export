@@ -4,7 +4,7 @@ Ce guide sert à présenter le projet en 6 minutes, sans préparation : ce qu'il
 ouvrir, ce qu'il faut cliquer, les chiffres attendus et ce que chaque écran démontre.
 Il complète le support [`presentation/index.html`](../presentation/index.html) (24 diapositives,
 imprimable en PDF A4 paysage) et l'étude de marché
-[`etude-marche/ETUDE-MARCHE.md`](../etude-marche/ETUDE-MARCHE.md), qui justifie les
+[`marche/ETUDE-MARCHE.md`](../marche/ETUDE-MARCHE.md), qui justifie les
 choix de transport, d'assurance et de paiement.
 
 ## 1. Prérequis
@@ -91,59 +91,20 @@ les sept livrables, le journal et les anomalies sont recalculés au même identi
 Le dossier (`/dossier`, section 10) regroupe aussi le journal complet, les anomalies
 et le jeu de données exportable — les pièces à joindre au rendu.
 
-## 7. Questions fréquentes du jury
+## 7. Gestes de démonstration
 
-**Les données sont-elles réelles ?**
-Non. Tout est estimatif et fictif : prix, cotations, délais, notes de partenaires,
-taux de change, coûts. Le README et chaque livrable le rappellent.
-
-**Où est l'IA, puisque les calculs sont déterministes ?**
-L'IA rédige les synthèses, propose des champs et classe les incidents, sur des
-données bornées. Les scores, conversions, arbitrages et contrôles sont des règles
-versionnées : c'est ce qui rend les livrables auditables.
-
-**Pourquoi le routier plutôt que le maritime ou l'aérien ?**
-Parce que le délai contractuel est de 8 jours : le routier groupé le tient pour
-2 501,70 EUR. L'aérien coûte environ 1 600 EUR de plus pour 5 jours gagnés, et le
-maritime économise 400 EUR mais ajoute 10 à 17 jours et deux ruptures de charge.
-L'aérien reste réservé au réassort d'urgence. Détail des calculs :
-[`etude-marche/ETUDE-MARCHE.md`](../etude-marche/ETUDE-MARCHE.md).
-
-**Pourquoi assurer à 0,35 % et payer par crédit documentaire ?**
-Parce que la responsabilité du transporteur plafonne à 8,33 DTS/kg, soit environ
-18 % de la marchandise : 23 500 EUR resteraient à charge en cas de perte totale,
-contre 100,80 EUR de prime. Le crédit documentaire confirmé coûte 72 EUR, soit
-0,36 % de l'exposition de 20 160 EUR : un engagement de banque pour 28,80 EUR de
-plus qu'une remise documentaire.
-
-**Pourquoi deux positions tarifaires ?**
-Parce que le produit est une huile végétale présentée en cosmétique : la frontière
-entre 1515 90 90 et 3304 99 00 ne peut pas être tranchée par un modèle. Le dossier
-laisse le champ « à valider » et signale l'impact fiscal.
-
-**Les chiffres de marché sont-ils vérifiables ?**
-Oui, chaque donnée de l'étude est suivie de sa source et de son année (Morocco
-Foodex, Import Promotion Desk, LesEco, Mordor, Médias24). En revanche, les coûts
-aérien et maritime sont des **estimations internes**, non cotées : seules les deux
-cotations routières sont des données du jeu de test.
-
-**Le workflow peut-il déposer une déclaration ou payer ?**
-Non. Il prépare, contrôle et chiffre. Aucune DUM, aucun paiement, aucun contrat
-d'assurance n'est exécuté ; c'est une limite assumée du projet.
-
-**Pourquoi certains PDF sont-ils des impressions ?**
-L1 et L3 disposent d'un vrai DOCX. Les autres livrables sont des tableaux ou des
-tableaux de bord : le PDF s'obtient par l'impression du navigateur, ce qui évite une
-seconde mise en page divergente.
-
-**Comment ajouter une autre opération ?**
-Le jeu de données est isolé dans `src/lib/dataset.ts` ; les règles dans
-`src/lib/engine.ts`. Dupliquer l'opération, changer l'identifiant et les entrées :
-les sept livrables se régénèrent sans modifier le code des pages.
+- **Basculer Nominal / Perturbé, puis revenir sur `/l0`** : une entrée change, les
+  sept livrables, le journal et les anomalies se recalculent au même identifiant
+  `EXP-2026-014`.
+- **Cliquer sur un livrable XLSX ou DOCX** : l'en-tête de chaque fichier porte
+  `EXP-2026-014`.
+- **Ouvrir le dossier `/dossier`** : rapports, cartographie, prompts, règles, journal
+  complet.
+- **Montrer L1 ou L3** : bouton DOCX, fiche paginée avec en-tête opération.
 
 ## 8. Captures d'écran
 
-Les images du dossier sont dans `docs/captures/` :
+Les images du dossier sont dans `docs/images/` :
 
 | Fichier | Écran |
 | --- | --- |
@@ -154,9 +115,7 @@ Les images du dossier sont dans `docs/captures/` :
 | `05-performance.png` | L6, KPI, écart budget, coûts par ligne |
 | `06-dossier.png` | Dossier, rapport et indicateurs |
 
-Elles ont été prises sur le jeu nominal, en 1440 px de large. Le badge Freebuff
-visible en haut à gauche appartient à la fenêtre de prévisualisation, pas à
-l'application.
+Elles ont été prises sur le jeu nominal, en 1440 px de large.
 
 ## 9. Vidéo de démonstration
 
@@ -186,11 +145,3 @@ Utilisation : en ouverture de soutenance ou en secours si la démonstration en
 direct échoue. À annoncer : voix de synthèse, séquences animées (pas une capture
 d'usage), données estimatives.
 
-## 10. Limites à annoncer en soutenance
-
-- Aucune connexion aux systèmes officiels (PortNet, ADII, CPNP, ONSSA).
-- Sources réglementaires à re-télécharger et dater avant tout dépôt réel.
-- Espèce tarifaire, valeur en douane et base de taxation soumises à un expert.
-- Gain de temps et taux d'erreur estimés, non instrumentés.
-- Les images de `public/images/` proviennent du gabarit d'origine et ne sont pas
-  utilisées par l'application.

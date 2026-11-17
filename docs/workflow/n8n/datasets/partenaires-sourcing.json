@@ -1,0 +1,48 @@
+{
+  "reference_achat": "ARG-2026-014",
+  "date": "octobre 2026",
+  "criteres": [
+    { "nom": "prix", "poids": 30, "unite": "EUR/kg" },
+    { "nom": "volume", "poids": 25, "unite": "t/an" },
+    { "nom": "qualité", "poids": 20, "unite": "note experte" },
+    { "nom": "délai", "poids": 15, "unite": "jours" },
+    { "nom": "sécurité fournisseur", "poids": 5, "unite": "accords" },
+    { "nom": "positionnement", "poids": 5, "unite": "flacon fini" }
+  ],
+  "partenaires": [
+    {
+      "nom": "Naturelle Distribution",
+      "note_prix": 4.8,
+      "volume_annuel": 1000,
+      "note_qualite": 4.5,
+      "delai_jours": 10,
+      "securite": "accords en place",
+      "positionnement": "flacons finis"
+    },
+    {
+      "nom": "AgriMaroc Sourcing",
+      "note_prix": 3.9,
+      "volume_annuel": 5000,
+      "note_qualite": 3.4,
+      "delai_jours": 15,
+      "securite": "évaluations limitées",
+      "positionnement": "huile brute"
+    },
+    {
+      "nom": "Maroc Export Cooperative",
+      "note_prix": 3.1,
+      "volume_annuel": 200,
+      "note_qualite": 4.6,
+      "delai_jours": 7,
+      "securite": "renouvellement en attente",
+      "positionnement": "marché de niche"
+    }
+  ],
+  "decision": {
+    "partenaire_retenu": "Naturelle Distribution",
+    "score": 93.5,
+    "score_deuxieme": 84.1,
+    "ecart": 9.4,
+    "raison": "la valeur est dans le flacon fini, pas dans le vrac"
+  }
+}

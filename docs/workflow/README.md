@@ -8,6 +8,10 @@ notification et dossier de preuves archivé.
 Le moteur de règles reste la seule source de calcul. L'orchestrateur ne recalcule
 rien : il enchaîne, contrôle, notifie et journalise.
 
+![Logigramme du workflow : sept étapes, sept garde-fous, un seul chemin de blocage](../images/logigramme-workflow.svg)
+
+*Version vectorielle : [`../images/logigramme-workflow.svg`](../images/logigramme-workflow.svg), régénérée par `python scripts/gen-logigramme.py`.*
+
 ```
 Demandeur (script, Teams, formulaire)
         │  POST /webhook/argania-export { scenario }

@@ -1,0 +1,79 @@
+# Livrables — chaîne IA import-export (Argania Cosmétique)
+
+Opération **EXP-2026-014** · run nominal **RUN-20261117202109-N** · 1 200 flacons · 28 800,00 EUR · Casablanca → Lyon.
+
+Ces fichiers sont **générés depuis le code** par `npm run livrables` : ils reprennent les résultats du moteur
+de règles (`src/lib/engine.ts`), pas une saisie manuelle. Les données sont estimatives et fictives ;
+aucun système officiel n’est connecté, aucun document n’est déposé.
+
+## Ce que contient ce dossier
+
+| # | Livrable | Fichiers |
+| --- | --- | --- |
+| 1 | Rapport professionnel : contexte, objectifs, diagnostic, architecture, technologies, méthode, résultats, limites, recommandations | `01_RAPPORT_PROFESSIONNEL.docx` · `.pdf` |
+| 2 | Cartographie complète des sept étapes et schéma des flux de données | `02_CARTOGRAPHIE_7_ETAPES.docx` · `.pdf` |
+| 3 | Fiches techniques d’automatisation L0 à L6 | `03_FICHES_TECHNIQUES_AUTOMATISATION.xlsx` |
+| 4 | Sept livrables métier effectivement générés | `04_LIVRABLES/` |
+| 5 | Jeux de données nominal et perturbé, dictionnaire des champs | `05_DATASETS_ENTREE.xlsx` |
+| 6 | Prompts, scripts, paramétrages, règles, workflow exportable | `06_PROMPTS_REGLES_WORKFLOW.xlsx` + `docs/workflow/n8n/` |
+| 7 | Captures d’écran et journaux d’exécution | `07_PREUVES_CAPTURES_JOURNAUX.docx` · `07_JOURNAL_*.xlsx` |
+| 9 | Tableau comparatif manuel / automatisé et hypothèses | `09_BENCHMARK_MANUEL_AUTOMATISE.xlsx` |
+
+## Livrables métier (étape par étape)
+
+| Étape | Métier | Fichier | Statut nominal |
+| --- | --- | --- | --- |
+| L0 | Achats | `04_LIVRABLES/EXP-2026-014_L0_nominal.xlsx` | validé |
+| L1 | Conformité | `04_LIVRABLES/EXP-2026-014_L1_nominal.docx` + `.xlsx` | à valider |
+| L2 | Transport | `04_LIVRABLES/EXP-2026-014_L2_nominal.xlsx` | validé |
+| L3 | Douane | `04_LIVRABLES/EXP-2026-014_L3_nominal.docx` + `.xlsx` + `.json` | à valider |
+| L4 | Exploitation | `04_LIVRABLES/EXP-2026-014_L4_nominal.xlsx` + `.csv` | validé |
+| L5 | Finance | `04_LIVRABLES/EXP-2026-014_L5_nominal.xlsx` | validé |
+| L6 | Direction | `04_LIVRABLES/EXP-2026-014_L6_nominal.xlsx` | validé |
+
+## Chiffres du run nominal
+
+| Indicateur | Valeur |
+| --- | --- |
+| Sourcing | Naturelle Distribution 93,5 · Botanique & Co 84,1 · Maison du Levant 62,7 |
+| Transport retenu | Atlas Freight — 2 501,70 EUR |
+| Valeur en douane | 312 480 MAD |
+| Risques | couverture 81,3 % · Crédit documentaire irrévocable confirmé |
+| Coûts | 3 300,20 EUR réalisés pour 3 262,00 EUR budgétés · marge 50,2 % |
+| Traçabilité | 18 règles · 7 prompts · 26 entrées de journal |
+
+## Régénérer
+
+```sh
+npm run livrables
+```
+
+Le script compile `scripts/livrables/` avec Vite, exécute le moteur sur les deux scénarios puis réécrit
+ces fichiers. Le journal, les anomalies et les montants suivent donc automatiquement toute évolution des règles.
+
+## Fichiers produits
+
+| Fichier | Rôle | Taille |
+| --- | --- | --- |
+| `01_RAPPORT_PROFESSIONNEL.docx` | Rapport professionnel (Word) | 111.6 Ko |
+| `01_RAPPORT_PROFESSIONNEL.pdf` | Rapport professionnel (PDF) | 87.6 Ko |
+| `02_CARTOGRAPHIE_7_ETAPES.docx` | Cartographie des sept étapes et flux | 73.5 Ko |
+| `02_CARTOGRAPHIE_7_ETAPES.pdf` | Cartographie (PDF) | 55.9 Ko |
+| `03_FICHES_TECHNIQUES_AUTOMATISATION.xlsx` | Fiches techniques L0–L6 | 45.0 Ko |
+| `04_LIVRABLES/EXP-2026-014_L0_nominal.xlsx` | L0 — sourcing scoré | 27.8 Ko |
+| `04_LIVRABLES/EXP-2026-014_L1_nominal.xlsx` | L1 — conformité (classeur) | 22.7 Ko |
+| `04_LIVRABLES/EXP-2026-014_L1_nominal.docx` | L1 — fiche réglementaire | 33.6 Ko |
+| `04_LIVRABLES/EXP-2026-014_L2_nominal.xlsx` | L2 — comparateur transport | 24.2 Ko |
+| `04_LIVRABLES/EXP-2026-014_L3_nominal.xlsx` | L3 — préparation douanière (classeur) | 23.6 Ko |
+| `04_LIVRABLES/EXP-2026-014_L3_nominal.docx` | L3 — fiche douanière | 37.3 Ko |
+| `04_LIVRABLES/EXP-2026-014_L3_nominal.json` | L3 — export JSON déclarant | 5.2 Ko |
+| `04_LIVRABLES/EXP-2026-014_L4_nominal.xlsx` | L4 — journal d’expédition | 23.3 Ko |
+| `04_LIVRABLES/EXP-2026-014_L4_nominal.csv` | L4 — journal CSV (Excel FR) | 1.2 Ko |
+| `04_LIVRABLES/EXP-2026-014_L5_nominal.xlsx` | L5 — registre de risques | 24.0 Ko |
+| `04_LIVRABLES/EXP-2026-014_L6_nominal.xlsx` | L6 — tableau de bord des coûts | 20.9 Ko |
+| `05_DATASETS_ENTREE.xlsx` | Jeux nominal et perturbé + dictionnaire | 86.5 Ko |
+| `06_PROMPTS_REGLES_WORKFLOW.xlsx` | Prompts, règles, paramètres et workflow | 34.6 Ko |
+| `07_PREUVES_CAPTURES_JOURNAUX.docx` | Preuves : captures et journaux | 2164.6 Ko |
+| `07_JOURNAL_nominal.xlsx` | Journal du run nominal | 27.5 Ko |
+| `07_JOURNAL_perturbe.xlsx` | Journal du run perturbé | 33.2 Ko |
+| `09_BENCHMARK_MANUEL_AUTOMATISE.xlsx` | Comparatif et hypothèses | 18.1 Ko |
