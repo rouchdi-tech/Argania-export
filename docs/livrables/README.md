@@ -1,6 +1,6 @@
 # Livrables — chaîne IA import-export (Argania Cosmétique)
 
-Opération **EXP-2026-014** · run nominal **RUN-20261117202109-N** · 1 200 flacons · 28 800,00 EUR · Casablanca → Lyon.
+Opération **EXP-2026-014** · run nominal **RUN-20261117210133-N** · 1 200 flacons · 28 800,00 EUR · Casablanca → Lyon.
 
 Ces fichiers sont **générés depuis le code** par `npm run livrables` : ils reprennent les résultats du moteur
 de règles (`src/lib/engine.ts`), pas une saisie manuelle. Les données sont estimatives et fictives ;
@@ -29,7 +29,21 @@ aucun système officiel n’est connecté, aucun document n’est déposé.
 | L3 | Douane | `04_LIVRABLES/EXP-2026-014_L3_nominal.docx` + `.xlsx` + `.json` | à valider |
 | L4 | Exploitation | `04_LIVRABLES/EXP-2026-014_L4_nominal.xlsx` + `.csv` | validé |
 | L5 | Finance | `04_LIVRABLES/EXP-2026-014_L5_nominal.xlsx` | validé |
-| L6 | Direction | `04_LIVRABLES/EXP-2026-014_L6_nominal.xlsx` | validé |
+| L6 | Direction | `04_LIVRABLES/EXP-2026-014_L6_nominal.xlsx` + `.pdf` + `EXP-2026-014_L6_regeneration.xlsx` | validé |
+
+## Preuve de régénération — L6
+
+Le tableau de bord L6 est régénéré sans saisie manuelle : le même moteur, rejoué sur un jeu dont des données
+d’entrée changent, produit un second tableau de bord horodaté. Le détail est dans
+`04_LIVRABLES/EXP-2026-014_L6_regeneration.xlsx` (entrées modifiées, avant/après, lignes recalculées, journal L6 des deux runs).
+
+| Preuve exigée | Où elle se trouve |
+| --- | --- |
+| Fichier produit sur le jeu d’essai | `04_LIVRABLES/EXP-2026-014_L6_nominal.xlsx` et `.pdf` |
+| Capture d’écran du tableau de bord | `07_PREUVES_CAPTURES_JOURNAUX.docx` (écran L6 « analyse post-opérationnelle ») |
+| Export du workflow | `06_PROMPTS_REGLES_WORKFLOW.xlsx` et `docs/workflow/n8n/argania-export-7-etapes.json` |
+| Journal d’exécution | `07_JOURNAL_nominal.xlsx` et `07_JOURNAL_perturbe.xlsx`, étape L6 |
+| Régénération après modification d’une entrée | `04_LIVRABLES/EXP-2026-014_L6_regeneration.xlsx` — 3 300,20 EUR → 3 429,80 EUR |
 
 ## Chiffres du run nominal
 
@@ -71,6 +85,8 @@ ces fichiers. Le journal, les anomalies et les montants suivent donc automatique
 | `04_LIVRABLES/EXP-2026-014_L4_nominal.csv` | L4 — journal CSV (Excel FR) | 1.2 Ko |
 | `04_LIVRABLES/EXP-2026-014_L5_nominal.xlsx` | L5 — registre de risques | 24.0 Ko |
 | `04_LIVRABLES/EXP-2026-014_L6_nominal.xlsx` | L6 — tableau de bord des coûts | 20.9 Ko |
+| `04_LIVRABLES/EXP-2026-014_L6_nominal.pdf` | L6 — tableau de bord (PDF) | 23.8 Ko |
+| `04_LIVRABLES/EXP-2026-014_L6_regeneration.xlsx` | L6 — preuve de régénération (entrée modifiée) | 26.1 Ko |
 | `05_DATASETS_ENTREE.xlsx` | Jeux nominal et perturbé + dictionnaire | 86.5 Ko |
 | `06_PROMPTS_REGLES_WORKFLOW.xlsx` | Prompts, règles, paramètres et workflow | 34.6 Ko |
 | `07_PREUVES_CAPTURES_JOURNAUX.docx` | Preuves : captures et journaux | 2164.6 Ko |

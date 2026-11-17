@@ -26,6 +26,7 @@ import {
   l4Csv,
   l4Sheets,
   l5Sheets,
+  l6RegenerationSheets,
   l6Sheets,
 } from './livrables'
 
@@ -217,6 +218,113 @@ function l3Blocks(): Block[] {
   ]
 }
 
+function l6Blocks(): Block[] {
+  const r = nominal
+  const p = perturbe
+  const ds = r.dataset
+  const surchargeFrom = ds.quotes.find((q) => {
+    const after = p.dataset.quotes.find((x) => x.id === q.id)
+    return after && after.surchargeRate !== q.surchargeRate
+  })
+  const surchargeTo = surchargeFrom ? p.dataset.quotes.find((x) => x.id === surchargeFrom.id) : undefined
+
+  return [
+    { type: 'title', text: 'Tableau de bord de performance' },
+    { type: 'subtitle', text: `Étape L6 — coûts, délais, écarts et plan d’amélioration · ${op.id} · run ${RUN}` },
+    {
+      type: 'p',
+      text:
+        `Coûts réalisés ${eur(r.l6.actualTotal)} pour ${eur(r.l6.budgetTotal)} budgétés, soit un écart de ` +
+        `${eur(r.l6.variance)} (${pct(r.l6.variancePct)}) ; coût par flacon ${eur(r.l6.costPerUnit)}, marge nette ` +
+        `${pct(r.l6.marginPct)}. Transit réel de ${dec(r.l6.transitReal, 1)} jours pour ${r.l6.transitPlanned} prévus, ` +
+        `${r.l6.incidents} incidents et ${r.l6.alertCount} alertes consolidés depuis les étapes L0 à L5.`,
+    },
+    {
+      type: 'callout',
+      text: r.l6.reconciled
+        ? 'Réconciliation vérifiée : la somme des sept lignes de coût égale le total, au centime près. Le tableau de bord est régénéré à chaque exécution du moteur, avec le runId et la version du jeu de données, puis visé par la direction (RG-L6-01).'
+        : 'Réconciliation refusée : la somme des lignes diffère du total, le tableau de bord n’est pas diffusé (RG-L6-01).',
+    },
+    { type: 'h2', text: 'KPI de coût, de délai et de performance' },
+    {
+      type: 'table',
+      header: ['KPI', 'Valeur', 'Cible', 'Lecture'],
+      widths: [30, 18, 14, 38],
+      rows: [
+        ['Coût total de l’opération', eur(r.l6.actualTotal), eur(r.l6.budgetTotal), 'Budget de référence issu du L2 et des postes fixes'],
+        ['Écart budgétaire', pct(r.l6.variancePct), '≤ 10 %', 'Seuil RG-L6-02 ; au-delà, la ligne est signalée'],
+        ['Marge nette', pct(r.l6.marginPct), '≥ 45 %', 'Après coût des marchandises et coûts logistiques'],
+        ['Coût par flacon', eur(r.l6.costPerUnit), '≤ 3 EUR', 'Coûts logistiques rapportés à la quantité expédiée'],
+        ['Transit réel', `${dec(r.l6.transitReal, 1)} j`, `${r.l6.transitPlanned} j`, 'Délai suivi au L4, écart repris au L6'],
+        ['Incidents et alertes', `${r.l6.incidents} / ${r.l6.alertCount}`, '—', 'Événements du journal L4 et alertes du registre L5'],
+        ['Gain de temps estimé', pct(r.l6.timeSavedPct), '—', `${dec(r.l6.manualHours, 1)} h → ${dec(r.l6.autoHours, 1)} h, hypothèse du livrable 09`],
+      ],
+    },
+    { type: 'h2', text: 'Budget contre réalisé' },
+    {
+      type: 'table',
+      header: ['Poste', 'Budget EUR', 'Réel EUR', 'Écart EUR', 'Écart %', 'Signalé'],
+      widths: [34, 14, 14, 14, 10, 8],
+      size: 7.4,
+      rows: r.l6.lines.map((l) => [
+        l.label,
+        dec(l.budget, 2),
+        dec(l.actual, 2),
+        dec(l.variance, 2),
+        dec(l.variancePct, 1),
+        l.flagged ? 'oui' : '',
+      ]),
+    },
+    {
+      type: 'p',
+      text: `Total : ${eur(r.l6.budgetTotal)} budgétés, ${eur(r.l6.actualTotal)} réalisés, ${eur(r.l6.variance)} d’écart. ` +
+        `${r.l6.lines.filter((l) => l.flagged).length} ligne(s) dépassent le seuil de 10 % et portent une anomalie mineure (RG-L6-02).`,
+      small: true,
+    },
+    { type: 'h2', text: 'Plan d’amélioration' },
+    {
+      type: 'table',
+      header: ['Id', 'Levier', 'Action', 'Gain attendu', 'Responsable', 'Échéance'],
+      widths: [5, 19, 40, 19, 9, 8],
+      size: 6.9,
+      rows: ds.improvement.map((a) => [a.id, a.lever, a.action, a.gain, a.owner, a.due]),
+    },
+    { type: 'h2', text: 'Régénération après modification d’une donnée d’entrée' },
+    {
+      type: 'p',
+      text:
+        'Le même calcul rejoué sur le jeu perturbé — budgets identiques, ' +
+        (surchargeFrom && surchargeTo
+          ? `surcharge ${surchargeTo.carrier} portée de ${pct(surchargeFrom.surchargeRate)} à ${pct(surchargeTo.surchargeRate)}, colisage et suivi modifiés — `
+          : '') +
+        'produit un nouveau tableau de bord sans aucune saisie manuelle.',
+    },
+    {
+      type: 'table',
+      header: ['Indicateur', 'Run nominal', 'Run perturbé', 'Écart'],
+      widths: [34, 22, 22, 22],
+      rows: [
+        ['Coûts réalisés', eur(r.l6.actualTotal), eur(p.l6.actualTotal), eur(p.l6.actualTotal - r.l6.actualTotal)],
+        ['Écart budgétaire', pct(r.l6.variancePct), pct(p.l6.variancePct), `${dec(p.l6.variancePct - r.l6.variancePct, 1)} pt`],
+        ['Marge nette', pct(r.l6.marginPct), pct(p.l6.marginPct), `${dec(p.l6.marginPct - r.l6.marginPct, 1)} pt`],
+        ['Coût par flacon', eur(r.l6.costPerUnit), eur(p.l6.costPerUnit), eur(p.l6.costPerUnit - r.l6.costPerUnit)],
+      ],
+    },
+    {
+      type: 'p',
+      text: 'Détail complet (entrées modifiées, avant/après, lignes recalculées, journal L6 des deux runs) : ' +
+        `\`04_LIVRABLES/${op.id}_L6_regeneration.xlsx\`.`,
+      small: true,
+    },
+    {
+      type: 'p',
+      text: `Statut de l’étape : ${statutOf(r, 'L6')}. Réconciliation : ${r.l6.reconciled ? 'vérifiée' : 'refusée'}. ` +
+        'Versionning : chaque tableau de bord porte le runId et l’horodatage du moteur ; une modification d’entrée produit un nouveau run, jamais une correction à la main.',
+      small: true,
+    },
+  ]
+}
+
 // ---------------------------------------------------------------- exécution
 
 async function main() {
@@ -247,6 +355,17 @@ async function main() {
   save(path.join(SUB, `${stem}_L4_nominal.csv`), csv(c.header, c.rows), 'L4 — journal CSV (Excel FR)')
   await writeXlsx(path.join(SUB, `${stem}_L5_nominal.xlsx`), l5Sheets(nominal), 'L5 — registre de risques')
   await writeXlsx(path.join(SUB, `${stem}_L6_nominal.xlsx`), l6Sheets(nominal), 'L6 — tableau de bord des coûts')
+  writePdf(
+    path.join(SUB, `${stem}_L6_nominal.pdf`),
+    l6Blocks(),
+    { ...docMeta, title: 'Tableau de bord de performance L6', mention: 'L6 · PERFORMANCE' },
+    'L6 — tableau de bord (PDF)',
+  )
+  await writeXlsx(
+    path.join(SUB, `${stem}_L6_regeneration.xlsx`),
+    l6RegenerationSheets(nominal, perturbe),
+    'L6 — preuve de régénération (entrée modifiée)',
+  )
 
   // 05 — jeux de données
   await writeXlsx(path.join(OUT, '05_DATASETS_ENTREE.xlsx'), datasetSheets(nominal), 'Jeux nominal et perturbé + dictionnaire')
@@ -319,7 +438,21 @@ function indexMarkdown() {
     `| L3 | Douane | \`04_LIVRABLES/${op.id}_L3_nominal.docx\` + \`.xlsx\` + \`.json\` | ${statutOf(nominal, 'L3')} |`,
     `| L4 | Exploitation | \`04_LIVRABLES/${op.id}_L4_nominal.xlsx\` + \`.csv\` | ${statutOf(nominal, 'L4')} |`,
     `| L5 | Finance | \`04_LIVRABLES/${op.id}_L5_nominal.xlsx\` | ${statutOf(nominal, 'L5')} |`,
-    `| L6 | Direction | \`04_LIVRABLES/${op.id}_L6_nominal.xlsx\` | ${statutOf(nominal, 'L6')} |`,
+    `| L6 | Direction | \`04_LIVRABLES/${op.id}_L6_nominal.xlsx\` + \`.pdf\` + \`${op.id}_L6_regeneration.xlsx\` | ${statutOf(nominal, 'L6')} |`,
+    '',
+    '## Preuve de régénération — L6',
+    '',
+    'Le tableau de bord L6 est régénéré sans saisie manuelle : le même moteur, rejoué sur un jeu dont des données',
+    'd’entrée changent, produit un second tableau de bord horodaté. Le détail est dans',
+    `\`04_LIVRABLES/${op.id}_L6_regeneration.xlsx\` (entrées modifiées, avant/après, lignes recalculées, journal L6 des deux runs).`,
+    '',
+    '| Preuve exigée | Où elle se trouve |',
+    '| --- | --- |',
+    `| Fichier produit sur le jeu d’essai | \`04_LIVRABLES/${op.id}_L6_nominal.xlsx\` et \`.pdf\` |`,
+    '| Capture d’écran du tableau de bord | `07_PREUVES_CAPTURES_JOURNAUX.docx` (écran L6 « analyse post-opérationnelle ») |',
+    `| Export du workflow | \`06_PROMPTS_REGLES_WORKFLOW.xlsx\` et \`docs/workflow/n8n/argania-export-7-etapes.json\` |`,
+    '| Journal d’exécution | `07_JOURNAL_nominal.xlsx` et `07_JOURNAL_perturbe.xlsx`, étape L6 |',
+    `| Régénération après modification d’une entrée | \`04_LIVRABLES/${op.id}_L6_regeneration.xlsx\` — ${eur(nominal.l6.actualTotal)} → ${eur(perturbe.l6.actualTotal)} |`,
     '',
     '## Chiffres du run nominal',
     '',

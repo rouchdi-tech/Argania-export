@@ -450,6 +450,114 @@ export function l6Sheets(r: Result): SheetSpec[] {
   ]
 }
 
+// ------------------------------------- preuve de régénération L6 (livrable 4b)
+
+export function l6RegenerationSheets(n: Result, p: Result): SheetSpec[] {
+  const nOp = n.dataset.operation
+  const pOp = p.dataset.operation
+  const riskOf = (r: Result, id: string) => r.dataset.risks.find((x) => x.id === id)
+  const flagged = (r: Result) => String(r.l6.lines.filter((l) => l.flagged).length)
+  const rate = (v: number) => `${dec(v * 100, 1)} %`
+
+  const surcharges = n.dataset.quotes.flatMap((q) => {
+    const after = p.dataset.quotes.find((x) => x.id === q.id)
+    if (!after || after.surchargeRate === q.surchargeRate) return []
+    return [[
+      `${after.surchargeLabel} — ${after.carrier}`,
+      rate(q.surchargeRate),
+      rate(after.surchargeRate),
+      'Cotation L2 recalculée, donc ligne B1 (fret) et total L6',
+    ]]
+  })
+
+  const entrees: (string | number)[][] = [
+    [
+      'Colisage expédié',
+      `${int.format(nOp.packingQty)} flacons`,
+      `${int.format(pOp.packingQty)} flacons`,
+      'Poids taxable et contrôles douaniers ; n’entre pas dans les lignes de coût L6',
+    ],
+    ...surcharges,
+    ['Conditions de paiement', nOp.paymentTerms, pOp.paymentTerms, 'Criticité du risque de paiement ; la ligne B7 reste au montant budgété'],
+    ['Événements de suivi', `${n.dataset.events.length} lignes`, `${p.dataset.events.length} lignes`, 'Délai réel, incidents et alertes consolidés au L6'],
+    ['Risque RK1 — couverture', String(riskOf(n, 'RK1')?.coverage ?? ''), String(riskOf(p, 'RK1')?.coverage ?? ''), 'Exposition reprise dans la synthèse L6'],
+    [
+      'Budgets de référence',
+      `${eur(n.l6.budgetTotal)} (${n.l6.lines.length} lignes)`,
+      `${eur(p.l6.budgetTotal)} (${p.l6.lines.length} lignes)`,
+      'Aucune ligne budgétaire modifiée : seul le réalisé bouge',
+    ],
+  ]
+
+  const deltaMoney = (a: number, b: number) => (Math.abs(b - a) < 0.005 ? 'identique' : eur(b - a))
+  const deltaNum = (a: number, b: number, unit: string) =>
+    Math.abs(b - a) < 0.005 ? 'identique' : `${dec(b - a, 1)}${unit}`
+
+  const kpis: (string | number)[][] = [
+    ['Coûts réalisés', eur(n.l6.actualTotal), eur(p.l6.actualTotal), deltaMoney(n.l6.actualTotal, p.l6.actualTotal)],
+    ['Écart budgétaire', eur(n.l6.variance), eur(p.l6.variance), deltaMoney(n.l6.variance, p.l6.variance)],
+    ['Écart budgétaire (%)', pct(n.l6.variancePct), pct(p.l6.variancePct), deltaNum(n.l6.variancePct, p.l6.variancePct, ' pt')],
+    ['Coût par flacon', eur(n.l6.costPerUnit), eur(p.l6.costPerUnit), deltaMoney(n.l6.costPerUnit, p.l6.costPerUnit)],
+    ['Marge nette', eur(n.l6.margin), eur(p.l6.margin), deltaMoney(n.l6.margin, p.l6.margin)],
+    ['Marge nette (%)', pct(n.l6.marginPct), pct(p.l6.marginPct), deltaNum(n.l6.marginPct, p.l6.marginPct, ' pt')],
+    ['Transit réel (jours)', dec(n.l6.transitReal, 1), dec(p.l6.transitReal, 1), deltaNum(n.l6.transitReal, p.l6.transitReal, ' j')],
+    ['Incidents', String(n.l6.incidents), String(p.l6.incidents), deltaNum(n.l6.incidents, p.l6.incidents, '')],
+    ['Alertes', String(n.l6.alertCount), String(p.l6.alertCount), deltaNum(n.l6.alertCount, p.l6.alertCount, '')],
+    ['Lignes signalées', flagged(n), flagged(p), deltaNum(Number(flagged(n)), Number(flagged(p)), '')],
+    ['Réconciliation', n.l6.reconciled ? 'vérifiée' : 'refusée', p.l6.reconciled ? 'vérifiée' : 'refusée', '—'],
+    ['Statut du livrable', statutOf(n, 'L6'), statutOf(p, 'L6'), '—'],
+  ]
+
+  const lignes: (string | number)[][] = n.l6.lines.map((l) => {
+    const after = p.l6.lines.find((x) => x.id === l.id)
+    const reelP = after ? after.actual : l.actual
+    return [
+      l.id,
+      l.label,
+      num(l.budget),
+      num(l.actual),
+      num(reelP),
+      num(reelP - l.actual),
+      Math.abs(reelP - l.actual) > 0.004 ? 'recalculée' : 'inchangée',
+      l.note,
+    ]
+  })
+
+  const journal: (string | number)[][] = [n, p].flatMap((r) =>
+    r.logs
+      .filter((x) => x.step === 'L6')
+      .map((x) => [r.runId, x.seq, dateFr(x.at), x.action, x.rule, x.status, x.detail]),
+  )
+
+  const procedure: (string | number)[][] = [
+    ['Livrable démontré', 'L6 — tableau de bord des coûts, délais et écarts, plan d’amélioration'],
+    ['Preuve apportée', 'Régénération du tableau de bord après modification d’une donnée d’entrée'],
+    ['Commande', 'npm run livrables'],
+    ['Moteur', 'src/lib/engine.ts — runChain(scenario), exécuté par Node après compilation Vite'],
+    ['Jeu de départ', `scénario nominal — ${n.runId} (${dateFr(n.runAt)})`],
+    ['Jeu modifié', `scénario perturbé — ${p.runId} (${dateFr(p.runAt)})`],
+    ['Données modifiées', `${entrees.length} entrées décrites dans la feuille « Entrées modifiées »`],
+    ['Journal L6', `${journal.length} lignes horodatées sur les deux runs`],
+    ['Réconciliation', n.l6.reconciled && p.l6.reconciled ? 'vérifiée sur les deux runs' : 'à vérifier'],
+    ['Saisie manuelle', 'aucune : montants, écarts et KPI sont recalculés par le moteur'],
+    ['Généré le', dateFr(new Date().toISOString())],
+    ['Mention', MENTION],
+  ]
+
+  return [
+    { name: 'Procédure', widths: [30, 90], header: ['Rubrique', 'Valeur'], rows: procedure },
+    { name: 'Entrées modifiées', widths: [34, 30, 30, 52], header: ['Donnée d’entrée', 'Jeu nominal', 'Jeu perturbé', 'Effet sur L6'], rows: entrees },
+    { name: 'L6 avant - après', widths: [30, 20, 20, 20], header: ['Indicateur', 'Nominal', 'Perturbé', 'Écart'], rows: kpis },
+    {
+      name: 'Budget vs réel',
+      widths: [6, 32, 12, 13, 13, 12, 12, 44],
+      header: ['Id', 'Poste', 'Budget EUR', 'Réel nominal', 'Réel perturbé', 'Écart EUR', 'Ligne', 'Note'],
+      rows: lignes,
+    },
+    { name: 'Journal L6', widths: [26, 6, 17, 44, 12, 9, 60], header: ['Run', 'Seq', 'Horodatage', 'Action', 'Règle', 'Statut', 'Détail'], rows: journal },
+  ]
+}
+
 // ------------------------------------------------- fiches techniques (03)
 
 export function fichesSheets(n: Result, p: Result): SheetSpec[] {

@@ -2,9 +2,9 @@ Manifeste de génération — dossier de livrables
 
 Opération        : EXP-2026-014
 Entreprise       : Argania Cosmétique SARL
-Run nominal      : RUN-20261117202109-N (2026-11-17T20:21:09.797Z)
-Run perturbé     : RUN-20261117202109-P (2026-11-17T20:21:09.825Z)
-Généré le        : 2026-11-17T20:21:09.986Z
+Run nominal      : RUN-20261117210133-N (2026-11-17T21:01:33.115Z)
+Run perturbé     : RUN-20261117210133-P (2026-11-17T21:01:33.128Z)
+Généré le        : 2026-11-17T21:01:33.303Z
 Source           : src/lib/engine.ts + src/lib/dataset.ts (compilés par Vite, exécutés par Node)
 
 Anomalies nominal : 4 (0 bloquante(s))
@@ -28,12 +28,14 @@ Fichiers :
   docs/livrables/04_LIVRABLES/EXP-2026-014_L4_nominal.csv  1248 o  — L4 — journal CSV (Excel FR)
   docs/livrables/04_LIVRABLES/EXP-2026-014_L5_nominal.xlsx  24575 o  — L5 — registre de risques
   docs/livrables/04_LIVRABLES/EXP-2026-014_L6_nominal.xlsx  21367 o  — L6 — tableau de bord des coûts
+  docs/livrables/04_LIVRABLES/EXP-2026-014_L6_nominal.pdf  24360 o  — L6 — tableau de bord (PDF)
+  docs/livrables/04_LIVRABLES/EXP-2026-014_L6_regeneration.xlsx  26748 o  — L6 — preuve de régénération (entrée modifiée)
   docs/livrables/05_DATASETS_ENTREE.xlsx  88534 o  — Jeux nominal et perturbé + dictionnaire
   docs/livrables/06_PROMPTS_REGLES_WORKFLOW.xlsx  35430 o  — Prompts, règles, paramètres et workflow
   docs/livrables/07_PREUVES_CAPTURES_JOURNAUX.docx  2216529 o  — Preuves : captures et journaux
   docs/livrables/07_JOURNAL_nominal.xlsx  28111 o  — Journal du run nominal
   docs/livrables/07_JOURNAL_perturbe.xlsx  33948 o  — Journal du run perturbé
   docs/livrables/09_BENCHMARK_MANUEL_AUTOMATISE.xlsx  18501 o  — Comparatif et hypothèses
-  docs/livrables/README.md  4856 o  — Index des livrables
+  docs/livrables/README.md  6114 o  — Index des livrables
 
 Mention : données estimatives et fictives ; aucun système officiel connecté, aucun dépôt, aucun paiement.
