@@ -127,7 +127,7 @@ Tout le dossier de soutenance est rangé dans [`docs/`](docs/README.md) :
 | Document | Contenu |
 | --- | --- |
 | [`docs/marche/ETUDE-MARCHE.md`](docs/marche/ETUDE-MARCHE.md) | Étude de marché sourcée et **trois arbitrages justifiés** : transport, assurance, paiement |
-| [`docs/presentation/index.html`](docs/presentation/index.html) | Support de soutenance, **24 diapositives** A4 paysage, imprimable en PDF |
+| [`docs/presentation/index.html`](docs/presentation/index.html) | Support de soutenance, **25 diapositives** A4 paysage (dont le logigramme du workflow), imprimable en PDF |
 | [`docs/demonstration/GUIDE-DEMONSTRATION.md`](docs/demonstration/GUIDE-DEMONSTRATION.md) | Parcours de démonstration de 6 minutes, chiffres attendus, questions courantes |
 | [`docs/video/chaine-ia-import-export.mp4`](docs/video/chaine-ia-import-export.mp4) | Vidéo narrée de **5 min 22**, 15 séquences animées, sous-titrée |
 | [`docs/workflow/`](docs/workflow/README.md) | Contrat d'API, statuts, workflow n8n, une fiche par étape |

@@ -2,7 +2,7 @@
 
 Ce guide sert à présenter le projet en 6 minutes, sans préparation : ce qu'il faut
 ouvrir, ce qu'il faut cliquer, les chiffres attendus et ce que chaque écran démontre.
-Il complète le support [`presentation/index.html`](../presentation/index.html) (24 diapositives,
+Il complète le support [`presentation/index.html`](../presentation/index.html) (25 diapositives,
 imprimable en PDF A4 paysage) et l'étude de marché
 [`marche/ETUDE-MARCHE.md`](../marche/ETUDE-MARCHE.md), qui justifie les
 choix de transport, d'assurance et de paiement.

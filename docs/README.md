@@ -8,7 +8,7 @@ l'automatisation et les preuves. L'application elle-même est décrite dans le
 | --- | --- | --- |
 | [`dossier/`](dossier/DOSSIER-ARGANIA.docx) | Dossier de soutenance Word regroupant marché, arbitrages, chaîne et preuves | `dossier/DOSSIER-ARGANIA.docx` |
 | [`marche/`](marche/ETUDE-MARCHE.md) | Étude de marché sourcée et trois arbitrages justifiés : transport, assurance, paiement | `marche/ETUDE-MARCHE.md` |
-| [`presentation/`](presentation/index.html) | Support de soutenance, 24 diapositives A4 paysage, imprimable en PDF | `presentation/index.html` |
+| [`presentation/`](presentation/index.html) | Support de soutenance, 25 diapositives A4 paysage (dont le logigramme du workflow), imprimable en PDF | `presentation/index.html` |
 | [`demonstration/`](demonstration/GUIDE-DEMONSTRATION.md) | Guide de démonstration de 6 minutes, chiffres attendus, questions courantes | `demonstration/GUIDE-DEMONSTRATION.md` |
 | [`workflow/`](workflow/README.md) | Workflow automatisé : contrat d'API, statuts, n8n, une fiche par étape | `workflow/README.md` |
 | [`video/`](video/README.md) | Vidéo narrée de 5 min 22, 15 séquences dessinées, et sa chaîne de production | `video/chaine-ia-import-export.mp4` |
@@ -31,7 +31,7 @@ diapositive par page.
 ## Ordre de lecture conseillé
 
 1. **Étude de marché** — sur quel marché l'opération est construite, et pourquoi ce transport, cette assurance, ce paiement.
-2. **Présentation** — la démonstration en 24 diapositives, du marché à la feuille de route.
+2. **Présentation** — la démonstration en 25 diapositives, du marché à la feuille de route.
 3. **Guide** — le parcours à jouer en soutenance, avec les chiffres à annoncer et les pièges à éviter.
 4. **Workflow** — comment la chaîne devient un processus déclenché, contrôlé et audité.
 5. **Fiches d'étape** (`workflow/etapes/L0.md` … `L6.md`) — le détail opérationnel de chaque livrable.
