@@ -1,36 +1,89 @@
-# Chaîne IA import-export — Argania Cosmétique
+# 🌿 Chaîne IA import-export — *Argania Cosmétique*
+
+> **Une opération d'exportation marocaine rendue reproductible, contrôlée et auditable :**
+> sept étapes métier, sept livrables natifs, un identifiant unique, dix-huit règles
+> versionnées et une IA cantonnée à la rédaction.
 
 [![CI](https://github.com/rouchdi-tech/Argania-export/actions/workflows/ci.yml/badge.svg)](https://github.com/rouchdi-tech/Argania-export/actions/workflows/ci.yml)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
 ![Données](https://img.shields.io/badge/donn%C3%A9es-estimatives%20%C2%B7%20fictives-b45309)
+![React](https://img.shields.io/badge/React-19-61dafb)
+![Vite](https://img.shields.io/badge/Vite-8-646cff)
 
-Une opération d'exportation marocaine rendue **reproductible, contrôlée et
-auditable** : sept étapes métier, sept livrables natifs, un identifiant unique,
-dix-huit règles versionnées et une IA cantonnée à la rédaction.
+---
 
-**Cas fil rouge** — Argania Cosmétique SARL expédie 1 200 flacons d'huile
-d'argan bio de Casablanca à Lyon, en Incoterms® 2020 FCA, pour 28 800 EUR.
+## 🎯 Cas fil rouge
 
-![Cockpit de la chaîne](docs/images/01-cockpit.png)
+**Argania Cosmétique SARL** expédie **1 200 flacons d'huile d'argan bio**
+de Casablanca à Lyon, en Incoterms® 2020 FCA, pour **28 800 EUR**.
 
-> Toutes les données sont **estimatives et fictives**. Aucun système officiel
+| | |
+| --- | --- |
+| 📍 Origine | Casablanca (Aïn Sebaâ), Maroc |
+| 🚢 Destination | Lyon, France |
+| 📦 Volume | 1 200 flacons · 100 cartons · 5 palettes |
+| 💶 Valeur | 28 800 EUR (1 200 × 24,00 EUR) |
+| 🗓️ Expédition | 2026-11-02 → ETA 2026-11-09 |
+
+---
+
+## 🌍 Vision globale de l'opération
+
+```text
+   MAROC  ──►  TRANSPORT  ──►  DOUANE  ──►  LYON
+   (sourcing, conformité)      (déclarant)    (réception, finance)
+```
+
+La chaîne couvre **tout le cycle export** : sourcing & développement,
+conformité réglementaire, transport & logistique, dédouanement, exploitation
+terrain, finance & risque, pilotage direction. Chaque étape produit un livrable
+natif (XLSX, DOCX, CSV, JSON), horodaté et traçable, avec un identifiant
+unique d'opération.
+
+> ⚠️ **Toutes les données sont estimatives et fictives.** Aucun système officiel
 > (PortNet, ADII, CPNP, ONSSA) n'est connecté, aucune déclaration n'est déposée,
 > aucun paiement ni contrat d'assurance n'est exécuté : la chaîne produit des
 > documents **préparatoires**.
 
-## Sommaire
+---
 
-- [Démarrage rapide](#démarrage-rapide)
-- [Ce que produit la chaîne](#ce-que-produit-la-chaîne)
-- [Chiffres du run nominal](#chiffres-du-run-nominal)
-- [Garde-fous : le jeu perturbé](#garde-fous--le-jeu-perturbé)
-- [Automatisation (n8n et API)](#automatisation-n8n-et-api)
-- [Documentation](#documentation)
-- [Architecture et arborescence](#architecture-et-arborescence)
-- [Exports](#exports)
+## 📦 Le produit
 
+Huile d'argan cosmétique bio — flacon verre ambré 100 ml, étiqueté
+*Argania / Botanique & Co*, référence **ENP-2026-014**.
 
-## Démarrage rapide
+<p align="center">
+  <img src="docs/produit/images/01-flacon-hero.png" alt="Flacon hero" width="32%" />
+  <img src="docs/produit/images/03-rituel-argan.png" alt="Présentation produit" width="32%" />
+  <img src="docs/produit/images/05-palette-expedition.png" alt="Palette expédition" width="32%" />
+</p>
+
+> Dossier produit complet : [`docs/produit/README.md`](docs/produit/README.md)
+> (fiche produit, conditionnement, nomenclature BOM, visuels).
+
+---
+
+## ⚙️ Ce que produit la chaîne
+
+| Étape | Métier | Livrable | Formats | Statut nominal |
+| --- | --- | --- | --- | --- |
+| **L0** | Achats / développement | Matrice scorée, note de marché, décision du comité | XLSX · CSV | `valide` |
+| **L1** | Conformité / qualité | Fiche réglementaire sourcée, check-list documentaire | DOCX · XLSX · CSV | `à valider` |
+| **L2** | Transport | Comparateur de cotations, dossier d'expédition | XLSX · CSV | `valide` |
+| **L3** | Déclarant / douane | Fiche douanière préparatoire, contrôles de cohérence | DOCX · XLSX · JSON | `à valider` |
+| **L4** | Exploitation | Journal d'événements, rapport d'écarts client | CSV · XLSX | `valide` |
+| **L5** | Finance / risk manager | Registre de risques, note de choix du paiement | XLSX · CSV | `valide` |
+| **L6** | Direction | Tableau de bord des coûts, plan d'amélioration | XLSX · CSV | `valide` |
+
+Chaque page porte la fiche technique de son étape (utilisateur, problème,
+entrées, workflow, validation, indicateur), les contrôles exécutés et son
+journal horodaté. Les PDF s'obtiennent par impression ; L1 et L3 disposent en
+plus d'un **DOCX natif paginé** avec en-tête d'opération et mention « données
+estimatives ».
+
+---
+
+## 🚀 Démarrage rapide
 
 ```sh
 npm install
@@ -45,32 +98,9 @@ npm run build      # dist/client + Worker
 4. Le rail gauche bascule entre **jeu nominal** et **jeu perturbé** : une entrée
    change, les sept livrables et le journal sont recalculés au même identifiant.
 
-## Ce que produit la chaîne
+---
 
-| Étape | Métier | Livrable | Formats | Statut nominal |
-| --- | --- | --- | --- | --- |
-| **L0** | Achats / développement | Matrice scorée, note de marché, décision du comité | XLSX · CSV | `valide` |
-| **L1** | Conformité / qualité | Fiche réglementaire sourcée, check-list documentaire | DOCX · XLSX · CSV | `à valider` |
-| **L2** | Transport | Comparateur de cotations, dossier d'expédition | XLSX · CSV | `valide` |
-| **L3** | Déclarant / douane | Fiche douanière préparatoire, contrôles de cohérence | DOCX · XLSX · JSON | `à valider` |
-| **L4** | Exploitation | Journal d'événements, rapport d'écarts client | CSV · XLSX | `valide` |
-| **L5** | Finance / risk manager | Registre de risques, note de choix du paiement | XLSX · CSV | `valide` |
-| **L6** | Direction | Tableau de bord des coûts, plan d'amélioration | XLSX · CSV | `valide` |
-
-Chaque page porte la fiche technique de son étape (utilisateur, problème,
-entrées, workflow, validation, indicateur), les contrôles exécutés et son journal
-horodaté. Les PDF s'obtiennent par impression ; L1 et L3 disposent en plus d'un
-**DOCX natif paginé** avec en-tête d'opération et mention « données estimatives ».
-
-| Sourcing scoré | Préparation douanière |
-| --- | --- |
-| ![Matrice de sourcing](docs/images/02-sourcing.png) | ![Préparation douanière](docs/images/04-douane.png) |
-
-| Performance finale | Dossier de livraison |
-| --- | --- |
-| ![Analyse post-opérationnelle](docs/images/05-performance.png) | ![Dossier de livraison](docs/images/06-dossier.png) |
-
-## Chiffres du run nominal
+## 📊 Chiffres du run nominal
 
 | Indicateur | Valeur |
 | --- | --- |
@@ -85,10 +115,13 @@ horodaté. Les PDF s'obtiennent par impression ; L1 et L3 disposent en plus d'un
 | Gain de temps estimé | 16 h → 2,1 h (−86,9 %) |
 | Traçabilité | 18 règles, 7 prompts, 26 entrées de journal, 4 anomalies (0 bloquante) |
 
-## Garde-fous : le jeu perturbé
+---
+
+## 🛡️ Garde-fous : le jeu perturbé
 
 Sept entrées dégradées, mêmes identifiants : la chaîne recalcule tout et
-s'arrête là où une règle l'exige (12 anomalies dont 2 bloquantes, `executable: false`).
+s'arrête là où une règle l'exige (12 anomalies dont 2 bloquantes,
+`executable: false`).
 
 | Entrée dégradée | Réaction attendue |
 | --- | --- |
@@ -100,7 +133,9 @@ s'arrête là où une règle l'exige (12 anomalies dont 2 bloquantes, `executabl
 | Réception avant arrivée | anomalie majeure de séquence |
 | Paiement 60 j sans LC | criticité 20 « critique », couverture 75 % |
 
-## Automatisation (n8n et API)
+---
+
+## 🤖 Automatisation (n8n et API)
 
 Le cockpit montre la chaîne ; un orchestrateur la pilote. Le Worker expose le
 même moteur :
@@ -116,71 +151,95 @@ curl -s -X POST http://localhost:5305/api/chain \
 - Workflow n8n **17 nœuds**, un garde-fou par étape, chemin de blocage unique,
   validation humaine, dossier archivable : [`docs/workflow/`](docs/workflow/README.md).
 
-![Logigramme du workflow : sept étapes, sept garde-fous, un seul chemin de blocage](docs/images/logigramme-workflow.svg)
+![Logigramme du workflow](docs/images/logigramme-workflow.svg)
 
-*Logigramme complet : [`docs/images/logigramme-workflow.svg`](docs/images/logigramme-workflow.svg) (vectoriel) et [`docs/images/logigramme-workflow.png`](docs/images/logigramme-workflow.png) (3000 × 3804, pour le support et la vidéo) — les deux régénérés par `python scripts/gen-logigramme.py`.*
+*Logigramme complet : [`docs/images/logigramme-workflow.svg`](docs/images/logigramme-workflow.svg)
+(vectoriel) et [`docs/images/logigramme-workflow.png`](docs/images/logigramme-workflow.png)
+(3000 × 3804) — régénérés par `python scripts/gen-logigramme.py`.*
 
-## Documentation
+---
+
+## 📚 Documentation
 
 Tout le dossier de soutenance est rangé dans [`docs/`](docs/README.md) :
 
 | Document | Contenu |
 | --- | --- |
 | [`docs/marche/ETUDE-MARCHE.md`](docs/marche/ETUDE-MARCHE.md) | Étude de marché sourcée et **trois arbitrages justifiés** : transport, assurance, paiement |
-| [`docs/presentation/index.html`](docs/presentation/index.html) | Support de soutenance, **25 diapositives** A4 paysage (dont le logigramme du workflow), imprimable en PDF |
+| [`docs/presentation/index.html`](docs/presentation/index.html) | Support de soutenance, **25 diapositives** A4 paysage, imprimable en PDF |
 | [`docs/demonstration/GUIDE-DEMONSTRATION.md`](docs/demonstration/GUIDE-DEMONSTRATION.md) | Parcours de démonstration de 6 minutes, chiffres attendus, questions courantes |
-| [`docs/video/chaine-ia-import-export.mp4`](docs/video/chaine-ia-import-export.mp4) | Vidéo narrée de **5 min 22**, 15 séquences animées, sous-titrée |
 | [`docs/workflow/`](docs/workflow/README.md) | Contrat d'API, statuts, workflow n8n, une fiche par étape |
-| [`docs/images/`](docs/images) | Six captures du run nominal et le logigramme du workflow |
-| [`docs/livrables/`](docs/livrables/README.md) | Les neuf livrables générés depuis le moteur (Word, PDF, Excel) : rapport, cartographie, fiches techniques, livrables L0→L6, datasets, preuves, benchmark |
+| [`docs/produit/README.md`](docs/produit/README.md) | Dossier produit : fiche, conditionnement, nomenclature (BOM), photos réelles |
+| [`docs/livrables/`](docs/livrables/README.md) | Neuf livrables générés depuis le moteur (Word, PDF, Excel) |
 | [`docs/dossier/DOSSIER-ARGANIA.docx`](docs/dossier/DOSSIER-ARGANIA.docx) | Dossier de soutenance Word : marché, arbitrages, chaîne, preuves |
+| [`docs/video/`](docs/video/README.md) | Vidéo narrée de 5 min 22, 15 séquences animées, sous-titrée |
 
 GitHub affiche le HTML comme du code : pour voir le support en diapositives,
 `python -m http.server 8099 --directory docs` puis
 <http://localhost:8099/presentation/index.html>.
 
-## Architecture et arborescence
+---
 
-```
+## 🏗️ Architecture et arborescence
+
+```text
 src/lib/dataset.ts   →  engine.ts  →  pages L0…L6  →  exports XLSX / DOCX / CSV / JSON
                           │
                           └─ journal · anomalies · alertes · statuts d'étape
                           └─ orchestration.ts →  API Worker  →  n8n
 ```
 
-```
+```text
 ├─ src/
-│  ├─ lib/          dataset (opération, règles, prompts), moteur, exports Office, orchestration
+│  ├─ lib/          dataset, moteur, exports Office, orchestration
 │  ├─ pages/        cockpit, sept étapes, dossier de preuves
-│  ├─ components/   coquille, interface, panneau de traçabilité, contexte de scénario
-│  └─ worker/       Worker Hono : /api/health, /api/chain, /api/chain/:step, assets
+│  ├─ components/   coquille, interface, panneau de traçabilité
+│  └─ worker/       Worker Hono : /api/health, /api/chain, /api/chain/:step
 ├─ docs/
-│  ├─ livrables/     neuf livrables générés (DOCX, PDF, XLSX) + manifeste
-│  ├─ marche/        étude de marché sourcée + arbitrages transport / assurance / paiement
-│  ├─ presentation/  support de soutenance (HTML autonome, impression PDF)
-│  ├─ demonstration/ guide de démonstration
-│  ├─ workflow/      README, etapes/L0…L6, n8n/ (workflow importable + générateur)
-│  ├─ video/         MP4, sous-titres, script, voix et montage reproductibles
-│  ├─ images/        captures d'écran du run nominal + logigramme du workflow (SVG)
-│  └─ dossier/       dossier de soutenance Word (.docx)
-├─ .github/workflows/ci.yml   types, build et intégrité de la documentation
-└─ scripts/                    livrables, logigramme, dossier, nettoyage du build (Windows)
+│  ├─ livrables/    neuf livrables générés (DOCX, PDF, XLSX) + manifeste
+│  ├─ marche/       étude de marché sourcée + arbitrages
+│  ├─ presentation/ support de soutenance (HTML autonome, impression PDF)
+│  ├─ workflow/     README, etapes/L0…L6, n8n (workflow importable)
+│  ├─ produit/      dossier produit : fiche, BOM, photos réelles
+│  ├─ video/        MP4, sous-titres, script, voix, montage
+│  ├─ images/       captures du run nominal + logigramme (SVG)
+│  └─ dossier/      dossier de soutenance Word
+├─ .github/workflows/ci.yml   types, build, intégrité de la documentation
+└─ scripts/                   livrables, logigramme, dossier, nettoyage (Windows)
 ```
 
-Technique : React 19, Vite 8, TypeScript strict, Hono sur Worker Cloudflare,
-Tailwind 4. Aucune dépendance ajoutée pour les exports : XLSX et DOCX sont écrits
-sur un socle ZIP/XML interne (`src/lib/office.ts`).
+Technique : **React 19, Vite 8, TypeScript strict, Hono sur Worker Cloudflare,
+Tailwind 4**. Aucune dépendance ajoutée pour les exports : XLSX et DOCX sont
+écrits sur un socle ZIP/XML interne (`src/lib/office.ts`).
 
-## Exports
+---
+
+## 📤 Exports
 
 | Format | Usage |
 | --- | --- |
 | XLSX | classeur multi-feuilles par étape, en-têtes d'opération |
-| DOCX | L1 et L3 uniquement : document paginé, en-tête et pied de page natifs |
+| DOCX | L1 et L3 : document paginé, en-tête et pied de page natifs |
 | CSV | `;` avec BOM, ouvrable directement dans Excel français |
 | JSON | fiche structurée (douane, orchestration) |
 | Markdown / PDF | synthèse lisible, impression navigateur |
 
-## Auteur
+---
 
-Aymane Rouchdi — projet professionnel de fin de module, 2026.
+## 👤 Auteur
+
+**AYMANE ROUCHDI** — futur lauréat de **L'ENCG SETTAT**, passionné par la
+**transformation digitale de la supply chain**.
+
+Ce projet est un projet professionnel de fin de module (2026) : une chaîne
+d'exportation marocaine rendue reproductible, contrôlée et auditable grâce à
+l'IA, la traçabilité et l'automatisation.
+
+> *« Rendre l'exportation marocaine lisible, contrôlée et répétable — du
+> sourcing au paiement, une étape à la fois. »*
+
+---
+
+<p align="center">
+  <sub>Données estimatives et fictives · Projet académique · ENCG SETTAT · 2026</sub>
+</p>
