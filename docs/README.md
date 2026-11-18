@@ -13,7 +13,8 @@ l'automatisation et les preuves. L'application elle-même est décrite dans le
 | [`workflow/`](workflow/README.md) | Workflow automatisé : contrat d'API, statuts, n8n, une fiche par étape | `workflow/README.md` |
 | [`video/`](video/README.md) | Vidéo narrée de 5 min 22, 15 séquences dessinées, et sa chaîne de production | `video/chaine-ia-import-export.mp4` |
 | [`images/`](images) | Six captures d'écran du run nominal et le logigramme du workflow (SVG vectoriel + PNG 3000 × 3804) | `images/logigramme-workflow.svg` |
-| [`produit/`](produit/README.md) | Dossier produit : fiche produit, caractéristiques, conditionnement, nomenclature (BOM), visuels IA | `produit/README.md` |
+| [`produit/`](produit/README.md) | Dossier produit : fiche produit, caractéristiques, conditionnement, nomenclature (BOM), visuels | `produit/README.md` |
+| [`dashboard/`](dashboard/index.html) | Tableau de bord interactif (style Power BI) des KPI logistique de l'opération | `dashboard/index.html` |
 | [`livrables/`](livrables/README.md) | Les neuf livrables générés depuis le moteur : rapport, cartographie, fiches techniques, XLSX/DOCX/PDF, datasets, journal, benchmark | `livrables/README.md` |
 
 ## Lire le support de soutenance
