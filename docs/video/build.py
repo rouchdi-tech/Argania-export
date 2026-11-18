@@ -97,9 +97,9 @@ def main() -> None:
             "-i", str(wav),
             "-filter_complex", video_chain + audio_chain,
             "-map", "[v]", "-map", "[a]",
-            "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "19",
-            "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-t", str(dur),
-            out.relative_to(VIDEO).as_posix(),
+            "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+            "-t", str(dur), out.relative_to(VIDEO).as_posix(),
         ], cwd=VIDEO)
 
         segs.append({
@@ -115,14 +115,20 @@ def main() -> None:
         print(f"{seg['id']:18} voix {voice:5.1f}s   segment {dur:5.1f}s")
 
     liste = TMP / "liste.txt"
+    # Chemins RELATIFS dans la liste : le demuxer concat interprète le « : »
+    # d'un chemin absolu Windows (C:) comme un séparateur → erreur « Invalid data ».
     liste.write_text(
-        "".join(f"file '{(TMP / f'{i:02d}.mp4').as_posix()}'\n" for i in range(len(segs))),
+        "".join(f"file '{(TMP / f'{i:02d}.mp4').relative_to(VIDEO).as_posix()}'\n" for i in range(len(segs))),
         encoding="utf-8",
     )
     final = VIDEO / "chaine-ia-import-export.mp4"
+    # Ré-encodage (pas de -c copy) : évite le bug des slides (frames figées /
+    # discontinuités de timestamps) lors de la concaténation des segments.
     run([str(FFMPEG), "-y", "-v", "error", "-f", "concat", "-safe", "0",
-         "-i", liste.as_posix(), "-c", "copy", "-movflags", "+faststart",
-         final.name], cwd=VIDEO)
+         "-i", liste.as_posix(),
+         "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+         "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+         "-movflags", "+faststart", final.name], cwd=VIDEO)
 
     (VIDEO / "durees.json").write_text(
         json.dumps({"total_s": round(cursor, 2), "segments": segs}, ensure_ascii=False, indent=2),
