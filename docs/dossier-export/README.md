@@ -5,7 +5,7 @@
 **Produit** · Huile d'argan cosmétique bio · 1 200 flacons · 28 800 EUR · FCA Casablanca
 **Auteur** · AYMANE ROUCHDI — Apogée 24010384 — ENCG SETTAT
 
-Le dossier regroupe, dans un seul PDF paginé :
+Dossier de **20 pages**, construit comme un catalogue de valeur. Le dossier regroupe, dans un seul PDF paginé :
 
 1. la **fiche de l'opération** (exportateur, acheteur, produit, poids, valeurs, Incoterm, paiement) ;
 2. la **chaîne documentaire en 11 étapes** (action · documents · responsables) ;
@@ -51,7 +51,7 @@ python scripts/gen-annexes-export.py   # regénère les 4 annexes
 python scripts/gen-dossier-export.py   # reconstruit le PDF
 ```
 
-Sortie : `docs/dossier-export/DOSSIER-EXPORT-Argania.pdf` (10 pages, A4).
+Sortie : `docs/dossier-export/DOSSIER-EXPORT-Argania.pdf` (20 pages, A4).
 
 > Données estimatives et fictives. Les documents en annexe sont des modèles
 > d'illustration, pas des pièces officielles valides.
