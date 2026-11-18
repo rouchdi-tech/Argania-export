@@ -119,7 +119,7 @@ Elles ont été prises sur le jeu nominal, en 1440 px de large.
 
 ## 9. Vidéo de démonstration
 
-`docs/video/chaine-ia-import-export.mp4` — 5 min 22, voix féminine de synthèse
+`docs/video/chaine-ia-export.mp4` — 5 min 22, voix féminine de synthèse
 normalisée, sous-titres dans `docs/video/sous-titres.srt`. Aucune capture
 d'écran : quinze séquences typographiques animées.
 

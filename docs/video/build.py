@@ -121,13 +121,15 @@ def main() -> None:
         "".join(f"file '{(TMP / f'{i:02d}.mp4').relative_to(VIDEO).as_posix()}'\n" for i in range(len(segs))),
         encoding="utf-8",
     )
-    final = VIDEO / "chaine-ia-import-export.mp4"
+    final = VIDEO / "chaine-ia-export.mp4"
     # Ré-encodage (pas de -c copy) : évite le bug des slides (frames figées /
     # discontinuités de timestamps) lors de la concaténation des segments.
     run([str(FFMPEG), "-y", "-v", "error", "-f", "concat", "-safe", "0",
          "-i", liste.as_posix(),
          "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
          "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+         "-metadata", "title=Chaîne IA export — Argania Cosmétique (EXP-2026-014)",
+         "-metadata", "artist=AYMANE ROUCHDI",
          "-movflags", "+faststart", final.name], cwd=VIDEO)
 
     (VIDEO / "durees.json").write_text(

@@ -1,6 +1,6 @@
 # Vidéo explicative — comment elle est fabriquée
 
-`chaine-ia-import-export.mp4` — **5 min 22**, 1920 × 1080, H.264 + AAC, voix
+`chaine-ia-export.mp4` — **5 min 22**, 1920 × 1080, H.264 + AAC, voix
 féminine de synthèse française (Microsoft Hortense) normalisée à −16 LUFS,
 sous-titres dans `sous-titres.srt`.
 
@@ -34,7 +34,7 @@ render-scenes.py (ffmpeg) ──► stills/scene-01…15.png
                                               │
                                         build.py (ffmpeg)
                                               │
-                        chaine-ia-import-export.mp4 + sous-titres.srt
+                        chaine-ia-export.mp4 + sous-titres.srt
 ```
 
 1. **`script.json`** — les quinze séquences : identifiant, titre, texte parlé,

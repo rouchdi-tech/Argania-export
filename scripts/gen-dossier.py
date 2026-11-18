@@ -415,7 +415,7 @@ blocks.append(table(
         ["Étude de marché", "docs/marche/ETUDE-MARCHE.md", "MD"],
         ["Support de soutenance", "docs/presentation/index.html", "HTML/PDF"],
         ["Guide de démonstration", "docs/demonstration/GUIDE-DEMONSTRATION.md", "MD"],
-        ["Vidéo narrée", "docs/video/chaine-ia-import-export.mp4", "MP4"],
+        ["Vidéo narrée", "docs/video/chaine-ia-export.mp4", "MP4"],
         ["Sous-titres", "docs/video/sous-titres.srt", "SRT"],
         ["CI", ".github/workflows/ci.yml", "YAML"],
     ],
