@@ -50,7 +50,7 @@ OPERATION = [
     ("Valeur commerciale", "28 800,00 EUR (24,00 EUR / flacon)"),
     ("Valeur en douane", "312 480 MAD (1 EUR = 10,85 MAD)"),
     ("Incoterm", "FCA Casablanca — Incoterms® 2020"),
-    ("Transport", "Maritime : Casablanca → Tanger Med → Algeciras → Lyon"),
+    ("Transport", "Groupage routier : Casablanca → Tanger Med → Algeciras → Lyon"),
     ("Départ / ETA", "02/11/2026 · arrivée prévue 09/11/2026"),
     ("Paiement", "30 % à la commande · 70 % crédit documentaire irrévocable confirmé à vue"),
 ]
@@ -94,10 +94,10 @@ ETAPES = [
      "EUR.1 ouvre la préférence tarifaire UE-Maroc ; DUM = déclaration export.", "Annexe 1 — DUM"),
     ("9", "Remettre la marchandise au transporteur",
      "Titre de transport", "Transporteur",
-     "Le titre de transport matérialise la remise et le transfert FCA.", "Annexe 3 — Bill of Lading"),
+     "Le titre de transport matérialise la remise et le transfert FCA.", "Annexe 3 — Lettre de voiture (CMR)"),
     ("10", "Envoyer les originaux à l'acheteur",
      "Dossier complet", "Exportateur",
-     "Originaux (BL, EUR.1, facture, certificats) exigés par la banque.", "—"),
+           "Originaux (CMR, EUR.1, facture, certificats) exigés par la banque.", "—"),
     ("11", "Suivre le paiement et le rapatriement des devises",
      "Engagement de change", "Exportateur, banque",
      "Clôturer l'engagement de change dans les délais réglementaires.", "—"),
@@ -117,7 +117,7 @@ RECAP = [
 ]
 
 RISQUES = [
-    ("R1", "Retard transport maritime", 2, 4),
+            ("R1", "Retard de transport", 2, 4),
     ("R2", "Perte totale cargaison", 1, 5),
     ("R3", "Non-paiement acheteur", 2, 5),
     ("R4", "Non-conformité réglementaire", 2, 4),
@@ -150,7 +150,7 @@ GLOSSAIRE = [
     ("CPSR", "Cosmetic Product Safety Report : évaluation de sécurité du produit."),
     ("FCA", "Free Carrier : l'exportateur remet la marchandise au transporteur désigné."),
     ("NIMP-15", "Norme de traitement des emballages bois (marquage HT)."),
-    ("BL", "Bill of Lading : titre de transport maritime, négociable selon mention."),
+         ("CMR", "Lettre de voiture routière internationale : preuve du contrat de transport et de la remise au transporteur."),
     ("LC", "Lettre de crédit (crédit documentaire) : garantie de paiement bancaire."),
     ("BAF", "Bunker Adjustment Factor : surcharge carburant du fret maritime."),
 ]
@@ -218,7 +218,7 @@ def hbar(items, width=470, row=21, label_w=118):
         d.add(String(label_w - 6, y + 2, label, fontSize=7.3, textAnchor="end", fillColor=INK))
         w = bar_w * val / maxv
         d.add(Rect(label_w, y, max(w, 2), 10, fillColor=color, strokeColor=None))
-        dec = 0 if abs(val - round(val)) < 1e-9 else 1
+        dec = 2
         d.add(String(label_w + max(w, 2) + 5, y + 2, fmt(val, dec),
                      fontSize=7.3, fillColor=INK))
     return d
@@ -252,7 +252,7 @@ def gauges(items, width=470, row=26):
         d.add(String(0, y + 6, label, fontSize=7.6, fillColor=INK))
         d.add(Rect(150, y + 4, 250, 8, fillColor=colors.HexColor("#eef0f4"), strokeColor=None))
         d.add(Rect(150, y + 4, 250 * val / 100, 8, fillColor=color, strokeColor=None))
-        d.add(String(410, y + 3, f"{val:.1f} %", fontSize=7.6, fillColor=INK))
+        d.add(String(410, y + 3, f"{val:.1f} %".replace(".", ","), fontSize=7.6, fillColor=INK))
     return d
 
 
@@ -368,7 +368,7 @@ def draw_cover(canvas, doc):
         "Résumé exécutif et fiche de l'opération EXP-2026-014.",
         "Catalogue de valeur : produit, marché, arbitrages et structure de coûts.",
         "Chaîne documentaire en 11 étapes, chronologie, KPI, risques et conformité.",
-        "Quatre documents types remplis (DUM, facture, BL, liste de colisage).",
+        "Quatre documents types remplis (DUM, facture, CMR, liste de colisage).",
     ]):
         canvas.drawString(M, y - 0.62 * cm - i * 0.5 * cm, "•  " + ln)
 
@@ -485,7 +485,7 @@ def page_resume():
         "le paiement d'un primo-client.", S["body"]))
     s.append(boxed(
         "<b>La thèse du dossier.</b> Sur une marchandise à forte valeur, le coût "
-        "du désordre dépasse le coût de la couverture : 101 EUR d'assurance "
+        "du désordre dépasse le coût de la couverture : 100,80 EUR d'assurance "
         "protègent 23 500 EUR d'exposition, 72 EUR de crédit documentaire "
         "sécurisent 20 160 EUR de solde. Chaque euro de logistique est justifié "
         "par un risque qu'il évite."))
@@ -635,8 +635,9 @@ def page_arbitrages():
         ("Aérien", 4100, colors.HexColor("#c9bfd6")),
         ("Maritime LCL", 2100, colors.HexColor("#9bb7a8")),
     ]))
-    s.append(Paragraph("Figure 3 — Coût du transport en EUR. Le routier groupé "
-                       "tient le délai de 6 à 8 jours pour 2 501,70 EUR ; "
+    s.append(Paragraph("Figure 3 — Coût complet du transport en EUR. Le routier groupé "
+                       "tient le délai de 6 à 8 jours pour 2 501,70 EUR "
+                       "(fret 2 350,40 + assurance 100,80 + possession 50,50) ; "
                        "l'aérien coûte 1 600 EUR de plus.", S["fig"]))
     s.append(Paragraph(
         "Le maritime LCL est moins cher de 400 EUR mais ajoute une quinzaine de "
@@ -656,7 +657,7 @@ def page_arbitrages():
 
     s.append(Paragraph("Assurance : couvrir ce que le transporteur ne couvre pas", S["h2"]))
     s.append(Paragraph(
-        "La police ad valorem coûte 0,35 % de la valeur, soit 101 EUR. Le "
+        "La police ad valorem coûte 0,35 % de la valeur, soit 100,80 EUR. Le "
         "transporteur plafonne sa responsabilité à environ 18 % : sans "
         "assurance, 23 500 EUR resteraient à la charge de l'exportateur.",
         S["body"]))
@@ -664,7 +665,8 @@ def page_arbitrages():
     s.append(Paragraph("Paiement : sécuriser un primo-client", S["h2"]))
     s.append(Paragraph(
         "Le crédit documentaire irrévocable confirmé à vue coûte 0,25 %, soit "
-        "72 EUR, et garantit le solde de 20 160 EUR (70 %). Il remplace un "
+        "72 EUR estimés (78 EUR réalisés, commissions incluses), et garantit le "
+        "solde de 20 160 EUR (70 %). Il remplace un "
         "virement à 30 jours qui n'offrirait aucune garantie bancaire.",
         S["body"]))
 
@@ -684,26 +686,31 @@ def page_couts():
 
     s.append(Paragraph("Structure de coûts de l'opération (EUR)", S["h2"]))
     s.append(hbar([
-        ("Structure", 7800, VIOLET),
+        ("Structure", 7804.50, VIOLET),
         ("Composants", 2988, colors.HexColor("#8f6ba3")),
-        ("Transport", 2501.70, BLUE),
-        ("Douane", 385, colors.HexColor("#c9a227")),
-        ("Emballage", 247.50, colors.HexColor("#6aa88a")),
+        ("Emballage produit", 247.50, colors.HexColor("#6aa88a")),
+        ("Fret + BAF", 2350.40, BLUE),
         ("Assurance", 100.80, colors.HexColor("#c98a8a")),
+        ("Douane, certif., local, banque", 653, colors.HexColor("#c9a227")),
+        ("Emballage logistique", 196, colors.HexColor("#7f9ec9")),
     ], row=23))
-    s.append(Paragraph("Figure 4 — Postes de coût pour 1 200 flacons. La "
-                       "structure et les composants dominent ; la logistique "
-                       "reste un poste secondaire mais décisif.", S["fig"]))
+    s.append(Paragraph("Figure 4 — Coût complet 14 340,20 EUR = coût de revient "
+                       "produit 11 040,00 + logistique et frais 3 300,20. "
+                       "La structure et les composants dominent.", S["fig"]))
 
     rows = [[head("Niveau"), head("Désignation"), head("Total (EUR)"), head("Par flacon")]]
     rows += [
         [cell("1", True), cell("Composants du flacon fini"), cell("2 988,00"), cell("2,49")],
         [cell("2", True), cell("Emballage d'expédition"), cell("247,50"), cell("0,21")],
-        [cell("3", True), cell("Conditionnement, contrôle, structure"), cell("7 800,00"), cell("6,50")],
-        [cell("", True), cell("Total coût de revient", True), cell("11 035,50", True), cell("9,20", True)],
+        [cell("3", True), cell("Conditionnement, contrôle, structure"), cell("7 804,50"), cell("6,50")],
+        [cell("", True), cell("Total coût de revient", True), cell("11 040,00", True), cell("9,20", True)],
+        [cell("", True), cell("Logistique et frais (L6)", True), cell("3 300,20", True), cell("2,75", True)],
+        [cell("", True), cell("Coût complet", True), cell("14 340,20", True), cell("11,95", True)],
     ]
-    t = data_table(rows, [1.7 * cm, 7.7 * cm, 3.4 * cm, W - 2 * M - 12.8 * cm],
-                   extra=[("BACKGROUND", (0, 4), (-1, 4), VIOLET_SOFT)])
+    t = data_table(rows, [1.7 * cm, 7.2 * cm, 3.4 * cm, W - 2 * M - 12.3 * cm],
+                   extra=[("BACKGROUND", (0, 4), (-1, 4), VIOLET_SOFT),
+                          ("BACKGROUND", (0, 6), (-1, 6), VIOLET_SOFT),
+                          ("LINEABOVE", (0, 5), (-1, 5), 0.6, BORDER)])
     s.append(t)
 
     s.append(Spacer(1, 8))
@@ -716,9 +723,10 @@ def page_couts():
 
     s.append(Paragraph("Marge nette", S["h2"]))
     s.append(Paragraph(
-        "Chiffre d'affaires 28 800,00 EUR, coût de revient 11 035,50 EUR, "
-        "logistique 3 301,70 EUR : la marge nette ressort à 14 459,80 EUR, "
-        "soit 50,2 % de l'opération. Sur une marchandise à 240 EUR le litre, "
+        "Chiffre d'affaires 28 800,00 EUR, coût complet 14 340,20 EUR "
+        "(coût de revient 11 040,00 + logistique 3 300,20) : la marge nette "
+        "ressort à 14 459,80 EUR, soit 50,2 % de l'opération. Sur une "
+        "marchandise à 240 EUR le litre, "
         "cette marge finance la preuve documentaire et la couverture des "
         "risques.", S["body"]))
     return s
@@ -790,14 +798,14 @@ def page_recap_chrono():
     s.append(Paragraph("Chronologie de l'opération", S["h2"]))
     s.append(timeline([
         ("02/11", "Enlèvement"),
-        ("03/11", "Départ"),
+        ("03/11", "Tanger Med"),
         ("04/11", "Algeciras"),
-        ("06/11", "Lyon"),
-        ("07/11", "Douane"),
+        ("06/11", "Burgos"),
+        ("08/11", "Lyon"),
         ("10/11", "Livraison"),
     ]))
-    s.append(Paragraph("Figure 5 — Du 2 au 10 novembre 2026, avec un retard "
-                       "mesuré de 17,8 h sur l'arrivée prévue.", S["fig"]))
+    s.append(Paragraph("Figure 5 — Du 2 au 10 novembre 2026 : retard de 17,8 h "
+                       "sur l'ETA du 09/11 18:00, transit de 8,1 jours.", S["fig"]))
     s.append(Paragraph(
         "Le calendrier suit le trajet Casablanca → Tanger Med → Algeciras → "
         "Lyon. Le dédouanement intervient après l'arrivée, la livraison clôt "
@@ -832,10 +840,10 @@ def page_kpi():
 
     rows = [[head("Indicateur"), head("Nominal"), head("Perturbé")]]
     kpis = [
-        ("Coût transport", "2 501,70 EUR", "2 618,67 EUR"),
-        ("Transit", "8,1 jours", "9,5 jours"),
-        ("Retard", "17,8 h", "24,0 h"),
-        ("Marge nette", "50,2 %", "48,1 %"),
+        ("Coût complet transport", "2 501,70 EUR", "2 618,67 EUR"),
+        ("Transit", "8,1 jours", "8,1 jours"),
+        ("Retard", "17,8 h", "17,8 h"),
+        ("Marge nette", "50,2 %", "49,8 %"),
         ("Champs douaniers", "12 / 16", "10 / 16"),
         ("Anomalies", "4", "12"),
     ]
@@ -858,8 +866,8 @@ def page_kpi():
                         extra=[("ALIGN", (2, 1), (2, -1), "CENTER")]))
     s.append(Spacer(1, 6))
     s.append(boxed(
-        "<b>Ce que montre l'écart.</b> Le scénario perturbé dégrade le coût, le "
-        "délai, la marge et le nombre d'anomalies. La chaîne ne masque pas "
+        "<b>Ce que montre l'écart.</b> Le scénario perturbé dégrade le coût, la "
+        "marge et le nombre d'anomalies. La chaîne ne masque pas "
         "l'écart : elle l'affiche, le qualifie et le journalise.", size="small"))
     return s
 
@@ -1020,10 +1028,10 @@ def annexes_pages():
          "Annexe 2 — Facture commerciale",
          "Facture EXP-2026-014 : 1 200 flacons à 24,00 EUR, total 28 800 EUR, "
          "TVA exportation exonérée (étapes 1 et 7)."),
-        ("03-bill-of-lading.png",
-         "Annexe 3 — Titre de transport (Bill of Lading)",
-         "Connaissement ATF-2026-014 : Casablanca → Algeciras → Lyon, "
-         "100 cartons / 5 palettes, 500 kg (étape 9)."),
+        ("03-cmr-lettre-de-voiture.png",
+         "Annexe 3 — Lettre de voiture internationale (CMR)",
+         "CMR-2026-014 : Casablanca → Lyon, Atlas Freight, "
+         "100 cartons / 5 palettes, 500 kg, 7 m³ (étape 9)."),
         ("04-liste-de-colisage.png",
          "Annexe 4 — Liste de colisage",
          "Colisage EXP-2026-014 : 1 200 flacons, 100 cartons, 5 palettes, "

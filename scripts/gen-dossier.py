@@ -545,7 +545,7 @@ blocks.append(para("Résultat : 12 anomalies dont 2 bloquantes, executable: fals
 blocks.append(page_break())
 blocks.append(heading("15. Produit et conditionnement", 1))
 blocks.append(para("Huile d'argan cosmétique bio — flacon verre ambré 100 ml, étiqueté "
-                   "Argania / Botanique & Co, référence ENP-2026-014."))
+                   "Argania / Botanique & Co, référence EXP-2026-014."))
 blocks.append(table(
     ["Élément", "Spécification"],
     [
@@ -571,8 +571,8 @@ blocks.append(table(
     [
         ["1", "Composants du flacon fini", "2 988,00", "2,49"],
         ["2", "Emballage d'expédition", "247,50", "0,21"],
-        ["3", "Conditionnement, contrôle, structure", "7 800,00", "6,50"],
-        ["Total", "Coût de revient", "11 035,50", "9,20"],
+        ["3", "Conditionnement, contrôle, structure", "7 804,50", "6,50"],
+        ["Total", "Coût de revient", "11 040,00", "9,20"],
     ],
     widths=[12, 50, 22, 16],
 ))
@@ -613,7 +613,7 @@ blocks.append(heading("19. Registre des risques détaillé", 1))
 blocks.append(para("Le registre de risques (L5) recense les risques identifiés, leur probabilité, "
                    "leur impact et la criticité associée."))
 risques = [
- ("R1", "Retard transport maritime", "2", "4", "8", "moyenne", "assurance retard"),
+ ("R1", "Retard de transport", "2", "4", "8", "moyenne", "assurance retard"),
  ("R2", "Perte totale de la cargaison", "1", "5", "5", "élevée", "assurance ad valorem"),
  ("R3", "Non-paiement de l'acheteur", "2", "5", "10", "élevée", "crédit documentaire"),
  ("R4", "Non-conformité réglementaire", "2", "4", "8", "moyenne", "fiche réglementaire"),
@@ -631,22 +631,25 @@ blocks.append(para("Couverture : 81,3 %. Exposition résiduelle : 20 160 EUR. LC
 
 blocks.append(page_break())
 blocks.append(heading("20. Détail des coûts", 1))
-blocks.append(para("Tableau de bord des coûts (L6) — réconciliation réels vs budgétés."))
+blocks.append(para("Réconciliation L6 : coûts logistiques et financiers réels vs budgétés."))
 blocks.append(table(
     ["Poste", "Budgété (EUR)", "Réel (EUR)", "Écart (EUR)", "Écart (%)"],
     [
-        ["Transport", "2 500,00", "2 501,70", "+1,70", "+0,07"],
-        ["Assurance", "100,00", "100,80", "+0,80", "+0,80"],
-        ["Frais douaniers", "400,00", "385,00", "−15,00", "−3,75"],
-        ["Emballage", "247,50", "247,50", "0,00", "0,00"],
-        ["Composants", "2 988,00", "2 988,00", "0,00", "0,00"],
-        ["Structure", "7 800,00", "7 800,00", "0,00", "0,00"],
-        ["Total", "14 035,50", "14 023,00", "−12,50", "−0,09"],
+        ["Fret et frais logistiques", "2 400,00", "2 350,40", "−49,60", "−2,07"],
+        ["Assurance ad valorem", "100,00", "100,80", "+0,80", "+0,80"],
+        ["Emballage et palettisation", "180,00", "196,00", "+16,00", "+8,89"],
+        ["Transport local Casablanca", "120,00", "145,00", "+25,00", "+20,83"],
+        ["Formalités douane et transitaire", "90,00", "110,00", "+20,00", "+22,22"],
+        ["Certification bio et ONSSA", "300,00", "320,00", "+20,00", "+6,67"],
+        ["Frais bancaires (LC)", "72,00", "78,00", "+6,00", "+8,33"],
+        ["Total logistique", "3 262,00", "3 300,20", "+38,20", "+1,17"],
+        ["Coût de revient produit", "11 040,00", "11 040,00", "0,00", "0,00"],
+        ["Total général", "14 302,00", "14 340,20", "+38,20", "+0,27"],
     ],
-    widths=[24, 20, 20, 18, 18],
+    widths=[36, 16, 16, 14, 14],
 ))
-blocks.append(para("Performance : 3 300,20 EUR pour 3 262 EUR budgétés (+1,2 %). Marge nette "
-                   "50,2 %.", size=17))
+blocks.append(para("Coût complet 3 300,20 EUR pour 3 262 EUR budgétés (+1,2 %) ; coût "
+                   "complet 14 340,20 EUR ; marge nette 14 459,80 EUR (50,2 %).", size=17))
 
 blocks.append(page_break())
 blocks.append(heading("21. Analyse concurrentielle détaillée", 1))
@@ -698,17 +701,21 @@ blocks.append(para("Extrait du journal d'expédition (L4) — 26 entrées horoda
 blocks.append(table(
     ["Code", "Date/heure", "Événement", "Statut"],
     [
-        ["EVT-001", "02/11 09:15", "Enlèvement à l'usine", "conforme"],
-        ["EVT-002", "02/11 14:30", "Passage en douane export", "conforme"],
-        ["EVT-003", "03/11 08:00", "Embarquement Tanger Med", "conforme"],
-        ["EVT-004", "04/11 10:00", "Arrivée Algeciras", "conforme"],
-        ["EVT-005", "05/11 09:00", "Transit routier", "conforme"],
-        ["EVT-006", "06/11 14:00", "Arrivée Lyon", "conforme"],
-        ["EVT-007", "07/11 10:00", "Dédouanement", "conforme"],
-        ["EVT-008", "08/11 16:00", "Livraison", "conforme"],
+        ["EVT-001", "02/11 09:15", "Enlèvement, Casablanca — Aïn Sebaâ", "conforme"],
+        ["EVT-002", "02/11 14:40", "Arrivée terminal Tanger Med", "conforme"],
+        ["EVT-003", "03/11 08:05", "Départ ferry Tanger Med", "conforme"],
+        ["EVT-004", "03/11 21:30", "Arrivée Algeciras", "conforme"],
+        ["EVT-005", "04/11 11:20", "Attente départ camion (4 h 20)", "conforme"],
+        ["EVT-006", "05/11 06:50", "Départ camion vers Lyon", "conforme"],
+        ["EVT-007", "06/11 19:10", "Passage relais chauffeur, Burgos", "conforme"],
+        ["EVT-008", "08/11 08:30", "Arrivée entrepôt Lyon", "conforme"],
+        ["EVT-009", "09/11 10:00", "Livraison tentée, réceptionnaire absent", "incident"],
+        ["EVT-010", "10/11 11:45", "Livraison effective, réserves mineures", "livré"],
     ],
-    widths=[16, 22, 36, 20],
+    widths=[14, 20, 44, 22],
 ))
+blocks.append(para("Retard 17,8 h sur l'ETA du 09/11 18:00 ; transit 8,1 jours ; 2 incidents "
+                   "et 3 alertes.", size=17))
 
 blocks.append(page_break())
 blocks.append(heading("25. Captures et preuves", 1))

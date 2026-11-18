@@ -2,7 +2,7 @@
 
 Les visuels sont désormais des **photographies réelles** du produit et de son
 conditionnement, extraites du document `argania.docx` (étiquettes Argania /
-Botanique & Co, référence ENP-2026-014). Elles remplacent les illustrations
+Botanique & Co, référence EXP-2026-014). Elles remplacent les illustrations
 générées par IA (Pollinations, modèle `flux`) qui ont été supprimées.
 
 | Fichier | Source | Description |

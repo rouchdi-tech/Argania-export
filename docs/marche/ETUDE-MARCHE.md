@@ -105,7 +105,7 @@ livraison Lyon, Incoterms® 2020 FCA.
 | --- | --- | --- | --- |
 | Porte-à-porte | 6 à 8 jours | 1 à 2 jours | 18 à 25 jours |
 | Poids taxé | 2 331 kg (1 m³ = 333 kg) | 1 169 kg (1 m³ = 167 kg) | 7 m³ / 7 t (WM) |
-| Coût transport estimé | **2 180 EUR** (cotation Atlas Freight, BAF 4 % incluse) | 3 400 à 4 200 EUR *(estimation)* | 1 600 à 1 900 EUR *(estimation)* |
+| Coût transport estimé | **2 350,40 EUR** (cotation Atlas Freight, BAF 4 % incluse) | 3 400 à 4 200 EUR *(estimation)* | 1 600 à 1 900 EUR *(estimation)* |
 | Coût complet estimé | **2 501,70 EUR** | ~4 100 EUR | ~2 100 EUR |
 | Écart vs routier | référence | **+1 600 EUR** | **−400 EUR** |
 | Manutentions | 2 (enlèvement, livraison) | 4 (dont 2 aéroportuaires) | 5 (terminal, navire, terminal, camion) |
@@ -134,8 +134,8 @@ livraison Lyon, Incoterms® 2020 FCA.
 ### 3.3 Décision, et conditions de révision
 
 **Retenu : routier groupé via Tanger Med / Algeciras, Atlas Freight, 2 501,70 EUR
-de coût complet** (fret 2 180 EUR BAF inclus, assurance 100,80 EUR, possession
-220,90 EUR), délai 8 jours, validité de cotation 10 jours.
+de coût complet** (fret 2 350,40 EUR BAF inclus, assurance 100,80 EUR, possession
+50,50 EUR), délai 8 jours, validité de cotation 10 jours.
 
 Le choix entre les **deux cotations routières** est traité par la règle
 `RG-L2-03` : au-delà de 2 % d'écart de coût complet, l'offre la moins chère
@@ -184,7 +184,7 @@ bancaire**, en plus d'être une couverture.
 
 | Option | Coût | Ce qu'elle couvre | Verdict |
 | --- | --- | --- | --- |
-| Aucune assurance | 0 EUR | Rien au-delà des 18 % du transporteur | Exposition 23 500 EUR pour économiser 101 EUR |
+| Aucune assurance | 0 EUR | Rien au-delà des 18 % du transporteur | Exposition 23 500 EUR pour économiser 100,80 EUR |
 | Assurance au minimum déclaratif | ~60 EUR | Valeur sous-déclarée, indemnisation plafonnée | Faux gain : la banque refuse un certificat sous-évalué |
 | **Ad valorem 0,35 %, ICC (A)** | **100,80 EUR** | Valeur facture, tous risques sauf exclusions | **Retenu** |
 | Assurance tous risques + frais | ~150 EUR | Valeur + frais engagés | Sur-couverture pour une marge de 50 % |

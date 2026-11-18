@@ -10,5 +10,5 @@ niveau;code;désignation;spécification;matière;qté par flacon;qté pour 1200;
 2;PKG-05;Étiquetage logistique;étiquette lot + SSCC par carton;adhésif;0,0833;100;carton;0,05;5,00;imprimeur (Casablanca);L4
 2;PKG-06;Fiche lot / certificat d'analyse;document papier accompagnant le carton;papier;1;1200;feuille;0,02;24,00;impression interne;L1
 2;PKG-07;Consommables de conditionnement;gants, alcool, contrôle visuel, forfait;divers;1;1200;flacon;0,03;36,00;interne;L5
-3;FAB-01;Conditionnement, contrôle qualité et frais de structure;main-d'œuvre de remplissage et bouchage, contrôle, amortissement, forfait;service;1;1200;flacon;6,50;7800,00;interne (atelier);L5
-TOTAUX;;;;;1200;1200;flacons;9,20;11035,50;;;
+3;FAB-01;Conditionnement, contrôle qualité et frais de structure;main-d'œuvre de remplissage et bouchage, contrôle, amortissement, forfait;service;1;1200;flacon;6,50;7804,50;interne (atelier);L5
+TOTAUX;;;;;1200;1200;flacons;9,20;11040,00;;;

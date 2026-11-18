@@ -33,7 +33,7 @@ cat("Total budget :", sum(couts$budget), " | Total reel :", round(sum(couts$reel
 
 cat("\n--- Risques ---\n")
 risques <- data.frame(code = paste0("R", 1:10),
-                      risque = c("Retard transport maritime","Perte totale cargaison",
+                      risque = c("Retard de transport","Perte totale cargaison",
                                  "Non-paiement acheteur","Non-conformite reglementaire",
                                  "Contrefacon / origine","Rupture de charge",
                                  "Variation de change","Defaut etiquetage",

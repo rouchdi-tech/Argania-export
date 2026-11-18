@@ -49,7 +49,7 @@ const REPORT_SECTIONS: { title: string; body: string[] }[] = [
     body: [
       'Les sept livrables sont produits et régénérés en moins d’une seconde à partir du même identifiant EXP-2026-014. Le score de sourcing classe Naturelle Distribution en tête (93,5/100), tandis que la décision humaine retient Botanique & Co pour la commande pilote : le livrable conserve les deux niveaux d’information.',
       'Le comparateur retient Atlas Freight (2 350,40 EUR de fret, 4,5 % moins cher) dans le jeu nominal, puis bascule sur Maghreb Logistique quand la surcharge carburant passe à 9 % : l’écart tombe à 0,15 %, sous le seuil de 2 %, et la règle privilégie le délai. La préparation douanière convertit 28 800 EUR en 312 480 MAD, signale deux positions tarifaires candidates et bloque toute contradiction de quantités.',
-      'Le suivi détecte un retard de 17,8 heures et deux incidents. Le registre de risques couvre 81,25 % des risques. La performance finale affiche une marge nette de 50,2 % et un écart de coût de 1,17 % sur le budget nominal.',
+      'Le suivi détecte un retard de 17,8 heures et deux incidents. Le registre de risques couvre 81,3 % des risques. La performance finale affiche une marge nette de 50,2 % et un écart de coût de 1,17 % sur le budget nominal.',
     ],
   },
   {

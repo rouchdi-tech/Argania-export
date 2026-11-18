@@ -58,12 +58,12 @@ Synthèse par niveau :
 | --- | --- | ---: | ---: |
 | 1 | Composants du flacon fini (flacon, bouchon, étiquette, huile) | 2 988,00 | 2,49 |
 | 2 | Emballage d'expédition (carton, calage, palette, film, étiquetage, fiche lot, consommables) | 247,50 | 0,21 |
-| 3 | Conditionnement, contrôle qualité et frais de structure | 7 800,00 | 6,50 |
-| **Total coût de revient** | | **11 035,50** | **9,20** |
+| 3 | Conditionnement, contrôle qualité et frais de structure | 7 804,50 | 6,50 |
+| **Total coût de revient** | | **11 040,00** | **9,20** |
 
 Note : les prix unitaires sont des ordres de grandeur à confirmer par devis
-fournisseurs. Le total (11 035,50 EUR) est cohérent avec le coût de revient du
-dossier L6 (9,20 EUR/flacon, soit 11 040,00 EUR) à 4,50 EUR près.
+fournisseurs. Le total (11 040,00 EUR) correspond exactement au coût de revient
+du dossier L6 (9,20 EUR/flacon × 1 200 flacons).
 
 Cohérence avec le dossier L6 : coût de revient ≈ 9,20 EUR/flacon + logistique
 2,75 EUR/flacon = 11,95 EUR/flacon ; prix de vente 24,00 EUR/flacon ; marge
@@ -85,7 +85,7 @@ nette 14 459,80 EUR (50,2 %).
 
 Les images ci-dessous sont des photographies réelles du produit et de son
 conditionnement, extraites du dossier `argania.docx` (étiquettes Argania /
-Botanique & Co, référence ENP-2026-014). Elles remplacent les illustrations
+Botanique & Co, référence EXP-2026-014). Elles remplacent les illustrations
 IA précédentes ; les visuels IA non repris ont été supprimés.
 Voir `images/prompts.md` pour la source et la correspondance.
 

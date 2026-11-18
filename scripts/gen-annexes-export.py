@@ -218,7 +218,7 @@ def draw_dum():
     # transport / incoterm
     s.rect(M, 206, 300, 26, None, BORDER)
     s.label(M + 5, 214, "15  Moyen de transport")
-    s.value(M + 5, 226, "MARITIME", 7.5)
+    s.value(M + 5, 226, "ROUTIER", 7.5)
 
     s.rect(x0, 206, rw, 26, None, BORDER)
     s.label(x0 + 5, 214, "16  Conditions de livraison")
@@ -227,7 +227,7 @@ def draw_dum():
     # titre de transport / monnaie
     s.rect(M, 232, 300, 26, None, BORDER)
     s.label(M + 5, 240, "17  Nature et numero du titre de transport")
-    s.value(M + 5, 251, f"BL {OP['bl']} - {OP['vessel']} / {OP['voyage']}", 6.8)
+    s.value(M + 5, 251, "CMR 2026-014 - Atlas Freight", 6.8)
 
     third = rw / 3
     for i, (lbl, val) in enumerate([
@@ -326,7 +326,7 @@ def draw_facture():
     s.text(M, 52, "FACTURE", 40, True, white)
     s.text(right, 50, "N  EXP-2026-014", 11, True, white, "r")
     s.text(right, 66, "Date : 02/11/2026", 9, False, HexColor("#c8cede"), "r")
-    s.text(right, 80, "Echeance : 02/12/2026", 9, False, HexColor("#c8cede"), "r")
+    s.text(right, 80, "Reglement : LC a vue (70 %) + acompte 30 %", 8.5, False, HexColor("#c8cede"), "r")
     s.rect(0, 120, W, 4, ACCENT, None)
 
     y = 150
@@ -407,109 +407,101 @@ def draw_facture():
     s.save()
 
 
-# ---------------------------------------------------------------- 3. B/L
-def draw_bl():
-    s = Sheet(OUT / "_bl.pdf")
-    M = 34
+# ---------------------------------------------------------------- 3. CMR
+def draw_cmr():
+    s = Sheet(OUT / "_cmr.pdf")
+    M = 30
     right = W - M
 
-    s.rect(M, 30, right - M, 62, NAVY, None)
-    s.text(M + 12, 58, "ATLAS FREIGHT LINES", 15, True, white)
-    s.text(M + 12, 72, "Ocean carrier - Casablanca / Algeciras / Lyon", 7.5, False, HexColor("#c8cede"))
-    s.text(right - 12, 56, "BILL OF LADING", 9, True, white, "r")
-    s.text(right - 12, 70, f"N  {OP['bl']}", 13, True, white, "r")
-    s.text(right - 12, 82, "NOT NEGOTIABLE - COPY", 7, False, HexColor("#c8cede"), "r")
+    s.rect(M, 30, right - M, 54, NAVY, None)
+    s.text(M + 12, 54, "LETTRE DE VOITURE INTERNATIONALE", 12.5, True, white)
+    s.text(M + 12, 70, "Convention CMR - transport routier de marchandises", 7.2, False, HexColor("#c8cede"))
+    s.text(right - 12, 52, "CMR N 2026-014", 10.5, True, white, "r")
+    s.text(right - 12, 68, "Exemplaire expediteur", 6.8, False, HexColor("#c8cede"), "r")
 
-    # shipper / consignee
-    s.rect(M, 100, 280, 78, FILL, BORDER)
-    s.label(M + 6, 110, "SHIPPER / EXPORTATEUR")
-    s.value(M + 6, 124, SELLER["name"], 9)
-    s.text(M + 6, 135, SELLER["addr1"], 7)
-    s.text(M + 6, 144, SELLER["addr2"], 7)
-    s.text(M + 6, 155, f"ICE {SELLER['ice']}", 6.5, False, MUTED)
+    s.rect(M, 94, 250, 72, FILL, BORDER)
+    s.label(M + 6, 104, "1  EXPEDITEUR")
+    s.value(M + 6, 118, SELLER["name"], 8.5)
+    s.text(M + 6, 128, SELLER["addr1"], 6.8)
+    s.text(M + 6, 137, SELLER["addr2"], 6.8)
+    s.text(M + 6, 149, f"ICE {SELLER['ice']}", 6.2, False, MUTED)
 
-    s.rect(M + 280, 100, right - M - 280, 78, None, BORDER)
-    s.label(M + 286, 110, "CONSIGNEE / DESTINATAIRE")
-    s.value(M + 286, 124, BUYER["name"], 9)
-    s.text(M + 286, 135, BUYER["addr1"], 7)
-    s.text(M + 286, 144, BUYER["addr2"], 7)
-    s.text(M + 286, 155, f"SIRET {BUYER['siret']}", 6.5, False, MUTED)
+    s.rect(M + 250, 94, right - M - 250, 72, None, BORDER)
+    s.label(M + 256, 104, "2  DESTINATAIRE")
+    s.value(M + 256, 118, BUYER["name"], 8.5)
+    s.text(M + 256, 128, BUYER["addr1"], 6.8)
+    s.text(M + 256, 137, BUYER["addr2"], 6.8)
+    s.text(M + 256, 149, f"SIRET {BUYER['siret']}", 6.2, False, MUTED)
 
-    s.rect(M, 178, 280, 46, None, BORDER)
-    s.label(M + 6, 188, "NOTIFY PARTY")
-    s.value(M + 6, 202, BUYER["name"], 8)
-    s.text(M + 6, 213, f"{BUYER['addr1']}, {BUYER['addr2']}", 6.8)
+    s.rect(M, 166, 250, 40, None, BORDER)
+    s.label(M + 6, 175, "3  LIEU DE PRISE EN CHARGE")
+    s.value(M + 6, 188, "Casablanca - Ain Sebaa (MA)", 7.4)
+    s.text(M + 6, 198, "02/11/2026 - 09:15", 6.6, False, MUTED)
 
-    s.rect(M + 280, 178, right - M - 280, 46, None, BORDER)
-    s.label(M + 286, 188, "FREIGHT PAYABLE")
-    s.value(M + 286, 202, "COLLECT (FCA)", 8)
-    s.text(M + 286, 213, "Frais au depart a la charge de l'exportateur", 6.5, False, MUTED)
+    s.rect(M + 250, 166, right - M - 250, 40, None, BORDER)
+    s.label(M + 256, 175, "4  LIEU DE LIVRAISON")
+    s.value(M + 256, 188, "Lyon - Botanique & Co (FR)", 7.4)
+    s.text(M + 256, 198, "Prevu 09/11/2026 - livre 10/11/2026", 6.6, False, MUTED)
 
-    # voyage
-    cells = [
-        ("VESSEL / VOYAGE", f"{OP['vessel']} / {OP['voyage']}"),
-        ("PORT OF LOADING", "CASABLANCA (MA)"),
-        ("PORT OF DISCHARGE", "ALGECIRAS (ES)"),
-        ("PLACE OF DELIVERY", "LYON (FR)"),
-    ]
-    for i, (lbl, val) in enumerate(cells):
-        x = M + i * (right - M) / 4
-        w = (right - M) / 4
-        s.rect(x, 224, w, 34, FILL if i % 2 == 0 else None, BORDER)
-        s.label(x + 5, 233, lbl, 5.8)
-        s.value(x + 5, 247, val, 7.4)
+    s.rect(M, 206, 250, 46, FILL, BORDER)
+    s.label(M + 6, 215, "5  DOCUMENTS JOINTS")
+    for k, d in enumerate(["Facture EXP-2026-014", "Liste de colisage", "Certificat EUR.1", "Certificat bio"]):
+        s.text(M + 6, 227 + k * 8, "- " + d, 6.4)
 
-    # marchandise
-    ty = 258
-    cols = [M, M + 60, M + 150, M + 330, M + 450, right]
-    headers = ["MARKS", "NBR OF PACKAGES", "DESCRIPTION OF GOODS", "GROSS WEIGHT", "MEASUREMENT"]
+    s.rect(M + 250, 206, right - M - 250, 46, None, BORDER)
+    s.label(M + 256, 215, "6  COLIS / 7  POIDS BRUT")
+    s.value(M + 256, 228, "100 cartons - 5 palettes", 7.4)
+    s.text(M + 256, 240, "500,000 kg - 7,000 m3", 7)
+
+    ty = 262
     s.rect(M, ty, right - M, 20, NAVY, None)
-    for i, h in enumerate(headers):
-        s.text(cols[i] + 5, ty + 13, h, 6.4, True, white)
-
-    rows = [
-        ("AR/BC\n2026-014", "100 CARTONS\n5 PALLETS",
-         "HUILE D'ARGAN COSMETIQUE BIO\n100 ML - FLACON VERRE AMBRE\n12 flacons / carton",
-         "500,000 kg", "7,000 m3"),
-    ]
+    s.text(M + 6, ty + 13, "8  DESIGNATION DES MARCHANDISES", 6.4, True, white)
+    s.text(right - 90, ty + 13, "POIDS / VOLUME", 6.4, True, white, "r")
     ry = ty + 20
-    for mark, pkg, desc, gw, meas in rows:
-        s.rect(M, ry, right - M, 110, white, BORDER)
-        for i, (col, txt) in enumerate(zip(cols, [mark, pkg, desc, gw, meas])):
-            for j, ln in enumerate(txt.split("\n")):
-                s.text(col + 5, ry + 20 + j * 12, ln, 6.6 if i == 2 else 7.2,
-                       i == 2 and j == 0, INK)
-        s.text(cols[0] + 5, ry + 96, "ORIGINE : MAROC", 6.2, False, MUTED)
-        s.text(cols[0] + 5, ry + 104, "LOT : LOT-AR-2026-014", 6.2, False, MUTED)
-        ry += 110
+    s.rect(M, ry, right - M, 54, white, BORDER)
+    s.text(M + 6, ry + 16, "HUILE D'ARGAN COSMETIQUE BIO 100 ML", 7.6, True)
+    s.text(M + 6, ry + 28, "Flacon verre ambre - 12 flacons / carton - palette NIMP-15", 6.6, False, MUTED)
+    s.text(M + 6, ry + 40, "Code lot LOT-AR-2026-014 - origine Maroc - non dangereux", 6.6, False, MUTED)
+    s.text(right - 6, ry + 16, "500,000 kg", 8, True, INK, "r")
+    s.text(right - 6, ry + 30, "7,000 m3", 7.4, False, INK, "r")
 
-    # totaux
-    s.rect(M, ry, right - M, 26, FILL, BORDER)
-    s.text(M + 5, ry + 17, "TOTAL", 7.5, True, NAVY)
-    s.text(cols[2] + 5, ry + 17, "1 200 FLACONS - 100 CARTONS - 5 PALETTES", 7, True)
-    s.text(cols[3] + 5, ry + 17, "500,000 kg", 7, True)
-    s.text(cols[4] + 5, ry + 17, "7,000 m3", 7, True)
+    iy = 346
+    s.rect(M, iy, 250, 50, None, BORDER)
+    s.label(M + 6, iy + 9, "13  INSTRUCTIONS DE L'EXPEDITEUR")
+    s.text(M + 6, iy + 23, "Incoterm FCA Casablanca", 7)
+    s.text(M + 6, iy + 33, "Fret collect - assurance ad valorem 0,35 %", 6.6, False, MUTED)
+    s.text(M + 6, iy + 43, "Livraison entrepot Botanique & Co, Lyon", 6.6, False, MUTED)
 
-    # conditions / signatures
-    cy = ry + 40
-    s.rect(M, cy, 250, 90, None, BORDER)
-    s.text(M + 6, cy + 12, "SHIPPED ON BOARD", 6.4, True, MUTED)
-    s.value(M + 6, cy + 26, "03/11/2026", 8)
-    s.text(M + 6, cy + 40, "PLACE AND DATE OF ISSUE", 6.4, True, MUTED)
-    s.value(M + 6, cy + 54, "Casablanca, 03/11/2026", 8)
-    s.text(M + 6, cy + 72, "Signed for the carrier", 6.5, False, MUTED, italic=True)
-    s.text(M + 6, cy + 83, "ATLAS FREIGHT LINES", 7.4, True)
+    s.rect(M + 250, iy, right - M - 250, 50, None, BORDER)
+    s.label(M + 256, iy + 9, "16  TRANSPORTEUR")
+    s.value(M + 256, iy + 23, "ATLAS FREIGHT", 8)
+    s.text(M + 256, iy + 35, "Groupage routier - Tanger Med / Algeciras", 6.6, False, MUTED)
+    s.text(M + 256, iy + 45, "Vehicule 19 t - 5 palettes", 6.6, False, MUTED)
 
-    s.rect(M + 250, cy, right - M - 250, 90, ACCENT_SOFT, BORDER)
-    s.text(M + 256, cy + 12, "FREIGHT & CHARGES", 6.4, True, MUTED)
-    s.text(M + 256, cy + 28, "Fret : collect (FCA Casablanca)", 7.2)
-    s.text(M + 256, cy + 40, "Assurance : souscrite par l'acheteur", 7.2)
-    s.text(M + 256, cy + 52, "EUR.1 : " + OP["eur1"], 7.2)
-    s.text(M + 256, cy + 68, "Selon Incoterms 2020 FCA", 6.6, False, MUTED, italic=True)
+    ey = 406
+    s.rect(M, ey, right - M, 34, FILL, BORDER)
+    s.label(M + 6, ey + 10, "21  ETABLI A")
+    s.text(M + 6, ey + 24, "Casablanca, le 02/11/2026", 7.4)
+
+    sy = 452
+    cw = (right - M) / 2 - 6
+    s.rect(M, sy, cw, 74, None, BORDER)
+    s.text(M + 8, sy + 12, "22  SIGNATURE ET CACHET DE L'EXPEDITEUR", 6, True, MUTED)
+    s.text(M + 8, sy + 30, SELLER["name"], 7.2, True)
+    s.text(M + 8, sy + 48, "Cachet et signature", 6, False, MUTED, italic=True)
+
+    s.rect(M + cw + 12, sy, cw, 74, None, BORDER)
+    s.text(M + cw + 20, sy + 12, "23  SIGNATURE ET CACHET DU TRANSPORTEUR", 6, True, MUTED)
+    s.text(M + cw + 20, sy + 30, "ATLAS FREIGHT", 7.2, True)
+    s.text(M + cw + 20, sy + 48, "Date : 02/11/2026", 6, False, MUTED, italic=True)
+
+    s.rect(M, sy + 86, right - M, 44, ACCENT_SOFT, BORDER)
+    s.text(M + 8, sy + 98, "24  MARCHANDISE RECUE", 6, True, MUTED)
+    s.text(M + 8, sy + 112, "Lyon, le 10/11/2026 - reserves : 2 cartons ecrases sur 100 (2 % des colis), produit intact.", 6.8)
+    s.text(M + 8, sy + 124, "PV de reception signe + photos.", 6.4, False, MUTED)
 
     s.text(M, 800, "Modele d'illustration - donnees fictives de l'operation EXP-2026-014 - "
-                   "ne constitue pas un titre de transport negotiable.",
-           6, False, MUTED, italic=True)
+                   "ne constitue pas un titre de transport valide.", 6, False, MUTED, italic=True)
     s.save()
 
 
@@ -625,7 +617,7 @@ def main():
     jobs = [
         (draw_dum, OUT / "_dum.pdf", "01-DUM-declaration-douane.png"),
         (draw_facture, OUT / "_facture.pdf", "02-facture.png"),
-        (draw_bl, OUT / "_bl.pdf", "03-bill-of-lading.png"),
+        (draw_cmr, OUT / "_cmr.pdf", "03-cmr-lettre-de-voiture.png"),
         (draw_colisage, OUT / "_colisage.pdf", "04-liste-de-colisage.png"),
     ]
     for fn, pdf, out_name in jobs:

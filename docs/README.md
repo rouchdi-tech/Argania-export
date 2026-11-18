@@ -16,7 +16,7 @@ l'automatisation et les preuves. L'application elle-même est décrite dans le
 | [`produit/`](produit/README.md) | Dossier produit : fiche produit, caractéristiques, conditionnement, nomenclature (BOM), visuels | `produit/README.md` |
 | [`scripts/analyse-kpi.R`](../scripts/analyse-kpi.R) | Analyse R des KPI logistique + graphiques PNG | `scripts/analyse-kpi.R` |
 | [`dashboard/`](dashboard/index.html) | Tableau de bord interactif (style Power BI) des KPI logistique de l'opération | `dashboard/index.html` |
-| [`dossier-export/`](dossier-export/README.md) | Dossier d'export en 20 pages : catalogue de valeur, marché, arbitrages, coûts, chaîne documentaire en 11 étapes, chronologie, KPI, risques, conformité et annexes (DUM, facture, BL, liste de colisage) | `dossier-export/DOSSIER-EXPORT-Argania.pdf` |
+| [`dossier-export/`](dossier-export/README.md) | Dossier d'export en 20 pages : catalogue de valeur, marché, arbitrages, coûts, chaîne documentaire en 11 étapes, chronologie, KPI, risques, conformité et annexes (DUM, facture, CMR, liste de colisage) | `dossier-export/DOSSIER-EXPORT-Argania.pdf` |
 | [`livrables/`](livrables/README.md) | Les neuf livrables générés depuis le moteur : rapport, cartographie, fiches techniques, XLSX/DOCX/PDF, datasets, journal, benchmark | `livrables/README.md` |
 
 ## Lire le support de soutenance

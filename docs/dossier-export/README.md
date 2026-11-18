@@ -11,7 +11,7 @@ Dossier de **20 pages**, construit comme un catalogue de valeur. Le dossier regr
 2. la **chaîne documentaire en 11 étapes** (action · documents · responsables) ;
 3. le **détail des étapes** avec les points de vigilance ;
 4. le **récapitulatif documentaire** (qui émet quoi, à quelle étape, pour qui) ;
-5. les **annexes** : DUM, facture, titre de transport (Bill of Lading), liste de colisage ;
+5. les **annexes** : DUM, facture, lettre de voiture (CMR), liste de colisage ;
 6. l'**avertissement** sur la portée du document.
 
 ## Les 11 étapes
@@ -40,7 +40,7 @@ produits par `scripts/gen-annexes-export.py`.
 | --- | --- | --- | --- |
 | `annexes/01-DUM-declaration-douane.png` | Déclaration Unique de Marchandises (DUM) | Argania → Botanique & Co · 28 800 EUR · 2 331 kg taxables | 8 |
 | `annexes/02-facture.png` | Facture commerciale | n° EXP-2026-014 · 1 200 × 24,00 EUR = 28 800 EUR · TVA 0 % | 7 |
-| `annexes/03-bill-of-lading.png` | Titre de transport (Bill of Lading) | ATF-2026-014 · Casablanca → Algeciras → Lyon · 5 palettes | 9 |
+| `annexes/03-cmr-lettre-de-voiture.png` | Lettre de voiture (CMR) | CMR-2026-014 · Casablanca → Lyon · Atlas Freight · 5 palettes | 9 |
 | `annexes/04-liste-de-colisage.png` | Liste de colisage | 1 200 flacons · 100 cartons · 360 kg net / 500 kg brut · 7 m³ | 6 |
 
 ## Regénérer le PDF

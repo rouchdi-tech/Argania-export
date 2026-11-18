@@ -65,7 +65,7 @@ documentation du projet :
 | Valeur | 28 800 EUR |
 | Incoterm® 2020 | FCA Casablanca (Aïn Sebaâ) |
 | Acheteur | Botanique & Co, Lyon |
-| Transport retenu | Atlas Freight, 2 501,70 EUR, départ 28/10 |
+| Transport retenu | Atlas Freight, 2 501,70 EUR, départ 02/11 |
 | Douane | 312 480 MAD, 12/16 champs entiers |
 | Assurance | ad valorem 0,35 %, 100,80 EUR, CCI (A) |
 | Paiement | CDD confirmé, 72 EUR |

@@ -50,7 +50,7 @@ unique d'opération.
 ## 📦 Le produit
 
 Huile d'argan cosmétique bio — flacon verre ambré 100 ml, étiqueté
-*Argania / Botanique & Co*, référence **ENP-2026-014**.
+*Argania / Botanique & Co*, référence **EXP-2026-014**.
 
 <p align="center">
   <img src="docs/produit/images/01-flacon-hero.png" alt="Flacon hero" width="32%" />
