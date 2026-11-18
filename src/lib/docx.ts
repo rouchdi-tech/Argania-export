@@ -118,7 +118,7 @@ function headerXml(meta: DocxMeta) {
   return `${HEAD}
 <w:hdr xmlns:w="${W}" xmlns:r="${R}">
 <w:p><w:pPr><w:tabs><w:tab w:val="right" w:pos="${TOTAL_WIDTH}"/></w:tabs><w:pBdr><w:bottom w:val="single" w:sz="4" w:space="4" w:color="D5D5DC"/></w:pBdr><w:spacing w:before="0" w:after="60"/></w:pPr>
-<w:r>${SMALL_GREY}<w:t xml:space="preserve">${escapeXml(meta.operationId)} — chaîne import-export</w:t></w:r>
+<w:r>${SMALL_GREY}<w:t xml:space="preserve">${escapeXml(meta.operationId)} — chaîne export</w:t></w:r>
 <w:r>${SMALL_GREY}<w:tab/></w:r>
 <w:r><w:rPr><w:b/><w:sz w:val="16"/><w:color w:val="4207C4"/></w:rPr><w:t xml:space="preserve">${escapeXml(mention)}</w:t></w:r>
 </w:p>
@@ -129,7 +129,7 @@ function footerXml(meta: DocxMeta) {
   return `${HEAD}
 <w:ftr xmlns:w="${W}" xmlns:r="${R}">
 <w:p><w:pPr><w:tabs><w:tab w:val="right" w:pos="${TOTAL_WIDTH}"/></w:tabs><w:pBdr><w:top w:val="single" w:sz="4" w:space="4" w:color="D5D5DC"/></w:pBdr><w:spacing w:before="60" w:after="0"/></w:pPr>
-<w:r>${SMALL_GREY}<w:t xml:space="preserve">${escapeXml(meta.footerLeft ?? 'Chaîne IA import-export — Argania Cosmétique · document préparatoire')}</w:t></w:r>
+<w:r>${SMALL_GREY}<w:t xml:space="preserve">${escapeXml(meta.footerLeft ?? 'Chaîne IA export — Argania Cosmétique · document préparatoire')}</w:t></w:r>
 <w:r>${SMALL_GREY}<w:tab/><w:t xml:space="preserve">Page </w:t></w:r>
 ${field('PAGE', '1')}
 <w:r>${SMALL_GREY}<w:t xml:space="preserve"> sur </w:t></w:r>
@@ -188,7 +188,7 @@ export function buildDocx(blocks: DocBlock[], meta: DocxMeta = { operationId: 'O
 <cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 <dc:title>${escapeXml(documentTitle)}</dc:title>
 <dc:subject>${escapeXml(meta.operationId)}</dc:subject>
-<dc:creator>Chaîne IA import-export — Argania Cosmétique</dc:creator>
+<dc:creator>Chaîne IA export — Argania Cosmétique</dc:creator>
 <cp:lastModifiedBy>Workflow L1/L3</cp:lastModifiedBy>
 <dcterms:created xsi:type="dcterms:W3CDTF">${now}</dcterms:created>
 <dcterms:modified xsi:type="dcterms:W3CDTF">${now}</dcterms:modified>

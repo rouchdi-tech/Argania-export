@@ -16,10 +16,10 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 6 0 obj
-<< /Length 1233 >>
+<< /Length 1226 >>
 stream
 BT 0.043 0.043 0.047 rg /F2 22 Tf 1 0 0 1 56.00 728.39 Tm (Cartographie des sept \351tapes) Tj ET
-BT 0.4 0.4 0.44 rg /F1 10.5 Tf 1 0 0 1 56.00 708.64 Tm (Cha\356ne IA import-export \227 op\351ration EXP-2026-014 \227 sch\351ma des flux de donn\351es) Tj ET
+BT 0.4 0.4 0.44 rg /F1 10.5 Tf 1 0 0 1 56.00 708.64 Tm (Cha\356ne IA export \227 op\351ration EXP-2026-014 \227 sch\351ma des flux de donn\351es) Tj ET
 BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 687.29 Tm (Ce document cartographie la cha\356ne de bout en bout : architecture fonctionnelle, sept \351tapes, flux de donn\351es,) Tj ET
 BT 0.043 0.043 0.047 rg /F1 9.4 Tf 1 0 0 1 56.00 673.94 Tm (points de contr\364le, statuts et donn\351es partag\351es. Il d\351crit le comportement r\351el du moteur, y compris les arr\352ts.) Tj ET
 q 0.259 0.027 0.769 rg  56.00 634.94 2.00 34.00 re f Q
@@ -764,14 +764,14 @@ xref
 0000000237 00000 n 
 0000000339 00000 n 
 0000000481 00000 n 
-0000001766 00000 n 
-0000001908 00000 n 
-0000025081 00000 n 
-0000025224 00000 n 
-0000048904 00000 n 
-0000049048 00000 n 
+0000001759 00000 n 
+0000001901 00000 n 
+0000025074 00000 n 
+0000025217 00000 n 
+0000048897 00000 n 
+0000049041 00000 n 
 trailer
 << /Size 13 /Root 1 0 R >>
 startxref
-58082
+58075
 %%EOF

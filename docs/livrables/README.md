@@ -1,6 +1,6 @@
-# Livrables — chaîne IA import-export (Argania Cosmétique)
+# Livrables — chaîne IA export (Argania Cosmétique)
 
-Opération **EXP-2026-014** · run nominal **RUN-20261117213349-N** · 1 200 flacons · 28 800,00 EUR · Casablanca → Lyon.
+Opération **EXP-2026-014** · run nominal **RUN-20261118001719-N** · 1 200 flacons · 28 800,00 EUR · Casablanca → Lyon.
 
 Ces fichiers sont **générés depuis le code** par `npm run livrables` : ils reprennent les résultats du moteur
 de règles (`src/lib/engine.ts`), pas une saisie manuelle. Les données sont estimatives et fictives ;
@@ -70,7 +70,7 @@ ces fichiers. Le journal, les anomalies et les montants suivent donc automatique
 
 | Fichier | Rôle | Taille |
 | --- | --- | --- |
-| `01_RAPPORT_PROFESSIONNEL.docx` | Rapport professionnel (Word) | 111.6 Ko |
+| `01_RAPPORT_PROFESSIONNEL.docx` | Rapport professionnel (Word) | 111.5 Ko |
 | `01_RAPPORT_PROFESSIONNEL.pdf` | Rapport professionnel (PDF) | 90.0 Ko |
 | `02_CARTOGRAPHIE_7_ETAPES.docx` | Cartographie des sept étapes et flux | 73.5 Ko |
 | `02_CARTOGRAPHIE_7_ETAPES.pdf` | Cartographie (PDF) | 57.0 Ko |

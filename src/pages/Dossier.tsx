@@ -234,7 +234,7 @@ export function Dossier() {
 
   const reportMd = () =>
     [
-      `# ${COMPANY.name} — Chaîne IA import-export`,
+      `# ${COMPANY.name} — Chaîne IA export`,
       '',
       `Opération ${op.id} · ${scenario === 'nominal' ? 'jeu nominal' : 'jeu perturbé'} · run ${result.runId}`,
       '',

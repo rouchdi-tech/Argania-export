@@ -41,7 +41,7 @@ export function reportBlocks(n: Result, p: Result): Block[] {
   const blocks: Block[] = []
 
   blocks.push(
-    { type: 'title', text: 'Chaîne IA import-export' },
+    { type: 'title', text: 'Chaîne IA export' },
     { type: 'subtitle', text: `Rapport professionnel — opération ${op.id}` },
     {
       type: 'p',
@@ -547,7 +547,7 @@ export function cartographieBlocks(n: Result, p: Result): Block[] {
 
   blocks.push(
     { type: 'title', text: 'Cartographie des sept étapes' },
-    { type: 'subtitle', text: `Chaîne IA import-export — opération ${op.id} — schéma des flux de données` },
+    { type: 'subtitle', text: `Chaîne IA export — opération ${op.id} — schéma des flux de données` },
     {
       type: 'p',
       text:

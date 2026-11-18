@@ -100,7 +100,7 @@ SCENES.append({
         text(140, 800, 40, "0xb9b9c2", "Sept métiers décident de leur sort.", LIGHT),
         box(140, 930, 1640, 2, "0x2a2a30"),
         text(140, 960, 28, "0x6f6f76", "EXP-2026-014", REG),
-        text(1450, 960, 28, "0x6f6f76", "CHAÎNE IA IMPORT-EXPORT", REG),
+        text(1450, 960, 28, "0x6f6f76", "CHAÎNE IA EXPORT", REG),
     ],
 })
 

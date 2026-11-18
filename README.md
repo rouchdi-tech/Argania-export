@@ -1,4 +1,4 @@
-# 🌿 Chaîne IA import-export — *Argania Cosmétique*
+# 🌿 Chaîne IA export — *Argania Cosmétique*
 
 > **Une opération d'exportation marocaine rendue reproductible, contrôlée et auditable :**
 > sept étapes métier, sept livrables natifs, un identifiant unique, dix-huit règles

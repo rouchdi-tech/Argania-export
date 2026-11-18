@@ -73,10 +73,10 @@ async function writeXlsx(file: string, sheets: SheetSpec[], role: string) {
 }
 
 const docMeta: DocMeta = {
-  title: 'Chaîne IA import-export — livrables',
+  title: 'Chaîne IA export — livrables',
   operationId: op.id,
   mention: 'DONNÉES ESTIMATIVES',
-  footerLeft: `${COMPANY.name} · chaîne IA import-export · document préparatoire`,
+  footerLeft: `${COMPANY.name} · chaîne IA export · document préparatoire`,
 }
 
 function writeDocx(file: string, blocks: Block[], meta: DocMeta, role: string) {
@@ -97,7 +97,7 @@ function csv(header: string[], rows: (string | number)[][]) {
 
 // ------------------------------------------------------------ documents
 
-const metaRapport: DocMeta = { ...docMeta, title: 'Rapport professionnel — chaîne IA import-export', mention: 'RAPPORT PROFESSIONNEL' }
+const metaRapport: DocMeta = { ...docMeta, title: 'Rapport professionnel — chaîne IA export', mention: 'RAPPORT PROFESSIONNEL' }
 const metaCarto: DocMeta = { ...docMeta, title: 'Cartographie des sept étapes', mention: 'CARTOGRAPHIE · 7 ÉTAPES' }
 const metaPreuves: DocMeta = { ...docMeta, title: 'Dossier de preuves', mention: 'PREUVES · CAPTURES ET JOURNAUX', footerLeft: `${COMPANY.name} · dossier de preuves · ${RUN}` }
 
@@ -437,7 +437,7 @@ async function main() {
 function indexMarkdown() {
   const roles = written.filter((w) => w.file.startsWith('docs/livrables/'))
   const lines = [
-    '# Livrables — chaîne IA import-export (Argania Cosmétique)',
+    '# Livrables — chaîne IA export (Argania Cosmétique)',
     '',
     `Opération **${op.id}** · run nominal **${RUN}** · ${int.format(op.qty)} flacons · ${eur(op.invoiceQty * op.unitPrice)} · Casablanca → Lyon.`,
     '',

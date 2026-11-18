@@ -112,7 +112,7 @@ def callout(text):
 
 blocks = []
 
-blocks.append(para("Argania Cosmétique — Chaîne IA import-export", style=None, bold=True, size=40, space_after=40))
+blocks.append(para("Argania Cosmétique — Chaîne IA export", style=None, bold=True, size=40, space_after=40))
 blocks.append(para("Dossier de soutenance — opération EXP-2026-014", bold=False, size=22, color="5C5C66", space_after=60))
 blocks.append(para("Export de 1 200 flacons d'huile d'argan cosmétique bio, Casablanca → Lyon, "
                    "Incoterms® 2020 FCA, 28 800 EUR. Sept étapes, sept livrables, dix-huit règles "
@@ -426,9 +426,9 @@ core = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties"
  xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/"
  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-<dc:title>Dossier de soutenance — chaîne IA import-export Argania</dc:title>
+<dc:title>Dossier de soutenance — chaîne IA export Argania</dc:title>
 <dc:subject>EXP-2026-014</dc:subject>
-<dc:creator>Chaîne IA import-export — Argania Cosmétique</dc:creator>
+<dc:creator>Chaîne IA export — Argania Cosmétique</dc:creator>
 <cp:lastModifiedBy>Workflow L1/L3</cp:lastModifiedBy>
 </cp:coreProperties>"""
 

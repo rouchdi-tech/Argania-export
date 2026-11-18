@@ -36,7 +36,7 @@ export function Shell() {
             <p className="display mt-1 text-[26px] leading-[0.9]">
               Chaîne IA
               <br />
-              import-export
+              export
             </p>
           </Link>
 

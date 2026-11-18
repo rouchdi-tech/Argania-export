@@ -1,4 +1,4 @@
-# Guide de démonstration — chaîne IA import-export Argania
+# Guide de démonstration — chaîne IA export Argania
 
 Ce guide sert à présenter le projet en 6 minutes, sans préparation : ce qu'il faut
 ouvrir, ce qu'il faut cliquer, les chiffres attendus et ce que chaque écran démontre.
