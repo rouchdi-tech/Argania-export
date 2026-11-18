@@ -1,18 +1,22 @@
 # Vidéo explicative — comment elle est fabriquée
 
-`chaine-ia-export.mp4` — **5 min 45**, 1920 × 1080 à 30 i/s, H.264 + AAC
+`chaine-ia-export.mp4` — **5 min 55**, 1920 × 1080 à 30 i/s, H.264 + AAC
 stéréo 48 kHz, sous-titres dans `sous-titres.srt`.
 
 - **Voix** : neuronale française `fr-FR-DeniseNeural` (Microsoft Edge TTS),
   débit ralenti de 4 %, hauteur abaissée de 2 Hz, normalisée à −16 LUFS,
   avec un léger nettoyage (coupe-bas, présence à 3,2 kHz, compression douce).
 - **Image** : dix-sept séquences dessinées par ffmpeg (typographie, chiffres,
-  filets), avec zoom lent, habillage commun (en-tête marque + auteur, pied de
+  filets) sur **cadrage fixe** — aucun zoom animé, qui faisait vibrer le texte
+  d'une image à l'autre —, habillage commun (en-tête marque + auteur, pied de
   page numéroté) et **fondu par le noir de 0,6 s** entre chaque séquence.
+- **Auteur** : portrait détouré en 3:4 (`assets/auteur.png`) à l'ouverture et à
+  la clôture, encadré d'un filet fin.
 - **Musique** : pad d'ambiance généré localement (quatre accords, boucle de
   40 s), mixé à bas niveau sous la voix, avec fondu d'entrée et de sortie.
 - **Ouverture / clôture** : « Bonjour » et présentation de l'auteur au début,
-  « Merci — à bientôt » à la fin.
+  « Merci — à bientôt » à la fin, avec l'adresse du dépôt GitHub où le code,
+  les données et les livrables sont organisés.
 
 ## Sommaire
 
@@ -34,7 +38,7 @@ stéréo 48 kHz, sous-titres dans `sous-titres.srt`.
 | 04:39 | L'automatisation — 17 nœuds, 7 garde-fous |
 | 04:53 | La preuve — 18 règles, 26 entrées, < 1 s |
 | 05:11 | Conclusion — des règles, une IA bornée, un humain |
-| 05:28 | Merci — à bientôt |
+| 05:28 | Merci — à bientôt, dépôt GitHub |
 
 ## Chaîne de production
 
@@ -52,7 +56,7 @@ render-scenes.py (ffmpeg) ──► stills/scene-01…17.png
    scène, voix et débit. Les nombres sont écrits en toutes lettres pour que la
    synthèse les prononce correctement ; les phrases restent courtes.
 2. **`tts.py`** — `edge-tts`, voix `fr-FR-DeniseNeural`, un MP3 par séquence
-   (333 s de parole au total). Trois tentatives par séquence en cas de réseau.
+   (342 s de parole au total). Trois tentatives par séquence en cas de réseau.
    `tts.ps1` reste disponible en secours hors ligne (voix Windows historique,
    qualité moindre).
 3. **`render-scenes.py`** — dessine chaque séquence en 1920 × 1080 avec les
@@ -60,10 +64,10 @@ render-scenes.py (ffmpeg) ──► stills/scene-01…17.png
    l'habillage commun et la pagination (numérotée selon l'ordre de la vidéo,
    lu dans `script.json`). Les textes passent par des fichiers (`textfile=`)
    pour éviter tout problème d'échappement et d'accents.
-4. **`build.py`** — applique un zoom lent, assemble les séquences par fondus
-   au noir (`xfade` / `acrossfade`, 0,6 s), génère la musique, la mixe sous
-   la voix, puis écrit les sous-titres et `durees.json`. Les segments déjà
-   rendus sont réutilisés si leurs sources n'ont pas changé.
+4. **`build.py`** — assemble les séquences fixes par fondus au noir (`xfade` /
+   `acrossfade`, 0,6 s), génère la musique, la mixe sous la voix, puis écrit
+   les sous-titres et `durees.json`. Les segments déjà rendus sont réutilisés
+   si leurs sources n'ont pas changé.
 
 ## Reconstruire
 
@@ -83,13 +87,15 @@ cd .tools && unzip -q ffmpeg.zip && mv ffmpeg-*/* . && cd ..
 ```
 
 `narration/`, `stills/` et `tmp/` sont des intermédiaires ignorés par Git ;
-seuls le MP4, le SRT, le script et les programmes sont versionnés.
+seuls le MP4, le SRT, le script, le portrait (`assets/auteur.png`) et les
+programmes sont versionnés.
 
 ## Ce que la vidéo ne fait pas
 
 - La voix est synthétique : elle lit un texte écrit, elle n'improvise rien.
-- Les séquences sont des images fixes animées (zoom, fondus), pas une capture
-  d'usage : aucun clic, aucune navigation n'est filmée.
+- Les séquences sont des images fixes (aucun mouvement de caméra, seulement
+  les fondus), pas une capture d'usage : aucun clic, aucune navigation n'est
+  filmée.
 - La musique est un pad généré par le script, sans échantillon externe ni
   question de droits.
 - Les chiffres sont ceux du jeu nominal, sauf la séquence « garde-fou » qui

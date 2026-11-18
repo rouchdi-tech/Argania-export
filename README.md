@@ -172,7 +172,7 @@ Tout le dossier de soutenance est rangé dans [`docs/`](docs/README.md) :
 | [`docs/produit/README.md`](docs/produit/README.md) | Dossier produit : fiche, conditionnement, nomenclature (BOM), photos réelles |
 | [`docs/livrables/`](docs/livrables/README.md) | Neuf livrables générés depuis le moteur (Word, PDF, Excel) |
 | [`docs/dossier/DOSSIER-ARGANIA.docx`](docs/dossier/DOSSIER-ARGANIA.docx) | Dossier de soutenance Word : marché, arbitrages, chaîne, preuves |
-| [`docs/video/`](docs/video/README.md) | Vidéo narrée de 5 min 45, 17 séquences animées, voix neuronale, musique douce, sous-titrée |
+| [`docs/video/`](docs/video/README.md) | Vidéo narrée de 5 min 55, 17 séquences, voix neuronale, musique douce, sous-titrée, portrait de l'auteur et dépôt GitHub en clôture |
 
 GitHub affiche le HTML comme du code : pour voir le support en diapositives,
 `python -m http.server 8099 --directory docs` puis

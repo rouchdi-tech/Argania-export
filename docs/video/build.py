@@ -8,7 +8,8 @@ Prérequis
 Usage : python docs/video/build.py
 
 Montage : fondu par le noir de 0,6 s entre chaque séquence (xfade / acrossfade),
-zoom lent sur les images fixes, musique d'ambiance générée localement
+images fixes strictement immobiles (aucun zoom animé : le recadrage image par
+image provoquait un tremblement visible), musique d'ambiance générée localement
 (pad doux, 40 s bouclées) mixée à bas niveau sous la voix.
 """
 
@@ -123,12 +124,11 @@ def main() -> None:
         dur = round(PRE + voice + POST, 3)
         out = TMP / f"{i:02d}.mp4"
 
-        # Zoom lent : donne du mouvement à une image fixe (aucune capture).
+        # Image fixe : aucun zoom animé. Un zoompan sur une image de synthèse
+        # arrondit la position à chaque image et fait "vibrer" le texte ; on
+        # garde donc un cadrage parfaitement stable, calé sur 1920x1080.
         video_chain = (
-            f"[0:v]scale={W}:{H},"
-            "zoompan=z='min(1+0.00009*on,1.06)'"
-            ":x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
-            f":d=1:s={W}x{H}:fps={FPS},settb=AVTB,format=yuv420p[v];"
+            f"[0:v]scale={W}:{H}:flags=lanczos,setsar=1,format=yuv420p[v];"
         )
         # Voix : normalisée, légèrement égalisée pour la clarté, puis calée.
         audio_chain = (

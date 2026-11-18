@@ -71,8 +71,8 @@ def text(x, y, size, color, content, font=BOLD, line_spacing=None):
     return "drawtext=" + ":".join(opts)
 
 
-def box(x, y, w, h, color):
-    return f"drawbox=x={x}:y={y}:w={w}:h={h}:color={color}@1:t=fill"
+def box(x, y, w, h, color, thickness="fill"):
+    return f"drawbox=x={x}:y={y}:w={w}:h={h}:color={color}@1:t={thickness}"
 
 
 def build(scene: dict, idx: int, total: int) -> str:
@@ -82,13 +82,27 @@ def build(scene: dict, idx: int, total: int) -> str:
     muted = "0x7d7d8a" if dark else "0x8a8a90"
     rule = "0x2a2a30" if dark else "0xd8d6d0"
 
+    # Portrait de l'auteur : superposé au fond, puis encadré d'un filet fin
+    # pour se détacher du fond sombre.
+    base = "base"
+    photo = scene.get("photo")
+    if photo:
+        filters.append(
+            f"[1:v]scale={photo['w']}:{photo['h']}:flags=lanczos,format=rgba[ph]"
+        )
+        filters.append(f"[base][ph]overlay={photo['x']}:{photo['y']}[bgp]")
+        base = "bgp"
+
     parts = [
         text(96, 50, 22, muted, "ARGANIA COSMÉTIQUE  ·  EXP-2026-014", REG),
         text("w-text_w-96", 50, 22, muted, "AYMANE ROUCHDI  ·  ENCG SETTAT", REG),
         box(96, 94, 1728, 1, rule),
     ]
+    if photo:
+        parts.append(box(photo["x"] - 1, photo["y"] - 1, photo["w"] + 2, photo["h"] + 2, rule, 2))
     if scene.get("accentbar"):
-        parts.append(box(96, scene["accentbar"], 10, 120, ACCENT))
+        bar_y, bar_h = scene["accentbar"]
+        parts.append(box(96, bar_y, 8, bar_h, ACCENT))
     for el in scene["elements"]:
         parts.append(el)
     parts += [
@@ -97,7 +111,7 @@ def build(scene: dict, idx: int, total: int) -> str:
         text("w-text_w-96", 1024, 20, muted, f"{idx:02d} / {total:02d}", REG),
     ]
     chain = ",".join(parts)
-    filters.append(f"[base]{chain}[out]")
+    filters.append(f"[{base}]{chain}[out]")
     return ";".join(filters)
 
 
@@ -106,9 +120,9 @@ SCENES = []
 # — 01 · accroche ---------------------------------------------------------
 SCENES.append({
     "bg": INK,
-    "accentbar": 250,
+    "accentbar": (346, 342),
     "elements": [
-        text(140, 210, 34, MUTED_D, "CASABLANCA  ·  02 NOVEMBRE", REG),
+        text(140, 250, 34, MUTED_D, "CASABLANCA  ·  02 NOVEMBRE", REG),
         text(140, 330, 116, "0xf5f5f7", "Douze cents\nflacons quittent\nl'atelier.", BOLD, 6),
         text(140, 800, 40, "0xb9b9c2", "Sept métiers décident de leur sort.", LIGHT),
         box(140, 930, 1640, 2, "0x2a2a30"),
@@ -118,7 +132,7 @@ SCENES.append({
 # — 02 · le coût du désordre ---------------------------------------------
 SCENES.append({
     "bg": PAPER,
-    "accentbar": 200,
+    "accentbar": (282, 196),
     "elements": [
         text(140, 170, 30, MUTED_L, "LE PROBLÈME", REG),
         text(140, 260, 92, "0x0b0b0d", "Seize heures pour\nun seul dossier.", BOLD, 4),
@@ -136,7 +150,7 @@ SCENES.append({
 # — 03 · l'opération ------------------------------------------------------
 SCENES.append({
     "bg": VIOLET,
-    "accentbar": 210,
+    "accentbar": (292, 116),
     "elements": [
         text(140, 180, 30, MUTED_D, "LE CAS  ·  EXP-2026-014", REG),
         text(140, 270, 104, "0xf5f5f7", "28 800 €", BOLD),
@@ -180,22 +194,30 @@ SCENES.append({
     "elements": [
         text(140, 150, 30, MUTED_L, "LA CHAÎNE", REG),
         text(140, 230, 88, "0x0b0b0d", "Sept étapes, sept livrables.", BOLD),
+        text(140, 352, 30, MUTED_L, "Une seule exécution, du fournisseur jusqu'à l'indicateur.", LIGHT),
     ] + [
-        text(150 + i * 232, 430, 26, ACCENT, f"L{i}", BOLD)
+        text(150 + i * 232, 452, 26, ACCENT, f"L{i}", BOLD)
         for i in range(7)
     ] + [
-        text(150 + i * 232, 490, 30, "0x2a2a30", name, BOLD)
+        text(150 + i * 232, 512, 30, "0x2a2a30", name, BOLD)
         for i, name in enumerate(
             ["Sourcing", "Conformité", "Logistique", "Douane", "Suivi", "Finance", "Performance"]
         )
     ] + [
-        text(150 + i * 232, 560, 24, MUTED_L, val, REG)
+        text(150 + i * 232, 580, 24, MUTED_L, val, REG)
         for i, val in enumerate(["93,5", "87,5 %", "2 501 €", "312 480", "17,8 h", "81,3 %", "50,2 %"])
     ] + [
-        box(150 + i * 220, 620, 190, 3, "0xd8d6d0") for i in range(7)
+        text(150 + i * 232, 634, 20, "0x8a8a90", liv, REG)
+        for i, liv in enumerate([
+            "classement", "checklist", "cotation", "déclaration",
+            "alertes", "crédit doc.", "tableau de bord",
+        ])
     ] + [
-        box(140, 930, 1640, 2, "0xd8d6d0"),
-        text(140, 960, 26, MUTED_L, "Chaque étape reçoit le travail de la précédente : aucune ressaisie", REG),
+        box(150 + i * 220, 694, 190, 3, "0xd8d6d0") for i in range(7)
+    ] + [
+        box(140, 790, 1640, 2, "0xd8d6d0"),
+        text(140, 828, 32, "0x3a3a40", "Chaque étape reçoit le travail de la précédente : aucune ressaisie.", LIGHT),
+        text(140, 892, 28, MUTED_L, "Une règle non satisfaite arrête la chaîne avant le livrable.", LIGHT),
     ],
 })
 
@@ -328,14 +350,14 @@ SCENES.append({
         text(140, 560, 104, "0x9d8cff", "Un humain qui décide.", BOLD),
         box(140, 780, 1640, 2, "0x2a2a30"),
         text(140, 820, 30, "0x6f6f76", "Données estimatives et fictives · aucun système officiel connecté", REG),
-        text(140, 960, 26, "0x4d4d55", "Projet professionnel de fin de module · 2026", REG),
+        text(140, 890, 26, "0x4d4d55", "Projet professionnel de fin de module · 2026", REG),
     ],
 })
 
 # — 14 · l'étude de marché ------------------------------------------------
 SCENES.append({
     "bg": PAPER,
-    "accentbar": 200,
+    "accentbar": (272, 190),
     "elements": [
         text(140, 170, 30, MUTED_L, "ÉTUDE DE MARCHÉ  ·  MAROC  →  FRANCE", REG),
         text(140, 250, 88, "0x0b0b0d", "Un marché étroit.", BOLD),
@@ -356,7 +378,7 @@ SCENES.append({
 # — 15 · les trois arbitrages --------------------------------------------
 SCENES.append({
     "bg": VIOLET,
-    "accentbar": 210,
+    "accentbar": (272, 180),
     "elements": [
         text(140, 170, 30, MUTED_D, "TRANSPORT  ·  ASSURANCE  ·  PAIEMENT", REG),
         text(140, 250, 84, "0xf5f5f7", "Ce que coûte la couverture.", BOLD),
@@ -387,32 +409,37 @@ SCENES.append({
 # — 16 · bonjour, présentation de l'auteur -------------------------------
 SCENES.append({
     "bg": INK,
-    "accentbar": 250,
+    "accentbar": (256, 134),
+    "photo": {"x": 1180, "y": 150, "w": 600, "h": 800},
     "elements": [
         text(140, 170, 30, MUTED_D, "PRÉSENTATION", REG),
-        text(140, 250, 132, "0xf5f5f7", "Bonjour.", BOLD),
-        text(140, 460, 60, "0xb9b9c2", "Je suis Aymane Rouchdi.", LIGHT),
-        text(140, 556, 30, MUTED_D, "ENCG Settat  ·  Apogée 24010384", REG),
-        box(140, 650, 1640, 2, "0x2a2a30"),
-        text(140, 700, 34, GOLD, "Chaîne IA export — EXP-2026-014", BOLD),
-        text(140, 756, 28, MUTED_D, "Projet professionnel de fin de module  ·  2026", REG),
-        text(140, 850, 32, "0x6f6f76", "Le problème, la méthode, la preuve : six minutes.", LIGHT),
+        text(140, 230, 124, "0xf5f5f7", "Bonjour.", BOLD),
+        text(140, 400, 54, "0xb9b9c2", "Je suis Aymane Rouchdi.", LIGHT),
+        text(140, 484, 28, MUTED_D, "ENCG Settat  ·  Apogée 24010384", REG),
+        box(140, 546, 960, 2, "0x2a2a30"),
+        text(140, 584, 34, GOLD, "Chaîne IA export — EXP-2026-014", BOLD),
+        text(140, 636, 26, MUTED_D, "Projet professionnel de fin de module  ·  2026", REG),
+        text(140, 706, 30, "0x8b8b93", "Le problème, la méthode, la preuve : six minutes.", LIGHT),
     ],
 })
 
-# — 17 · merci, à bientôt -------------------------------------------------
+# — 17 · merci, à bientôt, dépôt GitHub -----------------------------------
 SCENES.append({
     "bg": VIOLET,
-    "accentbar": 250,
+    "accentbar": (272, 148),
+    "photo": {"x": 1240, "y": 170, "w": 540, "h": 720},
     "elements": [
         text(140, 170, 30, MUTED_D, "MERCI", REG),
-        text(140, 250, 132, "0xf5f5f7", "Merci.", BOLD),
-        text(140, 455, 84, "0x9d8cff", "À bientôt.", BOLD),
-        box(140, 620, 1640, 2, "0x33304a"),
-        text(140, 672, 44, "0xf5f5f7", "Aymane Rouchdi", BOLD),
-        text(140, 734, 28, MUTED_D, "ENCG Settat  ·  Apogée 24010384", REG),
-        text(140, 830, 28, "0x7d7d8a", "EXP-2026-014  ·  Argania Cosmétique  ·  Casablanca → Lyon", REG),
-        text(140, 900, 26, "0x9a9aa2", "Des règles. Une IA bornée. Un humain qui décide.", LIGHT),
+        text(140, 246, 132, "0xf5f5f7", "Merci.", BOLD),
+        text(140, 434, 78, "0x9d8cff", "À bientôt.", BOLD),
+        box(140, 560, 980, 2, "0x33304a"),
+        text(140, 598, 40, "0xf5f5f7", "Aymane Rouchdi", BOLD),
+        text(140, 656, 26, MUTED_D, "ENCG Settat  ·  Apogée 24010384", REG),
+        text(140, 704, 26, "0x9a9aa2", "EXP-2026-014  ·  Argania Cosmétique  ·  Casablanca → Lyon", REG),
+        text(140, 762, 26, "0x9a9aa2", "Des règles. Une IA bornée. Un humain qui décide.", LIGHT),
+        box(140, 824, 980, 2, "0x33304a"),
+        text(140, 852, 22, MUTED_D, "CODE, DONNÉES ET DOCUMENTATION", REG),
+        text(140, 890, 36, GOLD, "github.com/rouchdi-tech/Argania-export", BOLD),
     ],
 })
 
@@ -439,8 +466,13 @@ def main() -> None:
         cmd = [
             str(FFMPEG), "-y", "-v", "error",
             "-f", "lavfi", "-i", f"color=c={scene['bg']}:s={W}x{H}:d=1",
+        ]
+        if scene.get("photo"):
+            cmd += ["-i", f"assets/{scene['photo'].get('fichier', 'auteur.png')}"]
+        cmd += [
             "-filter_complex", graph.replace("[base]null", "[base]null[out]"),
-            "-map", "[out]", "-frames:v", "1", target.relative_to(VIDEO).as_posix(),
+            "-map", "[out]", "-frames:v", "1",
+            target.relative_to(VIDEO).as_posix(),
         ]
         proc = subprocess.run(cmd, capture_output=True, text=True, cwd=VIDEO)
         if proc.returncode != 0:

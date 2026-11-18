@@ -1,5 +1,5 @@
 {
-  "total_s": 345.356,
+  "total_s": 354.812,
   "segments": [
     {
       "id": "00-bonjour",
@@ -148,11 +148,11 @@
     {
       "id": "16-merci",
       "titre": "Merci — à bientôt",
-      "texte": "Merci de votre attention. Si vous retenez une chose : les règles calculent, l'intelligence artificielle rédige, et l'humain décide. Les données présentées sont estimatives et fictives. Merci, et à bientôt.",
+      "texte": "Merci de votre attention. Tout le travail — le code, les données, les livrables et la vidéo — est organisé sur mon dépôt GitHub, à l'adresse rouchdi-tech, Argania export. Si vous retenez une chose : les règles calculent, l'intelligence artificielle rédige, et l'humain décide. Les données présentées sont estimatives et fictives. Merci, et à bientôt.",
       "scene": 17,
-      "voix_s": 15.72,
+      "voix_s": 25.18,
       "debut": 328.336,
-      "fin": 345.356
+      "fin": 354.812
     }
   ]
 }

@@ -363,7 +363,7 @@ blocks.append(table(
 blocks.append(bullet("18 règles versionnées (RG-L0-01 … RG-L6-02), dont 4 bloquantes."))
 blocks.append(bullet("7 prompts encadrés (PR-L0 … PR-L6), avec interdictions explicites."))
 blocks.append(bullet("26 entrées de journal horodatées par exécution, exportables en JSON/CSV."))
-blocks.append(bullet("Vidéo narrée de 5 min 45 (17 séquences habillées, voix neuronale, "
+blocks.append(bullet("Vidéo narrée de 5 min 55 (17 séquences habillées, voix neuronale, "
                     "musique douce, transitions en fondu) et support de 24 diapositives "
                     "imprimable en PDF."))
 
