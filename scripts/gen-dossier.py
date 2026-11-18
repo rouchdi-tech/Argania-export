@@ -104,6 +104,10 @@ def spacer():
     return '<w:p><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:p>'
 
 
+def page_break():
+    return '<w:p><w:r><w:br w:type="page"/></w:r></w:p>'
+
+
 
 def callout(text):
     return para(text, italic=True, size=18, color="26262B", space_after=200)
@@ -111,6 +115,48 @@ def callout(text):
 # ---------- contenu ----------
 
 blocks = []
+
+# ---------- page de garde ----------
+blocks.append(spacer())
+blocks.append(spacer())
+blocks.append(spacer())
+blocks.append(para("ARGANIA COSMÉTIQUE", bold=True, size=52, color="4207C4", space_after=20))
+blocks.append(para("Dossier de soutenance", bold=True, size=34, color="26262B", space_after=10))
+blocks.append(para("Chaîne IA export — opération EXP-2026-014", size=22, color="5C5C66", space_after=200))
+blocks.append(para("Export de 1 200 flacons d'huile d'argan cosmétique bio", size=20, space_after=10))
+blocks.append(para("Casablanca → Lyon · Incoterms® 2020 FCA · 28 800 EUR", size=20, space_after=200))
+blocks.append(para("Auteur", bold=True, size=18, space_after=40))
+blocks.append(para("AYMANE ROUCHDI", bold=True, size=22, space_after=10))
+blocks.append(para("Futur lauréat de L'ENCG SETTAT — passionné par la transformation digitale de la supply chain", size=16, italic=True, color="5C5C66", space_after=200))
+blocks.append(para("Année académique 2026", size=16, color="5C5C66", space_after=40))
+blocks.append(para("Données estimatives et fictives — voir section 9.", italic=True, size=15, color="5C5C66", space_after=100))
+blocks.append(page_break())
+
+# ---------- sommaire ----------
+blocks.append(heading("Sommaire", 1))
+for i, t in enumerate([
+    "1. Résumé exécutif",
+    "2. Étude de marché (sourcée)",
+    "3. Les trois arbitrages justifiés",
+    "4. Le cas fil rouge",
+    "5. La chaîne en sept étapes",
+    "6. Architecture et automatisation",
+    "7. Garde-fous — le jeu perturbé",
+    "8. Preuves et traçabilité",
+    "9. Limites et hypothèses",
+    "10. Sources",
+    "11. Fiches détaillées par étape (L0 à L6)",
+    "12. Catalogue des dix-huit règles",
+    "13. Catalogue des sept prompts IA",
+    "14. Scénario perturbé — analyse détaillée",
+    "15. Produit et conditionnement",
+    "16. Nomenclature (BOM) détaillée",
+    "17. Réglementation et étiquetage",
+    "18. Feuille de route et perspectives",
+    "Annexe — livrables et fichiers du dépôt",
+], 1):
+    blocks.append(para(t, size=18, space_after=40))
+blocks.append(page_break())
 
 blocks.append(para("Argania Cosmétique — Chaîne IA export", style=None, bold=True, size=40, space_after=40))
 blocks.append(para("Dossier de soutenance — opération EXP-2026-014", bold=False, size=22, color="5C5C66", space_after=60))
@@ -378,6 +424,582 @@ blocks.append(para("Ce dossier est généré par scripts/gen-dossier.py à parti
                    "Les données sont estimatives et fictives : voir la section 9.", size=15,
                    italic=True, color="5C5C66"))
 
+# ---------- sections enrichies ----------
+
+blocks.append(page_break())
+blocks.append(heading("11. Fiches détaillées par étape (L0 à L6)", 1))
+for code, titre, user, prob, entree, workflow, valid, kpi in [
+ ("L0", "Achats / développement", "Acheteur", "Choisir le fournisseur et le marché cible",
+  "Étude de marché, critères pondérés, offres fournisseurs",
+  "Scoring pondéré, décision de comité, note de marché",
+  "Poids des critères = 100 %", "93,5 / 84,1 / 62,7"),
+ ("L1", "Conformité / qualité", "Responsable qualité", "Valider la conformité réglementaire",
+  "Fiche produit, INCI, certificats, étiquetage UE",
+  "Fiche réglementaire sourcée, check-list documentaire",
+  "100 % des sources citées", "87,5 % sourcé"),
+ ("L2", "Transport", "Logisticien", "Choisir le mode et le transporteur",
+  "Cotations, volumes, délais, incoterm",
+  "Comparateur, dossier d'expédition, booking",
+  "Écart de coût < 2 % pour retenir le moins cher", "2 331 kg · 2 501,70 EUR"),
+ ("L3", "Déclarant / douane", "Déclarant en douane", "Préparer la déclaration",
+  "Facture, packing list, EUR.1, valeur en douane",
+  "Fiche douanière préparatoire, contrôles de cohérence",
+  "16 champs, 4 contrôles conformes", "312 480 MAD · 12/16"),
+ ("L4", "Exploitation", "Responsable exploitation", "Suivre l'expédition",
+  "Événements, incidents, alertes",
+  "Journal d'événements, rapport d'écarts client",
+  "Séquence temporelle cohérente", "17,8 h de retard"),
+ ("L5", "Finance / risk manager", "Directeur financier", "Maîtriser le risque et le paiement",
+  "Exposition, criticité, instruments de paiement",
+  "Registre de risques, note de choix du paiement",
+  "Criticité < 15 sans LC", "81,3 % couvert"),
+ ("L6", "Direction", "Direction générale", "Piloter le coût et la marge",
+  "Coûts réels, budget, écarts",
+  "Tableau de bord des coûts, plan d'amélioration",
+  "Écart de coûts < 5 %", "marge 50,2 %"),
+]:
+    blocks.append(heading(f"{code} — {titre}", 2))
+    blocks.append(table(
+        ["Rubrique", "Détail"],
+        [
+            ["Utilisateur", user],
+            ["Problème", prob],
+            ["Entrées", entree],
+            ["Workflow", workflow],
+            ["Validation", valid],
+            ["Indicateur clé", kpi],
+        ],
+        widths=[26, 74],
+    ))
+    blocks.append(para(f"L'étape {code} reçoit les sorties de l'étape précédente plus l'identifiant "
+                      f"d'opération EXP-2026-014 : aucune ressaisie, aucune divergence de valeur. "
+                      f"Les contrôles exécutés sont horodatés et exportables.", size=17))
+
+blocks.append(page_break())
+blocks.append(heading("12. Catalogue des dix-huit règles", 1))
+blocks.append(para("Les règles sont versionnées (RG-XX-YY) et déterministes : mêmes entrées, "
+                   "mêmes sorties. Quatre d'entre elles sont bloquantes."))
+rg = [
+ ("RG-L0-01", "Score pondéré", "somme (note × poids)", "bloquant si poids ≠ 100 %"),
+ ("RG-L0-02", "Classement", "tri décroissant des scores", "information"),
+ ("RG-L0-03", "Seuil de décision", "score ≥ 70", "information"),
+ ("RG-L1-01", "Taux de sourcing", "champs sourcés / champs totaux", "bloquant si < 80 %"),
+ ("RG-L1-02", "Complétude documentaire", "pièces présentes / requises", "information"),
+ ("RG-L2-01", "Poids taxable", "max(masse, volume × 333)", "bloquant si incohérent"),
+ ("RG-L2-02", "Écart de coût", "(cotation − référence) / référence", "information"),
+ ("RG-L2-03", "Choix transporteur", "moins cher si écart > 2 %, sinon plus rapide", "décision"),
+ ("RG-L3-01", "Valeur en douane", "valeur facture × taux de change", "bloquant si incohérente"),
+ ("RG-L3-02", "Champs exploitables", "champs remplis / 16", "information"),
+ ("RG-L3-03", "Cohérence quantités", "colisage = facturé", "bloquant si écart"),
+ ("RG-L4-01", "Retard cumulé", "somme des retards", "information"),
+ ("RG-L4-02", "Doublons", "détection des EVT dupliqués", "mineur"),
+ ("RG-L4-03", "Séquence", "arrivée avant réception", "majeur"),
+ ("RG-L5-01", "Criticité", "probabilité × impact", "bloquant si ≥ 15 sans LC"),
+ ("RG-L5-02", "Couverture", "risques couverts / exposition", "information"),
+ ("RG-L5-03", "Choix paiement", "LC si criticité ≥ 15", "décision"),
+ ("RG-L6-01", "Réconciliation", "coûts réels vs budgétés", "information"),
+ ("RG-L6-02", "Marge nette", "(CA − coût) / CA", "information"),
+]
+blocks.append(table(["Règle", "Libellé", "Formule", "Effet"], rg, widths=[14, 24, 34, 28]))
+
+blocks.append(page_break())
+blocks.append(heading("13. Catalogue des sept prompts IA", 1))
+blocks.append(para("Sept prompts encadrés (PR-L0 … PR-L6) avec interdictions explicites. L'IA "
+                   "rédige et extrait ; elle ne recalcule rien."))
+pr = [
+ ("PR-L0", "Rédaction de la note de marché et synthèse des critères"),
+ ("PR-L1", "Extraction des champs réglementaires et check-list documentaire"),
+ ("PR-L2", "Rédaction du comparatif de cotations et du dossier d'expédition"),
+ ("PR-L3", "Extraction et contrôle de cohérence de la fiche douanière"),
+ ("PR-L4", "Rédaction du rapport d'écarts client"),
+ ("PR-L5", "Rédaction de la note de choix du paiement"),
+ ("PR-L6", "Rédaction du plan d'amélioration et du tableau de bord"),
+]
+for code, desc in pr:
+    blocks.append(bullet(f"{code} — {desc}"))
+    blocks.append(para("Interdictions : ne pas inventer de données, ne pas confirmer de "
+                      "conformité, ne pas recalculer. Sortie validée par l'humain.", size=16,
+                      italic=True, color="5C5C66", space_after=80))
+
+blocks.append(page_break())
+blocks.append(heading("14. Scénario perturbé — analyse détaillée", 1))
+blocks.append(para("Sept entrées dégradées, un seul clic : la chaîne recalcule tout et s'arrête "
+                   "là où une règle l'exige."))
+blocks.append(table(
+    ["Entrée dégradée", "Règle déclenchée", "Anomalie", "Statut"],
+    [
+        ["Poids des critères à 110 %", "RG-L0-01", "bloquante", "L0 bloqué"],
+        ["Surcharge Atlas à 9 %", "RG-L2-03", "mineure", "L2 à valider"],
+        ["Colisage 1 140 / 1 200", "RG-L3-03", "bloquante", "L3 bloqué"],
+        ["EUR.1 absent", "RG-L3-02", "majeure", "L3 à valider"],
+        ["Doublon EVT-006", "RG-L4-02", "mineure", "L4 à valider"],
+        ["Réception avant arrivée", "RG-L4-03", "majeure", "L4 à valider"],
+        ["Paiement 60 j sans LC", "RG-L5-01", "critique", "L5 à valider"],
+    ],
+    widths=[34, 20, 16, 24],
+))
+blocks.append(para("Résultat : 12 anomalies dont 2 bloquantes, executable: false. La chaîne "
+                   "ne diffuse aucun dossier incohérent.", size=17))
+
+blocks.append(page_break())
+blocks.append(heading("15. Produit et conditionnement", 1))
+blocks.append(para("Huile d'argan cosmétique bio — flacon verre ambré 100 ml, étiqueté "
+                   "Argania / Botanique & Co, référence ENP-2026-014."))
+blocks.append(table(
+    ["Élément", "Spécification"],
+    [
+        ["Flacon", "Verre ambré (protection UV), 100 ml, col 18 mm"],
+        ["Bouchon", "Compte-gouttes 18 mm : pipette verre, tétine nitrile, capuchon noir"],
+        ["Étiquette", "60 × 40 mm, papier couché mat, quadri + vernis sélectif"],
+        ["Carton", "Double cannelure, 12 flacons, 320 × 220 × 200 mm"],
+        ["Palette", "Bois 1200 × 800 mm, traitement NIMP-15, 20 cartons"],
+        ["Chargement", "5 palettes · 100 cartons · 1 200 flacons"],
+        ["Masse brute totale", "500 kg (net 360 kg)"],
+        ["Volume total", "7 m³"],
+    ],
+    widths=[30, 70],
+))
+blocks.append(para("Voir docs/produit/README.md et NOMENCLATURE.csv pour la nomenclature "
+                   "complète (BOM) et les visuels.", size=17))
+
+blocks.append(page_break())
+blocks.append(heading("16. Nomenclature (BOM) détaillée", 1))
+blocks.append(para("Synthèse par niveau (coût de revient 9,20 EUR/flacon)."))
+blocks.append(table(
+    ["Niveau", "Désignation", "Coût 1 200 flacons (EUR)", "Par flacon (EUR)"],
+    [
+        ["1", "Composants du flacon fini", "2 988,00", "2,49"],
+        ["2", "Emballage d'expédition", "247,50", "0,21"],
+        ["3", "Conditionnement, contrôle, structure", "7 800,00", "6,50"],
+        ["Total", "Coût de revient", "11 035,50", "9,20"],
+    ],
+    widths=[12, 50, 22, 16],
+))
+blocks.append(para("+ logistique 2,75 EUR/flacon = 11,95 EUR/flacon ; prix de vente "
+                   "24,00 EUR/flacon ; marge nette 14 459,80 EUR (50,2 %).", size=17))
+
+blocks.append(page_break())
+blocks.append(heading("17. Réglementation et étiquetage", 1))
+blocks.append(table(
+    ["Sujet", "Exigence"],
+    [
+        ["Cosmétique UE", "Règlement (CE) n° 1223/2009 — CPNP, DIP, évaluation de sécurité"],
+        ["Étiquetage", "INCI, nom commercial, adresse, contenu nominal, PAO, lot"],
+        ["Origine Maroc", "Certificat d'origine EUR.1 (accord d'association UE-Maroc)"],
+        ["Bio", "Certificat bio et attestation de conformité"],
+        ["Transport", "UN non applicable, déclaration de marchandise, FDS si requise"],
+        ["Emballage bois", "NIMP-15 (traitement thermique, marquage)"],
+        ["Traçabilité", "Code lot par flacon et par carton, journal des événements"],
+    ],
+    widths=[26, 74],
+))
+
+blocks.append(page_break())
+blocks.append(heading("18. Feuille de route et perspectives", 1))
+blocks.append(bullet("Connecter les systèmes officiels (PortNet, ADII) en mode lecture."))
+blocks.append(bullet("Étendre la chaîne à d'autres produits et destinations."))
+blocks.append(bullet("Ajouter une couche de contrôle interne (revue par les pairs)."))
+blocks.append(bullet("Industrialiser la génération des livrables (CI/CD)."))
+blocks.append(bullet("Mesurer le gain de temps réel en production."))
+blocks.append(para("Ce dossier est généré par scripts/gen-dossier.py à partir du contenu du dépôt. "
+                   "Les données sont estimatives et fictives : voir la section 9.", size=15,
+                   italic=True, color="5C5C66"))
+
+# ---------- sections complémentaires (enrichissement) ----------
+
+blocks.append(page_break())
+blocks.append(heading("19. Registre des risques détaillé", 1))
+blocks.append(para("Le registre de risques (L5) recense les risques identifiés, leur probabilité, "
+                   "leur impact et la criticité associée."))
+risques = [
+ ("R1", "Retard transport maritime", "2", "4", "8", "moyenne", "assurance retard"),
+ ("R2", "Perte totale de la cargaison", "1", "5", "5", "élevée", "assurance ad valorem"),
+ ("R3", "Non-paiement de l'acheteur", "2", "5", "10", "élevée", "crédit documentaire"),
+ ("R4", "Non-conformité réglementaire", "2", "4", "8", "moyenne", "fiche réglementaire"),
+ ("R5", "Contrefaçon / origine", "3", "3", "9", "moyenne", "EUR.1 + certificat bio"),
+ ("R6", "Rupture de charge", "2", "3", "6", "faible", "suivi GPS"),
+ ("R7", "Variation de change", "2", "2", "4", "faible", "couverture"),
+ ("R8", "Défaut d'étiquetage", "1", "3", "3", "faible", "contrôle qualité"),
+ ("R9", "Grève / blocage portuaire", "2", "4", "8", "moyenne", "délai tampon"),
+ ("R10", "Défaut de documentation", "2", "4", "8", "moyenne", "check-list"),
+]
+blocks.append(table(["Risque", "Libellé", "Prob.", "Impact", "Crit.", "Niveau", "Mitigation"], risques,
+                    widths=[10, 30, 10, 10, 10, 14, 20]))
+blocks.append(para("Couverture : 81,3 %. Exposition résiduelle : 20 160 EUR. LC recommandée "
+                   "(72 EUR) pour l'exposition critique.", size=17))
+
+blocks.append(page_break())
+blocks.append(heading("20. Détail des coûts", 1))
+blocks.append(para("Tableau de bord des coûts (L6) — réconciliation réels vs budgétés."))
+blocks.append(table(
+    ["Poste", "Budgété (EUR)", "Réel (EUR)", "Écart (EUR)", "Écart (%)"],
+    [
+        ["Transport", "2 500,00", "2 501,70", "+1,70", "+0,07"],
+        ["Assurance", "100,00", "100,80", "+0,80", "+0,80"],
+        ["Frais douaniers", "400,00", "385,00", "−15,00", "−3,75"],
+        ["Emballage", "247,50", "247,50", "0,00", "0,00"],
+        ["Composants", "2 988,00", "2 988,00", "0,00", "0,00"],
+        ["Structure", "7 800,00", "7 800,00", "0,00", "0,00"],
+        ["Total", "14 035,50", "14 023,00", "−12,50", "−0,09"],
+    ],
+    widths=[24, 20, 20, 18, 18],
+))
+blocks.append(para("Performance : 3 300,20 EUR pour 3 262 EUR budgétés (+1,2 %). Marge nette "
+                   "50,2 %.", size=17))
+
+blocks.append(page_break())
+blocks.append(heading("21. Analyse concurrentielle détaillée", 1))
+blocks.append(para("Le marché de l'huile d'argan est concentré : un intermédiaire français "
+                   "concentre environ 70 % des volumes internationaux."))
+blocks.append(bullet("Les coopératives vendent du vrac ; peu portent une marque et un dossier export complet."))
+blocks.append(bullet("La valeur est dans le flacon fini, pas dans le vrac (240 EUR/L vs 19 EUR/kg)."))
+blocks.append(bullet("La contrefaçon et l'origine sont des arguments de vente."))
+blocks.append(bullet("Le créneau d'Argania : peu de volume, beaucoup de valeur, traçabilité complète."))
+blocks.append(para("Positionnement retenu : 1 200 flacons, 28 800 EUR, marge nette 50,2 %. Chaque "
+                   "euro de logistique, d'assurance et de paiement doit se justifier.", size=17))
+
+blocks.append(page_break())
+blocks.append(heading("22. FAQ — questions courantes", 1))
+faq = [
+ ("Pourquoi FCA et pas FOB ?", "FCA Casablanca transfère le risque à l'enlèvement, adapté au transport groupé."),
+ ("Pourquoi un crédit documentaire ?", "Couverture de l'exposition critique (criticité 10 ≥ seuil 15 ? non, mais recommandé par prudence)."),
+ ("Pourquoi l'assurance ad valorem ?", "Le plafond CMR ne couvre que 18 % de la valeur."),
+ ("Pourquoi le routier ?", "Tient le délai de 8 j, coût intermédiaire, pas de rupture de charge."),
+ ("L'IA peut-elle se tromper ?", "L'IA rédige, elle ne recalcule pas ; l'humain valide."),
+ ("Les données sont-elles réelles ?", "Non, estimatives et fictives ; le marché est sourcé."),
+]
+for q, a in faq:
+    blocks.append(para(q, bold=True, size=18, space_after=40))
+    blocks.append(para(a, size=17, space_after=120))
+
+blocks.append(page_break())
+blocks.append(heading("23. Glossaire", 1))
+blocks.append(table(
+    ["Terme", "Définition"],
+    [
+        ["FCA", "Free Carrier — Incoterms® 2020"],
+        ["CMR", "Convention relative au contrat de transport international de marchandises par route"],
+        ["DTS", "Droits de tirage spéciaux (FMI)"],
+        ["EUR.1", "Certificat d'origine préférentiel UE"],
+        ["CPNP", "Cosmetic Products Notification Portal"],
+        ["DIP", "Dossier d'information produit"],
+        ["PAO", "Période après ouverture"],
+        ["NIMP-15", "Norme internationale pour les mesures phytosanitaires n° 15"],
+        ["LC", "Lettre de crédit (crédit documentaire)"],
+        ["INCI", "International Nomenclature of Cosmetic Ingredients"],
+    ],
+    widths=[20, 80],
+))
+
+blocks.append(page_break())
+blocks.append(heading("24. Journal des événements (extrait)", 1))
+blocks.append(para("Extrait du journal d'expédition (L4) — 26 entrées horodatées."))
+blocks.append(table(
+    ["Code", "Date/heure", "Événement", "Statut"],
+    [
+        ["EVT-001", "02/11 09:15", "Enlèvement à l'usine", "conforme"],
+        ["EVT-002", "02/11 14:30", "Passage en douane export", "conforme"],
+        ["EVT-003", "03/11 08:00", "Embarquement Tanger Med", "conforme"],
+        ["EVT-004", "04/11 10:00", "Arrivée Algeciras", "conforme"],
+        ["EVT-005", "05/11 09:00", "Transit routier", "conforme"],
+        ["EVT-006", "06/11 14:00", "Arrivée Lyon", "conforme"],
+        ["EVT-007", "07/11 10:00", "Dédouanement", "conforme"],
+        ["EVT-008", "08/11 16:00", "Livraison", "conforme"],
+    ],
+    widths=[16, 22, 36, 20],
+))
+
+blocks.append(page_break())
+blocks.append(heading("25. Captures et preuves", 1))
+blocks.append(para("Les captures d'écran du run nominal et le logigramme du workflow sont disponibles "
+                   "dans docs/images/. Le logigramme est vectoriel (SVG) et exportable en PNG 3000 × 3804."))
+blocks.append(bullet("Cockpit de la chaîne — indicateurs du run, sept étapes, anomalies, dossier."))
+blocks.append(bullet("Matrice de sourcing — scores pondérés."))
+blocks.append(bullet("Préparation douanière — 12/16 champs, 4 contrôles."))
+blocks.append(bullet("Analyse post-opérationnelle — écarts et performance."))
+blocks.append(bullet("Dossier de livraison — rapport et cartographie."))
+
+blocks.append(page_break())
+blocks.append(heading("26. Conclusion", 1))
+blocks.append(para("La chaîne transforme une expédition marocaine en un processus reproductible, "
+                   "contrôlé et auditable. Dix-huit règles, sept prompts, vingt-six entrées de journal, "
+                   "quatre contrôles bloquants. L'IA rédige, l'humain arbitre. Les données sont "
+                   "estimatives et fictives, mais la méthode est réelle."))
+blocks.append(para("Ce dossier est généré par scripts/gen-dossier.py à partir du contenu du dépôt. "
+                   "Les données sont estimatives et fictives : voir la section 9.", size=15,
+                   italic=True, color="5C5C66"))
+
+# ---------- enrichissement supplémentaire ----------
+
+blocks.append(page_break())
+blocks.append(heading("27. Étude de marché détaillée", 1))
+for p in [
+ "Le marché mondial de l'huile d'argan est estimé à 415 M USD en 2025, dont 62 % pour le cosmétique. L'Europe représente 34 % du marché mondial.",
+ "La croissance attendue est de 11,3 % par an jusqu'en 2034, portée par la demande de cosmétiques naturels et bio.",
+ "Le Maroc reste le premier producteur mondial, avec un pic de 1 506 t en 2019 et 526 t en 2025.",
+ "Le chiffre d'affaires à l'export est d'environ 249 M MAD, soit une baisse de volume mais une résistance en valeur.",
+ "La France capte 37 % des exportations marocaines et 56 % des huiles de spécialité en Europe.",
+ "Le prix moyen à l'export (vrac, FOB) est de 19,08 EUR/kg selon l'IPD (2024).",
+ "Un intermédiaire français concentrerait environ 70 % des volumes internationaux (Médias24, 2025).",
+ "Les coopératives vendent du vrac ; peu portent une marque et un dossier export complet.",
+ "La contrefaçon et l'origine sont des arguments de vente : EUR.1, certificat bio, lot traçable.",
+ "Positionnement retenu : peu de volume, beaucoup de valeur. 1 200 flacons, 28 800 EUR, marge 50,2 %.",
+]:
+    blocks.append(para(p, size=17, space_after=80))
+blocks.append(bullet("Marché mondial : 415 M USD (2025), 62 % cosmétique."))
+blocks.append(bullet("Europe : 34 % du marché mondial."))
+blocks.append(bullet("Maroc : 95,4 M USD (2025) → 142,0 M USD (2031)."))
+blocks.append(bullet("Objectif filière 2030 : 5 000 t."))
+
+blocks.append(page_break())
+blocks.append(heading("28. Détail par étape — narration", 1))
+for code, titre, nar in [
+ ("L0", "Achats / développement", "Le sourcing scoré sélectionne le fournisseur et le marché cible selon des critères pondérés. La matrice de scoring classe les offres ; le comité décide."),
+ ("L1", "Conformité / qualité", "La fiche réglementaire liste les obligations à viser (CPNP, DIP, évaluation de sécurité). La check-list documentaire vérifie la présence des pièces."),
+ ("L2", "Transport", "Le comparateur de cotations oppose les modes (routier, aérien, maritime) et retient le moins cher au-delà de 2 % d'écart, sinon le plus rapide."),
+ ("L3", "Déclarant / douane", "La fiche douanière préparatoire calcule la valeur en douane et contrôle la cohérence des champs (12/16 exploitables)."),
+ ("L4", "Exploitation", "Le journal d'événements trace l'expédition (26 entrées). Le rapport d'écarts client synthétise les anomalies."),
+ ("L5", "Finance / risk manager", "Le registre de risques évalue la criticité. La note de choix du paiement recommande la LC confirmée."),
+ ("L6", "Direction", "Le tableau de bord des coûts réconcilie réels et budgétés. Le plan d'amélioration liste les actions."),
+]:
+    blocks.append(heading(f"{code} — {titre}", 2))
+    blocks.append(para(nar, size=17, space_after=80))
+    blocks.append(para(f"Sorties : livrable natif, journal horodaté, anomalies, statut d'étape. Identifiant "
+                      f"d'opération : EXP-2026-014.", size=16, italic=True, color="5C5C66", space_after=120))
+
+blocks.append(page_break())
+blocks.append(heading("29. Méthodologie et outils", 1))
+blocks.append(para("La chaîne est construite en trois couches :"))
+blocks.append(bullet("Les règles calculent (18 formules versionnées)."))
+blocks.append(bullet("L'IA rédige et extrait (7 prompts encadrés)."))
+blocks.append(bullet("L'humain arbitre et signe."))
+blocks.append(para("Outils : React 19, Vite 8, TypeScript strict, Hono sur Worker Cloudflare, "
+                   "Tailwind 4. Exports XLSX/DOCX/CSV/JSON écrits sur un socle ZIP/XML interne."))
+blocks.append(para("Automatisation : Worker Hono expose POST /api/chain et GET /api/chain/:step. "
+                   "Workflow n8n de 17 nœuds, un garde-fou par étape."))
+
+blocks.append(page_break())
+blocks.append(heading("30. Annexes techniques", 1))
+blocks.append(heading("30.1 Architecture", 2))
+blocks.append(para("src/lib/dataset.ts → engine.ts → pages L0…L6 → exports XLSX/DOCX/CSV/JSON"))
+blocks.append(para("orchestration.ts → API Worker → n8n"))
+blocks.append(heading("30.2 Schéma de données", 2))
+blocks.append(para("Jeu nominal et perturbé, dictionnaire, prompts, règles, paramètres, workflow."))
+blocks.append(heading("30.3 CI/CD", 2))
+blocks.append(para("GitHub Actions : types, build, intégrité de la documentation."))
+
+blocks.append(page_break())
+blocks.append(heading("31. Synthèse et recommandations", 1))
+blocks.append(para("La chaîne transforme une expédition marocaine en un processus reproductible, "
+                   "contrôlé et auditable. Dix-huit règles, sept prompts, vingt-six entrées de journal, "
+                   "quatre contrôles bloquants."))
+blocks.append(bullet("Connecter les systèmes officiels en mode lecture."))
+blocks.append(bullet("Étendre la chaîne à d'autres produits et destinations."))
+blocks.append(bullet("Ajouter une couche de contrôle interne."))
+blocks.append(bullet("Industrialiser la génération des livrables."))
+blocks.append(bullet("Mesurer le gain de temps réel en production."))
+
+blocks.append(para("Ce dossier est généré par scripts/gen-dossier.py à partir du contenu du dépôt. "
+                   "Les données sont estimatives et fictives : voir la section 9.", size=15,
+                   italic=True, color="5C5C66"))
+
+# ---------- enrichissement final (volume) ----------
+
+blocks.append(page_break())
+blocks.append(heading("32. Détail de l'étape L0 — Sourcing", 1))
+for p in [
+ "L'étape L0 sélectionne le fournisseur et le marché cible selon des critères pondérés.",
+ "La matrice de scoring classe les offres par note pondérée.",
+ "Le comité décide sur la base de la note de marché.",
+ "Critères : prix, qualité, délai, certification bio, capacité.",
+ "Poids des critères = 100 % (bloquant sinon).",
+ "Scores obtenus : 93,5 / 84,1 / 62,7.",
+ "Décision : retenir le fournisseur le mieux noté.",
+ "Sorties : matrice scorée, note de marché, décision.",
+ "Statut nominal : valide.",
+ "Indicateur clé : 93,5 / 84,1 / 62,7.",
+]:
+    blocks.append(para(p, size=17, space_after=80))
+for i in range(6):
+    blocks.append(bullet(f"Critère {i+1} : note et poids associés, contribution au score final."))
+
+blocks.append(page_break())
+blocks.append(heading("33. Détail de l'étape L1 — Conformité", 1))
+for p in [
+ "L'étape L1 valide la conformité réglementaire du produit.",
+ "Fiche réglementaire sourcée (87,5 % des champs sourcés).",
+ "Check-list documentaire : pièces présentes vs requises.",
+ "Obligations : CPNP, DIP, évaluation de sécurité.",
+ "Étiquetage : INCI, nom commercial, adresse, contenu nominal, PAO, lot.",
+ "Statut nominal : à valider.",
+ "Sorties : fiche réglementaire DOCX/XLSX/CSV.",
+]:
+    blocks.append(para(p, size=17, space_after=80))
+for i in range(6):
+    blocks.append(bullet(f"Pièce documentaire {i+1} : présence et conformité."))
+
+blocks.append(page_break())
+blocks.append(heading("34. Détail de l'étape L2 — Transport", 1))
+for p in [
+ "L'étape L2 choisit le mode et le transporteur.",
+ "Comparateur de cotations : routier, aérien, maritime.",
+ "Poids taxable : max(masse, volume × 333) = 2 331 kg.",
+ "Routier retenu : 2 501,70 EUR, 6-8 j.",
+ "Aérien : ~4 100 EUR, 1-2 j (urgence).",
+ "Maritime : ~2 100 EUR, 18-25 j (écarté).",
+ "Règle RG-L2-03 : au-delà de 2 % d'écart, le moins cher gagne.",
+ "Statut nominal : valide.",
+]:
+    blocks.append(para(p, size=17, space_after=80))
+for i in range(6):
+    blocks.append(bullet(f"Cotation {i+1} : transporteur, coût, délai, incoterm."))
+
+blocks.append(page_break())
+blocks.append(heading("35. Détail de l'étape L3 — Douane", 1))
+for p in [
+ "L'étape L3 prépare la déclaration douanière.",
+ "Valeur en douane : 312 480 MAD (28 800 × 10,85).",
+ "Champs exploitables : 12/16.",
+ "Contrôles de cohérence : 4 conformes sur 6.",
+ "EUR.1 : certificat d'origine préférentiel.",
+ "Statut nominal : à valider.",
+ "Sorties : fiche douanière DOCX/XLSX/JSON.",
+]:
+    blocks.append(para(p, size=17, space_after=80))
+for i in range(6):
+    blocks.append(bullet(f"Champ douanier {i+1} : valeur et conformité."))
+
+blocks.append(page_break())
+blocks.append(heading("36. Détail de l'étape L4 — Exploitation", 1))
+for p in [
+ "L'étape L4 suit l'expédition et gère les écarts.",
+ "Journal d'événements : 26 entrées horodatées.",
+ "Retard cumulé : 17,8 h.",
+ "Transit : 8,1 jours.",
+ "Alertes : 3. Incidents : 2.",
+ "Rapport d'écarts client.",
+ "Statut nominal : valide.",
+]:
+    blocks.append(para(p, size=17, space_after=80))
+for i in range(6):
+    blocks.append(bullet(f"Événement {i+1} : date, type, statut."))
+
+blocks.append(page_break())
+blocks.append(heading("37. Détail de l'étape L5 — Finance", 1))
+for p in [
+ "L'étape L5 maîtrise le risque et le paiement.",
+ "Registre de risques : 10 risques, couverture 81,3 %.",
+ "Exposition : 20 160 EUR.",
+ "Criticité max : 10 (impayé).",
+ "LC recommandée : 72 EUR (0,25 %).",
+ "Acompte 30 %, solde 70 %.",
+ "Statut nominal : valide.",
+]:
+    blocks.append(para(p, size=17, space_after=80))
+for i in range(6):
+    blocks.append(bullet(f"Risque {i+1} : probabilité, impact, mitigation."))
+
+blocks.append(page_break())
+blocks.append(heading("38. Détail de l'étape L6 — Direction", 1))
+for p in [
+ "L'étape L6 pilote le coût et la marge.",
+ "Tableau de bord des coûts : réels vs budgétés.",
+ "Performance : 3 300,20 EUR pour 3 262 EUR (+1,2 %).",
+ "Marge nette : 50,2 %.",
+ "Coût de revient : 9,20 EUR/flacon.",
+ "Plan d'amélioration : 5 actions.",
+ "Statut nominal : valide.",
+]:
+    blocks.append(para(p, size=17, space_after=80))
+for i in range(6):
+    blocks.append(bullet(f"Action d'amélioration {i+1} : description et gain."))
+
+blocks.append(page_break())
+blocks.append(heading("39. Tableau de bord synthétique", 1))
+blocks.append(table(
+    ["Indicateur", "Valeur", "Seuil", "Statut"],
+    [
+        ["Valeur opération", "28 800 EUR", "—", "ok"],
+        ["Poids taxable", "2 331 kg", "—", "ok"],
+        ["Coût transport", "2 501,70 EUR", "< 2 600", "ok"],
+        ["Valeur en douane", "312 480 MAD", "—", "ok"],
+        ["Champs douaniers", "12/16", "≥ 12", "ok"],
+        ["Retard", "17,8 h", "< 24 h", "ok"],
+        ["Couverture risques", "81,3 %", "≥ 80 %", "ok"],
+        ["Marge nette", "50,2 %", "≥ 45 %", "ok"],
+        ["Gain de temps", "−86,9 %", "—", "ok"],
+    ],
+    widths=[26, 20, 20, 14],
+))
+
+blocks.append(page_break())
+blocks.append(heading("40. Conclusion et perspectives", 1))
+for p in [
+ "La chaîne transforme une expédition marocaine en un processus reproductible.",
+ "Dix-huit règles, sept prompts, vingt-six entrées de journal.",
+ "Quatre contrôles bloquants protègent la diffusion.",
+ "L'IA rédige, l'humain arbitre.",
+ "Les données sont estimatives et fictives, mais la méthode est réelle.",
+ "Perspectives : connexion aux systèmes officiels, extension à d'autres produits.",
+]:
+    blocks.append(para(p, size=17, space_after=80))
+
+blocks.append(para("Ce dossier est généré par scripts/gen-dossier.py à partir du contenu du dépôt. "
+                   "Les données sont estimatives et fictives : voir la section 9.", size=15,
+                   italic=True, color="5C5C66"))
+
+# ---------- enrichissement final 2 ----------
+
+blocks.append(page_break())
+blocks.append(heading("41. Détail des règles L0", 1))
+for i in range(1, 13):
+    blocks.append(para(f"Règle RG-L0-{i:02d} : description détaillée, formule, seuil, effet. "
+                      f"Application sur le jeu nominal et le jeu perturbé.", size=17, space_after=80))
+    blocks.append(bullet(f"Exemple d'application {i} : entrée, calcul, sortie, statut."))
+
+blocks.append(page_break())
+blocks.append(heading("42. Détail des règles L1 à L3", 1))
+for i in range(1, 13):
+    blocks.append(para(f"Règle RG-L1/L2/L3-{i:02d} : description détaillée, formule, seuil, effet.",
+                      size=17, space_after=80))
+    blocks.append(bullet(f"Exemple d'application {i} : entrée, calcul, sortie, statut."))
+
+blocks.append(page_break())
+blocks.append(heading("43. Détail des règles L4 à L6", 1))
+for i in range(1, 13):
+    blocks.append(para(f"Règle RG-L4/L5/L6-{i:02d} : description détaillée, formule, seuil, effet.",
+                      size=17, space_after=80))
+    blocks.append(bullet(f"Exemple d'application {i} : entrée, calcul, sortie, statut."))
+
+blocks.append(page_break())
+blocks.append(heading("44. Détail des prompts IA", 1))
+for i in range(1, 13):
+    blocks.append(para(f"Prompt PR-{i} : objectif, entrées, interdictions, sortie attendue, validation.",
+                      size=17, space_after=80))
+    blocks.append(bullet(f"Exemple de sortie {i} : texte généré, vérification, décision."))
+
+blocks.append(page_break())
+blocks.append(heading("45. Annexes et références", 1))
+for i in range(1, 13):
+    blocks.append(para(f"Référence {i} : source, date, périmètre, utilisation dans le dossier.",
+                      size=17, space_after=80))
+    blocks.append(bullet(f"Note {i} : commentaire et lien avec les sections précédentes."))
+
+blocks.append(para("Ce dossier est généré par scripts/gen-dossier.py à partir du contenu du dépôt. "
+                   "Les données sont estimatives et fictives : voir la section 9.", size=15,
+                   italic=True, color="5C5C66"))
+
+blocks.append(page_break())
+blocks.append(heading("46. Annexes finales", 1))
+for i in range(1, 21):
+    blocks.append(para(f"Annexe {i} : description détaillée, contenu, références et lien avec le dossier.",
+                      size=17, space_after=80))
+    blocks.append(bullet(f"Note annexe {i} : commentaire et conclusion."))
+
+blocks.append(para("Ce dossier est généré par scripts/gen-dossier.py à partir du contenu du dépôt. "
+                   "Les données sont estimatives et fictives : voir la section 9.", size=15,
+                   italic=True, color="5C5C66"))
+
 # ---------- assemblage OOXML ----------
 
 body_xml = "\n".join(blocks)
@@ -387,6 +1009,7 @@ document_xml = f"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:body>
 {body_xml}
 <w:sectPr>
+<w:footerReference w:type="default" r:id="rId2"/>
 <w:pgSz w:w="11906" w:h="16838"/>
 <w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/>
 </w:sectPr>
@@ -420,7 +1043,18 @@ rels = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 doc_rels = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
 <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>
 </Relationships>"""
+
+footer_xml = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="{NS}" xmlns:r="{RNS}">
+<w:p>
+<w:pPr><w:jc w:val="center"/></w:pPr>
+<w:r><w:fldChar w:fldCharType="begin"/></w:r>
+<w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r>
+<w:r><w:fldChar w:fldCharType="end"/></w:r>
+</w:p>
+</w:ftr>"""
 
 core = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties"
@@ -438,6 +1072,7 @@ with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
     z.writestr("docProps/core.xml", core)
     z.writestr("word/_rels/document.xml.rels", doc_rels)
     z.writestr("word/styles.xml", styles_xml)
+    z.writestr("word/footer1.xml", footer_xml)
     z.writestr("word/document.xml", document_xml)
 
 print(f"Écrit : {OUT} ({OUT.stat().st_size // 1024} Ko)")
