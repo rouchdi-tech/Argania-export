@@ -81,28 +81,23 @@ nette 14 459,80 EUR (50,2 %).
 | Emballage bois | NIMP-15 (traitement thermique, marquage) pour les palettes |
 | Traçabilité | Code lot par flacon et par carton, journal des événements (L7) |
 
-## 6. Visuels (générés par IA)
+## 6. Visuels (photographies réelles)
 
-Les images ci-dessous sont des illustrations générées par IA (Pollinations,
-modèle `flux`), sans texte ni marque. Elles illustrent le produit et son
-conditionnement ; elles ne constituent pas des photographies du produit réel.
-Voir `images/prompts.md` pour les prompts et la reproduction.
+Les images ci-dessous sont des photographies réelles du produit et de son
+conditionnement, extraites du dossier `argania.docx` (étiquettes Argania /
+Botanique & Co, référence ENP-2026-014). Elles remplacent les illustrations
+IA précédentes ; les visuels IA non repris ont été supprimés.
+Voir `images/prompts.md` pour la source et la correspondance.
 
 | Fichier | Description |
 | --- | --- |
-| `images/01-flacon-hero.png` | Packshot marketing du flacon ambré 100 ml sur zellige, touche marocaine |
-| `images/02-etiquette-detail.png` | Macro du flacon ambré et d'une goutte d'huile d'argan |
-| `images/03-rituel-argan.png` | Flacon d'huile d'argan sur carreau de zellige, lumière dorée |
-| `images/04-packaging.png` | Déballage premium : carton kraft, 12 flacons, textile marocain |
-| `images/05-palette-expedition.png` | Palette filmée en entrepôt d'export |
-| `images/06-huile-texture.png` | Texture de l'huile d'argan dorée (éclaboussure en étoile) |
+| `images/01-flacon-hero.png` | Flacon ambré 100 ml au centre, carreau de zellige, terracotta et argan |
+| `images/03-rituel-argan.png` | Présentation produit : flacons, coffrets, zellige, noix d'argan |
+| `images/05-palette-expedition.png` | Palette filmée d'expédition : cartons Argania / Botanique & Co, palette EUR |
 
-![Packshot marketing](images/01-flacon-hero.png)
-![Macro étiquette](images/02-etiquette-detail.png)
+![Flacon hero](images/01-flacon-hero.png)
 ![Rituel argan](images/03-rituel-argan.png)
-![Déballage premium](images/04-packaging.png)
 ![Palette expédition](images/05-palette-expedition.png)
-![Texture huile](images/06-huile-texture.png)
 
 ## 7. Données de l'opération EXP-2026-014
 
@@ -116,9 +111,8 @@ Voir `images/prompts.md` pour les prompts et la reproduction.
 | Paiement | 30 % à la commande · 70 % crédit documentaire irrévocable confirmé à vue |
 | Taux de change | 1 EUR = 10,85 MAD |
 
-## 8. Régénération des visuels
+## 8. Visuels
 
-```sh
-python scripts/gen-produit-images.py            # visuels manquants
-python scripts/gen-produit-images.py --force    # tout régénérer
-```
+Les visuels sont des photographies réelles issues de `argania.docx` ; ils ne
+sont pas régénérables par le script Pollinations. Pour les mettre à jour,
+remplacer les fichiers dans `images/` en conservant les noms.
