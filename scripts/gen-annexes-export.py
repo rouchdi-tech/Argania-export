@@ -483,22 +483,22 @@ def draw_cmr():
     s.label(M + 6, ey + 10, "21  ETABLI A")
     s.text(M + 6, ey + 24, "Casablanca, le 02/11/2026", 7.4)
 
-    sy = 452
+    sy = 500
     cw = (right - M) / 2 - 6
-    s.rect(M, sy, cw, 74, None, BORDER)
-    s.text(M + 8, sy + 12, "22  SIGNATURE ET CACHET DE L'EXPEDITEUR", 6, True, MUTED)
-    s.text(M + 8, sy + 30, SELLER["name"], 7.2, True)
-    s.text(M + 8, sy + 48, "Cachet et signature", 6, False, MUTED, italic=True)
+    s.rect(M, sy, cw, 120, None, BORDER)
+    s.text(M + 8, sy + 14, "22  SIGNATURE ET CACHET DE L'EXPEDITEUR", 6, True, MUTED)
+    s.text(M + 8, sy + 34, SELLER["name"], 7.2, True)
+    s.text(M + 8, sy + 102, "Cachet et signature", 6, False, MUTED, italic=True)
 
-    s.rect(M + cw + 12, sy, cw, 74, None, BORDER)
-    s.text(M + cw + 20, sy + 12, "23  SIGNATURE ET CACHET DU TRANSPORTEUR", 6, True, MUTED)
-    s.text(M + cw + 20, sy + 30, "ATLAS FREIGHT", 7.2, True)
-    s.text(M + cw + 20, sy + 48, "Date : 02/11/2026", 6, False, MUTED, italic=True)
+    s.rect(M + cw + 12, sy, cw, 120, None, BORDER)
+    s.text(M + cw + 20, sy + 14, "23  SIGNATURE ET CACHET DU TRANSPORTEUR", 6, True, MUTED)
+    s.text(M + cw + 20, sy + 34, "ATLAS FREIGHT", 7.2, True)
+    s.text(M + cw + 20, sy + 102, "Date : 02/11/2026", 6, False, MUTED, italic=True)
 
-    s.rect(M, sy + 86, right - M, 44, ACCENT_SOFT, BORDER)
-    s.text(M + 8, sy + 98, "24  MARCHANDISE RECUE", 6, True, MUTED)
-    s.text(M + 8, sy + 112, "Lyon, le 10/11/2026 - reserves : 2 cartons ecrases sur 100 (2 % des colis), produit intact.", 6.8)
-    s.text(M + 8, sy + 124, "PV de reception signe + photos.", 6.4, False, MUTED)
+    s.rect(M, sy + 136, right - M, 60, ACCENT_SOFT, BORDER)
+    s.text(M + 8, sy + 150, "24  MARCHANDISE RECUE", 6, True, MUTED)
+    s.text(M + 8, sy + 166, "Lyon, le 10/11/2026 - reserves : 2 cartons ecrases sur 100 (2 % des colis), produit intact.", 6.8)
+    s.text(M + 8, sy + 180, "PV de reception signe + photos.", 6.4, False, MUTED)
 
     s.text(M, 800, "Modele d'illustration - donnees fictives de l'operation EXP-2026-014 - "
                    "ne constitue pas un titre de transport valide.", 6, False, MUTED, italic=True)
