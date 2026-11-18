@@ -127,6 +127,7 @@ blocks.append(para("Export de 1 200 flacons d'huile d'argan cosmétique bio", si
 blocks.append(para("Casablanca → Lyon · Incoterms® 2020 FCA · 28 800 EUR", size=20, space_after=200))
 blocks.append(para("Auteur", bold=True, size=18, space_after=40))
 blocks.append(para("AYMANE ROUCHDI", bold=True, size=22, space_after=10))
+blocks.append(para("Apogée 24010384", size=16, space_after=10))
 blocks.append(para("Futur lauréat de L'ENCG SETTAT — passionné par la transformation digitale de la supply chain", size=16, italic=True, color="5C5C66", space_after=200))
 blocks.append(para("Année académique 2026", size=16, color="5C5C66", space_after=40))
 blocks.append(para("Données estimatives et fictives — voir section 9.", italic=True, size=15, color="5C5C66", space_after=100))

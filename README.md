@@ -228,7 +228,7 @@ Tailwind 4**. Aucune dépendance ajoutée pour les exports : XLSX et DOCX sont
 
 ## 👤 Auteur
 
-**AYMANE ROUCHDI** — futur lauréat de **L'ENCG SETTAT**, passionné par la
+**AYMANE ROUCHDI** — Apogée 24010384 — futur lauréat de **L'ENCG SETTAT**, passionné par la
 **transformation digitale de la supply chain**.
 
 Ce projet est un projet professionnel de fin de module (2026) : une chaîne
