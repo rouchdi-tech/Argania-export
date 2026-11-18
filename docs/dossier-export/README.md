@@ -32,18 +32,23 @@ Le dossier regroupe, dans un seul PDF paginé :
 
 ## Annexes
 
-| Fichier | Document | Étape |
-| --- | --- | --- |
-| `annexes/01-DUM-declaration-douane.png` | Déclaration Unique de Marchandises (DUM) | 8 |
-| `annexes/02-facture.png` | Facture commerciale | 7 |
-| `annexes/03-bill-of-lading.png` | Titre de transport (Bill of Lading) | 9 |
-| `annexes/04-liste-de-colisage.png` | Liste de colisage | 6 |
+Les quatre annexes sont des **modèles remplis avec les données de l'opération**
+(Argania Cosmétique, Botanique & Co, 1 200 flacons, 28 800 EUR, FCA Casablanca),
+produits par `scripts/gen-annexes-export.py`.
+
+| Fichier | Document | Données | Étape |
+| --- | --- | --- | --- |
+| `annexes/01-DUM-declaration-douane.png` | Déclaration Unique de Marchandises (DUM) | Argania → Botanique & Co · 28 800 EUR · 2 331 kg taxables | 8 |
+| `annexes/02-facture.png` | Facture commerciale | n° EXP-2026-014 · 1 200 × 24,00 EUR = 28 800 EUR · TVA 0 % | 7 |
+| `annexes/03-bill-of-lading.png` | Titre de transport (Bill of Lading) | ATF-2026-014 · Casablanca → Algeciras → Lyon · 5 palettes | 9 |
+| `annexes/04-liste-de-colisage.png` | Liste de colisage | 1 200 flacons · 100 cartons · 360 kg net / 500 kg brut · 7 m³ | 6 |
 
 ## Regénérer le PDF
 
 ```sh
-python -m pip install reportlab
-python scripts/gen-dossier-export.py
+python -m pip install reportlab pymupdf
+python scripts/gen-annexes-export.py   # regénère les 4 annexes
+python scripts/gen-dossier-export.py   # reconstruit le PDF
 ```
 
 Sortie : `docs/dossier-export/DOSSIER-EXPORT-Argania.pdf` (10 pages, A4).

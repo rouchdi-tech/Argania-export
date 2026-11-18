@@ -100,20 +100,20 @@ ETAPES = [
 ANNEXES = [
     ("01-DUM-declaration-douane.png",
      "Annexe 1 — Déclaration Unique de Marchandises (DUM)",
-     "Modèle D.U.M 2014 · Administration des Douanes et Impôts Indirects "
-     "(étape 8 : dépôt de la DUM à l'export)."),
+     "Modèle rempli avec les données EXP-2026-014 : exportateur Argania, "
+     "destinataire Botanique &amp; Co, valeur 28 800 EUR (étape 8)."),
     ("02-facture.png",
      "Annexe 2 — Facture commerciale",
-     "Facture émise à l'acheteur ; base de la valeur en douane et du "
-     "crédit documentaire (étapes 1 et 7)."),
+     "Facture EXP-2026-014 : 1 200 flacons à 24,00 EUR, total 28 800 EUR, "
+     "TVA exportation exonérée (étapes 1 et 7)."),
     ("03-bill-of-lading.png",
      "Annexe 3 — Titre de transport (Bill of Lading)",
-     "Connaissement maritime émis par le transporteur à la remise de la "
-     "marchandise (étape 9)."),
+     "Connaissement ATF-2026-014 : Casablanca → Algeciras → Lyon, "
+     "100 cartons / 5 palettes, 500 kg (étape 9)."),
     ("04-liste-de-colisage.png",
      "Annexe 4 — Liste de colisage",
-     "Détail des colis, poids et volumes remis au transporteur et à la "
-     "douane (étape 6)."),
+     "Colisage EXP-2026-014 : 1 200 flacons, 100 cartons, 5 palettes, "
+     "360 kg net / 500 kg brut, 7 m³ (étape 6)."),
 ]
 
 # ---------------------------------------------------------------- styles
@@ -402,9 +402,11 @@ def build_story():
     story.append(PageBreak())
     story.append(Paragraph("4. Annexes — documents types", S["h1"]))
     story.append(Paragraph(
-        "Les quatre documents ci-dessous illustrent concrètement la chaîne. Ils "
-        "sont fournis à titre de modèle ; les champs restent à compléter avec les "
-        "données réelles de l'opération.", S["body"]))
+        "Les quatre documents ci-dessous sont des modèles <b>remplis avec les "
+        "données de l'opération EXP-2026-014</b> (Argania Cosmétique, Botanique "
+        "&amp; Co, 1 200 flacons, 28 800 EUR), de sorte que le dossier soit "
+        "cohérent de bout en bout. Ils restent des modèles d'illustration et non "
+        "des pièces officielles.", S["body"]))
 
     avail_w = W - 2 * M
     for idx, (fname, title, caption) in enumerate(ANNEXES):
@@ -444,10 +446,11 @@ def build_story():
         "CPNP, ONSSA) n'est connecté, aucune déclaration n'est déposée, aucun "
         "paiement ni contrat d'assurance n'est exécuté.", S["body"]))
     story.append(Paragraph(
-        "Les documents en annexe sont des <b>modèles vierges ou d'illustration</b> "
-        "et ne constituent ni une déclaration en douane valide ni un titre de "
-        "transport négociable. Ils doivent être établis par les parties habilitées "
-        "(déclarant en douane, transporteur, assureur, personne responsable UE).", S["body"]))
+        "Les documents en annexe sont des <b>modèles remplis à titre "
+        "d'illustration</b> et ne constituent ni une déclaration en douane valide "
+        "ni un titre de transport négociable. Ils doivent être établis par les "
+        "parties habilitées (déclarant en douane, transporteur, assureur, personne "
+        "responsable UE).", S["body"]))
     story.append(Spacer(1, 10))
     story.append(Paragraph(
         "<font color='#742774'><b>AYMANE ROUCHDI</b></font> — Apogée 24010384 · "
