@@ -1,66 +1,77 @@
 # Vidéo explicative — comment elle est fabriquée
 
-`chaine-ia-export.mp4` — **5 min 22**, 1920 × 1080, H.264 + AAC, voix
-féminine de synthèse française (Microsoft Hortense) normalisée à −16 LUFS,
-sous-titres dans `sous-titres.srt`.
+`chaine-ia-export.mp4` — **5 min 45**, 1920 × 1080 à 30 i/s, H.264 + AAC
+stéréo 48 kHz, sous-titres dans `sous-titres.srt`.
 
-**Aucune capture d'écran** : les quinze séquences sont dessinées par ffmpeg
-(typographie, chiffres, filets), puis animées par un zoom lent et des fondus.
+- **Voix** : neuronale française `fr-FR-DeniseNeural` (Microsoft Edge TTS),
+  débit ralenti de 4 %, hauteur abaissée de 2 Hz, normalisée à −16 LUFS,
+  avec un léger nettoyage (coupe-bas, présence à 3,2 kHz, compression douce).
+- **Image** : dix-sept séquences dessinées par ffmpeg (typographie, chiffres,
+  filets), avec zoom lent, habillage commun (en-tête marque + auteur, pied de
+  page numéroté) et **fondu par le noir de 0,6 s** entre chaque séquence.
+- **Musique** : pad d'ambiance généré localement (quatre accords, boucle de
+  40 s), mixé à bas niveau sous la voix, avec fondu d'entrée et de sortie.
+- **Ouverture / clôture** : « Bonjour » et présentation de l'auteur au début,
+  « Merci — à bientôt » à la fin.
+
+## Sommaire
 
 | Temps | Séquence |
 | --- | --- |
-| 00:00 | Accroche — douze cents flacons quittent l'atelier |
-| 00:19 | Le coût du désordre — 16 h, 6 %, 0 contrôle |
-| 00:42 | L'étude de marché — 526 t exportées, 37 % pour la France |
-| 01:09 | L'opération — 28 800 €, 2 331 kg, 7 livrables |
-| 01:31 | La règle du jeu — règles, IA bornée, humain |
-| 01:53 | Les sept étapes et leurs chiffres |
-| 02:15 | L0 — sourcing : 93,5 / 84,1 / 62,7 |
-| 02:35 | L1 et L3 — 312 480 MAD, 12/16 champs |
-| 02:57 | L2 et L4 — −117 €, 17,8 h de retard |
-| 03:16 | Les trois arbitrages — transport, assurance, paiement |
-| 03:47 | L5 et L6 — 50,2 % de marge, 81,3 % couvert |
-| 04:08 | Le garde-fou — 110 %, blocage |
-| 04:30 | L'automatisation — 17 nœuds, 7 garde-fous |
-| 04:50 | La preuve — 18 règles, 26 entrées, < 1 s |
-| 05:04 | Conclusion — des règles, une IA bornée, un humain |
+| 00:00 | Bonjour — présentation de l'auteur |
+| 00:23 | Accroche — douze cents flacons quittent l'atelier |
+| 00:40 | Le coût du désordre — 16 h, 6 %, 0 contrôle |
+| 01:03 | L'étude de marché — 526 t exportées, 37 % pour la France |
+| 01:29 | L'opération — 28 800 €, 2 331 kg, 7 livrables |
+| 01:49 | La règle du jeu — règles, IA bornée, humain |
+| 02:10 | Les sept étapes et leurs chiffres |
+| 02:31 | L0 — sourcing : 93,5 / 84,1 / 62,7 |
+| 02:50 | L1 et L3 — 312 480 MAD, 12/16 champs |
+| 03:11 | L2 et L4 — −117 €, 17,8 h de retard |
+| 03:29 | Les trois arbitrages — transport, assurance, paiement |
+| 04:00 | L5 et L6 — 50,2 % de marge, 81,3 % couvert |
+| 04:18 | Le garde-fou — 110 %, blocage |
+| 04:39 | L'automatisation — 17 nœuds, 7 garde-fous |
+| 04:53 | La preuve — 18 règles, 26 entrées, < 1 s |
+| 05:11 | Conclusion — des règles, une IA bornée, un humain |
+| 05:28 | Merci — à bientôt |
 
 ## Chaîne de production
 
 ```
-script.json ──► tts.ps1 (voix fr-FR) ──► narration/*.wav
-                                              │
-render-scenes.py (ffmpeg) ──► stills/scene-01…15.png
-                                              │
-                                        build.py (ffmpeg)
-                                              │
-                        chaine-ia-export.mp4 + sous-titres.srt
+script.json ──► tts.py (voix neuronale) ──► narration/*.mp3
+                                                │
+render-scenes.py (ffmpeg) ──► stills/scene-01…17.png
+                                                │
+                                          build.py (ffmpeg)
+                                                │
+                          chaine-ia-export.mp4 + sous-titres.srt
 ```
 
-1. **`script.json`** — les quinze séquences : identifiant, titre, texte parlé,
-   numéro de séquence. Les nombres sont écrits en toutes lettres pour que la
-   synthèse les prononce correctement ; aucun sigle, aucun symbole.
-2. **`tts.ps1`** — Windows Speech API, voix `Microsoft Hortense Desktop`,
-   un WAV 22 kHz mono par séquence (298 s de parole).
+1. **`script.json`** — les dix-sept séquences : identifiant, titre, texte parlé,
+   scène, voix et débit. Les nombres sont écrits en toutes lettres pour que la
+   synthèse les prononce correctement ; les phrases restent courtes.
+2. **`tts.py`** — `edge-tts`, voix `fr-FR-DeniseNeural`, un MP3 par séquence
+   (333 s de parole au total). Trois tentatives par séquence en cas de réseau.
+   `tts.ps1` reste disponible en secours hors ligne (voix Windows historique,
+   qualité moindre).
 3. **`render-scenes.py`** — dessine chaque séquence en 1920 × 1080 avec les
-   filtres ffmpeg (`drawtext`, `drawbox`) : fonds, filets, gros chiffres. Les
-   textes passent par des fichiers (`textfile=`) pour éviter tout problème
-   d'échappement et d'accents.
-4. **`build.py`** — applique un zoom lent (`zoompan`) et des fondus, normalise
-   le son (`loudnorm`), ajoute les respirations, assemble, puis écrit les
-   sous-titres et `durees.json`.
+   filtres ffmpeg (`drawtext`, `drawbox`) : fonds, filets, gros chiffres, plus
+   l'habillage commun et la pagination (numérotée selon l'ordre de la vidéo,
+   lu dans `script.json`). Les textes passent par des fichiers (`textfile=`)
+   pour éviter tout problème d'échappement et d'accents.
+4. **`build.py`** — applique un zoom lent, assemble les séquences par fondus
+   au noir (`xfade` / `acrossfade`, 0,6 s), génère la musique, la mixe sous
+   la voix, puis écrit les sous-titres et `durees.json`. Les segments déjà
+   rendus sont réutilisés si leurs sources n'ont pas changé.
 
 ## Reconstruire
 
 ```sh
-# 1. les visuels (nécessite .tools/bin/ffmpeg.exe)
-python docs/video/render-scenes.py
-
-# 2. la voix
-powershell -ExecutionPolicy Bypass -File docs/video/tts.ps1
-
-# 3. le montage
-python docs/video/build.py
+python -m pip install edge-tts
+python docs/video/render-scenes.py   # les visuels (nécessite .tools/bin/ffmpeg.exe)
+python docs/video/tts.py             # la voix neuronale
+python docs/video/build.py           # le montage + la musique
 ```
 
 Récupération de ffmpeg, si `.tools/` est vide :
@@ -79,6 +90,8 @@ seuls le MP4, le SRT, le script et les programmes sont versionnés.
 - La voix est synthétique : elle lit un texte écrit, elle n'improvise rien.
 - Les séquences sont des images fixes animées (zoom, fondus), pas une capture
   d'usage : aucun clic, aucune navigation n'est filmée.
+- La musique est un pad généré par le script, sans échantillon externe ni
+  question de droits.
 - Les chiffres sont ceux du jeu nominal, sauf la séquence « garde-fou » qui
   montre le blocage du scénario perturbé.
 - Les données de marché sont publiques et sourcées (voir

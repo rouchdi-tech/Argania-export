@@ -1,14 +1,20 @@
-"""Assemble la vidéo explicative : séquences rendues + narration → MP4.
+"""Assemble la vidéo explicative : séquences rendues + narration + musique.
 
 Prérequis
-  1. python docs/video/render-scenes.py   (13 images 1920x1080, via ffmpeg)
-  2. powershell -File docs/video/tts.ps1  (une narration WAV par séquence)
+  1. python docs/video/render-scenes.py   (17 images 1920x1080, via ffmpeg)
+  2. python docs/video/tts.py             (une narration MP3 par séquence)
   3. .tools/bin/ffmpeg.exe (voir docs/video/README.md)
 
 Usage : python docs/video/build.py
+
+Montage : fondu par le noir de 0,6 s entre chaque séquence (xfade / acrossfade),
+zoom lent sur les images fixes, musique d'ambiance générée localement
+(pad doux, 40 s bouclées) mixée à bas niveau sous la voix.
 """
 
+import array
 import json
+import math
 import subprocess
 import sys
 import wave
@@ -21,12 +27,29 @@ FFMPEG = ROOT / ".tools" / "bin" / "ffmpeg.exe"
 FFPROBE = ROOT / ".tools" / "bin" / "ffprobe.exe"
 
 W, H, FPS = 1920, 1080, 30
-PRE, POST = 0.6, 1.0  # silence avant / après chaque phrase
+PRE, POST = 0.5, 0.8   # silence avant / après chaque phrase
+TRANS = 0.6            # durée de la transition entre deux séquences
+SR = 48000
+
+# Accords du fond musical (la mineur, fa, do, sol) — 10 s chacun.
+CHORDS = [
+    (220.00, 261.63, 329.63),
+    (174.61, 220.00, 261.63),
+    (261.63, 329.63, 392.00),
+    (196.00, 246.94, 293.66),
+]
+BAR = 10.0
 
 
-def wav_duration(path: Path) -> float:
-    with wave.open(str(path)) as w:
-        return w.getnframes() / w.getframerate()
+def media_duration(path: Path) -> float:
+    out = subprocess.run(
+        [str(FFPROBE), "-v", "error", "-show_entries", "format=duration",
+         "-of", "default=nw=1:nk=1", str(path)],
+        capture_output=True, text=True,
+    )
+    if out.returncode != 0:
+        raise SystemExit(f"durée illisible : {path.name}")
+    return float(out.stdout.strip())
 
 
 def run(cmd: list[str], cwd: Path | None = None) -> None:
@@ -57,100 +80,180 @@ def wrap(text: str, width: int = 64) -> str:
     return "\n".join(lines)
 
 
+def make_music(path: Path, seconds: float = 40.0) -> None:
+    """Pad d'ambiance doux, sans dépendance ni droits : trois sinus par accord,
+    attaque et extinction progressives, respiration lente."""
+    frames = int(SR * seconds)
+    bar_frames = SR * BAR
+    buf = array.array("h")
+    for n in range(frames):
+        t = n / SR
+        bar = int(t // BAR) % len(CHORDS)
+        local = t - int(t // BAR) * BAR
+        env = max(0.0, min(1.0, local / 3.0, (BAR - local) / 3.0)) ** 1.4
+        v = 0.0
+        for f in CHORDS[bar]:
+            v += math.sin(2 * math.pi * f * t)
+            v += 0.50 * math.sin(2 * math.pi * f * 1.004 * t + 0.7)
+            v += 0.50 * math.sin(2 * math.pi * f * 0.996 * t + 1.9)
+            v += 0.22 * math.sin(2 * math.pi * f * 2.0 * t)
+        v = v / 9.0 * env * (0.85 + 0.15 * math.sin(2 * math.pi * t / 18.0))
+        buf.append(int(max(-1.0, min(1.0, v * 0.5)) * 32767))
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(buf.tobytes())
+
+
 def main() -> None:
     data = json.loads((VIDEO / "script.json").read_text(encoding="utf-8"))
     TMP.mkdir(exist_ok=True)
-    segs, cursor = [], 0.0
+    segs, durs = [], []
 
     for i, seg in enumerate(data["segments"]):
         scene = VIDEO / "stills" / f"scene-{int(seg['scene']):02d}.png"
-        wav = VIDEO / "narration" / f"{seg['id']}.wav"
+        wav = VIDEO / "narration" / f"{seg['id']}.mp3"
         if not scene.exists():
             raise SystemExit(f"séquence manquante : {scene.name} — lancer render-scenes.py")
         if not wav.exists():
-            raise SystemExit(f"narration manquante : {wav.name} — lancer tts.ps1")
+            raise SystemExit(f"narration manquante : {wav.name} — lancer tts.py")
 
-        voice = wav_duration(wav)
+        voice = media_duration(wav)
         dur = round(PRE + voice + POST, 3)
         out = TMP / f"{i:02d}.mp4"
 
-        # Fondu au noir très court entre deux idées, zoom lent pour donner du
-        # mouvement à une image fixe (aucune capture d'écran n'est utilisée).
+        # Zoom lent : donne du mouvement à une image fixe (aucune capture).
         video_chain = (
             f"[0:v]scale={W}:{H},"
             "zoompan=z='min(1+0.00009*on,1.06)'"
             ":x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
-            f":d=1:s={W}x{H}:fps={FPS},"
-            f"fade=t=in:st=0:d=0.45,fade=t=out:st={dur - 0.55:.2f}:d=0.55,"
-            "format=yuv420p[v];"
+            f":d=1:s={W}x{H}:fps={FPS},settb=AVTB,format=yuv420p[v];"
         )
-        # Normalisation : la voix reste audible et constante d'un segment à l'autre.
+        # Voix : normalisée, légèrement égalisée pour la clarté, puis calée.
         audio_chain = (
             "[1:a]aresample=48000,pan=stereo|c0=c0|c1=c0,"
-            "loudnorm=I=-16:LRA=11:TP=-1.5,"
+            "highpass=f=90,equalizer=f=240:t=q:w=0.9:g=-1.6,"
+            "equalizer=f=3200:t=q:w=1.1:g=2.2,"
+            "acompressor=threshold=-18dB:ratio=2.6:attack=12:release=200,"
+            "loudnorm=I=-16:LRA=10:TP=-1.5,"
             f"adelay={int(PRE * 1000)}|{int(PRE * 1000)},apad,atrim=0:{dur}[a]"
         )
 
-        run([
-            str(FFMPEG), "-y", "-v", "error",
-            "-loop", "1", "-framerate", str(FPS), "-t", str(dur), "-i", str(scene),
-            "-i", str(wav),
-            "-filter_complex", video_chain + audio_chain,
-            "-map", "[v]", "-map", "[a]",
-            "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "18",
-            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
-            "-t", str(dur), out.relative_to(VIDEO).as_posix(),
-        ], cwd=VIDEO)
+        # Réutilise un segment déjà rendu si ses sources n'ont pas bougé et si
+        # le fichier est complet (un rendu interrompu laisse un MP4 tronqué).
+        fresh = out.exists() and out.stat().st_mtime >= max(
+            scene.stat().st_mtime, wav.stat().st_mtime)
+        if fresh:
+            try:
+                fresh = abs(media_duration(out) - dur) < 0.2
+            except SystemExit:
+                fresh = False
+        if not fresh:
+            run([
+                str(FFMPEG), "-y", "-v", "error",
+                "-loop", "1", "-framerate", str(FPS), "-t", str(dur), "-i", str(scene),
+                "-i", str(wav),
+                "-filter_complex", video_chain + audio_chain,
+                "-map", "[v]", "-map", "[a]",
+                "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "17",
+                "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+                "-t", str(dur), out.relative_to(VIDEO).as_posix(),
+            ], cwd=VIDEO)
 
         segs.append({
             "id": seg["id"],
             "titre": seg["titre"],
             "texte": seg["texte"],
             "scene": seg["scene"],
-            "debut": round(cursor, 3),
-            "fin": round(cursor + dur, 3),
             "voix_s": round(voice, 2),
         })
-        cursor += dur
-        print(f"{seg['id']:18} voix {voice:5.1f}s   segment {dur:5.1f}s")
+        durs.append(dur)
+        print(f"{seg['id']:18} voix {voice:5.1f}s   segment {dur:5.1f}s"
+              f"{'  (réutilisé)' if fresh else ''}", flush=True)
 
-    liste = TMP / "liste.txt"
-    # Chemins RELATIFS dans la liste : le demuxer concat interprète le « : »
-    # d'un chemin absolu Windows (C:) comme un séparateur → erreur « Invalid data ».
-    liste.write_text(
-        "".join(f"file '{(TMP / f'{i:02d}.mp4').relative_to(VIDEO).as_posix()}'\n" for i in range(len(segs))),
-        encoding="utf-8",
+    total = round(sum(durs) - TRANS * (len(durs) - 1), 3)
+    music = TMP / "musique.wav"
+    make_music(music)
+
+    # Chaîne de fondus enchaînés : une seule passe, un seul encodage final.
+    inputs = [TMP / f"{i:02d}.mp4" for i in range(len(durs))]
+    parts, acc = [], durs[0]
+    for i in range(1, len(durs)):
+        offset = round(acc - TRANS, 3)
+        src = "0:v" if i == 1 else f"v{i - 1}"
+        parts.append(
+            f"[{src}][{i}:v]xfade=transition=fadeblack:duration={TRANS}:offset={offset}[v{i}]"
+        )
+        acc = round(acc + durs[i] - TRANS, 3)
+
+    a_parts, acc = [], durs[0]
+    for i in range(1, len(durs)):
+        src = "0:a" if i == 1 else f"a{i - 1}"
+        a_parts.append(f"[{src}][{i}:a]acrossfade=d={TRANS}:c1=tri:c2=tri[a{i}]")
+
+    mix = (
+        f"[{len(durs)}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,"
+        f"lowpass=f=1400,aecho=0.8:0.85:120|260:0.22|0.14,"
+        f"atrim=0:{total},volume=0.055,"
+        f"afade=t=in:st=0:d=2.5,afade=t=out:st={total - 3.5:.2f}:d=3.5[mus];"
+        f"[a{len(durs) - 1}][mus]amix=inputs=2:duration=first:normalize=0,"
+        "alimiter=limit=0.95[a]"
     )
+    graph = ";".join(parts + a_parts) + ";" + mix
+    graph += f";[v{len(durs) - 1}]fade=t=in:st=0:d=0.8,fade=t=out:st={total - 1.2:.2f}:d=1.2,format=yuv420p[v]"
+
     final = VIDEO / "chaine-ia-export.mp4"
-    # Ré-encodage (pas de -c copy) : évite le bug des slides (frames figées /
-    # discontinuités de timestamps) lors de la concaténation des segments.
-    run([str(FFMPEG), "-y", "-v", "error", "-f", "concat", "-safe", "0",
-         "-i", liste.as_posix(),
-         "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
-         "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
-         "-metadata", "title=Chaîne IA export — Argania Cosmétique (EXP-2026-014)",
-         "-metadata", "artist=AYMANE ROUCHDI",
-         "-movflags", "+faststart", final.name], cwd=VIDEO)
+    cmd = [str(FFMPEG), "-y", "-v", "error"]
+    for seg_file in inputs:
+        cmd += ["-i", seg_file.relative_to(VIDEO).as_posix()]
+    cmd += ["-stream_loop", "-1", "-i", music.relative_to(VIDEO).as_posix()]
+    cmd += [
+        "-filter_complex", graph,
+        "-map", "[v]", "-map", "[a]",
+        "-t", str(total), "-r", str(FPS),
+        "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+        "-metadata", "title=Chaîne IA export — Argania Cosmétique (EXP-2026-014)",
+        "-metadata", "artist=AYMANE ROUCHDI",
+        "-movflags", "+faststart", final.name,
+    ]
+    run(cmd, cwd=VIDEO)
+
+    # Chronologie : chaque séquence démarre quand le fondu enchaîné commence.
+    start, begins = 0.0, []
+    for i, d in enumerate(durs):
+        begins.append(round(start, 3))
+        start += d - TRANS
+    entries = []
+    for i, s in enumerate(segs):
+        entries.append({
+            **s,
+            "debut": begins[i],
+            "fin": round(min(begins[i] + durs[i], total), 3),
+        })
 
     (VIDEO / "durees.json").write_text(
-        json.dumps({"total_s": round(cursor, 2), "segments": segs}, ensure_ascii=False, indent=2),
+        json.dumps({"total_s": total, "segments": entries}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
 
-    cues = [
-        f"{n}\n{srt_time(s['debut'])} --> {srt_time(s['fin'])}\n{wrap(s['texte'])}\n"
-        for n, s in enumerate(segs, start=1)
-    ]
+    cues = []
+    for n, s in enumerate(entries, start=1):
+        a = s["debut"] + 0.35
+        b = min(s["fin"] - 0.45, total - 0.2)
+        cues.append(f"{n}\n{srt_time(a)} --> {srt_time(b)}\n{wrap(s['texte'])}\n")
     (VIDEO / "sous-titres.srt").write_text("\n".join(cues), encoding="utf-8")
 
     probe = subprocess.run(
         [str(FFPROBE), "-v", "error", "-show_entries",
-         "format=duration,size:stream=codec_name,width,height", "-of", "json", final.as_posix()],
+         "format=duration,size:stream=codec_name,width,height,channels", "-of", "json",
+         final.as_posix()],
         capture_output=True, text=True,
     )
     print(probe.stdout)
     print(f"vidéo : {final}")
-    print(f"durée : {cursor / 60:.2f} min")
+    print(f"durée : {total / 60:.2f} min ({total:.1f} s), transitions {TRANS}s")
 
 
 if __name__ == "__main__":

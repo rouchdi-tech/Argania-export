@@ -1,10 +1,18 @@
 {
   "titre": "Argania — chaîne IA export",
   "operation": "EXP-2026-014",
-  "voix": "Microsoft Hortense Desktop",
-  "duree_cible_s": 320,
-  "note": "Texte écrit pour la synthèse vocale : sigles évités, nombres en toutes lettres, phrases courtes.",
+  "voix": "fr-FR-DeniseNeural",
+  "debit": "-4%",
+  "hauteur": "-2Hz",
+  "duree_cible_s": 380,
+  "note": "Texte écrit pour la synthèse vocale neuronale : phrases courtes, nombres en toutes lettres, sigles évités.",
   "segments": [
+    {
+      "id": "00-bonjour",
+      "titre": "Bonjour — présentation de l'auteur",
+      "scene": 16,
+      "texte": "Bonjour. Je m'appelle Aymane Rouchdi, étudiant à l'ENCG de Settat. Dans cette vidéo, je vous montre comment j'ai transformé une exportation de douze cents flacons d'huile d'argan en une chaîne de décisions calculées, contrôlées et traçables. Six minutes, un cas réel simulé, et une seule question : peut-on expliquer chaque chiffre ?"
+    },
     {
       "id": "01-accroche",
       "titre": "Accroche",
@@ -15,13 +23,13 @@
       "id": "02-probleme",
       "titre": "Le coût du désordre",
       "scene": 2,
-      "texte": "Un export, c'est seize heures de documents. Des tableurs, des mails, des PDF. Six pour cent d'erreurs de calcul, chacun refaisant les mêmes opérations avec son propre arrondi. Et aucun contrôle avant l'envoi. Le désordre coûte peu à l'unité ; il coûte cher le jour où il faut expliquer un chiffre."
+      "texte": "Un export, c'est seize heures de documents. Des tableurs, des mails, des PDF. Six pour cent d'erreurs de calcul, chacun refaisant les mêmes opérations avec son propre arrondi. Et aucun contrôle avant l'envoi. Le désordre coûte peu à l'unité. Il coûte cher le jour où il faut expliquer un chiffre."
     },
     {
       "id": "03-marche",
       "titre": "L'étude de marché",
       "scene": 14,
-      "texte": "Un marché étroit, et cher. La France absorbe trente-sept pour cent des exportations marocaines. Cinq cent vingt-six tonnes en deux mille vingt-cinq, contre quinze cents au plus haut. La valeur résiste : dix-neuf euros le kilo en vrac, deux cent quarante le litre en flacon. Peu de volume, beaucoup de valeur : chaque euro de logistique devra se justifier."
+      "texte": "Un marché étroit, et cher. La France absorbe trente-sept pour cent des exportations marocaines. Cinq cent vingt-six tonnes en deux mille vingt-cinq, contre quinze cents au plus haut. La valeur résiste : dix-neuf euros le kilo en vrac, deux cent quarante le litre en flacon. Peu de volume, beaucoup de valeur. Chaque euro de logistique devra se justifier."
     },
     {
       "id": "04-operation",
@@ -45,25 +53,25 @@
       "id": "07-sourcing",
       "titre": "L0 — sourcing",
       "scene": 6,
-      "texte": "Trois fournisseurs, six critères pondérés. Naturelle Distribution obtient quatre-vingt-treize virgule cinq, Botanique et Compagnie quatre-vingt-quatre virgule un. Neuf points d'écart. Le modèle rédige le commentaire ; il ne touche ni aux notes, ni au classement."
+      "texte": "Trois fournisseurs, six critères pondérés. Naturelle Distribution obtient quatre-vingt-treize virgule cinq, Botanique et Compagnie quatre-vingt-quatre virgule un. Neuf points d'écart. Le modèle rédige le commentaire. Il ne touche ni aux notes, ni au classement."
     },
     {
       "id": "08-douane",
       "titre": "L1 et L3 — conformité et douane",
       "scene": 7,
-      "texte": "Deuxième mur : la conformité. Huit obligations, sept sourcées, deux confirmées. Puis la douane : trois cent douze mille quatre cent quatre-vingts dirhams, douze champs exploitables sur seize. Aucune déclaration déposée : le dossier reste préparatoire, et c'est assumé."
+      "texte": "Deuxième mur : la conformité. Huit obligations, sept sourcées, deux confirmées. Puis la douane : trois cent douze mille quatre cent quatre-vingts dirhams, douze champs exploitables sur seize. Aucune déclaration déposée. Le dossier reste préparatoire, et c'est assumé."
     },
     {
       "id": "09-transport",
       "titre": "L2 et L4 — transport et suivi",
       "scene": 8,
-      "texte": "Deux mille trois cent trente et un kilos taxables, deux cotations, cent dix-sept euros d'écart : Atlas Freight l'emporte. Puis le suivi : dix-sept heures huit de retard, trois alertes. Le retard n'est pas raconté, il est comparé à l'arrivée prévue."
+      "texte": "Deux mille trois cent trente et un kilos taxables, deux cotations, cent dix-sept euros d'écart : Atlas Freight l'emporte. Puis le suivi : dix-sept heures de retard, trois alertes. Le retard n'est pas raconté, il est comparé à l'arrivée prévue."
     },
     {
       "id": "10-arbitrages",
       "titre": "Les trois arbitrages",
       "scene": 15,
-      "texte": "Trois arbitrages. Le routier groupé livre en six à huit jours pour deux mille cinq cent deux euros ; l'aérien coûte seize cents euros de plus, le maritime économise quatre cents euros mais prend trois semaines. L'assurance ad valorem coûte cent un euros, là où le transporteur plafonne à dix-huit pour cent de la valeur. Le crédit documentaire, lui, coûte soixante-douze euros. Chaque fois : un coût certain contre une perte possible."
+      "texte": "Trois arbitrages. Le routier groupé livre en six à huit jours pour deux mille cinq cent deux euros. L'aérien coûte seize cents euros de plus. Le maritime économise quatre cents euros, mais prend trois semaines. L'assurance ad valorem coûte cent euros, là où le transporteur plafonne à dix-huit pour cent de la valeur. Le crédit documentaire, lui, coûte soixante-douze euros. Chaque fois : un coût certain contre une perte possible."
     },
     {
       "id": "11-finance",
@@ -94,6 +102,12 @@
       "titre": "Conclusion",
       "scene": 13,
       "texte": "Des règles pour calculer. Une intelligence artificielle bornée pour rédiger. Un humain pour décider. C'est tout, et c'est vérifiable. Les données sont estimatives et fictives : aucun système officiel n'est connecté."
+    },
+    {
+      "id": "16-merci",
+      "titre": "Merci — à bientôt",
+      "scene": 17,
+      "texte": "Merci de votre attention. Si vous retenez une chose : les règles calculent, l'intelligence artificielle rédige, et l'humain décide. Les données présentées sont estimatives et fictives. Merci, et à bientôt."
     }
   ]
 }

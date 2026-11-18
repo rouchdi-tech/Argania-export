@@ -119,27 +119,30 @@ Elles ont été prises sur le jeu nominal, en 1440 px de large.
 
 ## 9. Vidéo de démonstration
 
-`docs/video/chaine-ia-export.mp4` — 5 min 22, voix féminine de synthèse
-normalisée, sous-titres dans `docs/video/sous-titres.srt`. Aucune capture
-d'écran : quinze séquences typographiques animées.
+`docs/video/chaine-ia-export.mp4` — 5 min 45, voix neuronale française,
+musique douce, sous-titres dans `docs/video/sous-titres.srt`. Aucune capture
+d'écran : dix-sept séquences typographiques habillées, reliées par des fondus
+enchaînés, avec une ouverture « Bonjour » et une clôture « Merci, à bientôt ».
 
 | Temps | Séquence | Message à retenir |
 | --- | --- | --- |
-| 00:00 | Accroche | douze cents flacons, sept métiers |
-| 00:19 | Le coût du désordre | 16 h, 6 % d'erreurs, 0 contrôle |
-| 00:42 | L'étude de marché | 526 t exportées, 37 % pour la France, 19 €/kg en vrac |
-| 01:09 | L'opération | 28 800 €, 2 331 kg, 7 livrables |
-| 01:31 | La règle du jeu | règles / IA bornée / humain |
-| 01:53 | Les sept étapes | une chaîne, sept valeurs clés |
-| 02:15 | L0 sourcing | 93,5 / 84,1 / 62,7 |
-| 02:35 | L1 et L3 | 312 480 MAD, 12/16 champs |
-| 02:57 | L2 et L4 | −117 €, 17,8 h de retard |
-| 03:16 | Les trois arbitrages | routier 2 502 €, assurance 101 €, LC 72 € |
-| 03:47 | L5 et L6 | 50,2 % de marge, 81,3 % couvert |
-| 04:08 | Le garde-fou | 110 % → blocage |
-| 04:30 | L'automatisation | 17 nœuds, 7 garde-fous |
-| 04:50 | La preuve | 18 règles, 26 entrées, < 1 s |
-| 05:04 | Conclusion | des règles, une IA bornée, un humain |
+| 00:00 | Bonjour | présentation de l'auteur, plan de la vidéo |
+| 00:23 | Accroche | douze cents flacons, sept métiers |
+| 00:40 | Le coût du désordre | 16 h, 6 % d'erreurs, 0 contrôle |
+| 01:03 | L'étude de marché | 526 t exportées, 37 % pour la France, 19 €/kg en vrac |
+| 01:29 | L'opération | 28 800 €, 2 331 kg, 7 livrables |
+| 01:49 | La règle du jeu | règles / IA bornée / humain |
+| 02:10 | Les sept étapes | une chaîne, sept valeurs clés |
+| 02:31 | L0 sourcing | 93,5 / 84,1 / 62,7 |
+| 02:50 | L1 et L3 | 312 480 MAD, 12/16 champs |
+| 03:11 | L2 et L4 | −117 €, 17,8 h de retard |
+| 03:29 | Les trois arbitrages | routier 2 502 €, assurance 100,80 €, LC 72 € |
+| 04:00 | L5 et L6 | 50,2 % de marge, 81,3 % couvert |
+| 04:18 | Le garde-fou | 110 % → blocage |
+| 04:39 | L'automatisation | 17 nœuds, 7 garde-fous |
+| 04:53 | La preuve | 18 règles, 26 entrées, < 1 s |
+| 05:11 | Conclusion | des règles, une IA bornée, un humain |
+| 05:28 | Merci | à bientôt |
 
 Utilisation : en ouverture de soutenance ou en secours si la démonstration en
 direct échoue. À annoncer : voix de synthèse, séquences animées (pas une capture

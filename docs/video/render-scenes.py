@@ -1,13 +1,14 @@
-"""Rend les 13 séquences de la vidéo en images 1920x1080 avec ffmpeg.
+"""Rend les 17 séquences de la vidéo en images 1920x1080 avec ffmpeg.
 
 Aucune capture d'écran : chaque scène est dessinée (fonds, filets, typographie)
 directement par les filtres ffmpeg, ce qui garantit un rendu net au format vidéo
 et reproductible sans navigateur.
 
 Usage : python docs/video/render-scenes.py
-Sortie : docs/video/stills/scene-01.png … scene-13.png
+Sortie : docs/video/stills/scene-01.png … scene-17.png
 """
 
+import json
 import shutil
 import subprocess
 import sys
@@ -74,15 +75,27 @@ def box(x, y, w, h, color):
     return f"drawbox=x={x}:y={y}:w={w}:h={h}:color={color}@1:t=fill"
 
 
-def build(scene: dict) -> str:
+def build(scene: dict, idx: int, total: int) -> str:
+    """Dessine la scène, encadrée par un habillage commun (en-tête, pied)."""
     filters = [f"color=c={scene['bg']}:s={W}x{H}:d=1[base]"]
-    parts = []
+    dark = scene["bg"] in (INK, VIOLET)
+    muted = "0x7d7d8a" if dark else "0x8a8a90"
+    rule = "0x2a2a30" if dark else "0xd8d6d0"
+
+    parts = [
+        text(96, 50, 22, muted, "ARGANIA COSMÉTIQUE  ·  EXP-2026-014", REG),
+        text("w-text_w-96", 50, 22, muted, "AYMANE ROUCHDI  ·  ENCG SETTAT", REG),
+        box(96, 94, 1728, 1, rule),
+    ]
     if scene.get("accentbar"):
         parts.append(box(96, scene["accentbar"], 10, 120, ACCENT))
     for el in scene["elements"]:
         parts.append(el)
-    if not parts:
-        return f"[base]null"
+    parts += [
+        box(96, 1006, 1728, 1, rule),
+        text(96, 1024, 20, muted, "Chaîne IA export  ·  projet professionnel 2026", REG),
+        text("w-text_w-96", 1024, 20, muted, f"{idx:02d} / {total:02d}", REG),
+    ]
     chain = ",".join(parts)
     filters.append(f"[base]{chain}[out]")
     return ";".join(filters)
@@ -99,8 +112,6 @@ SCENES.append({
         text(140, 330, 116, "0xf5f5f7", "Douze cents\nflacons quittent\nl'atelier.", BOLD, 6),
         text(140, 800, 40, "0xb9b9c2", "Sept métiers décident de leur sort.", LIGHT),
         box(140, 930, 1640, 2, "0x2a2a30"),
-        text(140, 960, 28, "0x6f6f76", "EXP-2026-014", REG),
-        text(1450, 960, 28, "0x6f6f76", "CHAÎNE IA EXPORT", REG),
     ],
 })
 
@@ -373,6 +384,38 @@ SCENES.append({
     ],
 })
 
+# — 16 · bonjour, présentation de l'auteur -------------------------------
+SCENES.append({
+    "bg": INK,
+    "accentbar": 250,
+    "elements": [
+        text(140, 170, 30, MUTED_D, "PRÉSENTATION", REG),
+        text(140, 250, 132, "0xf5f5f7", "Bonjour.", BOLD),
+        text(140, 460, 60, "0xb9b9c2", "Je suis Aymane Rouchdi.", LIGHT),
+        text(140, 556, 30, MUTED_D, "ENCG Settat  ·  Apogée 24010384", REG),
+        box(140, 650, 1640, 2, "0x2a2a30"),
+        text(140, 700, 34, GOLD, "Chaîne IA export — EXP-2026-014", BOLD),
+        text(140, 756, 28, MUTED_D, "Projet professionnel de fin de module  ·  2026", REG),
+        text(140, 850, 32, "0x6f6f76", "Le problème, la méthode, la preuve : six minutes.", LIGHT),
+    ],
+})
+
+# — 17 · merci, à bientôt -------------------------------------------------
+SCENES.append({
+    "bg": VIOLET,
+    "accentbar": 250,
+    "elements": [
+        text(140, 170, 30, MUTED_D, "MERCI", REG),
+        text(140, 250, 132, "0xf5f5f7", "Merci.", BOLD),
+        text(140, 455, 84, "0x9d8cff", "À bientôt.", BOLD),
+        box(140, 620, 1640, 2, "0x33304a"),
+        text(140, 672, 44, "0xf5f5f7", "Aymane Rouchdi", BOLD),
+        text(140, 734, 28, MUTED_D, "ENCG Settat  ·  Apogée 24010384", REG),
+        text(140, 830, 28, "0x7d7d8a", "EXP-2026-014  ·  Argania Cosmétique  ·  Casablanca → Lyon", REG),
+        text(140, 900, 26, "0x9a9aa2", "Des règles. Une IA bornée. Un humain qui décide.", LIGHT),
+    ],
+})
+
 
 def main() -> None:
     TMP.mkdir(parents=True, exist_ok=True)
@@ -380,8 +423,18 @@ def main() -> None:
     if not FFMPEG.exists():
         raise SystemExit(f"ffmpeg introuvable : {FFMPEG}")
 
+    # Numérotation des pages : l'ordre de la vidéo (script.json), pas l'ordre
+    # de dessin des scènes — la scène 14 est la troisième de la vidéo.
+    plan = VIDEO / "script.json"
+    num, total = {}, len(SCENES)
+    if plan.exists():
+        segs = json.loads(plan.read_text(encoding="utf-8"))["segments"]
+        total = len(segs)
+        for pos, seg in enumerate(segs, start=1):
+            num.setdefault(int(seg["scene"]), pos)
+
     for i, scene in enumerate(SCENES, start=1):
-        graph = build(scene)
+        graph = build(scene, num.get(i, i), total)
         target = OUT / f"scene-{i:02d}.png"
         cmd = [
             str(FFMPEG), "-y", "-v", "error",
