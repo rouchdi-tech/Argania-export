@@ -8,12 +8,14 @@ consolidation du dossier, validation humaine conditionnelle, réponse 200.
 Sorties :
   docs/images/logigramme-workflow.svg   document source, vectoriel
   docs/images/logigramme-workflow.png   rendu 2× (3000 × 3804) pour le support et la vidéo
+  docs/images/logigramme-workflow.pdf   rendu une page lisible, décisions oui/non par étape
 
-Le SVG est écrit à la main (aucune dépendance). Le PNG est produit en rasterisant
-ce SVG dans un navigateur Chromium/Edge headless déjà installé sur la machine.
+Le SVG est écrit à la main (aucune dépendance). Le PNG et le PDF sont produits
+en rasterisant ce SVG dans un navigateur Chromium/Edge headless déjà installé
+sur la machine.
 
 Usage :
-  python scripts/gen-logigramme.py                # SVG + PNG 2×
+  python scripts/gen-logigramme.py                # SVG + PNG 2× + PDF une page
   python scripts/gen-logigramme.py --scale 1      # PNG taille écran
   python scripts/gen-logigramme.py --svg-only     # pas de rasterisation
   python scripts/gen-logigramme.py --browser '/chemin/chrome'
@@ -32,6 +34,7 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "images" / "logigramme-workflow.svg"
 OUT_PNG = ROOT / "docs" / "images" / "logigramme-workflow.png"
+OUT_PDF = ROOT / "docs" / "images" / "logigramme-workflow.pdf"
 
 W = 1500
 CX = 400                 # axe de la colonne principale
@@ -315,6 +318,44 @@ def rasterise(browser: str, scale: int) -> bool:
     return True
 
 
+def print_pdf(browser: str) -> bool:
+    """Imprime le SVG dans un PDF d'une page lisible, au format du dessin."""
+    page_width_in = W / 144.0
+    page_height_in = H / 144.0
+    with tempfile.TemporaryDirectory() as profil, tempfile.TemporaryDirectory() as travail:
+        html_path = Path(travail) / "logigramme-print.html"
+        html_path.write_text(
+            "<!doctype html>\n"
+            "<html><head><meta charset=\"utf-8\"><style>\n"
+            f"@page {{ size: {page_width_in:.4f}in {page_height_in:.4f}in; margin: 0; }}\n"
+            "html, body { margin: 0; padding: 0; }\n"
+            "img { width: 98%; height: auto; display: block; margin: 0 auto; page-break-inside: avoid; }\n"
+            "</style></head><body>\n"
+            f"<img src=\"{OUT.as_uri()}\" alt=\"logigramme du workflow d'export Argania\">\n"
+            "</body></html>\n",
+            encoding="utf-8",
+        )
+        commande = [
+            browser,
+            "--headless",
+            "--disable-gpu",
+            "--no-sandbox",
+            "--hide-scrollbars",
+            f"--user-data-dir={profil}",
+            f"--print-to-pdf={OUT_PDF}",
+            "--print-to-pdf-no-header",
+            "--virtual-time-budget=2000",
+            html_path.as_uri(),
+        ]
+        resultat = subprocess.run(commande, capture_output=True, text=True, timeout=180)
+    if not OUT_PDF.exists() or OUT_PDF.stat().st_size == 0:
+        erreur = (resultat.stderr or resultat.stdout).strip().splitlines()
+        print(f"Échec de l'impression PDF{' : ' + erreur[-1] if erreur else ''}", file=sys.stderr)
+        return False
+    print(f"Écrit : {OUT_PDF} ({OUT_PDF.stat().st_size // 1024} Ko)")
+    return True
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Logigramme du workflow : SVG + PNG")
     parser.add_argument("--scale", type=int, default=2, help="facteur de résolution du PNG (défaut 2)")
@@ -334,7 +375,9 @@ def main() -> int:
         )
         return 1
 
-    return 0 if rasterise(navigateur, args.scale) else 1
+    ok_png = rasterise(navigateur, args.scale)
+    ok_pdf = print_pdf(navigateur)
+    return 0 if ok_png and ok_pdf else 1
 
 
 if __name__ == "__main__":
