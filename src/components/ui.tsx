@@ -64,12 +64,14 @@ export function Kpi({
   unit,
   hint,
   tone = 'neutral',
+  delta,
 }: {
   label: string
   value: string
   unit?: string
   hint?: string
   tone?: 'neutral' | 'ok' | 'warn' | 'danger' | 'violet'
+  delta?: { text: string; tone?: 'ok' | 'warn' | 'neutral' }
 }) {
   return (
     <div className="rounded-[var(--radius-card-sm)] bg-soft p-4">
@@ -86,6 +88,18 @@ export function Kpi({
         {value}
         {unit && <span className="text-[0.55em] font-normal text-muted">{unit}</span>}
       </p>
+      {delta && (
+        <p
+          className={cx(
+            'mt-1.5 inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium tabular-nums',
+            delta.tone === 'ok' && 'bg-success-soft text-success',
+            delta.tone === 'warn' && 'bg-warn-soft text-warn',
+            (!delta.tone || delta.tone === 'neutral') && 'bg-line/70 text-muted',
+          )}
+        >
+          {delta.text}
+        </p>
+      )}
       {hint && <p className="mt-1.5 text-[12px] leading-snug text-muted">{hint}</p>}
     </div>
   )

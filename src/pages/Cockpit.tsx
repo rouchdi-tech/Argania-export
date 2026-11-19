@@ -1,10 +1,10 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 
 import { useChain } from '../components/ChainContext'
-import { BarList, SegmentedControl, StackedBar, Timeline, type BarRow, type TimelineEntry } from '../components/charts'
+import { BarList, SegmentedControl, StackedBar, Timeline, VarianceBars, type BarRow, type TimelineEntry } from '../components/charts'
 import { Callout, DataTable, Eyebrow, Kpi, Meter, PageTitle, Panel, Pill, SectionHeading, severityTone } from '../components/ui'
-import type { Severity } from '../lib/engine'
+import { runChain, type Severity } from '../lib/engine'
 import { decimal, money, num, pct, stamp } from '../lib/format'
 import { STEPS } from '../lib/steps'
 import { cx } from '../lib/cx'
@@ -21,7 +21,10 @@ const TABS = [
   { id: 'marge', label: 'Marge' },
   { id: 'transport', label: 'Transport' },
   { id: 'paiement', label: 'Paiement' },
+  { id: 'ecarts', label: 'Écarts' },
 ] as const
+
+const signedMoney = (n: number) => `${n > 0 ? '+' : ''}${money(n)}`
 
 type View = (typeof TABS)[number]['id']
 type AlertFilter = 'tous' | Severity
@@ -45,6 +48,23 @@ export function Cockpit() {
   const [offerId, setOfferId] = useState(() => l2.recommended.id)
   const [selected, setSelected] = useState(() => anomalies.find((a) => a.severity === 'bloquant')?.step ?? STEPS[0].code)
   const [filter, setFilter] = useState<AlertFilter>('tous')
+  const [suivi, setSuivi] = useState<'tous' | 'ecarts'>('tous')
+
+  // Le jeu nominal sert de référence : les écarts affichés sur les KPI sont
+  // calculés par le même moteur, jamais saisis à la main.
+  const baseline = useMemo(() => (scenario === 'perturbe' ? runChain('nominal') : null), [scenario])
+  const delta = baseline
+    ? {
+        anomalies: anomalies.length - baseline.anomalies.length,
+        cost: l6.actualTotal - baseline.l6.actualTotal,
+        margin: l6.marginPct - baseline.l6.marginPct,
+      }
+    : null
+
+  const focusStep = (code: string) => {
+    setSelected(code)
+    document.getElementById('chaine')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 
   const offer = l2.offers.find((o) => o.id === offerId) ?? l2.recommended
   const visibleAlerts = filter === 'tous' ? alerts : alerts.filter((a) => a.severity === filter)
@@ -145,6 +165,9 @@ export function Cockpit() {
     }
   })
 
+  const flaggedTimeline = timeline.filter((entry) => entry.tone !== 'ok')
+  const displayedTimeline = suivi === 'ecarts' ? flaggedTimeline : timeline
+
   const stepStatus = (code: string) => {
     const own = anomalies.filter((a) => a.step === code)
     if (own.some((a) => a.severity === 'bloquant')) return { tone: 'danger' as const, label: 'Bloqué' }
@@ -211,9 +234,36 @@ export function Cockpit() {
             value={String(anomalies.length)}
             hint={`${blocking} bloquante(s) · ${anomalies.filter((a) => a.severity === 'majeur').length} majeure(s)`}
             tone={blocking ? 'danger' : anomalies.length ? 'warn' : 'ok'}
+            delta={
+              delta
+                ? {
+                    text: `${delta.anomalies > 0 ? '+' : ''}${delta.anomalies} vs nominal`,
+                    tone: delta.anomalies > 0 ? 'warn' : 'ok',
+                  }
+                : undefined
+            }
           />
-          <Kpi label="Coût complet opération" value={money(l6.actualTotal).replace(' €', '')} unit="€" hint={`${money(l6.costPerUnit)} par flacon expédié`} />
-          <Kpi label="Marge nette" value={pct(l6.marginPct)} hint={`${money(l6.margin)} après coûts logistiques et revient`} tone={l6.marginPct > 40 ? 'ok' : 'warn'} />
+          <Kpi
+            label="Coût complet opération"
+            value={money(l6.actualTotal).replace(' €', '')}
+            unit="€"
+            hint={`${money(l6.costPerUnit)} par flacon expédié`}
+            delta={delta ? { text: `${signedMoney(delta.cost)} vs nominal`, tone: delta.cost > 0 ? 'warn' : 'ok' } : undefined}
+          />
+          <Kpi
+            label="Marge nette"
+            value={pct(l6.marginPct)}
+            hint={`${money(l6.margin)} après coûts logistiques et revient`}
+            tone={l6.marginPct > 40 ? 'ok' : 'warn'}
+            delta={
+              delta
+                ? {
+                    text: `${delta.margin > 0 ? '+' : ''}${decimal(delta.margin)} pts vs nominal`,
+                    tone: delta.margin < 0 ? 'warn' : 'ok',
+                  }
+                : undefined
+            }
+          />
         </div>
         {scenario === 'perturbe' && (
           <div className="mt-2">
@@ -270,6 +320,22 @@ export function Cockpit() {
                 </div>
                 <p className="mt-3 text-[12px] leading-snug text-muted">
                   {offer.scope} · paiement {offer.payment} · validité {offer.validityDays} j. {l2.reason}
+                </p>
+              </div>
+            )}
+
+            {view === 'ecarts' && (
+              <div className="mt-4">
+                <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="caps text-muted">Réalisé vs budget · {l6.lines.length} lignes</p>
+                  <span className={cx('text-[12px] tabular-nums', Math.abs(l6.variancePct) > 10 ? 'text-warn' : 'text-muted')}>
+                    {signedMoney(l6.variance)} · {pct(Math.abs(l6.variancePct))} du budget
+                  </span>
+                </div>
+                <VarianceBars rows={l6.lines} format={money} />
+                <p className="mt-4 text-[12.5px] leading-relaxed text-muted">
+                  Seuil d’alerte à ±10 % : {l6.lines.filter((line) => line.flagged).length} ligne(s) signalée(s). Réconciliation{' '}
+                  {l6.reconciled ? 'vérifiée' : 'refusée'} sur {money(l6.actualTotal)} de coûts réels.
                 </p>
               </div>
             )}
@@ -334,7 +400,7 @@ export function Cockpit() {
         </div>
       </Panel>
 
-      <Panel>
+      <Panel id="chaine" className="scroll-mt-3">
         <SectionHeading index="→" aside="Sélectionnez une étape pour lire sa fiche et son résultat">
           Chaîne de traitement
         </SectionHeading>
@@ -472,7 +538,22 @@ export function Cockpit() {
               <p className="mt-0.5 truncate text-[13px] text-ink-2" title={l4.reserves}>{l4.reserves}</p>
             </div>
           </div>
-          <Timeline entries={timeline} />
+          <div className="mb-3">
+            <SegmentedControl
+              value={suivi}
+              options={[
+                { id: 'tous' as const, label: `Tous (${timeline.length})` },
+                { id: 'ecarts' as const, label: `À surveiller (${flaggedTimeline.length})` },
+              ]}
+              onChange={setSuivi}
+              label="Filtrer les événements de suivi"
+            />
+          </div>
+          {displayedTimeline.length ? (
+            <Timeline entries={displayedTimeline} />
+          ) : (
+            <p className="text-[13px] text-muted">Aucun événement à surveiller sur ce run.</p>
+          )}
         </Panel>
 
         <Panel>
@@ -501,18 +582,33 @@ export function Cockpit() {
           {visibleAlerts.length === 0 ? (
             <p className="text-[13.5px] text-muted">Aucune alerte sur ce run.</p>
           ) : (
-            <ul className="grid gap-2">
-              {visibleAlerts.map((alert) => (
-                <li key={alert.id} className="flex flex-wrap items-start gap-3 rounded-[var(--radius-card-sm)] bg-soft p-3">
-                  <Pill tone={severityTone(alert.severity)}>{alert.severity}</Pill>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[13.5px] leading-snug font-medium">{alert.title}</p>
-                    <p className="text-[12.5px] leading-snug text-muted">{alert.detail}</p>
-                  </div>
-                  <span className="text-[11px] text-muted tabular-nums">{alert.step}</span>
-                </li>
-              ))}
-            </ul>
+            <>
+              <ul className="grid gap-2">
+                {visibleAlerts.map((alert) => (
+                  <li key={alert.id}>
+                    <button
+                      type="button"
+                      onClick={() => focusStep(alert.step)}
+                      aria-pressed={selected === alert.step}
+                      className={cx(
+                        'flex w-full flex-wrap items-start gap-3 rounded-[var(--radius-card-sm)] bg-soft p-3 text-left transition-colors duration-150 hover:bg-violet-soft/50',
+                        selected === alert.step && 'bg-violet-soft/60',
+                      )}
+                    >
+                      <Pill tone={severityTone(alert.severity)}>{alert.severity}</Pill>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[13.5px] leading-snug font-medium">{alert.title}</span>
+                        <span className="block text-[12.5px] leading-snug text-muted">{alert.detail}</span>
+                      </span>
+                      <span className="text-[11px] text-muted tabular-nums">{alert.step} →</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-[11.5px] leading-snug text-muted">
+                Une alerte ouvre la fiche de son étape dans la chaîne de traitement.
+              </p>
+            </>
           )}
         </Panel>
       </div>

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useRef, type KeyboardEvent, type ReactNode } from 'react'
 
 import { cx } from '../lib/cx'
 
@@ -14,15 +14,31 @@ export function SegmentedControl<T extends string>({
   onChange: (id: T) => void
   label: string
 }) {
+  const buttons = useRef<Array<HTMLButtonElement | null>>([])
+
+  const move = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
+    if (!step) return
+    event.preventDefault()
+    const next = (index + step + options.length) % options.length
+    onChange(options[next].id)
+    buttons.current[next]?.focus()
+  }
+
   return (
     <div role="tablist" aria-label={label} className="inline-flex flex-wrap gap-1 rounded-full bg-soft p-1">
-      {options.map((option) => (
+      {options.map((option, index) => (
         <button
           key={option.id}
+          ref={(node) => {
+            buttons.current[index] = node
+          }}
           type="button"
           role="tab"
           aria-selected={value === option.id}
+          tabIndex={value === option.id ? 0 : -1}
           onClick={() => onChange(option.id)}
+          onKeyDown={(event) => move(event, index)}
           className={cx(
             'round h-8 rounded-full px-3.5 text-[12.5px] font-medium transition-colors duration-150',
             value === option.id ? 'bg-night text-white' : 'text-muted hover:text-ink',
@@ -196,5 +212,79 @@ export function Timeline({ entries }: { entries: TimelineEntry[] }) {
         </li>
       ))}
     </ol>
+  )
+}
+
+export type VarianceRow = {
+  id: string
+  label: string
+  budget: number
+  actual: number
+  variancePct: number
+  flagged?: boolean
+}
+
+/**
+ * Barres divergentes autour d’un axe : à gauche le réalisé sous le budget, à
+ * droite le dépassement. Les repères à ±seuil rendent le dépassement lisible
+ * sans avoir à comparer les chiffres.
+ */
+export function VarianceBars({
+  rows,
+  format,
+  maxPct = 25,
+  threshold = 10,
+}: {
+  rows: VarianceRow[]
+  format: (n: number) => string
+  maxPct?: number
+  threshold?: number
+}) {
+  const width = (value: number) => (Math.min(Math.abs(value) / maxPct, 1) * 50).toFixed(2)
+  const tick = (value: number) => `${50 + (value / maxPct) * 50}%`
+
+  return (
+    <div>
+      <div className="flex items-center justify-between text-[11px] text-muted">
+        <span>← Sous budget</span>
+        <span>Dépassement →</span>
+      </div>
+      <ul className="mt-2 grid gap-2.5">
+        {rows.map((row) => {
+          const over = row.variancePct > 0
+          return (
+            <li key={row.id}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                <span className="min-w-0 flex-1 truncate text-[12.5px] leading-snug">{row.label}</span>
+                <span className={cx('shrink-0 text-[12px] tabular-nums', over ? 'text-warn' : 'text-success')}>
+                  {over ? '+' : ''}
+                  {row.variancePct.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %
+                  <span className="ml-1.5 text-[11px] text-muted">
+                    {format(row.actual)} / {format(row.budget)}
+                  </span>
+                </span>
+              </div>
+              <div
+                role="img"
+                aria-label={`${row.label} : réalisé ${format(row.actual)}, budget ${format(row.budget)}`}
+                className="relative mt-1 h-2.5 overflow-hidden rounded-full bg-soft"
+              >
+                <span aria-hidden className="absolute inset-y-0 w-px bg-line-strong" style={{ left: tick(-threshold) }} />
+                <span aria-hidden className="absolute inset-y-0 w-px bg-line-strong" style={{ left: tick(threshold) }} />
+                <span aria-hidden className="absolute inset-y-0 left-1/2 w-px bg-ink/25" />
+                <span
+                  aria-hidden
+                  className={cx(
+                    'absolute inset-y-0 rounded-full transition-[width] duration-500',
+                    over ? (row.flagged ? 'bg-warn' : 'bg-violet-light') : 'bg-success',
+                  )}
+                  style={{ left: over ? '50%' : undefined, right: over ? undefined : '50%', width: `${width(row.variancePct)}%` }}
+                />
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
   )
 }
