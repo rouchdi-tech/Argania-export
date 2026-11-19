@@ -290,6 +290,7 @@ Tout le dossier de soutenance est rangé dans [`docs/`](docs/README.md).
 | [`docs/presentation/index.html`](docs/presentation/index.html) | Support de soutenance, 25 diapositives A4 paysage imprimables en PDF |
 | [`docs/demonstration/GUIDE-DEMONSTRATION.md`](docs/demonstration/GUIDE-DEMONSTRATION.md) | Parcours de démonstration, chiffres attendus, questions courantes |
 | [`docs/workflow/`](docs/workflow/README.md) | Contrat d'API, statuts, workflow n8n et une fiche par étape |
+| [`docs/images/logigramme-workflow.pdf`](docs/images/logigramme-workflow.pdf) | Logigramme du workflow : décisions oui/non par étape, statuts et chemin de blocage unique |
 | [`docs/livrables/`](docs/livrables/README.md) | Livrables générés depuis le moteur (Word, PDF, Excel) et manifeste |
 | [`docs/dossier/DOSSIER-ARGANIA.docx`](docs/dossier/DOSSIER-ARGANIA.docx) | Dossier de soutenance Word : marché, arbitrages, chaîne et preuves |
 | [`docs/dossier-export/`](docs/dossier-export/README.md) | Dossier d'export de 21 pages et cinq annexes (DUM, facture, CMR, colisage, ONSSA) |

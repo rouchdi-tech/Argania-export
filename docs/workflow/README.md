@@ -10,7 +10,7 @@ rien : il enchaîne, contrôle, notifie et journalise.
 
 ![Logigramme du workflow : sept étapes, sept garde-fous, un seul chemin de blocage](../images/logigramme-workflow.svg)
 
-*Versions : [`../images/logigramme-workflow.svg`](../images/logigramme-workflow.svg) (vectoriel) et [`../images/logigramme-workflow.png`](../images/logigramme-workflow.png) (3000 × 3804, pour le support et la vidéo), régénérées par `python scripts/gen-logigramme.py`.*
+*Versions : [`../images/logigramme-workflow.svg`](../images/logigramme-workflow.svg) (vectoriel), [`../images/logigramme-workflow.png`](../images/logigramme-workflow.png) (3000 × 3804, pour le support et la vidéo) et [`../images/logigramme-workflow.pdf`](../images/logigramme-workflow.pdf) (une page lisible, décisions oui/non par étape), régénérées par `python scripts/gen-logigramme.py` pour le SVG et le PNG.*
 
 ```
 Demandeur (script, Teams, formulaire)
