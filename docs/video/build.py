@@ -195,7 +195,7 @@ def main() -> None:
     mix = (
         f"[{len(durs)}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,"
         f"lowpass=f=1400,aecho=0.8:0.85:120|260:0.22|0.14,"
-        f"atrim=0:{total},volume=0.055,"
+        f"atrim=0:{total},volume=0.28,"
         f"afade=t=in:st=0:d=2.5,afade=t=out:st={total - 3.5:.2f}:d=3.5[mus];"
         f"[a{len(durs) - 1}][mus]amix=inputs=2:duration=first:normalize=0,"
         "alimiter=limit=0.95[a]"

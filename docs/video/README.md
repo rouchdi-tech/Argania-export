@@ -1,19 +1,22 @@
 # Vidéo explicative — comment elle est fabriquée
 
-`chaine-ia-export.mp4` — **5 min 55**, 1920 × 1080 à 30 i/s, H.264 + AAC
+`chaine-ia-export.mp4` — **6 min 45**, 1920 × 1080 à 30 i/s, H.264 + AAC
 stéréo 48 kHz, sous-titres dans `sous-titres.srt`.
 
 - **Voix** : neuronale française `fr-FR-DeniseNeural` (Microsoft Edge TTS),
   débit ralenti de 4 %, hauteur abaissée de 2 Hz, normalisée à −16 LUFS,
   avec un léger nettoyage (coupe-bas, présence à 3,2 kHz, compression douce).
-- **Image** : dix-sept séquences dessinées par ffmpeg (typographie, chiffres,
+- **Image** : dix-neuf séquences dessinées par ffmpeg (typographie, chiffres,
   filets) sur **cadrage fixe** — aucun zoom animé, qui faisait vibrer le texte
   d'une image à l'autre —, habillage commun (en-tête marque + auteur, pied de
   page numéroté) et **fondu par le noir de 0,6 s** entre chaque séquence.
+  La séquence « Les pièces du dossier » pose les cinq annexes réelles du
+  dossier d'export (DUM, facture, CMR, colisage, certificat ONSSA).
 - **Auteur** : portrait détouré en 3:4 (`assets/auteur.png`) à l'ouverture et à
   la clôture, encadré d'un filet fin.
 - **Musique** : pad d'ambiance généré localement (quatre accords, boucle de
-  40 s), mixé à bas niveau sous la voix, avec fondu d'entrée et de sortie.
+  40 s), mixé à 24 dB sous la voix (−40 LUFS contre −16 LUFS), avec fondu
+  d'entrée et de sortie.
 - **Ouverture / clôture** : « Bonjour » et présentation de l'auteur au début,
   « Merci — à bientôt » à la fin, avec l'adresse du dépôt GitHub où le code,
   les données et les livrables sont organisés.
@@ -24,39 +27,41 @@ stéréo 48 kHz, sous-titres dans `sous-titres.srt`.
 | --- | --- |
 | 00:00 | Bonjour — présentation de l'auteur |
 | 00:23 | Accroche — douze cents flacons quittent l'atelier |
-| 00:40 | Le coût du désordre — 16 h, 6 %, 0 contrôle |
-| 01:03 | L'étude de marché — 526 t exportées, 37 % pour la France |
-| 01:29 | L'opération — 28 800 €, 2 331 kg, 7 livrables |
-| 01:49 | La règle du jeu — règles, IA bornée, humain |
-| 02:10 | Les sept étapes et leurs chiffres |
+| 00:41 | Le coût du désordre — 16 h, 6 %, 0 contrôle |
+| 01:04 | L'étude de marché — 526 t exportées, 37 % pour la France |
+| 01:30 | L'opération — 28 800 €, 2 331 kg, 7 livrables |
+| 01:50 | La règle du jeu — règles, IA bornée, humain |
+| 02:11 | Les sept étapes et leurs chiffres |
 | 02:31 | L0 — sourcing : 93,5 / 84,1 / 62,7 |
-| 02:50 | L1 et L3 — 312 480 MAD, 12/16 champs |
-| 03:11 | L2 et L4 — −117 €, 17,8 h de retard |
+| 02:51 | L1 et L3 — 312 480 MAD, 12/16 champs |
+| 03:12 | L2 et L4 — −117 €, 17,8 h de retard |
 | 03:29 | Les trois arbitrages — transport, assurance, paiement |
 | 04:00 | L5 et L6 — 50,2 % de marge, 81,3 % couvert |
-| 04:18 | Le garde-fou — 110 %, blocage |
+| 04:19 | Le garde-fou — 110 %, blocage |
 | 04:39 | L'automatisation — 17 nœuds, 7 garde-fous |
-| 04:53 | La preuve — 18 règles, 26 entrées, < 1 s |
-| 05:11 | Conclusion — des règles, une IA bornée, un humain |
-| 05:28 | Merci — à bientôt, dépôt GitHub |
+| 04:54 | La preuve — 18 règles, 26 entrées, < 1 s |
+| 05:11 | Les pièces du dossier — DUM, facture, CMR, colisage, certificat ONSSA |
+| 05:36 | Conclusion — des règles, une IA bornée, un humain |
+| 05:53 | Documentation et dépôt — dossier, étude, guide, 25 diapositives |
+| 06:16 | Merci — à bientôt, dépôt GitHub |
 
 ## Chaîne de production
 
 ```
 script.json ──► tts.py (voix neuronale) ──► narration/*.mp3
                                                 │
-render-scenes.py (ffmpeg) ──► stills/scene-01…17.png
+render-scenes.py (ffmpeg) ──► stills/scene-01…19.png
                                                 │
                                           build.py (ffmpeg)
                                                 │
                           chaine-ia-export.mp4 + sous-titres.srt
 ```
 
-1. **`script.json`** — les dix-sept séquences : identifiant, titre, texte parlé,
+1. **`script.json`** — les dix-neuf séquences : identifiant, titre, texte parlé,
    scène, voix et débit. Les nombres sont écrits en toutes lettres pour que la
    synthèse les prononce correctement ; les phrases restent courtes.
 2. **`tts.py`** — `edge-tts`, voix `fr-FR-DeniseNeural`, un MP3 par séquence
-   (342 s de parole au total). Trois tentatives par séquence en cas de réseau.
+   (391 s de parole au total). Trois tentatives par séquence en cas de réseau.
    `tts.ps1` reste disponible en secours hors ligne (voix Windows historique,
    qualité moindre).
 3. **`render-scenes.py`** — dessine chaque séquence en 1920 × 1080 avec les

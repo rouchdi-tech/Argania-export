@@ -1,11 +1,11 @@
-"""Rend les 17 séquences de la vidéo en images 1920x1080 avec ffmpeg.
+"""Rend les 19 séquences de la vidéo en images 1920x1080 avec ffmpeg.
 
 Aucune capture d'écran : chaque scène est dessinée (fonds, filets, typographie)
 directement par les filtres ffmpeg, ce qui garantit un rendu net au format vidéo
 et reproductible sans navigateur.
 
 Usage : python docs/video/render-scenes.py
-Sortie : docs/video/stills/scene-01.png … scene-17.png
+Sortie : docs/video/stills/scene-01.png … scene-19.png
 """
 
 import json
@@ -85,13 +85,26 @@ def build(scene: dict, idx: int, total: int) -> str:
     # Portrait de l'auteur : superposé au fond, puis encadré d'un filet fin
     # pour se détacher du fond sombre.
     base = "base"
+    src = 1
     photo = scene.get("photo")
     if photo:
         filters.append(
-            f"[1:v]scale={photo['w']}:{photo['h']}:flags=lanczos,format=rgba[ph]"
+            f"[{src}:v]scale={photo['w']}:{photo['h']}:flags=lanczos,format=rgba[ph]"
         )
         filters.append(f"[base][ph]overlay={photo['x']}:{photo['y']}[bgp]")
         base = "bgp"
+        src += 1
+
+    # Documents en annexe : pages A4 réduites et posées côte à côte.
+    for j, paper in enumerate(scene.get("papers", []), start=1):
+        filters.append(
+            f"[{src}:v]scale={paper['w']}:{paper['h']}:flags=lanczos[{paper['id']}]"
+        )
+        filters.append(
+            f"[{base}][{paper['id']}]overlay={paper['x']}:{paper['y']}[bgp{j}]"
+        )
+        base = f"bgp{j}"
+        src += 1
 
     parts = [
         text(96, 50, 22, muted, "ARGANIA COSMÉTIQUE  ·  EXP-2026-014", REG),
@@ -443,6 +456,66 @@ SCENES.append({
     ],
 })
 
+# — 18 · documentation et dépôt -------------------------------------------
+SCENES.append({
+    "bg": INK,
+    "accentbar": (246, 108),
+    "elements": [
+        text(140, 170, 30, MUTED_D, "DOCUMENTATION", REG),
+        text(140, 226, 84, "0xf5f5f7", "Chaque chiffre a sa source.", BOLD),
+        text(140, 340, 30, "0x8b8b93", "Le dossier, l'étude, le guide et les diapositives accompagnent la vidéo.", LIGHT),
+        box(140, 420, 1640, 2, "0x2a2a30"),
+        text(140, 460, 24, GOLD, "DOSSIER, ÉTUDE ET SUPPORTS", BOLD),
+        text(140, 512, 27, "0xb9b9c2", "Dossier professionnel — synthèse, preuves, annexes", REG),
+        text(140, 566, 27, "0xb9b9c2", "Étude de marché sourcée — 526 t, 37 % pour la France", REG),
+        text(140, 620, 27, "0xb9b9c2", "Guide de démonstration — le parcours en six minutes", REG),
+        text(140, 674, 27, "0xb9b9c2", "Présentation — vingt-cinq diapositives imprimables", REG),
+        text(140, 728, 27, "0xb9b9c2", "Sept livrables — rapport, cartographie, jeux de données", REG),
+        box(1010, 452, 2, 330, "0x2a2a30"),
+        text(1070, 460, 24, GOLD, "DÉPÔT GITHUB", BOLD),
+        text(1070, 512, 32, "0xf5f5f7", "github.com/rouchdi-tech/Argania-export", BOLD),
+        text(1070, 566, 27, "0xb9b9c2", "Le code, les données, les livrables et cette vidéo", REG),
+        text(1070, 614, 27, "0x9a9aa2", "Un historique daté : chaque version est traçable", REG),
+        text(1070, 662, 27, "0x9a9aa2", "README à la racine : reconstruire la vidéo pas à pas", REG),
+        box(140, 930, 1640, 2, "0x2a2a30"),
+        text(140, 960, 26, "0x7d7d8a", "La vidéo raconte ; la documentation permet de vérifier, puis de refaire.", REG),
+    ],
+})
+
+# — 19 · les pièces du dossier ---------------------------------------------
+SCENES.append({
+    "bg": INK,
+    "accentbar": (246, 108),
+    "papers": [
+        {"id": "p1", "fichier": "../dossier-export/annexes/01-DUM-declaration-douane.png",
+         "x": 157, "y": 392, "w": 286, "h": 404},
+        {"id": "p2", "fichier": "../dossier-export/annexes/02-facture.png",
+         "x": 487, "y": 392, "w": 286, "h": 404},
+        {"id": "p3", "fichier": "../dossier-export/annexes/03-cmr-lettre-de-voiture.png",
+         "x": 817, "y": 392, "w": 286, "h": 404},
+        {"id": "p4", "fichier": "../dossier-export/annexes/04-liste-de-colisage.png",
+         "x": 1147, "y": 392, "w": 286, "h": 404},
+        {"id": "p5", "fichier": "../dossier-export/annexes/05-certificat-onssa.png",
+         "x": 1477, "y": 392, "w": 286, "h": 404},
+    ],
+    "elements": [
+        text(140, 150, 30, MUTED_D, "ANNEXES  ·  LES PIÈCES DU DOSSIER", REG),
+        text(140, 226, 76, "0xf5f5f7", "Cinq pièces, un seul jeu de données.", BOLD),
+        text(140, 330, 28, "0x8b8b93", "Déclaration, facture, transport, colisage, certificat sanitaire : les modèles de l'opération.", LIGHT),
+        text(157, 836, 21, GOLD, "01  ·  DUM", BOLD),
+        text(157, 870, 20, "0xb9b9c2", "Déclaration en douane", REG),
+        text(487, 836, 21, GOLD, "02  ·  FACTURE", BOLD),
+        text(487, 870, 20, "0xb9b9c2", "28 800 €  ·  TVA 0 %", REG),
+        text(817, 836, 21, GOLD, "03  ·  CMR", BOLD),
+        text(817, 870, 20, "0xb9b9c2", "Casablanca → Lyon", REG),
+        text(1147, 836, 21, GOLD, "04  ·  COLISAGE", BOLD),
+        text(1147, 870, 20, "0xb9b9c2", "1 200 flacons  ·  5 palettes", REG),
+        text(1477, 836, 21, GOLD, "05  ·  ONSSA", BOLD),
+        text(1477, 870, 20, "0xb9b9c2", "Certificat sanitaire", REG),
+        text(140, 950, 26, "0x7d7d8a", "Ce qui est facturé est ce qui est transporté ; ce qui est transporté est ce qui est déclaré.", REG),
+    ],
+})
+
 
 def main() -> None:
     TMP.mkdir(parents=True, exist_ok=True)
@@ -469,6 +542,8 @@ def main() -> None:
         ]
         if scene.get("photo"):
             cmd += ["-i", f"assets/{scene['photo'].get('fichier', 'auteur.png')}"]
+        for paper in scene.get("papers", []):
+            cmd += ["-i", paper["fichier"]]
         cmd += [
             "-filter_complex", graph.replace("[base]null", "[base]null[out]"),
             "-map", "[out]", "-frames:v", "1",

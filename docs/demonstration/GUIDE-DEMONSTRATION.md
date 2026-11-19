@@ -119,31 +119,35 @@ Elles ont été prises sur le jeu nominal, en 1440 px de large.
 
 ## 9. Vidéo de démonstration
 
-`docs/video/chaine-ia-export.mp4` — 5 min 55, voix neuronale française,
+`docs/video/chaine-ia-export.mp4` — 6 min 45, voix neuronale française,
 musique douce, sous-titres dans `docs/video/sous-titres.srt`. Aucune capture
-d'écran : dix-sept séquences typographiques habillées, sur cadrage fixe, reliées
+d'écran : dix-neuf séquences typographiques habillées, sur cadrage fixe, reliées
 par des fondus au noir, avec une ouverture « Bonjour » (portrait de l'auteur) et
-une clôture « Merci, à bientôt » qui rappelle l'adresse du dépôt GitHub.
+une clôture « Merci, à bientôt » qui rappelle l'adresse du dépôt GitHub. La
+séquence « Les pièces du dossier » montre les cinq annexes réelles (DUM,
+facture, CMR, colisage, certificat ONSSA).
 
 | Temps | Séquence | Message à retenir |
 | --- | --- | --- |
 | 00:00 | Bonjour | présentation de l'auteur, plan de la vidéo |
 | 00:23 | Accroche | douze cents flacons, sept métiers |
-| 00:40 | Le coût du désordre | 16 h, 6 % d'erreurs, 0 contrôle |
-| 01:03 | L'étude de marché | 526 t exportées, 37 % pour la France, 19 €/kg en vrac |
-| 01:29 | L'opération | 28 800 €, 2 331 kg, 7 livrables |
-| 01:49 | La règle du jeu | règles / IA bornée / humain |
-| 02:10 | Les sept étapes | une chaîne, sept valeurs clés |
+| 00:41 | Le coût du désordre | 16 h, 6 % d'erreurs, 0 contrôle |
+| 01:04 | L'étude de marché | 526 t exportées, 37 % pour la France, 19 €/kg en vrac |
+| 01:30 | L'opération | 28 800 €, 2 331 kg, 7 livrables |
+| 01:50 | La règle du jeu | règles / IA bornée / humain |
+| 02:11 | Les sept étapes | une chaîne, sept valeurs clés |
 | 02:31 | L0 sourcing | 93,5 / 84,1 / 62,7 |
-| 02:50 | L1 et L3 | 312 480 MAD, 12/16 champs |
-| 03:11 | L2 et L4 | −117 €, 17,8 h de retard |
+| 02:51 | L1 et L3 | 312 480 MAD, 12/16 champs |
+| 03:12 | L2 et L4 | −117 €, 17,8 h de retard |
 | 03:29 | Les trois arbitrages | routier 2 502 €, assurance 100,80 €, LC 72 € |
 | 04:00 | L5 et L6 | 50,2 % de marge, 81,3 % couvert |
-| 04:18 | Le garde-fou | 110 % → blocage |
+| 04:19 | Le garde-fou | 110 % → blocage |
 | 04:39 | L'automatisation | 17 nœuds, 7 garde-fous |
-| 04:53 | La preuve | 18 règles, 26 entrées, < 1 s |
-| 05:11 | Conclusion | des règles, une IA bornée, un humain |
-| 05:28 | Merci | à bientôt |
+| 04:54 | La preuve | 18 règles, 26 entrées, < 1 s |
+| 05:11 | Les pièces du dossier | DUM, facture, CMR, colisage, certificat ONSSA |
+| 05:36 | Conclusion | des règles, une IA bornée, un humain |
+| 05:53 | Documentation et dépôt | dossier, étude, guide, 25 diapositives |
+| 06:16 | Merci | à bientôt |
 
 Utilisation : en ouverture de soutenance ou en secours si la démonstration en
 direct échoue. À annoncer : voix de synthèse, séquences animées (pas une capture

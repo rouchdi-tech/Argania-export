@@ -5,7 +5,8 @@ française, nettement plus naturelle : fr-FR-DeniseNeural, débit ralenti de
 4 % pour un ton explicatif.
 
 Prérequis : python -m pip install edge-tts
-Usage     : python docs/video/tts.py
+Usage     : python docs/video/tts.py                  (toutes les séquences)
+            python docs/video/tts.py 16-merci [...]   (seulement celles-ci)
 Sortie    : docs/video/narration/<id>.mp3 (un fichier par séquence)
 """
 
@@ -34,7 +35,14 @@ def main() -> None:
     rate = data.get("debit", "-4%")
     pitch = data.get("hauteur", "-2Hz")
 
+    choisis = set(sys.argv[1:])
+    inconnus = choisis - {seg["id"] for seg in data["segments"]}
+    if inconnus:
+        raise SystemExit(f"séquence inconnue : {', '.join(sorted(inconnus))}")
+
     for seg in data["segments"]:
+        if choisis and seg["id"] not in choisis:
+            continue
         out = out_dir / f"{seg['id']}.mp3"
         for attempt in range(1, 4):
             try:

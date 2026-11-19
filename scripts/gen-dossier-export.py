@@ -1,4 +1,4 @@
-"""Génère le dossier d'export EXP-2026-014 en PDF (20 pages).
+"""Génère le dossier d'export EXP-2026-014 en PDF (21 pages).
 
 Usage : python scripts/gen-dossier-export.py
 Sortie : docs/dossier-export/DOSSIER-EXPORT-Argania.pdf
@@ -152,6 +152,8 @@ GLOSSAIRE = [
     ("NIMP-15", "Norme de traitement des emballages bois (marquage HT)."),
          ("CMR", "Lettre de voiture routière internationale : preuve du contrat de transport et de la remise au transporteur."),
     ("LC", "Lettre de crédit (crédit documentaire) : garantie de paiement bancaire."),
+    ("ONSSA", "Office national de sécurité sanitaire des produits alimentaires : "
+     "délivre le certificat sanitaire à l'export."),
     ("BAF", "Bunker Adjustment Factor : surcharge carburant du fret maritime."),
 ]
 
@@ -368,7 +370,7 @@ def draw_cover(canvas, doc):
         "Résumé exécutif et fiche de l'opération EXP-2026-014.",
         "Catalogue de valeur : produit, marché, arbitrages et structure de coûts.",
         "Chaîne documentaire en 11 étapes, chronologie, KPI, risques et conformité.",
-        "Quatre documents types remplis (DUM, facture, CMR, liste de colisage).",
+        "Cinq documents types remplis (DUM, facture, CMR, colisage, certificat ONSSA).",
     ]):
         canvas.drawString(M, y - 0.62 * cm - i * 0.5 * cm, "•  " + ln)
 
@@ -398,7 +400,7 @@ def draw_cover(canvas, doc):
     canvas.setFillColor(colors.HexColor("#c9c7d2"))
     canvas.setFont("Helvetica", 7)
     canvas.drawString(M, 1.55 * cm,
-                      "Données estimatives et fictives · document de préparation · 20 pages")
+                      "Données estimatives et fictives · document de préparation · 21 pages")
     canvas.restoreState()
 
 
@@ -419,7 +421,7 @@ def draw_page(canvas, doc):
     canvas.setFont("Helvetica", 7.4)
     canvas.drawString(M, 1.05 * cm, "AYMANE ROUCHDI · Apogée 24010384 · ENCG SETTAT")
     canvas.setFont("Helvetica-Bold", 7.4)
-    canvas.drawRightString(W - M, 1.05 * cm, f"Page {canvas.getPageNumber()} / 20")
+    canvas.drawRightString(W - M, 1.05 * cm, f"Page {canvas.getPageNumber()} / 21")
     canvas.restoreState()
 
 
@@ -427,7 +429,7 @@ def draw_page(canvas, doc):
 def page_sommaire():
     s = [Paragraph("Sommaire", S["h1"])]
     s.append(Paragraph(
-        "Un dossier de vingt pages, construit comme un catalogue de valeur : "
+        "Un dossier de vingt et une pages, construit comme un catalogue de valeur : "
         "d'abord la démonstration économique, puis la chaîne documentaire, enfin "
         "les preuves et les documents.", S["lead"]))
     s.append(Spacer(1, 4))
@@ -436,7 +438,7 @@ def page_sommaire():
         ("1 200", "Flacons exportés"),
         ("50,2 %", "Marge nette"),
         ("11", "Étapes documentaires"),
-        ("4", "Annexes types"),
+        ("5", "Annexes types"),
     ]))
     s.append(Spacer(1, 12))
 
@@ -453,7 +455,7 @@ def page_sommaire():
         ("9", "KPI & performance", "Transit, retard, marge, couverture, automatisation"),
         ("10", "Risques", "Matrice probabilité × impact et registre"),
         ("11", "Conformité & checklist", "Exigences UE, documents, statut"),
-        ("12", "Annexes", "DUM, facture, titre de transport, liste de colisage"),
+        ("12", "Annexes", "DUM, facture, titre de transport, colisage, certificat ONSSA"),
         ("13", "Glossaire & avertissement", "Sigles et portée du document"),
     ]
     for n, t, d in sections:
@@ -463,8 +465,8 @@ def page_sommaire():
     s.append(boxed(
         "<b>Comment lire ce dossier.</b> Les pages 2 à 8 répondent à la question "
         "« pourquoi cette opération a de la valeur ». Les pages 9 à 15 expliquent "
-        "« comment elle se documente et se contrôle ». Les pages 16 à 19 donnent "
-        "les pièces. La page 20 ferme sur le vocabulaire et les limites.", size="small"))
+        "« comment elle se documente et se contrôle ». Les pages 16 à 20 donnent "
+        "les pièces. La page 21 ferme sur le vocabulaire et les limites.", size="small"))
     return s
 
 
@@ -1010,10 +1012,10 @@ def page_glossaire():
 
 
 def annexes_pages():
-    """Retourne le flux des 4 pages d'annexes (headings inclus)."""
+    """Retourne le flux des 5 pages d'annexes (headings inclus)."""
     story = [Paragraph("12. Annexes — documents types", S["h1"])]
     story.append(Paragraph(
-        "Les quatre documents ci-dessous sont des modèles <b>remplis avec les "
+        "Les cinq documents ci-dessous sont des modèles <b>remplis avec les "
         "données de l'opération EXP-2026-014</b> (Argania Cosmétique, Botanique "
         "&amp; Co, 1 200 flacons, 28 800 EUR), de sorte que le dossier soit "
         "cohérent de bout en bout. Ils restent des modèles d'illustration et non "
@@ -1036,6 +1038,10 @@ def annexes_pages():
          "Annexe 4 — Liste de colisage",
          "Colisage EXP-2026-014 : 1 200 flacons, 100 cartons, 5 palettes, "
          "360 kg net / 500 kg brut, 7 m³ (étape 6)."),
+        ("05-certificat-onssa.png",
+         "Annexe 5 — Certificat sanitaire ONSSA",
+         "Certificat ONSSA/CS/2026/014-AR : lot LOT-AR-2026-014, "
+         "1 200 flacons, analyses conformes, destination France (étapes 3 et 4)."),
     ]
 
     avail_w = W - 2 * M

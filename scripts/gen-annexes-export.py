@@ -1,4 +1,4 @@
-"""Génère les quatre annexes du dossier d'export, remplies avec les données
+"""Génère les cinq annexes du dossier d'export, remplies avec les données
 réelles de l'opération EXP-2026-014, puis les exporte en PNG.
 
 Usage : python scripts/gen-annexes-export.py
@@ -602,6 +602,122 @@ def draw_colisage():
     s.save()
 
 
+# ---------------------------------------------------------------- 5. ONSSA
+def draw_onssa():
+    s = Sheet(OUT / "_onssa.pdf")
+    M = 34
+    right = W - M
+    cw = right - M
+
+    s.text(M, 32, "ROYAUME DU MAROC", 8.2, True, NAVY)
+    s.text(M, 43, "OFFICE NATIONAL DE SECURITE SANITAIRE DES PRODUITS ALIMENTAIRES", 7.2, True, NAVY)
+    s.text(M, 53, "ONSSA - Division de la securite sanitaire des produits alimentaires - Casablanca-Settat", 6, False, MUTED)
+    s.text(right, 36, "CERTIFICAT N", 6, False, MUTED, "r")
+    s.text(right, 50, "ONSSA/CS/2026/014-AR", 10.5, True, ACCENT, "r")
+    s.hline(M, 62, right, NAVY, 1)
+
+    s.rect(M, 70, cw, 58, NAVY, None)
+    s.text(M + 14, 96, "CERTIFICAT SANITAIRE POUR L'EXPORTATION", 15.5, True, white)
+    s.text(M + 14, 114, "Huile d'argan - usage cosmetique - denree transformee - origine Maroc", 7.2, False, HexColor("#c8cede"))
+    s.text(right - 14, 114, "Exemplaire original", 6.8, False, HexColor("#c8cede"), "r")
+
+    # 1 exportateur / 2 destinataire
+    s.rect(M, 136, 259, 76, FILL, BORDER)
+    s.label(M + 5, 146, "1  EXPORTATEUR")
+    s.value(M + 5, 159, SELLER["name"], 8.6)
+    s.text(M + 5, 170, SELLER["addr1"], 6.8)
+    s.text(M + 5, 179, SELLER["addr2"], 6.8)
+    s.text(M + 5, 190, "ICE " + SELLER["ice"], 6.2, False, MUTED)
+    s.text(M + 5, 200, "Agrement ONSSA 06/EXP/2024/1187", 6.2, False, MUTED)
+
+    s.rect(M + 263, 136, 264, 76, None, BORDER)
+    s.label(M + 268, 146, "2  DESTINATAIRE")
+    s.value(M + 268, 159, BUYER["name"], 8.6)
+    s.text(M + 268, 170, BUYER["addr1"], 6.8)
+    s.text(M + 268, 179, BUYER["addr2"], 6.8)
+    s.text(M + 268, 190, "SIRET " + BUYER["siret"], 6.2, False, MUTED)
+    s.text(M + 268, 200, BUYER["contact"], 6.2, False, MUTED)
+
+    # 3 marchandise / 4 origine
+    s.rect(M, 218, 340, 92, None, BORDER)
+    s.label(M + 5, 228, "3  MARCHANDISE")
+    s.value(M + 5, 242, "HUILE D'ARGAN COSMETIQUE BIO 100 ML", 7.6)
+    s.text(M + 5, 253, "Flacon verre ambre 100 ml - 12 flacons / carton", 6.6)
+    s.text(M + 5, 264, "Code SH 1515.90.90.00 - lot LOT-AR-2026-014", 6.6, False, MUTED)
+    s.text(M + 5, 278, "1 200 flacons - 100 cartons - 5 palettes", 6.6)
+    s.text(M + 5, 289, "Net 360 kg - brut 500 kg - 7,000 m3", 6.6, False, MUTED)
+    s.text(M + 5, 302, "Temperature ambiante - marchandise non dangereuse", 6, False, MUTED, italic=True)
+
+    s.rect(M + 344, 218, 183, 92, FILL, BORDER)
+    s.label(M + 349, 228, "4  ORIGINE ET UNITE")
+    s.text(M + 349, 242, "Maroc", 7.6, True)
+    s.text(M + 349, 253, "Extraction : Essaouira", 6.4, False, MUTED)
+    s.text(M + 349, 263, "Conditionnement : Casablanca", 6.4, False, MUTED)
+    s.text(M + 349, 277, "Unite agreee", 6.2, False, MUTED)
+    s.value(M + 349, 288, "UC-2026-014", 7.4)
+
+    # 5 analyses du lot
+    ty = 324
+    s.rect(M, ty, cw, 19, NAVY, None)
+    s.text(M + 6, ty + 13, "5  ANALYSES DU LOT", 6.6, True, white)
+    s.text(M + 250, ty + 13, "RESULTAT", 6.2, True, white)
+    s.text(right - 6, ty + 13, "LIMITE / REFERENCE", 6.2, True, white, "r")
+    analyses = [
+        ("Aspect", "Limpide, jaune dore", "Conforme"),
+        ("Odeur et saveur", "Franche, sans rancissement", "Conforme"),
+        ("Acidite libre (acide oleique)", "0,32 %", "0,50 % max"),
+        ("Indice de peroxyde", "3,8 meq O2/kg", "10 max"),
+        ("Indice de refraction (20 C)", "1,4690", "1,4650 - 1,4720"),
+        ("Matieres insolubles", "0,04 %", "0,10 % max"),
+        ("Corps etrangers", "Absence", "Absence"),
+        ("Analyse microbiologique", "Conforme", "ISO 21149 / 17516"),
+        ("Metaux lourds (Pb, Cd, As)", "Conforme", "0,5 ppm max"),
+    ]
+    for k, (par, val, lim) in enumerate(analyses):
+        y = ty + 19 + k * 18
+        s.rect(M, y, cw, 18, FILL if k % 2 == 0 else None, BORDER, 0.4)
+        s.text(M + 6, y + 12, par, 6.6, False, INK)
+        s.text(M + 250, y + 12, val, 6.6, True, INK)
+        s.text(right - 6, y + 12, lim, 6.4, False, MUTED, "r")
+
+    # 6 attestation
+    ay = 516
+    s.rect(M, ay, cw, 96, ACCENT_SOFT, BORDER)
+    s.text(M + 8, ay + 15, "6  ATTESTATION", 6.4, True, MUTED)
+    for i, ln in enumerate([
+        "Nous certifions que les produits designes ci-dessus ont ete produits, controles et",
+        "emballes dans un etablissement agree, conformement a la loi 28-07 relative a la securite",
+        "sanitaire des produits alimentaires et aux normes en vigueur. Ils sont propres a",
+        "l'exportation vers la France et ne presentent aucun risque pour le consommateur.",
+    ]):
+        s.text(M + 8, ay + 31 + i * 12, ln, 7.2, False, INK)
+
+    # 7 validite
+    vy = 628
+    s.rect(M, vy, cw, 28, FILL, BORDER)
+    s.label(M + 8, vy + 11, "7  VALIDITE")
+    s.text(M + 8, vy + 24, "Six mois - jusqu'au 02/05/2027 - pour un seul envoi (1 200 flacons).", 7, False, INK)
+
+    # 8 et 9 signatures
+    sy = 686
+    half = (cw - 12) / 2
+    s.rect(M, sy, half, 104, None, BORDER)
+    s.text(M + 8, sy + 14, "8  LE DIRECTEUR REGIONAL", 6.2, True, MUTED)
+    s.text(M + 8, sy + 28, "ONSSA - Casablanca-Settat", 7.2, True)
+    s.text(M + 8, sy + 92, "Cachet et signature", 6, False, MUTED, italic=True)
+
+    s.rect(M + half + 12, sy, half, 104, None, BORDER)
+    s.text(M + half + 20, sy + 14, "9  VISA DU SERVICE EXPORT", 6.2, True, MUTED)
+    s.text(M + half + 20, sy + 28, "Casablanca, le " + OP["date"], 7.2, True)
+    s.text(M + half + 20, sy + 92, "Nom, visa et cachet du responsable", 6, False, MUTED, italic=True)
+
+    s.text(M, 812, "Modele d'illustration rempli avec les donnees fictives de l'operation EXP-2026-014 -",
+           6, False, MUTED, italic=True)
+    s.text(M, 822, "ne constitue pas un certificat sanitaire officiel - aucun systeme ONSSA n'est connecte.",
+           6, False, MUTED, italic=True)
+    s.save()
+
+
 # ---------------------------------------------------------------- rendu
 def render(pdf_path: Path, png_path: Path, dpi: int = 150):
     doc = pymupdf.open(pdf_path)
@@ -619,6 +735,7 @@ def main():
         (draw_facture, OUT / "_facture.pdf", "02-facture.png"),
         (draw_cmr, OUT / "_cmr.pdf", "03-cmr-lettre-de-voiture.png"),
         (draw_colisage, OUT / "_colisage.pdf", "04-liste-de-colisage.png"),
+        (draw_onssa, OUT / "_onssa.pdf", "05-certificat-onssa.png"),
     ]
     for fn, pdf, out_name in jobs:
         fn()

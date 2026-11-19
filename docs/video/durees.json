@@ -1,5 +1,5 @@
 {
-  "total_s": 354.812,
+  "total_s": 405.052,
   "segments": [
     {
       "id": "00-bonjour",
@@ -137,22 +137,40 @@
       "fin": 311.748
     },
     {
+      "id": "14b-documents",
+      "titre": "Les pièces du dossier",
+      "texte": "Ces décisions laissent des pièces. La déclaration en douane, la facture, la lettre de voiture, la liste de colisage, et le certificat sanitaire de l'ONSSA. Mêmes poids, mêmes valeurs, mêmes références : ce qui est facturé est ce qui est transporté, et ce qui est transporté est ce qui est déclaré. Le dossier se vérifie document par document.",
+      "scene": 19,
+      "voix_s": 23.83,
+      "debut": 311.148,
+      "fin": 336.28
+    },
+    {
       "id": "15-conclusion",
       "titre": "Conclusion",
       "texte": "Des règles pour calculer. Une intelligence artificielle bornée pour rédiger. Un humain pour décider. C'est tout, et c'est vérifiable. Les données sont estimatives et fictives : aucun système officiel n'est connecté.",
       "scene": 13,
       "voix_s": 16.49,
-      "debut": 311.148,
-      "fin": 328.936
+      "debut": 335.68,
+      "fin": 353.468
+    },
+    {
+      "id": "15b-documentation",
+      "titre": "Documentation et dépôt",
+      "texte": "Rien de tout cela ne tient au hasard. Le dossier professionnel, l'étude de marché sourcée, le guide de démonstration et les vingt-cinq diapositives sont rangés avec le code, les données et les livrables sur mon dépôt GitHub : Rouchdi Tech, Argania Export. La vidéo raconte ; la documentation permet de vérifier, puis de refaire.",
+      "scene": 18,
+      "voix_s": 22.46,
+      "debut": 352.868,
+      "fin": 376.632
     },
     {
       "id": "16-merci",
       "titre": "Merci — à bientôt",
-      "texte": "Merci de votre attention. Tout le travail — le code, les données, les livrables et la vidéo — est organisé sur mon dépôt GitHub, à l'adresse rouchdi-tech, Argania export. Si vous retenez une chose : les règles calculent, l'intelligence artificielle rédige, et l'humain décide. Les données présentées sont estimatives et fictives. Merci, et à bientôt.",
+      "texte": "Merci de votre attention. Tout le travail — le code, les données, les livrables et la vidéo — est organisé sur mon dépôt GitHub : Rouchdi Tech, Argania Export. L'adresse complète est affichée à l'écran. Si vous retenez une chose : les règles calculent, l'intelligence artificielle rédige, et l'humain décide. Les données présentées sont estimatives et fictives. Merci, et à bientôt.",
       "scene": 17,
-      "voix_s": 25.18,
-      "debut": 328.336,
-      "fin": 354.812
+      "voix_s": 27.72,
+      "debut": 376.032,
+      "fin": 405.052
     }
   ]
 }
