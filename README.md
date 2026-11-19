@@ -320,7 +320,7 @@ python -m http.server 8099 --directory docs
 | 18 règles, dont 5 bloquantes | [`src/lib/dataset.ts`](src/lib/dataset.ts), tableau `RULES` |
 | 26 entrées de journal | [`docs/livrables/07_JOURNAL_nominal.xlsx`](docs/livrables/07_JOURNAL_nominal.xlsx) |
 | Neuf livrables et run courant | [`docs/livrables/MANIFESTE.txt`](docs/livrables/MANIFESTE.txt) |
-| Capture du cockpit | [`docs/images/01-cockpit.png`](docs/images/01-cockpit.png) |
+| Capture du cockpit dans le rapport | [`docs/livrables/01_RAPPORT_PROFESSIONNEL.pdf`](docs/livrables/01_RAPPORT_PROFESSIONNEL.pdf), page 6 |
 | Deux scénarios, 12 anomalies | Bouton « Perturbé » dans le cockpit ; 2 bloquantes |
 | Workflow de 17 nœuds | [`docs/workflow/n8n/argania-export-7-etapes.json`](docs/workflow/n8n/argania-export-7-etapes.json) |
 | Types et build | Badge CI en haut de ce README |
