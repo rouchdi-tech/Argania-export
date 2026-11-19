@@ -9,21 +9,20 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
   :root {
-    --bg: #f0f2f5;
-    --bg-grad: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
-    --card: rgba(255,255,255,0.92);
-    --card-solid: #ffffff;
-    --night: #1e1b2e;
-    --accent: #742774;
-    --accent-2: #667eea;
-    --accent-soft: #ede7f3;
-    --muted: #6b6b7b;
-    --border: #e8e6ef;
-    --ok: #0e9f6e;
-    --warn: #e02424;
-    --info: #3b82f6;
-    --shadow: 0 4px 20px rgba(102,126,234,.12), 0 1px 3px rgba(0,0,0,.06);
-    --shadow-hover: 0 8px 30px rgba(102,126,234,.22), 0 2px 6px rgba(0,0,0,.08);
+    --bg: #eef0f4;
+    --card: rgba(255,255,255,0.94);
+    --night: #12111a;
+    --accent: #5b14f5;
+    --accent-deep: #4207c4;
+    --accent-2: #7c5cff;
+    --accent-soft: #ede7ff;
+    --muted: #62626e;
+    --border: #e4e4ea;
+    --ok: #13764a;
+    --warn: #b42318;
+    --info: #2b5bd7;
+    --shadow: 0 4px 20px rgba(30, 20, 70, .08), 0 1px 3px rgba(0,0,0,.05);
+    --shadow-hover: 0 8px 30px rgba(30, 20, 70, .14), 0 2px 6px rgba(0,0,0,.06);
     --radius: 14px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -35,33 +34,41 @@
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
   }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 2px; }
+
   /* Header */
   header {
-    background: var(--bg-grad);
+    background: linear-gradient(120deg, #12111a 0%, #241a4d 55%, var(--accent-deep) 100%);
     color: #fff;
-    padding: 24px 32px;
+    padding: 22px 32px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    box-shadow: 0 4px 24px rgba(102,126,234,.35);
+    gap: 16px;
+    box-shadow: 0 4px 24px rgba(20, 10, 60, .28);
     position: sticky;
     top: 0;
     z-index: 100;
-    backdrop-filter: blur(10px);
   }
   .header-left { display: flex; align-items: center; gap: 14px; }
   .logo {
     width: 44px; height: 44px;
-    background: rgba(255,255,255,.2);
+    background: rgba(255,255,255,.12);
     border-radius: 12px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 22px;
-    backdrop-filter: blur(4px);
-    border: 1px solid rgba(255,255,255,.3);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    border: 1px solid rgba(255,255,255,.25);
   }
   header h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.3px; }
-  header p { margin: 2px 0 0; font-size: 12.5px; opacity: .85; font-weight: 400; }
-  .slicer-group { display: flex; gap: 8px; background: rgba(255,255,255,.12); padding: 4px; border-radius: 10px; border: 1px solid rgba(255,255,255,.2); }
+  header p { margin: 2px 0 0; font-size: 12.5px; opacity: .82; font-weight: 400; }
+  .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .slicer-group { display: flex; gap: 4px; background: rgba(255,255,255,.1); padding: 4px; border-radius: 10px; border: 1px solid rgba(255,255,255,.2); }
   .slicer {
     background: transparent;
     border: none;
@@ -71,11 +78,24 @@
     font-size: 13px;
     font-weight: 500;
     cursor: pointer;
-    transition: all .25s ease;
+    transition: background .2s ease, color .2s ease;
     font-family: inherit;
   }
   .slicer:hover { background: rgba(255,255,255,.15); }
-  .slicer.active { background: #fff; color: var(--accent); font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+  .slicer.active { background: #fff; color: var(--accent-deep); font-weight: 600; }
+  .print-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.35);
+    color: #fff;
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-size: 12.5px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .2s ease;
+  }
+  .print-btn:hover { background: rgba(255,255,255,.16); }
 
   .container { max-width: 1440px; margin: 0 auto; padding: 24px 28px 40px; }
 
@@ -84,16 +104,15 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 16px;
-    margin-bottom: 22px;
+    margin-bottom: 10px;
   }
   .kpi {
     background: var(--card);
     border-radius: var(--radius);
     padding: 18px 20px;
     box-shadow: var(--shadow);
-    border: 1px solid rgba(255,255,255,.6);
-    backdrop-filter: blur(8px);
-    transition: all .3s ease;
+    border: 1px solid rgba(255,255,255,.7);
+    transition: transform .25s ease, box-shadow .25s ease;
     position: relative;
     overflow: hidden;
   }
@@ -102,16 +121,29 @@
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 3px;
-    background: var(--bg-grad);
-    opacity: .7;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+    opacity: .75;
   }
   .kpi:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
   .kpi .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; font-weight: 600; }
   .kpi .value { font-size: 28px; font-weight: 800; margin-top: 8px; letter-spacing: -.5px; }
   .kpi .delta { font-size: 12px; margin-top: 6px; color: var(--muted); font-weight: 400; }
+  .kpi .vs {
+    display: inline-block;
+    margin-top: 7px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .kpi .vs.warn { background: #fee4e2; color: #912018; }
+  .kpi .vs.ok { background: #d1fae5; color: #065f46; }
   .kpi.ok .value { color: var(--ok); }
   .kpi.warn .value { color: var(--warn); }
   .kpi.info .value { color: var(--info); }
+
+  .ref-note { font-size: 11.5px; color: var(--muted); margin: 0 0 18px; }
+  .ref-note[hidden] { display: none; }
 
   /* Grid */
   .grid {
@@ -124,9 +156,8 @@
     border-radius: var(--radius);
     padding: 20px 22px;
     box-shadow: var(--shadow);
-    border: 1px solid rgba(255,255,255,.6);
-    backdrop-filter: blur(8px);
-    transition: all .3s ease;
+    border: 1px solid rgba(255,255,255,.7);
+    transition: box-shadow .25s ease;
   }
   .card:hover { box-shadow: var(--shadow-hover); }
   .card h3 {
@@ -143,27 +174,44 @@
   .card h3::before {
     content: '';
     width: 4px; height: 14px;
-    background: var(--bg-grad);
+    background: linear-gradient(180deg, var(--accent) 0%, var(--accent-2) 100%);
     border-radius: 2px;
   }
+  .card .note { margin-top: 12px; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+  .card .summary { margin-top: 10px; font-size: 12px; color: var(--night); font-weight: 500; }
   .span-4 { grid-column: span 4; }
   .span-6 { grid-column: span 6; }
   .span-8 { grid-column: span 8; }
   .span-12 { grid-column: span 12; }
+
+  /* Filters */
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .filter {
+    border: 1px solid var(--border);
+    background: #f6f6f9;
+    color: var(--muted);
+    border-radius: 20px;
+    padding: 6px 13px;
+    font-size: 12px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .filter:hover { color: var(--night); border-color: #cfcfd8; }
+  .filter.active { background: var(--night); border-color: var(--night); color: #fff; }
 
   /* Tables */
   .table-wrap { overflow-x: auto; border-radius: 10px; }
   .table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
   .table th, .table td { padding: 10px 14px; text-align: left; }
   .table th {
-    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+    background: linear-gradient(115deg, var(--accent-deep) 0%, var(--accent) 100%);
     color: #fff;
     font-weight: 600;
     font-size: 12px;
     text-transform: uppercase;
     letter-spacing: .5px;
-    position: sticky;
-    top: 0;
   }
   .table th:first-child { border-top-left-radius: 10px; }
   .table th:last-child { border-top-right-radius: 10px; }
@@ -182,8 +230,8 @@
     letter-spacing: .3px;
   }
   .badge.ok { background: #d1fae5; color: #065f46; }
-  .badge.warn { background: #fee2e2; color: #991b1b; }
-  .badge.info { background: var(--accent-soft); color: var(--accent); }
+  .badge.warn { background: #fee4e2; color: #912018; }
+  .badge.info { background: var(--accent-soft); color: var(--accent-deep); }
   .badge.muted { background: #f3f4f6; color: var(--muted); }
 
   canvas { max-height: 300px; }
@@ -197,24 +245,22 @@
     border-top: 1px solid var(--border);
     margin-top: 20px;
   }
-  footer strong { color: var(--accent); }
+  footer strong { color: var(--accent-deep); }
 
-  /* Animations */
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  .kpi, .card { animation: fadeUp .5s ease both; }
-  .kpi:nth-child(1){animation-delay:.05s}
-  .kpi:nth-child(2){animation-delay:.1s}
-  .kpi:nth-child(3){animation-delay:.15s}
-  .kpi:nth-child(4){animation-delay:.2s}
-  .kpi:nth-child(5){animation-delay:.25s}
-  .kpi:nth-child(6){animation-delay:.3s}
-  .kpi:nth-child(7){animation-delay:.35s}
-  .kpi:nth-child(8){animation-delay:.4s}
-  .kpi:nth-child(9){animation-delay:.45s}
-  .kpi:nth-child(10){animation-delay:.5s}
+  .kpi, .card { animation: fadeUp .45s ease both; }
+  .kpi:nth-child(2){animation-delay:.04s}
+  .kpi:nth-child(3){animation-delay:.08s}
+  .kpi:nth-child(4){animation-delay:.12s}
+  .kpi:nth-child(5){animation-delay:.16s}
+  .kpi:nth-child(6){animation-delay:.2s}
+  .kpi:nth-child(7){animation-delay:.24s}
+  .kpi:nth-child(8){animation-delay:.28s}
+  .kpi:nth-child(9){animation-delay:.32s}
+  .kpi:nth-child(10){animation-delay:.36s}
 
   @media (max-width: 900px) {
     .span-4, .span-6, .span-8 { grid-column: span 12; }
@@ -225,49 +271,71 @@
     .container { padding: 14px; }
     .kpi .value { font-size: 22px; }
   }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+  @media print {
+    @page { size: A4 landscape; margin: 10mm; }
+    body { background: #fff; }
+    header { position: static; box-shadow: none; padding: 12px 0; background: #fff !important; color: var(--night); }
+    .logo { border-color: var(--border); background: var(--accent-soft); color: var(--accent-deep); }
+    header p { opacity: 1; color: var(--muted); }
+    .slicer-group, .print-btn, .filters { display: none !important; }
+    .kpi, .card { break-inside: avoid; box-shadow: none; border: 1px solid var(--border); animation: none; background: #fff; }
+    .card:hover, .kpi:hover { transform: none; box-shadow: none; }
+    footer { margin-top: 8px; }
+  }
 </style>
 </head>
 <body>
 <header>
   <div class="header-left">
-    <div class="logo">🌿</div>
+    <div class="logo" aria-hidden="true">AC</div>
     <div>
       <h1>Tableau de bord — Chaîne IA export</h1>
       <p>Argania Cosmétique SARL · Opération EXP-2026-014 · Casablanca → Lyon · Incoterms® 2020 FCA</p>
     </div>
   </div>
-  <div class="slicer-group">
-    <button class="slicer active" onclick="setScenario('nominal',this)">Nominal</button>
-    <button class="slicer" onclick="setScenario('perturbe',this)">Perturbé</button>
+  <div class="header-actions">
+    <div class="slicer-group" role="group" aria-label="Jeu de données">
+      <button class="slicer active" aria-pressed="true" onclick="setScenario('nominal', this)">Nominal</button>
+      <button class="slicer" aria-pressed="false" onclick="setScenario('perturbe', this)">Perturbé</button>
+    </div>
+    <button class="print-btn" type="button" onclick="window.print()">Imprimer / PDF</button>
   </div>
 </header>
 
-<div class="container">
-  <div class="kpi-row" id="kpiRow"></div>
+<main class="container">
+  <div class="kpi-row" id="kpiRow" aria-live="polite"></div>
+  <p class="ref-note" id="refNote" hidden>Écarts calculés par rapport au run nominal, par le même moteur de règles.</p>
 
   <div class="grid">
     <div class="card span-6">
-      <h3>Comparateur transport (EUR)</h3>
-      <canvas id="chartTransport"></canvas>
+      <h3>Comparateur transport — coût complet (EUR)</h3>
+      <canvas id="chartTransport" role="img" aria-label="Coût complet par transitaire, en euros"></canvas>
+      <p class="note" id="transportNote"></p>
     </div>
     <div class="card span-6">
-      <h3>Réconciliation des coûts (EUR)</h3>
-      <canvas id="chartCosts"></canvas>
+      <h3>Budget vs réalisé (EUR)</h3>
+      <canvas id="chartCosts" role="img" aria-label="Budget et coûts réalisés par ligne de coût, en euros"></canvas>
+      <p class="summary" id="costSummary"></p>
     </div>
     <div class="card span-4">
       <h3>Couverture des risques</h3>
-      <canvas id="chartRisk"></canvas>
+      <canvas id="chartRisk" role="img" aria-label="Part des risques couverts et exposés"></canvas>
     </div>
     <div class="card span-4">
       <h3>Champs douaniers exploitables</h3>
-      <canvas id="chartDouane"></canvas>
+      <canvas id="chartDouane" role="img" aria-label="Champs douaniers exploitables et non exploitables"></canvas>
     </div>
     <div class="card span-4">
       <h3>Gain de temps (heures)</h3>
-      <canvas id="chartTime"></canvas>
+      <canvas id="chartTime" role="img" aria-label="Heures de production manuelles et automatisées"></canvas>
     </div>
     <div class="card span-12">
       <h3>Journal d'expédition — événements</h3>
+      <div class="filters" id="eventFilters" role="group" aria-label="Filtrer les événements de suivi"></div>
       <div class="table-wrap">
         <table class="table" id="eventsTable"></table>
       </div>
@@ -279,7 +347,7 @@
       </div>
     </div>
   </div>
-</div>
+</main>
 
 <footer>
   Données estimatives et fictives · <strong>AYMANE ROUCHDI</strong> (Apogée 24010384) — ENCG SETTAT · Projet professionnel 2026
@@ -291,7 +359,7 @@ const DATA = {
     kpis: [
       { label: "Valeur opération", value: "28 800 EUR", delta: "1 200 × 24,00 EUR", cls: "" },
       { label: "Poids taxable", value: "2 331 kg", delta: "max(500 ; 7 m³ × 333)", cls: "" },
-      { label: "Coût complet transport", value: "2 501,70 EUR", delta: "fret 2 350,40 + assurance", cls: "ok" },
+      { label: "Coût complet transport", value: "2 501,70 EUR", delta: "Atlas Freight retenu", cls: "ok" },
       { label: "Transit", value: "8,1 j", delta: "retard 17,8 h", cls: "" },
       { label: "Valeur en douane", value: "312 480 MAD", delta: "28 800 × 10,85", cls: "" },
       { label: "Champs douaniers", value: "12 / 16", delta: "4 contrôles sur 6", cls: "ok" },
@@ -300,8 +368,15 @@ const DATA = {
       { label: "Gain de temps", value: "−86,9 %", delta: "16 h → 2,1 h", cls: "ok" },
       { label: "Anomalies", value: "4", delta: "0 bloquante · 3 alertes", cls: "ok" },
     ],
-    transport: { labels: ["Routier groupé", "Aérien", "Maritime LCL"], values: [2501.70, 4100, 2100], colors: ["#742774","#d83b01","#0e9f6e"] },
+    transport: {
+      offers: [
+        { label: "Atlas Freight", value: 2501.70, retained: true },
+        { label: "Maghreb Logistique", value: 2618.67, retained: false },
+      ],
+      note: "Atlas Freight retenue : coût complet le plus bas (fret 2 350,40 EUR, BAF 4 % inclus), dans la fenêtre de 8 jours.",
+    },
     costs: { labels: ["Fret + BAF","Assurance","Emballage","Transport local","Douane","Certification","Banque"], budget: [2400,100,180,120,90,300,72], actual: [2350.40,100.80,196,145,110,320,78] },
+    costSummary: "Réalisé 3 300,20 EUR · écart +38,20 EUR (+1,2 % du budget) · réconciliation vérifiée",
     risk: { covered: 81.3, exposed: 18.7 },
     douane: { ok: 12, nok: 4 },
     time: { manuel: 16, auto: 2.1 },
@@ -317,22 +392,39 @@ const DATA = {
       ["EVT-009","09/11 10:00","Livraison tentée, réceptionnaire absent","incident"],
       ["EVT-010","10/11 11:45","Livraison effective, réserves mineures","livré"],
     ],
+    risks: [
+      ["RK1","Impayé du solde (70 %)","2","5","10","élevé","partiel"],
+      ["RK2","Retard de règlement (45 jours)","3","3","9","moyen","couvert"],
+      ["RK3","Variation EUR / MAD","3","3","9","moyen","non couvert"],
+      ["RK4","Avarie / casse en transport","2","3","6","moyen","couvert"],
+      ["RK5","Non-conformité étiquetage / CPNP","2","5","10","élevé","couvert"],
+      ["RK6","Document d'origine absent au départ","2","4","8","moyen","couvert"],
+      ["RK7","Retard transitaire > 8 jours","3","3","9","moyen","couvert"],
+      ["RK8","Litige sur réserves de réception","3","2","6","moyen","couvert"],
+    ],
   },
   perturbe: {
     kpis: [
       { label: "Valeur opération", value: "28 800 EUR", delta: "1 200 × 24,00 EUR", cls: "" },
       { label: "Poids taxable", value: "2 331 kg", delta: "max(500 ; 7 m³ × 333)", cls: "" },
-      { label: "Coût complet transport", value: "2 618,67 EUR", delta: "Maghreb Logistique", cls: "warn" },
+      { label: "Coût complet transport", value: "2 618,67 EUR", delta: "Maghreb Logistique retenu", cls: "warn", vs: "+116,97 EUR vs nominal" },
       { label: "Transit", value: "8,1 j", delta: "retard 17,8 h", cls: "" },
       { label: "Valeur en douane", value: "312 480 MAD", delta: "28 800 × 10,85", cls: "" },
-      { label: "Champs douaniers", value: "10 / 16", delta: "3 contrôles sur 6", cls: "warn" },
-      { label: "Couverture risques", value: "75,0 %", delta: "exposition 20 160 EUR", cls: "warn" },
-      { label: "Marge nette", value: "49,8 %", delta: "14 330,20 EUR", cls: "warn" },
+      { label: "Champs douaniers", value: "10 / 16", delta: "3 contrôles sur 6", cls: "warn", vs: "−2 champs vs nominal" },
+      { label: "Couverture risques", value: "75,0 %", delta: "exposition 20 160 EUR", cls: "warn", vs: "−6,3 pts vs nominal" },
+      { label: "Marge nette", value: "49,8 %", delta: "14 330,20 EUR", cls: "warn", vs: "−0,4 pt vs nominal" },
       { label: "Gain de temps", value: "−86,9 %", delta: "16 h → 2,1 h", cls: "ok" },
-      { label: "Anomalies", value: "12", delta: "2 bloquantes", cls: "warn" },
+      { label: "Anomalies", value: "12", delta: "2 bloquantes", cls: "warn", vs: "+8 vs nominal" },
     ],
-    transport: { labels: ["Routier groupé", "Aérien", "Maritime LCL"], values: [2618.67, 4100, 2100], colors: ["#d83b01","#d83b01","#0e9f6e"] },
+    transport: {
+      offers: [
+        { label: "Maghreb Logistique", value: 2618.67, retained: true },
+        { label: "Atlas Freight", value: 2614.70, retained: false },
+      ],
+      note: "Écart de 3,97 EUR seulement (0,15 %, sous le seuil de 2 %) : la règle retient Maghreb Logistique, plus rapide (6 jours).",
+    },
     costs: { labels: ["Fret + BAF","Assurance","Emballage","Transport local","Douane","Certification","Banque"], budget: [2400,100,180,120,90,300,72], actual: [2480,100.80,196,145,110,320,78] },
+    costSummary: "Réalisé 3 429,80 EUR · écart +167,80 EUR (+5,1 % du budget) · réconciliation vérifiée",
     risk: { covered: 75.0, exposed: 25.0 },
     douane: { ok: 10, nok: 6 },
     time: { manuel: 16, auto: 2.1 },
@@ -350,102 +442,172 @@ const DATA = {
       ["EVT-009","09/11 10:00","Livraison tentée, réceptionnaire absent","incident"],
       ["EVT-010","10/11 11:45","Livraison effective, réserves mineures","livré"],
     ],
+    risks: [
+      ["RK1","Impayé du solde (70 %)","4","5","20","critique","non couvert"],
+      ["RK2","Retard de règlement (45 jours)","3","3","9","moyen","couvert"],
+      ["RK3","Variation EUR / MAD","3","3","9","moyen","non couvert"],
+      ["RK4","Avarie / casse en transport","2","3","6","moyen","couvert"],
+      ["RK5","Non-conformité étiquetage / CPNP","2","5","10","élevé","couvert"],
+      ["RK6","Document d'origine absent au départ","2","4","8","moyen","couvert"],
+      ["RK7","Retard transitaire > 8 jours","3","3","9","moyen","couvert"],
+      ["RK8","Litige sur réserves de réception","3","2","6","moyen","couvert"],
+    ],
   },
 };
 
-const RISKS = [
-  ["R1","Retard de transport","2","4","8","moyenne"],
-  ["R2","Perte totale cargaison","1","5","5","élevée"],
-  ["R3","Non-paiement acheteur","2","5","10","élevée"],
-  ["R4","Non-conformité réglementaire","2","4","8","moyenne"],
-  ["R5","Contrefaçon / origine","3","3","9","moyenne"],
-  ["R6","Rupture de charge","2","3","6","faible"],
-  ["R7","Variation de change","2","2","4","faible"],
-  ["R8","Défaut d'étiquetage","1","3","3","faible"],
-  ["R9","Grève / blocage portuaire","2","4","8","moyenne"],
-  ["R10","Défaut de documentation","2","4","8","moyenne"],
-];
-
 let current = 'nominal';
-let charts = {};
+let eventFilter = 'tous';
+const charts = {};
 
-Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
-Chart.defaults.font.size = 12;
-Chart.defaults.color = '#6b6b7b';
+if (window.Chart) {
+  Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+  Chart.defaults.font.size = 12;
+  Chart.defaults.color = '#62626e';
+}
 
-function setScenario(s, btn) {
-  current = s;
-  document.querySelectorAll('.slicer').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+function setScenario(scenario, btn) {
+  current = scenario;
+  eventFilter = 'tous';
+  document.querySelectorAll('.slicer').forEach((b) => {
+    const active = b === btn;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-pressed', String(active));
+  });
   render();
 }
 
 function renderKPIs() {
   const d = DATA[current];
-  const row = document.getElementById('kpiRow');
-  row.innerHTML = d.kpis.map((k, i) =>
-    `<div class="kpi ${k.cls}" style="animation-delay:${i*.05}s"><div class="label">${k.label}</div><div class="value">${k.value}</div><div class="delta">${k.delta}</div></div>`
+  document.getElementById('kpiRow').innerHTML = d.kpis.map((k, i) =>
+    `<div class="kpi ${k.cls}" style="animation-delay:${i * .04}s">
+      <div class="label">${k.label}</div>
+      <div class="value">${k.value}</div>
+      <div class="delta">${k.delta}</div>
+      ${k.vs ? `<div class="vs warn">${k.vs}</div>` : ''}
+    </div>`
   ).join('');
+  document.getElementById('refNote').hidden = current === 'nominal';
 }
 
 function renderCharts() {
+  if (!window.Chart) return;
   const d = DATA[current];
   const commonOpts = { responsive: true, maintainAspectRatio: true, plugins: { legend: { labels: { usePointStyle: true, padding: 14 } } } };
+  const grid = { color: '#f0f0f5' };
 
-  if (charts.transport) charts.transport.destroy();
+  charts.transport?.destroy();
   charts.transport = new Chart(document.getElementById('chartTransport'), {
     type: 'bar',
-    data: { labels: d.transport.labels, datasets: [{ label: 'Coût (EUR)', data: d.transport.values, backgroundColor: d.transport.colors, borderRadius: 8, borderSkipped: false }] },
-    options: { ...commonOpts, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#f0f0f5' } }, x: { grid: { display: false } } } }
+    data: {
+      labels: d.transport.offers.map((o) => o.label),
+      datasets: [{
+        label: 'Coût complet (EUR)',
+        data: d.transport.offers.map((o) => o.value),
+        backgroundColor: d.transport.offers.map((o) => o.retained ? '#5b14f5' : '#c9c9d1'),
+        borderRadius: 8,
+        borderSkipped: false,
+      }],
+    },
+    options: { ...commonOpts, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid }, x: { grid: { display: false } } } },
   });
+  document.getElementById('transportNote').textContent = d.transport.note;
 
-  if (charts.costs) charts.costs.destroy();
+  charts.costs?.destroy();
   charts.costs = new Chart(document.getElementById('chartCosts'), {
     type: 'bar',
-    data: { labels: d.costs.labels, datasets: [
-      { label: 'Budgété', data: d.costs.budget, backgroundColor: 'rgba(102,126,234,.35)', borderRadius: 6, borderSkipped: false },
-      { label: 'Réel', data: d.costs.actual, backgroundColor: '#742774', borderRadius: 6, borderSkipped: false },
-    ]},
-    options: { ...commonOpts, scales: { y: { beginAtZero: true, grid: { color: '#f0f0f5' } }, x: { grid: { display: false } } } }
+    data: {
+      labels: d.costs.labels,
+      datasets: [
+        { label: 'Budgété', data: d.costs.budget, backgroundColor: 'rgba(124,92,255,.32)', borderRadius: 6, borderSkipped: false },
+        { label: 'Réel', data: d.costs.actual, backgroundColor: '#5b14f5', borderRadius: 6, borderSkipped: false },
+      ],
+    },
+    options: { ...commonOpts, scales: { y: { beginAtZero: true, grid }, x: { grid: { display: false } } } },
   });
+  document.getElementById('costSummary').textContent = d.costSummary;
 
-  if (charts.risk) charts.risk.destroy();
+  charts.risk?.destroy();
   charts.risk = new Chart(document.getElementById('chartRisk'), {
     type: 'doughnut',
-    data: { labels: ['Couvert','Exposé'], datasets: [{ data: [d.risk.covered, d.risk.exposed], backgroundColor: ['#0e9f6e','#e02424'], borderWidth: 0, hoverOffset: 8 }] },
-    options: { ...commonOpts, cutout: '68%', plugins: { legend: { position: 'bottom' } } }
+    data: { labels: ['Couvert','Exposé'], datasets: [{ data: [d.risk.covered, d.risk.exposed], backgroundColor: ['#13764a','#b42318'], borderWidth: 0, hoverOffset: 8 }] },
+    options: { ...commonOpts, cutout: '68%', plugins: { legend: { position: 'bottom' } } },
   });
 
-  if (charts.douane) charts.douane.destroy();
+  charts.douane?.destroy();
   charts.douane = new Chart(document.getElementById('chartDouane'), {
     type: 'doughnut',
-    data: { labels: ['Exploitables','Non exploitables'], datasets: [{ data: [d.douane.ok, d.douane.nok], backgroundColor: ['#742774','#d1d5db'], borderWidth: 0, hoverOffset: 8 }] },
-    options: { ...commonOpts, cutout: '68%', plugins: { legend: { position: 'bottom' } } }
+    data: { labels: ['Exploitables','Non exploitables'], datasets: [{ data: [d.douane.ok, d.douane.nok], backgroundColor: ['#5b14f5','#d1d5db'], borderWidth: 0, hoverOffset: 8 }] },
+    options: { ...commonOpts, cutout: '68%', plugins: { legend: { position: 'bottom' } } },
   });
 
-  if (charts.time) charts.time.destroy();
+  charts.time?.destroy();
   charts.time = new Chart(document.getElementById('chartTime'), {
     type: 'bar',
-    data: { labels: ['Manuel','Automatisé'], datasets: [{ label: 'Heures', data: [d.time.manuel, d.time.auto], backgroundColor: ['rgba(102,126,234,.4)','#742774'], borderRadius: 8, borderSkipped: false }] },
-    options: { ...commonOpts, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#f0f0f5' } }, x: { grid: { display: false } } } }
+    data: { labels: ['Manuel','Automatisé'], datasets: [{ label: 'Heures', data: [d.time.manuel, d.time.auto], backgroundColor: ['rgba(124,92,255,.4)','#5b14f5'], borderRadius: 8, borderSkipped: false }] },
+    options: { ...commonOpts, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid }, x: { grid: { display: false } } } },
   });
 }
 
-function renderTables() {
-  const d = DATA[current];
-  const et = document.getElementById('eventsTable');
-  et.innerHTML = '<thead><tr><th>Code</th><th>Date/heure</th><th>Événement</th><th>Statut</th></tr></thead><tbody>' +
-    d.events.map(e => { const m = {'conforme':'ok','livré':'ok','mineur':'info'}; const cls = m[e[3]] || 'warn'; return `<tr><td><strong>${e[0]}</strong></td><td>${e[1]}</td><td>${e[2]}</td><td><span class="badge ${cls}">${e[3]}</span></td></tr>`; }).join('') + '</tbody>';
+function eventTone(status) {
+  if (status === 'conforme' || status === 'livré') return 'ok';
+  if (status === 'mineur') return 'info';
+  return 'warn';
+}
 
-  const rt = document.getElementById('riskTable');
-  rt.innerHTML = '<thead><tr><th>Code</th><th>Risque</th><th>Prob.</th><th>Impact</th><th>Crit.</th><th>Niveau</th></tr></thead><tbody>' +
-    RISKS.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td><span class="badge ${r[5]==='élevée'?'warn':(r[5]==='moyenne'?'info':'ok')}">${r[5]}</span></td></tr>`).join('') + '</tbody>';
+function isIncident(status) {
+  return status !== 'conforme' && status !== 'livré';
+}
+
+function renderEvents() {
+  const events = DATA[current].events;
+  const toWatch = events.filter((e) => isIncident(e[3])).length;
+  const filters = [
+    { id: 'tous', label: `Tous (${events.length})` },
+    { id: 'incidents', label: `À surveiller (${toWatch})` },
+    { id: 'conformes', label: `Conformes (${events.length - toWatch})` },
+  ];
+
+  document.getElementById('eventFilters').innerHTML = filters.map((f) =>
+    `<button type="button" class="filter ${eventFilter === f.id ? 'active' : ''}" aria-pressed="${eventFilter === f.id}" onclick="setEventFilter('${f.id}')">${f.label}</button>`
+  ).join('');
+
+  const rows = events.filter((e) => eventFilter === 'tous' || (eventFilter === 'incidents') === isIncident(e[3]));
+  document.getElementById('eventsTable').innerHTML =
+    '<caption class="sr-only">Journal des événements d’expédition</caption>' +
+    '<thead><tr><th scope="col">Code</th><th scope="col">Date/heure</th><th scope="col">Événement</th><th scope="col">Statut</th></tr></thead><tbody>' +
+    rows.map((e) =>
+      `<tr><td><strong>${e[0]}</strong></td><td>${e[1]}</td><td>${e[2]}</td><td><span class="badge ${eventTone(e[3])}">${e[3]}</span></td></tr>`
+    ).join('') +
+    '</tbody>';
+}
+
+function setEventFilter(filter) {
+  eventFilter = filter;
+  renderEvents();
+}
+
+function riskTone(level) {
+  if (level === 'critique' || level === 'élevé') return 'warn';
+  if (level === 'moyen') return 'info';
+  return 'ok';
+}
+
+function renderRisks() {
+  document.getElementById('riskTable').innerHTML =
+    '<caption class="sr-only">Registre des risques de l’opération</caption>' +
+    '<thead><tr><th scope="col">Code</th><th scope="col">Risque</th><th scope="col">Prob.</th><th scope="col">Gravité</th><th scope="col">Criticité</th><th scope="col">Niveau</th><th scope="col">Couverture</th></tr></thead><tbody>' +
+    DATA[current].risks.map((r) =>
+      `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><strong>${r[4]}</strong></td>` +
+      `<td><span class="badge ${riskTone(r[5])}">${r[5]}</span></td><td>${r[6]}</td></tr>`
+    ).join('') +
+    '</tbody>';
 }
 
 function render() {
   renderKPIs();
   renderCharts();
-  renderTables();
+  renderEvents();
+  renderRisks();
 }
 
 render();
