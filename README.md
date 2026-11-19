@@ -298,6 +298,23 @@ Tout le dossier de soutenance est rangé dans [`docs/`](docs/README.md).
 | [`docs/dashboard/index.html`](docs/dashboard/index.html) | Tableau de bord autonome, sans build, aligné sur le moteur |
 | [`docs/produit/README.md`](docs/produit/README.md) | Dossier produit : fiche, conditionnement, nomenclature (BOM) et visuels |
 
+### Arborescence
+
+```
+.
+├── src/                 # application React, composants, pages et moteur TypeScript
+│   ├── components/      # coquille, contexte de chaîne, graphiques, UI
+│   ├── lib/             # moteur de règles, données, exports Office, orchestration
+│   ├── pages/           # cockpit et une page par étape L0…L6
+│   └── worker/          # Worker Cloudflare (API /api/chain)
+├── tests/               # tests unitaires du moteur (node:test)
+├── scripts/             # générateurs de documents, images et logigramme
+├── docs/                # documentation, workflow n8n, livrables et dossier
+├── public/              # ressources statiques
+├── .github/workflows/   # CI : types, tests, build et intégrité documentaire
+└── package.json         # scripts et dépendances
+```
+
 GitHub affiche les fichiers HTML comme du code. Pour lire le support en diapositives :
 
 ```sh
