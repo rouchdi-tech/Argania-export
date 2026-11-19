@@ -8,7 +8,8 @@
     "build": "vite build && node scripts/postbuild.mjs",
     "preview": "vite preview",
     "livrables": "vite build --config scripts/livrables/vite.config.ts && node .tools/livrables/build.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --experimental-strip-types tests/engine.test.ts"
   },
   "dependencies": {
     "hono": "^4.13.0",

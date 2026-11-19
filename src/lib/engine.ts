@@ -1,5 +1,5 @@
-import { getDataset, type Dataset, type EventRow, type Piece, type Scenario } from './dataset'
-import { num } from './format'
+import { getDataset, type Dataset, type EventRow, type Piece, type Scenario } from './dataset.ts'
+import { num } from './format.ts'
 
 export type Severity = 'bloquant' | 'majeur' | 'mineur'
 
