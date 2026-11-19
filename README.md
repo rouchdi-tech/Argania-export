@@ -54,12 +54,12 @@ chaque livrable sont rattachés à la même référence.
 
 ![Cockpit du run nominal](docs/images/01-cockpit.png)
 
-*Cockpit du run nominal : indicateurs du run, économie de l'opération par onglets,
+*Cockpit du run nominal : indicateurs du run, économie de l'opération en quatre lectures (marge, transport, paiement, écarts budget),
 signaux de contrôle, chaîne des sept étapes et fiche de l'étape sélectionnée.*
 
-- **Un cockpit interactif** : indicateurs du run, répartition de la valeur, comparateur
-  de cotations cliquable, signaux de contrôle, fiche de chaque étape, chronologie des
-  dix événements d'expédition et journal filtrable.
+- **Un cockpit interactif** : indicateurs comparés au run nominal, répartition de la valeur,
+  comparateur de cotations cliquable, écarts budget par ligne, signaux de contrôle, alertes
+  qui ouvrent leur étape, chronologie filtrable et journal d'exécution.
 - **Une page par étape (L0 à L6)** : fiche technique (utilisateur, problème, entrées,
   workflow, validation, indicateur), contrôles exécutés, tableaux de décision, journal
   horodaté et exports.
