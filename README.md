@@ -52,6 +52,11 @@ chaque livrable sont rattachés à la même référence.
 
 ## Ce que fait l'application
 
+![Cockpit du run nominal](docs/images/01-cockpit.png)
+
+*Cockpit du run nominal : indicateurs du run, économie de l'opération par onglets,
+signaux de contrôle, chaîne des sept étapes et fiche de l'étape sélectionnée.*
+
 - **Un cockpit interactif** : indicateurs du run, répartition de la valeur, comparateur
   de cotations cliquable, signaux de contrôle, fiche de chaque étape, chronologie des
   dix événements d'expédition et journal filtrable.
