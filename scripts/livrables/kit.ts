@@ -7,6 +7,7 @@
  * (src/lib/office.ts) et le PDF est écrit directement en PDF 1.4.
  */
 import { readFileSync } from 'node:fs'
+import { deflateSync, inflateSync } from 'node:zlib'
 import { escapeXml, utf8, zipEntries, type ZipEntry } from '../../src/lib/office'
 
 export type Cell = string | { text: string; span?: number }
@@ -143,6 +144,97 @@ function pngSize(buffer: Buffer) {
     return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) }
   }
   return { width: 1600, height: 900 }
+}
+
+type RasterImage = { width: number; height: number; rgb: Buffer }
+type PdfImage = RasterImage & { name: string }
+
+/**
+ * Décode un PNG 8 bits RGB ou RGBA en pixels RGB opaques (alpha composé sur
+ * blanc). Le générateur PDF n'embarque pas de bibliothèque d'images : ce
+ * décodeur couvre le format produit par les captures de l'application.
+ */
+function decodePng(path: string): RasterImage {
+  const buffer = readFileSync(path)
+  if (buffer.length < 8 || buffer.toString('hex', 0, 8) !== '89504e470d0a1a0a') {
+    throw new Error(`PNG attendu : ${path}`)
+  }
+  let offset = 8
+  let width = 0
+  let height = 0
+  let depth = 0
+  let colorType = 0
+  let interlace = 0
+  const chunks: Buffer[] = []
+  while (offset + 8 <= buffer.length) {
+    const length = buffer.readUInt32BE(offset)
+    const type = buffer.toString('ascii', offset + 4, offset + 8)
+    const data = buffer.subarray(offset + 8, offset + 8 + length)
+    if (type === 'IHDR') {
+      width = data.readUInt32BE(0)
+      height = data.readUInt32BE(4)
+      depth = data[8]
+      colorType = data[9]
+      interlace = data[12]
+    } else if (type === 'IDAT') {
+      chunks.push(data)
+    } else if (type === 'IEND') {
+      break
+    }
+    offset += length + 12
+  }
+  if (!width || !height) throw new Error(`PNG illisible : ${path}`)
+  if (depth !== 8 || (colorType !== 2 && colorType !== 6) || interlace !== 0) {
+    throw new Error(`PNG non pris en charge (profondeur ${depth}, type ${colorType}, entrelacement ${interlace}) : ${path}`)
+  }
+
+  const channels = colorType === 6 ? 4 : 3
+  const stride = width * channels
+  const raw = inflateSync(Buffer.concat(chunks))
+  const rgb = Buffer.alloc(width * height * 3)
+  let previous = Buffer.alloc(stride)
+
+  for (let y = 0; y < height; y++) {
+    const start = y * (stride + 1)
+    const filter = raw[start]
+    const line = raw.subarray(start + 1, start + 1 + stride)
+    const current = Buffer.alloc(stride)
+    for (let x = 0; x < stride; x++) {
+      const left = x >= channels ? current[x - channels] : 0
+      const up = previous[x]
+      const corner = x >= channels ? previous[x - channels] : 0
+      let value = line[x]
+      if (filter === 1) value += left
+      else if (filter === 2) value += up
+      else if (filter === 3) value += (left + up) >> 1
+      else if (filter === 4) {
+        const estimate = left + up - corner
+        const pa = Math.abs(estimate - left)
+        const pb = Math.abs(estimate - up)
+        const pc = Math.abs(estimate - corner)
+        value += pa <= pb && pa <= pc ? left : pb <= pc ? up : corner
+      } else if (filter !== 0) {
+        throw new Error(`Filtre PNG inconnu ${filter} : ${path}`)
+      }
+      current[x] = value & 0xff
+    }
+    for (let x = 0; x < width; x++) {
+      const source = x * channels
+      const target = (y * width + x) * 3
+      if (channels === 3) {
+        rgb[target] = current[source]
+        rgb[target + 1] = current[source + 1]
+        rgb[target + 2] = current[source + 2]
+      } else {
+        const alpha = current[source + 3] / 255
+        for (let channel = 0; channel < 3; channel++) {
+          rgb[target + channel] = Math.round(current[source + channel] * alpha + 255 * (1 - alpha))
+        }
+      }
+    }
+    previous = current
+  }
+  return { width, height, rgb }
 }
 
 function imageBlock(block: { path: string; widthCm: number; caption?: string }, relId: string, id: number) {
@@ -414,6 +506,8 @@ const GREY = '0.4 0.4 0.44 rg'
 
 class PdfDoc {
   pages: string[][] = [[]]
+  pageImages: Set<string>[] = [new Set()]
+  images: PdfImage[] = []
   y = A4.h - MARGIN
   meta: DocMeta
 
@@ -427,6 +521,7 @@ class PdfDoc {
 
   newPage() {
     this.pages.push([])
+    this.pageImages.push(new Set())
     this.y = A4.h - MARGIN
   }
 
@@ -441,7 +536,9 @@ class PdfDoc {
   }
 
   rect(x: number, y: number, w: number, h: number, fill?: string, stroke?: string) {
-    const paint = `${fill ? 'f' : ''}${stroke ? 'S' : ''}` || 'n'
+    // Remplir et border en un seul passage exige l'opérateur « B » : « fS »
+    // n'existe pas et faisait perdre le fond des en-têtes de tableau.
+    const paint = fill && stroke ? 'B' : fill ? 'f' : stroke ? 'S' : 'n'
     // `fill` est soit une couleur complète (« 0.9 0.9 0.9 rg »), soit trois
     // composantes : sans le opérateur « rg », le PDF retombait sur du noir.
     const fillOp = fill ? (/[a-z]\s*$/.test(fill) ? fill : `${fill} rg`) : '0 0 0 rg'
@@ -452,6 +549,17 @@ class PdfDoc {
 
   line(x1: number, y1: number, x2: number, y2: number) {
     this.ops.push(`q 0.72 0.72 0.76 RG 0.5 w ${x1.toFixed(2)} ${y1.toFixed(2)} m ${x2.toFixed(2)} ${y2.toFixed(2)} l S Q`)
+  }
+
+  addImage(image: RasterImage) {
+    const name = `Im${this.images.length + 1}`
+    this.images.push({ ...image, name })
+    return name
+  }
+
+  drawImage(x: number, y: number, w: number, h: number, name: string) {
+    this.ops.push(`q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)} cm /${name} Do Q`)
+    this.pageImages[this.pageImages.length - 1].add(name)
   }
 }
 
@@ -659,11 +767,22 @@ function renderPdf(blocks: Block[], meta: DocMeta) {
       case 'pagebreak':
         doc.newPage()
         break
-      case 'image':
-        doc.ensure(20)
-        doc.y -= 12
-        para(`[${block.caption ?? 'capture'}]`, 8, false, GREY)
+      case 'image': {
+        const image = decodePng(block.path)
+        const width = (block.widthCm / 2.54) * 72
+        const height = (width * image.height) / image.width
+        const caption = block.caption ? wrap(block.caption, 7.6, false, CONTENT_W) : []
+        doc.ensure(10 + height + caption.length * 10 + 10)
+        doc.y -= 10 + height
+        doc.drawImage(MARGIN + (CONTENT_W - width) / 2, doc.y, width, height, doc.addImage(image))
+        doc.y -= 4
+        caption.forEach((line) => {
+          doc.y -= 10
+          doc.text(MARGIN, doc.y, line, 7.6, false, GREY)
+        })
+        doc.y -= 10
         break
+      }
     }
   }
 
@@ -680,13 +799,14 @@ function renderPdf(blocks: Block[], meta: DocMeta) {
     ops.push(`q 0.85 0.85 0.88 RG 0.5 w ${MARGIN} ${MARGIN - 8} m ${A4.w - MARGIN} ${MARGIN - 8} l S Q`)
   })
 
-  return assemblePdf(doc.pages)
+  return assemblePdf(doc.pages, doc.images, doc.pageImages)
 }
 
-function assemblePdf(pages: string[]) {
+function assemblePdf(pages: string[][], images: PdfImage[], pageImages: Set<string>[]) {
   const objects: string[] = []
   const pageCount = pages.length
-  const firstPageObj = 5
+  const firstImageObj = 5
+  const firstPageObj = firstImageObj + images.length
 
   const kids = Array.from({ length: pageCount }, (_, i) => `${firstPageObj + i * 2} 0 R`).join(' ')
 
@@ -695,12 +815,26 @@ function assemblePdf(pages: string[]) {
   objects[3] = `<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>`
   objects[4] = `<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>`
 
+  images.forEach((image, i) => {
+    const data = deflateSync(image.rgb)
+    objects[firstImageObj + i] =
+      `<< /Type /XObject /Subtype /Image /Width ${image.width} /Height ${image.height} ` +
+      `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode /Length ${data.length} >>\n` +
+      `stream\n${data.toString('latin1')}\nendstream`
+  })
+
+  const imageObject = new Map(images.map((image, i) => [image.name, firstImageObj + i]))
+
   pages.forEach((ops, i) => {
     const pageObj = firstPageObj + i * 2
     const contentObj = pageObj + 1
+    const names = [...pageImages[i]]
+    const xobjects = names.length
+      ? ` /XObject << ${names.map((name) => `/${name} ${imageObject.get(name)} 0 R`).join(' ')} >>`
+      : ''
     objects[pageObj] =
       `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${A4.w.toFixed(2)} ${A4.h.toFixed(2)}] ` +
-      `/Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${contentObj} 0 R >>`
+      `/Resources << /Font << /F1 3 0 R /F2 4 0 R >>${xobjects} >> /Contents ${contentObj} 0 R >>`
     const stream = ops.join('\n')
     objects[contentObj] = `<< /Length ${Buffer.byteLength(stream, 'latin1')} >>\nstream\n${stream}\nendstream`
   })

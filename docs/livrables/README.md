@@ -1,6 +1,6 @@
 # Livrables — chaîne IA export (Argania Cosmétique)
 
-Opération **EXP-2026-014** · run nominal **RUN-20261119213016-N** · 1 200 flacons · 28 800,00 EUR · Casablanca → Lyon.
+Opération **EXP-2026-014** · run nominal **RUN-20261119215309-N** · 1 200 flacons · 28 800,00 EUR · Casablanca → Lyon.
 
 Ces fichiers sont **générés depuis le code** par `npm run livrables` : ils reprennent les résultats du moteur
 de règles (`src/lib/engine.ts`), pas une saisie manuelle. Les données sont estimatives et fictives ;
@@ -70,8 +70,8 @@ ces fichiers. Le journal, les anomalies et les montants suivent donc automatique
 
 | Fichier | Rôle | Taille |
 | --- | --- | --- |
-| `01_RAPPORT_PROFESSIONNEL.docx` | Rapport professionnel (Word) | 111.5 Ko |
-| `01_RAPPORT_PROFESSIONNEL.pdf` | Rapport professionnel (PDF) | 90.0 Ko |
+| `01_RAPPORT_PROFESSIONNEL.docx` | Rapport professionnel (Word) | 564.5 Ko |
+| `01_RAPPORT_PROFESSIONNEL.pdf` | Rapport professionnel (PDF) | 491.2 Ko |
 | `02_CARTOGRAPHIE_7_ETAPES.docx` | Cartographie des sept étapes et flux | 73.5 Ko |
 | `02_CARTOGRAPHIE_7_ETAPES.pdf` | Cartographie (PDF) | 57.0 Ko |
 | `03_FICHES_TECHNIQUES_AUTOMATISATION.xlsx` | Fiches techniques L0–L6 | 45.0 Ko |
@@ -90,7 +90,7 @@ ces fichiers. Le journal, les anomalies et les montants suivent donc automatique
 | `04_LIVRABLES/EXP-2026-014_L6_regeneration.xlsx` | L6 — preuve de régénération (entrée modifiée) | 34.2 Ko |
 | `05_DATASETS_ENTREE.xlsx` | Jeux nominal et perturbé + dictionnaire | 86.5 Ko |
 | `06_PROMPTS_REGLES_WORKFLOW.xlsx` | Prompts, règles, paramètres et workflow | 34.6 Ko |
-| `07_PREUVES_CAPTURES_JOURNAUX.docx` | Preuves : captures et journaux | 2143.7 Ko |
+| `07_PREUVES_CAPTURES_JOURNAUX.docx` | Preuves : captures et journaux | 2143.6 Ko |
 | `07_JOURNAL_nominal.xlsx` | Journal du run nominal | 27.5 Ko |
 | `07_JOURNAL_perturbe.xlsx` | Journal du run perturbé | 33.2 Ko |
 | `09_BENCHMARK_MANUEL_AUTOMATISE.xlsx` | Comparatif et hypothèses | 18.1 Ko |

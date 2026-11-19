@@ -2,9 +2,9 @@ Manifeste de génération — dossier de livrables
 
 Opération        : EXP-2026-014
 Entreprise       : Argania Cosmétique SARL
-Run nominal      : RUN-20261119213016-N (2026-11-19T21:30:16.271Z)
-Run perturbé     : RUN-20261119213016-P (2026-11-19T21:30:16.284Z)
-Généré le        : 2026-11-19T21:30:16.556Z
+Run nominal      : RUN-20261119215309-N (2026-11-19T21:53:09.006Z)
+Run perturbé     : RUN-20261119215309-P (2026-11-19T21:53:09.019Z)
+Généré le        : 2026-11-19T21:53:09.538Z
 Source           : src/lib/engine.ts + src/lib/dataset.ts (compilés par Vite, exécutés par Node)
 
 Anomalies nominal : 4 (0 bloquante(s))
@@ -12,10 +12,10 @@ Anomalies perturbé: 12 (2 bloquante(s))
 Journal nominal   : 26 entrées
 
 Fichiers :
-  docs/livrables/01_RAPPORT_PROFESSIONNEL.docx  114199 o  — Rapport professionnel (Word)
-  docs/livrables/01_RAPPORT_PROFESSIONNEL.pdf  92142 o  — Rapport professionnel (PDF)
+  docs/livrables/01_RAPPORT_PROFESSIONNEL.docx  578097 o  — Rapport professionnel (Word)
+  docs/livrables/01_RAPPORT_PROFESSIONNEL.pdf  503021 o  — Rapport professionnel (PDF)
   docs/livrables/02_CARTOGRAPHIE_7_ETAPES.docx  75254 o  — Cartographie des sept étapes et flux
-  docs/livrables/02_CARTOGRAPHIE_7_ETAPES.pdf  58400 o  — Cartographie (PDF)
+  docs/livrables/02_CARTOGRAPHIE_7_ETAPES.pdf  58391 o  — Cartographie (PDF)
   docs/livrables/03_FICHES_TECHNIQUES_AUTOMATISATION.xlsx  46038 o  — Fiches techniques L0–L6
   docs/livrables/04_LIVRABLES/EXP-2026-014_L0_nominal.xlsx  28440 o  — L0 — sourcing scoré
   docs/livrables/04_LIVRABLES/EXP-2026-014_L1_nominal.xlsx  23227 o  — L1 — conformité (classeur)
@@ -32,10 +32,10 @@ Fichiers :
   docs/livrables/04_LIVRABLES/EXP-2026-014_L6_regeneration.xlsx  35004 o  — L6 — preuve de régénération (entrée modifiée)
   docs/livrables/05_DATASETS_ENTREE.xlsx  88534 o  — Jeux nominal et perturbé + dictionnaire
   docs/livrables/06_PROMPTS_REGLES_WORKFLOW.xlsx  35430 o  — Prompts, règles, paramètres et workflow
-  docs/livrables/07_PREUVES_CAPTURES_JOURNAUX.docx  2195099 o  — Preuves : captures et journaux
+  docs/livrables/07_PREUVES_CAPTURES_JOURNAUX.docx  2195096 o  — Preuves : captures et journaux
   docs/livrables/07_JOURNAL_nominal.xlsx  28111 o  — Journal du run nominal
   docs/livrables/07_JOURNAL_perturbe.xlsx  33948 o  — Journal du run perturbé
   docs/livrables/09_BENCHMARK_MANUEL_AUTOMATISE.xlsx  18501 o  — Comparatif et hypothèses
-  docs/livrables/README.md  6264 o  — Index des livrables
+  docs/livrables/README.md  6265 o  — Index des livrables
 
 Mention : données estimatives et fictives ; aucun système officiel connecté, aucun dépôt, aucun paiement.

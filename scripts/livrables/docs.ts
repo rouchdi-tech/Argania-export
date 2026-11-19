@@ -390,6 +390,19 @@ export function reportBlocks(n: Result, p: Result): Block[] {
         ['Traçabilité', `${RULES.length} règles · ${PROMPTS.length} prompts · ${n.logs.length} entrées de journal · ${n.anomalies.length} anomalies`],
       ],
     },
+    {
+      type: 'p',
+      text:
+        'La capture suivante reprend le tableau de bord du run nominal, onglet Écarts ouvert : les sept lignes de coût y sont ' +
+        'comparées au budget, avec les signaux de contrôle et la chaîne des sept étapes.',
+      small: true,
+    },
+    {
+      type: 'image',
+      path: 'docs/images/01-cockpit.png',
+      widthCm: 16,
+      caption: 'Capture 1 — Cockpit du run nominal : écarts budget par ligne, alertes et chaîne des sept étapes.',
+    },
     { type: 'h2', text: '7.2 Les sept livrables générés' },
     {
       type: 'table',
@@ -770,7 +783,7 @@ export function preuvesBlocks(n: Result, p: Result): Block[] {
       type: 'image',
       path: 'docs/images/01-cockpit.png',
       widthCm: 16,
-      caption: 'Capture 1 — Cockpit : indicateurs du run, sept étapes, anomalies et accès au dossier',
+      caption: 'Capture 1 — Cockpit : écarts budget par ligne, alertes et chaîne des sept étapes',
     },
     {
       type: 'image',
