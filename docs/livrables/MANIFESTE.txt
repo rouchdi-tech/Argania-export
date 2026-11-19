@@ -2,9 +2,9 @@ Manifeste de génération — dossier de livrables
 
 Opération        : EXP-2026-014
 Entreprise       : Argania Cosmétique SARL
-Run nominal      : RUN-20261119194346-N (2026-11-19T19:43:46.624Z)
-Run perturbé     : RUN-20261119194346-P (2026-11-19T19:43:46.656Z)
-Généré le        : 2026-11-19T19:43:46.906Z
+Run nominal      : RUN-20261119213016-N (2026-11-19T21:30:16.271Z)
+Run perturbé     : RUN-20261119213016-P (2026-11-19T21:30:16.284Z)
+Généré le        : 2026-11-19T21:30:16.556Z
 Source           : src/lib/engine.ts + src/lib/dataset.ts (compilés par Vite, exécutés par Node)
 
 Anomalies nominal : 4 (0 bloquante(s))
@@ -32,7 +32,7 @@ Fichiers :
   docs/livrables/04_LIVRABLES/EXP-2026-014_L6_regeneration.xlsx  35004 o  — L6 — preuve de régénération (entrée modifiée)
   docs/livrables/05_DATASETS_ENTREE.xlsx  88534 o  — Jeux nominal et perturbé + dictionnaire
   docs/livrables/06_PROMPTS_REGLES_WORKFLOW.xlsx  35430 o  — Prompts, règles, paramètres et workflow
-  docs/livrables/07_PREUVES_CAPTURES_JOURNAUX.docx  2063882 o  — Preuves : captures et journaux
+  docs/livrables/07_PREUVES_CAPTURES_JOURNAUX.docx  2195099 o  — Preuves : captures et journaux
   docs/livrables/07_JOURNAL_nominal.xlsx  28111 o  — Journal du run nominal
   docs/livrables/07_JOURNAL_perturbe.xlsx  33948 o  — Journal du run perturbé
   docs/livrables/09_BENCHMARK_MANUEL_AUTOMATISE.xlsx  18501 o  — Comparatif et hypothèses
