@@ -147,7 +147,7 @@ export function reportBlocks(n: Result, p: Result): Block[] {
       widths: [30, 44, 26],
       rows: [
         ['O1 — Un identifiant pour toute l’opération', 'ID-DOSSIER unique repris par les sept étapes et le journal', 'Aucune ressaisie d’identifiant'],
-        ['O2 — Des règles explicites et versionnées', `${RULES.length} règles RG-Lx-yy nommées, dont 4 bloquantes`, '100 % des calculs rattachés à une règle'],
+        ['O2 — Des règles explicites et versionnées', `${RULES.length} règles RG-Lx-yy nommées, dont ${RULES.filter((r) => r.blocking).length} bloquantes`, '100 % des calculs rattachés à une règle'],
         ['O3 — Des contrôles avant diffusion', 'Garde-fous L0, L3, L6 + statuts dérivés des anomalies', '0 dossier incohérent diffusé'],
         ['O4 — Une IA bornée', `${PROMPTS.length} prompts encadrés, aucune donnée inventée`, '0 score recalculé par le modèle'],
         ['O5 — Des livrables natifs', 'XLSX, DOCX, CSV, JSON produits par le même moteur', '7 livrables / 7 étapes'],
@@ -447,7 +447,7 @@ export function reportBlocks(n: Result, p: Result): Block[] {
       rows: [
         ['Production des 7 livrables', `${dec(n.l6.manualHours, 1)} h`, `${dec(n.l6.autoHours, 1)} h`, `−${pct(n.l6.timeSavedPct)}`],
         ['Régénération après changement d’entrée', '2 à 4 h', 'moins d’une seconde', 'immédiat'],
-        ['Contrôles bloquants avant diffusion', 'aucun systématique', '4 contrôles', 'systématique'],
+        ['Contrôles bloquants avant diffusion', 'aucun systématique', `${RULES.filter((r) => r.blocking).length} contrôles`, 'systématique'],
         ['Traçabilité', 'partielle', `${RULES.length} règles + journal`, 'exportable'],
         ['Coût de production (250 MAD/h)', '4 000 MAD', '525 MAD', '−87 %'],
       ],
@@ -685,7 +685,7 @@ export function cartographieBlocks(n: Result, p: Result): Block[] {
     {
       type: 'p',
       text:
-        'Quatre règles bloquent la chaîne : poids des critères (L0), cohérence quantité et poids (L3), absence de DUM (L3) ' +
+        'Cinq règles bloquent la chaîne : poids des critères (L0), cohérence quantité et poids (L3), absence de DUM (L3) ' +
         'et réconciliation des coûts (L6). Aucun statut n’est décidé à la main : il est dérivé des anomalies.',
     },
   )

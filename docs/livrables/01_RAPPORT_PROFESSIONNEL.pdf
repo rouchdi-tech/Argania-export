@@ -168,7 +168,7 @@ BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 416.63 143.75 Tm (Aucune ressaisie d\
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 112.10 144.98 25.46 re S Q
 BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 128.02 Tm (O2 \227 Des r\350gles explicites et versionn\351es) Tj ET
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 200.98 112.10 212.64 25.46 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 203.98 128.02 Tm (18 r\350gles RG-Lx-yy nomm\351es, dont 4 bloquantes) Tj ET
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 203.98 128.02 Tm (18 r\350gles RG-Lx-yy nomm\351es, dont 5 bloquantes) Tj ET
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 413.63 112.10 125.65 25.46 re S Q
 BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 416.63 128.02 Tm (100 % des calculs rattach\351s \340 une) Tj ET
 BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 416.63 118.29 Tm (r\350gle) Tj ET
@@ -916,7 +916,7 @@ BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 59.00 273.72 Tm (Contr\364les bloquan
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 220.32 267.53 96.66 15.73 re S Q
 BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 223.32 273.72 Tm (aucun syst\351matique) Tj ET
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 316.97 267.53 115.99 15.73 re S Q
-BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 319.97 273.72 Tm (4 contr\364les) Tj ET
+BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 319.97 273.72 Tm (5 contr\364les) Tj ET
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 432.96 267.53 106.32 15.73 re S Q
 BT 0.043 0.043 0.047 rg /F1 7.6 Tf 1 0 0 1 435.96 273.72 Tm (syst\351matique) Tj ET
 q 0 0 0 rg 0.55 0.55 0.6 RG 0.5 w 56.00 251.80 164.32 15.73 re S Q

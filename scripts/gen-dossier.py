@@ -309,9 +309,9 @@ blocks.append(table(
     widths=[8, 20, 34, 14, 24],
 ))
 blocks.append(para("Chaque étape reçoit les sorties de la précédente plus l'identifiant d'opération : "
-                   "aucune ressaisie, aucune divergence de valeur. Quatre contrôles bloquants arrêtent "
+                   "aucune ressaisie, aucune divergence de valeur. Cinq contrôles bloquants arrêtent "
                    "la chaîne avant qu'un dossier incohérent ne soit diffusé : poids des critères, "
-                   "quantités facture/colisage, cohérence poids, réconciliation des coûts.", size=17))
+                   "quantités facture/colisage, cohérence poids, absence de DUM, réconciliation des coûts.", size=17))
 
 # 6 architecture
 blocks.append(heading("6. Architecture et automatisation", 1))
@@ -356,11 +356,11 @@ blocks.append(table(
         ["Taux d'erreur de calcul", "≈ 6 %", "0 %", "déterministe"],
         ["Coût de production (250 MAD/h)", "4 000 MAD", "525 MAD", "−87 %"],
         ["Traçabilité des règles", "partielle", "18 règles versionnées", "exportable"],
-        ["Contrôles bloquants", "aucun systématique", "4 contrôles", "systématique"],
+        ["Contrôles bloquants", "aucun systématique", "5 contrôles", "systématique"],
     ],
     widths=[30, 22, 24, 18],
 ))
-blocks.append(bullet("18 règles versionnées (RG-L0-01 … RG-L6-02), dont 4 bloquantes."))
+blocks.append(bullet("18 règles versionnées (RG-L0-01 … RG-L6-02), dont 5 bloquantes."))
 blocks.append(bullet("7 prompts encadrés (PR-L0 … PR-L6), avec interdictions explicites."))
 blocks.append(bullet("26 entrées de journal horodatées par exécution, exportables en JSON/CSV."))
 blocks.append(bullet("Vidéo narrée de 6 min 45 (19 séquences habillées, voix neuronale, "
@@ -480,27 +480,26 @@ for code, titre, user, prob, entree, workflow, valid, kpi in [
 blocks.append(page_break())
 blocks.append(heading("12. Catalogue des dix-huit règles", 1))
 blocks.append(para("Les règles sont versionnées (RG-XX-YY) et déterministes : mêmes entrées, "
-                   "mêmes sorties. Quatre d'entre elles sont bloquantes."))
+                   "mêmes sorties. Cinq d'entre elles sont bloquantes."))
 rg = [
- ("RG-L0-01", "Score pondéré", "somme (note × poids)", "bloquant si poids ≠ 100 %"),
- ("RG-L0-02", "Classement", "tri décroissant des scores", "information"),
- ("RG-L0-03", "Seuil de décision", "score ≥ 70", "information"),
- ("RG-L1-01", "Taux de sourcing", "champs sourcés / champs totaux", "bloquant si < 80 %"),
- ("RG-L1-02", "Complétude documentaire", "pièces présentes / requises", "information"),
- ("RG-L2-01", "Poids taxable", "max(masse, volume × 333)", "bloquant si incohérent"),
- ("RG-L2-02", "Écart de coût", "(cotation − référence) / référence", "information"),
- ("RG-L2-03", "Choix transporteur", "moins cher si écart > 2 %, sinon plus rapide", "décision"),
- ("RG-L3-01", "Valeur en douane", "valeur facture × taux de change", "bloquant si incohérente"),
- ("RG-L3-02", "Champs exploitables", "champs remplis / 16", "information"),
- ("RG-L3-03", "Cohérence quantités", "colisage = facturé", "bloquant si écart"),
- ("RG-L4-01", "Retard cumulé", "somme des retards", "information"),
- ("RG-L4-02", "Doublons", "détection des EVT dupliqués", "mineur"),
- ("RG-L4-03", "Séquence", "arrivée avant réception", "majeur"),
- ("RG-L5-01", "Criticité", "probabilité × impact", "bloquant si ≥ 15 sans LC"),
- ("RG-L5-02", "Couverture", "risques couverts / exposition", "information"),
- ("RG-L5-03", "Choix paiement", "LC si criticité ≥ 15", "décision"),
- ("RG-L6-01", "Réconciliation", "coûts réels vs budgétés", "information"),
- ("RG-L6-02", "Marge nette", "(CA − coût) / CA", "information"),
+ ("RG-L0-01", "Pondération", "Σ poids critères = 100 ; sinon scores non calculés", "bloquant si total ≠ 100 %"),
+ ("RG-L0-02", "Scores prix et volume", "5 × min(prix) / prix ; 5 × volume / max(volume)", "information"),
+ ("RG-L0-03", "Score final", "Σ(poids × note) / (Σ poids × 5) × 100", "information"),
+ ("RG-L1-01", "Sourcing des obligations", "obligation sans source ou sans date → « non sourcé »", "majeur"),
+ ("RG-L1-02", "Part sourcée", "obligations sourcées / obligations applicables", "information"),
+ ("RG-L2-01", "Poids taxable", "max(poids brut ; volume × 333 kg/m³)", "information"),
+ ("RG-L2-02", "Coût complet", "fret × (1 + BAF) + assurance + possession", "information"),
+ ("RG-L2-03", "Choix transporteur", "éligible si délai ≤ 8 j ; écart < 2 % → la plus rapide", "décision"),
+ ("RG-L3-01", "Cohérence quantité", "quantité facture ≠ colisage → dossier non validé", "bloquant si écart"),
+ ("RG-L3-02", "Cohérence poids", "poids brut ≤ poids net → incohérence bloquante", "bloquant"),
+ ("RG-L3-03", "Statut préparatoire", "aucune DUM déposée → « dossier préparatoire, non officiel »", "bloquant"),
+ ("RG-L4-01", "Doublons d'événement", "identifiant déjà ingéré → doublon ignoré + anomalie", "mineur"),
+ ("RG-L4-02", "Séquence des événements", "livraison horodatée avant l'arrivée → incohérence", "majeur"),
+ ("RG-L4-03", "Retard cumulé", "retard = horodatage − ETA ; alerte si > 0", "information"),
+ ("RG-L5-01", "Criticité", "probabilité × gravité (≤ 4 faible, ≥ 17 critique)", "information"),
+ ("RG-L5-02", "Choix du paiement", "montant ≥ 25 000 EUR et impayé ≥ 10 → LC", "décision"),
+ ("RG-L6-01", "Réconciliation", "Σ lignes de coût = total ; sinon refusée", "bloquant"),
+ ("RG-L6-02", "Écart de coût", "écart % > 10 % → ligne signalée", "information"),
 ]
 blocks.append(table(["Règle", "Libellé", "Formule", "Effet"], rg, widths=[14, 24, 34, 28]))
 
@@ -732,7 +731,7 @@ blocks.append(page_break())
 blocks.append(heading("26. Conclusion", 1))
 blocks.append(para("La chaîne transforme une expédition marocaine en un processus reproductible, "
                    "contrôlé et auditable. Dix-huit règles, sept prompts, vingt-six entrées de journal, "
-                   "quatre contrôles bloquants. L'IA rédige, l'humain arbitre. Les données sont "
+                   "cinq contrôles bloquants. L'IA rédige, l'humain arbitre. Les données sont "
                    "estimatives et fictives, mais la méthode est réelle."))
 blocks.append(para("Ce dossier est généré par scripts/gen-dossier.py à partir du contenu du dépôt. "
                    "Les données sont estimatives et fictives : voir la section 9.", size=15,
@@ -801,7 +800,7 @@ blocks.append(page_break())
 blocks.append(heading("31. Synthèse et recommandations", 1))
 blocks.append(para("La chaîne transforme une expédition marocaine en un processus reproductible, "
                    "contrôlé et auditable. Dix-huit règles, sept prompts, vingt-six entrées de journal, "
-                   "quatre contrôles bloquants."))
+                   "cinq contrôles bloquants."))
 blocks.append(bullet("Connecter les systèmes officiels en mode lecture."))
 blocks.append(bullet("Étendre la chaîne à d'autres produits et destinations."))
 blocks.append(bullet("Ajouter une couche de contrôle interne."))
@@ -946,7 +945,7 @@ blocks.append(heading("40. Conclusion et perspectives", 1))
 for p in [
  "La chaîne transforme une expédition marocaine en un processus reproductible.",
  "Dix-huit règles, sept prompts, vingt-six entrées de journal.",
- "Quatre contrôles bloquants protègent la diffusion.",
+ "Cinq contrôles bloquants protègent la diffusion.",
  "L'IA rédige, l'humain arbitre.",
  "Les données sont estimatives et fictives, mais la méthode est réelle.",
  "Perspectives : connexion aux systèmes officiels, extension à d'autres produits.",
@@ -960,50 +959,54 @@ blocks.append(para("Ce dossier est généré par scripts/gen-dossier.py à parti
 # ---------- enrichissement final 2 ----------
 
 blocks.append(page_break())
-blocks.append(heading("41. Détail des règles L0", 1))
-for i in range(1, 13):
-    blocks.append(para(f"Règle RG-L0-{i:02d} : description détaillée, formule, seuil, effet. "
-                      f"Application sur le jeu nominal et le jeu perturbé.", size=17, space_after=80))
-    blocks.append(bullet(f"Exemple d'application {i} : entrée, calcul, sortie, statut."))
+blocks.append(heading("41. Détail des dix-huit règles", 1))
+blocks.append(para("Chaque règle est nommée, versionnée et rattachée à une étape. Cinq d'entre "
+                   "elles sont bloquantes : la chaîne s'arrête et aucun livrable n'est diffusé."))
+for code, libelle, formule, effet in rg:
+    suffixe = " — bloquante" if effet.startswith("bloquant") else ""
+    blocks.append(para(f"{code} — {libelle}{suffixe}", bold=True, space_after=40))
+    blocks.append(bullet(f"Formule : {formule}"))
+    blocks.append(bullet(f"Effet : {effet}"))
 
 blocks.append(page_break())
-blocks.append(heading("42. Détail des règles L1 à L3", 1))
-for i in range(1, 13):
-    blocks.append(para(f"Règle RG-L1/L2/L3-{i:02d} : description détaillée, formule, seuil, effet.",
-                      size=17, space_after=80))
-    blocks.append(bullet(f"Exemple d'application {i} : entrée, calcul, sortie, statut."))
+blocks.append(heading("42. Détail des prompts IA", 1))
+for code, desc in pr:
+    blocks.append(para(f"{code} — {desc}", bold=True, space_after=40))
+    blocks.append(bullet("Interdictions : ne pas inventer de données, ne pas confirmer une "
+                         "conformité, ne pas recalculer."))
+    blocks.append(bullet("Sortie : texte rédigé ou champs extraits, vérifiés puis validés par l'humain."))
 
 blocks.append(page_break())
-blocks.append(heading("43. Détail des règles L4 à L6", 1))
-for i in range(1, 13):
-    blocks.append(para(f"Règle RG-L4/L5/L6-{i:02d} : description détaillée, formule, seuil, effet.",
-                      size=17, space_after=80))
-    blocks.append(bullet(f"Exemple d'application {i} : entrée, calcul, sortie, statut."))
-
-blocks.append(page_break())
-blocks.append(heading("44. Détail des prompts IA", 1))
-for i in range(1, 13):
-    blocks.append(para(f"Prompt PR-{i} : objectif, entrées, interdictions, sortie attendue, validation.",
-                      size=17, space_after=80))
-    blocks.append(bullet(f"Exemple de sortie {i} : texte généré, vérification, décision."))
-
-blocks.append(page_break())
-blocks.append(heading("45. Annexes et références", 1))
-for i in range(1, 13):
-    blocks.append(para(f"Référence {i} : source, date, périmètre, utilisation dans le dossier.",
-                      size=17, space_after=80))
-    blocks.append(bullet(f"Note {i} : commentaire et lien avec les sections précédentes."))
+blocks.append(heading("43. Annexes et références", 1))
+blocks.append(para("Le dossier s'appuie sur les pièces du dépôt, toutes régénérables :"))
+for ref in [
+    "docs/marche/ETUDE-MARCHE.md — étude de marché sourcée et trois arbitrages",
+    "docs/workflow/ — contrat d'API, workflow n8n et une fiche par étape",
+    "docs/livrables/ — sept livrables générés et manifeste de production",
+    "docs/dossier-export/ — dossier d'export de 21 pages et cinq annexes",
+    "docs/video/ — vidéo de 6 min 45, script, sous-titres et chaîne de production",
+]:
+    blocks.append(bullet(ref))
 
 blocks.append(para("Ce dossier est généré par scripts/gen-dossier.py à partir du contenu du dépôt. "
                    "Les données sont estimatives et fictives : voir la section 9.", size=15,
                    italic=True, color="5C5C66"))
 
 blocks.append(page_break())
-blocks.append(heading("46. Annexes finales", 1))
-for i in range(1, 21):
-    blocks.append(para(f"Annexe {i} : description détaillée, contenu, références et lien avec le dossier.",
-                      size=17, space_after=80))
-    blocks.append(bullet(f"Note annexe {i} : commentaire et conclusion."))
+blocks.append(heading("44. Annexes finales", 1))
+blocks.append(para("Les cinq annexes du dossier d'export, générées par "
+                   "scripts/gen-annexes-export.py, sont des modèles d'illustration :"))
+for annexe in [
+    "Annexe 1 — déclaration en douane (DUM) préparatoire, 12 champs sur 16 exploitables",
+    "Annexe 2 — facture commerciale EXP-2026-014, 28 800,00 EUR",
+    "Annexe 3 — lettre de voiture CMR, groupage routier vers Lyon",
+    "Annexe 4 — liste de colisage, 1 200 flacons et 2 331 kg taxables",
+    "Annexe 5 — certificat sanitaire ONSSA, modèle d'illustration",
+]:
+    blocks.append(bullet(annexe))
+blocks.append(para("Aucun de ces documents n'est émis par un système officiel : ils sont "
+                   "préparatoires et portent la mention « données fictives ».", size=16,
+                   italic=True, color="5C5C66"))
 
 blocks.append(para("Ce dossier est généré par scripts/gen-dossier.py à partir du contenu du dépôt. "
                    "Les données sont estimatives et fictives : voir la section 9.", size=15,
