@@ -49,8 +49,25 @@
 
 ## 4. Nomenclature (BOM)
 
-Voir `NOMENCLATURE.csv` — nomenclature complète de l'unité de vente et de
-l'emballage d'expédition, avec quantités, prix unitaires et totaux.
+**`NOMENCLATURE.xlsx`** — classeur de nomenclature en trois feuilles :
+
+| Feuille | Contenu |
+| --- | --- |
+| `Nomenclature` | Douze lignes typées (niveau, code, spécification, matière, quantités, PU, total, fournisseur, étape) et la ligne de total |
+| `Synthèse par niveau` | Coût par niveau, coût par flacon, part du coût, nombre de lignes et contrôle de réconciliation |
+| `Identité produit` | Référence, INCI, conditionnements, quantités, prix, Incoterm et avertissement |
+
+`NOMENCLATURE.csv` reste la source des lignes ; le classeur en est dérivé :
+
+```bash
+node --experimental-strip-types scripts/gen-nomenclature.ts
+```
+
+Chaque ligne se réconcilie : quantité totale × prix unitaire = total. Le poste
+FAB-01, forfaitaire (main-d'œuvre, contrôle, amortissement), porte pour cela
+6,50375 EUR/flacon — arrondi à 6,50 dans le tableau ci-dessous ; à 6,50 pile, la
+ligne donnerait 7 800,00 EUR au lieu de 7 804,50 EUR. La CI régénère le classeur
+et échoue si une ligne, un niveau ou le total ne réconcilie plus.
 
 Synthèse par niveau :
 

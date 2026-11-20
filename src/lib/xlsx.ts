@@ -3,7 +3,7 @@
  * (stored ZIP entries, inline strings, bold header row, column widths).
  * No dependency, so the deliverables can be generated in the browser.
  */
-import { escapeXml, utf8, zipEntries, type ZipEntry } from './office'
+import { escapeXml, utf8, zipEntries, type ZipEntry } from './office.ts'
 
 export type Cell = string | number | null
 export type SheetSpec = {

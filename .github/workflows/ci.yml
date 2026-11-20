@@ -29,6 +29,13 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Le classeur est dérivé du CSV : le régénérer doit laisser le dépôt intact
+      # et le script refuse toute ligne ou tout niveau non réconcilié.
+      - name: Nomenclature dérivée du CSV
+        run: |
+          node --experimental-strip-types scripts/gen-nomenclature.ts
+          git diff --exit-code -- docs/produit/NOMENCLATURE.xlsx
+
   docs:
     name: Intégrité de la documentation
     runs-on: ubuntu-latest
