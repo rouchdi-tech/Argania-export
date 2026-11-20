@@ -1,14 +1,16 @@
 # syntax=docker/dockerfile:1
-FROM node:20-alpine AS build
+FROM oven/bun:1 AS build
 WORKDIR /app
-COPY package.json package-lock.json* bun.lock* ./
-RUN npm ci --ignore-scripts 2>/dev/null || npm install
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
 COPY . .
-RUN npm run build
+RUN bunx vite build && bun scripts/postbuild.mjs
 
-FROM nginx:1.27-alpine AS runtime
-COPY --from=build /app/dist/client /usr/share/nginx/html
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-EXPOSE 80
-HEALTHCHECK --interval=30s --timeout=3s CMD wget -qO- http://localhost/ >/dev/null 2>&1 || exit 1
-CMD ["nginx", "-g", "daemon off;"]
+FROM node:20-bookworm-slim AS runtime
+WORKDIR /app
+COPY --from=build /app/node_modules ./node_modules
+COPY --from=build /app/dist ./dist
+COPY --from=build /app/wrangler.jsonc ./wrangler.jsonc
+COPY --from=build /app/package.json ./package.json
+EXPOSE 8080
+CMD ["node", "node_modules/wrangler/bin/wrangler.js", "dev", "dist/creative_agency/index.js", "--config", "wrangler.jsonc", "--assets", "dist/client", "--no-bundle", "--local", "--ip", "0.0.0.0", "--port", "8080", "--show-interactive-dev-session=false", "--log-level", "warn"]
