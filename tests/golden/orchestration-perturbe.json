@@ -1,0 +1,677 @@
+{
+  "runId": "<run-id>",
+  "runAt": "<run-at>",
+  "scenario": "perturbe",
+  "operation": {
+    "id": "EXP-2026-014",
+    "flux": "Exportation",
+    "produit": "Huile d’argan cosmétique bio — flacon verre ambré 100 ml",
+    "acheteur": "Botanique & Co — Lyon, France",
+    "incoterm": "FCA Casablanca (Aïn Sebaâ) — Incoterms® 2020",
+    "quantite": 1200,
+    "prix_unitaire": 24,
+    "devise": "EUR",
+    "valeur_totale": 28800,
+    "taux_mad": 10.85
+  },
+  "executable": false,
+  "etape_bloquante": "L0",
+  "etapes": [
+    {
+      "id": "L0",
+      "libelle": "Sourcing et sélection des partenaires",
+      "metier": "Achats / développement",
+      "livrables": [
+        "XLSX",
+        "CSV"
+      ],
+      "statut": "bloque",
+      "bloque": true,
+      "motif": "bloquant · Somme des poids = 110 % au lieu de 100 % : le score multicritère n’est pas calculé. (RG-L0-01)",
+      "indicateurs": {
+        "partenaires": 3,
+        "meilleur_score": null,
+        "meilleur_partenaire": null,
+        "ecart_deuxieme": 0,
+        "poids_total": 110,
+        "recommande": null
+      },
+      "anomalies": [
+        {
+          "id": "AN-L0-01",
+          "step": "L0",
+          "severity": "bloquant",
+          "message": "Somme des poids = 110 % au lieu de 100 % : le score multicritère n’est pas calculé.",
+          "rule": "RG-L0-01"
+        }
+      ],
+      "suivant": {
+        "id": "L1",
+        "condition": "score calculé : somme des poids = 100 %"
+      }
+    },
+    {
+      "id": "L1",
+      "libelle": "Vérification des réglementations",
+      "metier": "Conformité / import",
+      "livrables": [
+        "DOCX",
+        "XLSX",
+        "CSV"
+      ],
+      "statut": "a_valider",
+      "bloque": false,
+      "motif": "majeur · Obligation R6 sans source officielle datée : statut « non sourcé » (Contrôle sanitaire à l’export des produits cosmétiques maroc…). (RG-L1-01)",
+      "indicateurs": {
+        "obligations_applicables": 8,
+        "obligations_sourcees": 7,
+        "obligations_confirmees": 2,
+        "a_verifier": 6,
+        "pieces_fournies": 3,
+        "pieces_requises": 6,
+        "part_sourcee_pct": 87.5
+      },
+      "anomalies": [
+        {
+          "id": "AN-L1-02",
+          "step": "L1",
+          "severity": "majeur",
+          "message": "Obligation R6 sans source officielle datée : statut « non sourcé » (Contrôle sanitaire à l’export des produits cosmétiques maroc…).",
+          "rule": "RG-L1-01"
+        }
+      ],
+      "suivant": {
+        "id": "L2",
+        "condition": "pièces obligatoires réunies, obligations sourcées"
+      }
+    },
+    {
+      "id": "L2",
+      "libelle": "Organisation logistique et documentaire",
+      "metier": "Transport / exploitation",
+      "livrables": [
+        "XLSX",
+        "CSV"
+      ],
+      "statut": "valide",
+      "bloque": false,
+      "motif": null,
+      "indicateurs": {
+        "poids_taxable_kg": 2331,
+        "offres_comparees": 2,
+        "transport_retenu": "Maghreb Logistique",
+        "transport_eur": 2618.67,
+        "economie_eur": 3.97,
+        "economie_pct": 0.2,
+        "pieces_fournies": 5,
+        "pieces_requises": 7
+      },
+      "anomalies": [],
+      "suivant": {
+        "id": "L3",
+        "condition": "offre retenue avec pièces transport complètes"
+      }
+    },
+    {
+      "id": "L3",
+      "libelle": "Préparation douanière",
+      "metier": "Déclarant / douane",
+      "livrables": [
+        "DOCX",
+        "XLSX",
+        "JSON"
+      ],
+      "statut": "bloque",
+      "bloque": true,
+      "motif": "bloquant · Cohérence quantité facture / liste de colisage — 1200 flacons facturés contre 1140 colisagés : écart de 60 (RG-L3-01) | majeur · Preuve d’origine EUR.1 absente : la préférence tarifaire ne peut pas être invoquée. (RG-L1-01)",
+      "indicateurs": {
+        "valeur_douane_mad": 312480,
+        "champs_exploitables": 10,
+        "champs_total": 16,
+        "controles_conformes": 3,
+        "controles_total": 6,
+        "positions_candidates": 2
+      },
+      "anomalies": [
+        {
+          "id": "AN-L3-03",
+          "step": "L3",
+          "severity": "bloquant",
+          "message": "Cohérence quantité facture / liste de colisage — 1200 flacons facturés contre 1140 colisagés : écart de 60",
+          "rule": "RG-L3-01"
+        },
+        {
+          "id": "AN-L3-04",
+          "step": "L3",
+          "severity": "majeur",
+          "message": "Preuve d’origine EUR.1 absente : la préférence tarifaire ne peut pas être invoquée.",
+          "rule": "RG-L1-01"
+        }
+      ],
+      "suivant": {
+        "id": "L4",
+        "condition": "aucun contrôle douanier bloquant"
+      }
+    },
+    {
+      "id": "L4",
+      "libelle": "Expédition et traçabilité",
+      "metier": "Exploitant logistique",
+      "livrables": [
+        "CSV",
+        "XLSX"
+      ],
+      "statut": "a_valider",
+      "bloque": false,
+      "motif": "majeur · Incohérence de séquence : Réception EVT-011 horodatée avant l’arrivée EVT-008. (RG-L4-02) | majeur · Aucune preuve de réception au dossier : rapport de réception non opposable. (RG-L4-02) | mineur · Doublon d’événement EVT-005 ignoré à l’ingestion (une seule occurrence conservée). (RG-L4-01) | mineur · Doublon d’événement EVT-006 ignoré à l’ingestion (une seule occurrence conservée). (RG-L4-01)",
+      "indicateurs": {
+        "retard_h": 17.8,
+        "transit_jours": 8.1,
+        "alertes": 7,
+        "incidents": 2,
+        "doublons": 2,
+        "anomalie_sequence": 1
+      },
+      "anomalies": [
+        {
+          "id": "AN-L4-05",
+          "step": "L4",
+          "severity": "mineur",
+          "message": "Doublon d’événement EVT-005 ignoré à l’ingestion (une seule occurrence conservée).",
+          "rule": "RG-L4-01"
+        },
+        {
+          "id": "AN-L4-06",
+          "step": "L4",
+          "severity": "mineur",
+          "message": "Doublon d’événement EVT-006 ignoré à l’ingestion (une seule occurrence conservée).",
+          "rule": "RG-L4-01"
+        },
+        {
+          "id": "AN-L4-07",
+          "step": "L4",
+          "severity": "majeur",
+          "message": "Incohérence de séquence : Réception EVT-011 horodatée avant l’arrivée EVT-008.",
+          "rule": "RG-L4-02"
+        },
+        {
+          "id": "AN-L4-08",
+          "step": "L4",
+          "severity": "majeur",
+          "message": "Aucune preuve de réception au dossier : rapport de réception non opposable.",
+          "rule": "RG-L4-02"
+        }
+      ],
+      "suivant": {
+        "id": "L5",
+        "condition": "événements ordonnés et dédoublonnés"
+      }
+    },
+    {
+      "id": "L5",
+      "libelle": "Financement et gestion des risques",
+      "metier": "Finance / risk manager",
+      "livrables": [
+        "XLSX",
+        "CSV"
+      ],
+      "statut": "a_valider",
+      "bloque": false,
+      "motif": "majeur · Risque RK1 au niveau critique (20) sans mesure suffisante. (RG-L5-01) | majeur · Taux de couverture des risques de 75 % : exposition insuffisamment couverte. (RG-L5-02)",
+      "indicateurs": {
+        "couverture_pct": 75,
+        "exposition_eur": 20160,
+        "risques_critiques": 1,
+        "risques_total": 8,
+        "solution_retenue": "PC",
+        "cout_solution_eur": 72
+      },
+      "anomalies": [
+        {
+          "id": "AN-L5-09",
+          "step": "L5",
+          "severity": "majeur",
+          "message": "Risque RK1 au niveau critique (20) sans mesure suffisante.",
+          "rule": "RG-L5-01"
+        },
+        {
+          "id": "AN-L5-10",
+          "step": "L5",
+          "severity": "majeur",
+          "message": "Taux de couverture des risques de 75 % : exposition insuffisamment couverte.",
+          "rule": "RG-L5-02"
+        }
+      ],
+      "suivant": {
+        "id": "L6",
+        "condition": "exposition identifiée et couverture décidée"
+      }
+    },
+    {
+      "id": "L6",
+      "libelle": "Analyse post-opérationnelle",
+      "metier": "Direction / contrôle de gestion",
+      "livrables": [
+        "XLSX",
+        "CSV"
+      ],
+      "statut": "valide",
+      "bloque": false,
+      "motif": "mineur · Ligne Transport local Casablanca : écart de 20.8 % (25.00 EUR). (RG-L6-02) | mineur · Ligne Formalités douane et transitaire : écart de 22.2 % (20.00 EUR). (RG-L6-02)",
+      "indicateurs": {
+        "cout_reel_eur": 3429.8,
+        "budget_eur": 3262,
+        "ecart_pct": 5.1,
+        "marge_pct": 49.8,
+        "cout_unitaire_eur": 2.86,
+        "gain_temps_pct": 86.9
+      },
+      "anomalies": [
+        {
+          "id": "AN-L6-11",
+          "step": "L6",
+          "severity": "mineur",
+          "message": "Ligne Transport local Casablanca : écart de 20.8 % (25.00 EUR).",
+          "rule": "RG-L6-02"
+        },
+        {
+          "id": "AN-L6-12",
+          "step": "L6",
+          "severity": "mineur",
+          "message": "Ligne Formalités douane et transitaire : écart de 22.2 % (20.00 EUR).",
+          "rule": "RG-L6-02"
+        }
+      ],
+      "suivant": null
+    }
+  ],
+  "synthese": {
+    "etapes_validees": 2,
+    "etapes_a_valider": 3,
+    "etapes_bloquees": 2,
+    "anomalies": 12,
+    "anomalies_bloquantes": 2,
+    "alertes": 7,
+    "entrees_journal": 26
+  },
+  "anomalies": [
+    {
+      "id": "AN-L0-01",
+      "step": "L0",
+      "severity": "bloquant",
+      "message": "Somme des poids = 110 % au lieu de 100 % : le score multicritère n’est pas calculé.",
+      "rule": "RG-L0-01"
+    },
+    {
+      "id": "AN-L1-02",
+      "step": "L1",
+      "severity": "majeur",
+      "message": "Obligation R6 sans source officielle datée : statut « non sourcé » (Contrôle sanitaire à l’export des produits cosmétiques maroc…).",
+      "rule": "RG-L1-01"
+    },
+    {
+      "id": "AN-L3-03",
+      "step": "L3",
+      "severity": "bloquant",
+      "message": "Cohérence quantité facture / liste de colisage — 1200 flacons facturés contre 1140 colisagés : écart de 60",
+      "rule": "RG-L3-01"
+    },
+    {
+      "id": "AN-L3-04",
+      "step": "L3",
+      "severity": "majeur",
+      "message": "Preuve d’origine EUR.1 absente : la préférence tarifaire ne peut pas être invoquée.",
+      "rule": "RG-L1-01"
+    },
+    {
+      "id": "AN-L4-05",
+      "step": "L4",
+      "severity": "mineur",
+      "message": "Doublon d’événement EVT-005 ignoré à l’ingestion (une seule occurrence conservée).",
+      "rule": "RG-L4-01"
+    },
+    {
+      "id": "AN-L4-06",
+      "step": "L4",
+      "severity": "mineur",
+      "message": "Doublon d’événement EVT-006 ignoré à l’ingestion (une seule occurrence conservée).",
+      "rule": "RG-L4-01"
+    },
+    {
+      "id": "AN-L4-07",
+      "step": "L4",
+      "severity": "majeur",
+      "message": "Incohérence de séquence : Réception EVT-011 horodatée avant l’arrivée EVT-008.",
+      "rule": "RG-L4-02"
+    },
+    {
+      "id": "AN-L4-08",
+      "step": "L4",
+      "severity": "majeur",
+      "message": "Aucune preuve de réception au dossier : rapport de réception non opposable.",
+      "rule": "RG-L4-02"
+    },
+    {
+      "id": "AN-L5-09",
+      "step": "L5",
+      "severity": "majeur",
+      "message": "Risque RK1 au niveau critique (20) sans mesure suffisante.",
+      "rule": "RG-L5-01"
+    },
+    {
+      "id": "AN-L5-10",
+      "step": "L5",
+      "severity": "majeur",
+      "message": "Taux de couverture des risques de 75 % : exposition insuffisamment couverte.",
+      "rule": "RG-L5-02"
+    },
+    {
+      "id": "AN-L6-11",
+      "step": "L6",
+      "severity": "mineur",
+      "message": "Ligne Transport local Casablanca : écart de 20.8 % (25.00 EUR).",
+      "rule": "RG-L6-02"
+    },
+    {
+      "id": "AN-L6-12",
+      "step": "L6",
+      "severity": "mineur",
+      "message": "Ligne Formalités douane et transitaire : écart de 22.2 % (20.00 EUR).",
+      "rule": "RG-L6-02"
+    }
+  ],
+  "alertes": [
+    {
+      "id": "AL-01",
+      "step": "L4",
+      "severity": "mineur",
+      "title": "Doublon EVT-005",
+      "detail": "Le transporteur a transmis deux fois le même événement ; la seconde occurrence a été écartée.",
+      "at": "<timestamp>"
+    },
+    {
+      "id": "AL-02",
+      "step": "L4",
+      "severity": "mineur",
+      "title": "Doublon EVT-006",
+      "detail": "Le transporteur a transmis deux fois le même événement ; la seconde occurrence a été écartée.",
+      "at": "<timestamp>"
+    },
+    {
+      "id": "AL-03",
+      "step": "L4",
+      "severity": "majeur",
+      "title": "Séquence incohérente",
+      "detail": "Réception EVT-011 horodatée avant l’arrivée EVT-008 — événement à requalifier avec l’acheteur.",
+      "at": "<timestamp>"
+    },
+    {
+      "id": "AL-04",
+      "step": "L4",
+      "severity": "majeur",
+      "title": "Retard de livraison de 17,8 h",
+      "detail": "Livraison EVT-010 le 10/11/2026 11:45:00 pour une ETA au 09/11/2026 18:00:00.",
+      "at": "<timestamp>"
+    },
+    {
+      "id": "AL-05",
+      "step": "L4",
+      "severity": "mineur",
+      "title": "Incident EVT-009",
+      "detail": "Livraison tentée, réceptionnaire absent — Lyon — Botanique & Co.",
+      "at": "<timestamp>"
+    },
+    {
+      "id": "AL-06",
+      "step": "L4",
+      "severity": "mineur",
+      "title": "Réserves EVT-010",
+      "detail": "2 cartons écrasés — réserves consignées sur le CMR",
+      "at": "<timestamp>"
+    },
+    {
+      "id": "AL-07",
+      "step": "L4",
+      "severity": "majeur",
+      "title": "Preuve de réception absente",
+      "detail": "Le PV de réception signé et les photos n’ont pas été téléversés.",
+      "at": "<timestamp>"
+    }
+  ],
+  "journal": [
+    {
+      "seq": 1,
+      "step": "L0",
+      "action": "Ingestion des 3 profils partenaires et des 6 critères pondérés",
+      "rule": "RG-L0-01",
+      "status": "ok",
+      "detail": "3 lignes, somme des poids = 110 %",
+      "at": "<timestamp>"
+    },
+    {
+      "seq": 2,
+      "step": "L0",
+      "action": "Score multicritère bloqué par le garde-fou des poids",
+      "rule": "RG-L0-01",
+      "status": "bloqué",
+      "detail": "Somme observée 110 %, attendu 100 %",
+      "at": "<timestamp>"
+    },
+    {
+      "seq": 3,
+      "step": "L0",
+      "action": "Synthèse IA bornée produite sur les seuls scores calculés",
+      "rule": "PR-L0",
+      "status": "ok",
+      "detail": "Commentaire rédigé, aucun score modifié par le modèle",
+      "at": "<timestamp>"
+    },
+    {
+      "seq": 4,
+      "step": "L0",
+      "action": "Décision humaine consignée dans la matrice",
+      "rule": "RG-L0-01",
+      "status": "ok",
+      "detail": "P1 — Botanique & Co pour la commande pilote",
+      "at": "<timestamp>"
+    },
+    {
+      "seq": 5,
+      "step": "L1",
+      "action": "RAG documentaire exécuté sur le corpus réglementaire daté",
+      "rule": "RG-L1-01",
+      "status": "ok",
+      "detail": "8 obligations extraites, 7 sourcées",
+      "at": "<timestamp>"
+    },
+    {
+      "seq": 6,
+      "step": "L1",
+      "action": "Check-list de conformité générée avec citations et statuts",
+      "rule": "RG-L1-02",
+      "status": "alerte",
+      "detail": "3/6 pièces disponibles",
+      "at": "<timestamp>"
+    },
+    {
+      "seq": 7,
+      "step": "L1",
+      "action": "Points non confirmés transmis à la revue conformité",
+      "rule": "RG-L1-01",
+      "status": "ok",
+      "detail": "6 obligations « à vérifier », 1 non sourcées",
+      "at": "<timestamp>"
+    },
+    {
+      "seq": 8,
+      "step": "L2",
+      "action": "Cotations lues et unités harmonisées",
+      "rule": "RG-L2-01",
+      "status": "ok",
+      "detail": "2 offres, poids taxable 2331 kg (max(500 kg ; 7,0 m³ × 333))",
+      "at": "<timestamp>"
+    },
+    {
+      "seq": 9,
+      "step": "L2",
+      "action": "Coût complet calculé — Maghreb Logistique",
+      "rule": "RG-L2-02",
+      "status": "ok",
+      "detail": "2480.00 EUR fret + 100.80 EUR assurance + 37.87 EUR possession = 2618.67 EUR",
+      "at": "<timestamp>"
+    },
+    {
+      "seq": 10,
+      "step": "L2",
+      "action": "Coût complet calculé — Atlas Freight",
+      "rule": "RG-L2-02",
+      "status": "ok",
+      "detail": "2463.40 EUR fret + 100.80 EUR assurance + 50.50 EUR possession = 2614.70 EUR",
+      "at": "<timestamp>"
+    },
+    {
+      "seq": 11,
+      "step": "L2",
+      "action": "Arbitrage transport appliqué et dossier documentaire contrôlé",
+      "rule": "RG-L2-03",
+      "status": "alerte",
+      "detail": "Écart de coût complet de 3.97 EUR seulement (0.2 %, sous le seuil de 2 %) : la règle retient l’offre la plus rapide, Maghreb Logistique (6 jours), pour sécuriser la date de livraison.",
+      "at": "<timestamp>"
+    },
+    {
+      "seq": 12,
+      "step": "L2",
+      "action": "Dossier logistique d’expédition généré",
+      "rule": "RG-L2-03",
+      "status": "ok",
+      "detail": "6 pièces suivies, 2 manquantes",
+      "at": "<timestamp>"
+    },
+    {
+      "seq": 13,
+      "step": "L3",
+      "action": "Extraction facture, colisage et description produit",
+      "rule": "PR-L3",
+      "status": "ok",
+      "detail": "1200 unités, 100 cartons, 5 palettes",
+      "at": "<timestamp>"
+    },
+    {
+      "seq": 14,
+      "step": "L3",
+      "action": "Six contrôles de cohérence exécutés",
+      "rule": "RG-L3-01 / 02 / 03",
+      "status": "bloqué",
+      "detail": "3 conformes, 2 en alerte, 1 bloquants",
+      "at": "<timestamp>"
+    },
+    {
+      "seq": 15,
+      "step": "L3",
+      "action": "Suggestion de champs déclaratifs produite avec statut et source",
+      "rule": "PR-L3",
+      "status": "ok",
+      "detail": "10/16 champs confirmés ou dérivés, 6 à lever",
+      "at": "<timestamp>"
+    },
+    {
+      "seq": 16,
+      "step": "L3",
+      "action": "Dossier douanier préparatoire exporté (non officiel)",
+      "rule": "RG-L3-03",
+      "status": "ok",
+      "detail": "Aucune DUM déposée — document de travail interne",
+      "at": "<timestamp>"
+    },
+    {
+      "seq": 17,
+      "step": "L4",
+      "action": "Journal d’événements ingéré et dédoublonné",
+      "rule": "RG-L4-01",
+      "status": "ok",
+      "detail": "13 reçus, 2 doublon(s), 11 retenus",
+      "at": "<timestamp>"
+    },
+    {
+      "seq": 18,
+      "step": "L4",
+      "action": "Règle de retard et de séquence évaluée",
+      "rule": "RG-L4-02 / 03",
+      "status": "alerte",
+      "detail": "Retard final 17,8 h, transit réel 8,1 jours",
+      "at": "<timestamp>"
+    },
+    {
+      "seq": 19,
+      "step": "L4",
+      "action": "Rapport de réception et alertes générés",
+      "rule": "RG-L4-03",
+      "status": "ok",
+      "detail": "7 alertes émises",
+      "at": "<timestamp>"
+    },
+    {
+      "seq": 20,
+      "step": "L5",
+      "action": "Barème probabilité × gravité appliqué aux 8 risques",
+      "rule": "RG-L5-01",
+      "status": "ok",
+      "detail": "1 risque(s) critique(s), couverture 75 %",
+      "at": "<timestamp>"
+    },
+    {
+      "seq": 21,
+      "step": "L5",
+      "action": "Contrôle documentaire des conditions de paiement",
+      "rule": "RG-L5-02",
+      "status": "alerte",
+      "detail": "4/7 pièces disponibles",
+      "at": "<timestamp>"
+    },
+    {
+      "seq": 22,
+      "step": "L5",
+      "action": "Note de choix du paiement générée",
+      "rule": "RG-L5-02",
+      "status": "ok",
+      "detail": "Crédit documentaire irrévocable confirmé — coût estimé 72.00 EUR",
+      "at": "<timestamp>"
+    },
+    {
+      "seq": 23,
+      "step": "L6",
+      "action": "Consolidation des coûts L0–L5 et réconciliation",
+      "rule": "RG-L6-01",
+      "status": "ok",
+      "detail": "Budget 3262.00 EUR, réalisé 3429.80 EUR",
+      "at": "<timestamp>"
+    },
+    {
+      "seq": 24,
+      "step": "L6",
+      "action": "KPI de coût, délai et performance calculés",
+      "rule": "RG-L6-02",
+      "status": "ok",
+      "detail": "Écart 5,1 %, coût/unité 2,86 EUR, marge 49,8 %",
+      "at": "<timestamp>"
+    },
+    {
+      "seq": 25,
+      "step": "L6",
+      "action": "Synthèse IA et plan d’amélioration générés",
+      "rule": "PR-L6",
+      "status": "ok",
+      "detail": "3 actions priorisées, gain de temps 86.9 %",
+      "at": "<timestamp>"
+    },
+    {
+      "seq": 26,
+      "step": "L6",
+      "action": "Tableau de bord et rapport final archivés avec identifiant d’opération",
+      "rule": "RG-L6-01",
+      "status": "ok",
+      "detail": "EXP-2026-014 — <run-id>",
+      "at": "<timestamp>"
+    }
+  ]
+}

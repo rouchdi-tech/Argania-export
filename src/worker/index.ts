@@ -2,6 +2,7 @@ import { Hono } from 'hono'
 import type { Scenario } from '../lib/dataset.ts'
 import { runChain } from '../lib/engine.ts'
 import { STEP_IDS, toOrchestration } from '../lib/orchestration.ts'
+import { createRequestId } from '../lib/contract.ts'
 
 // The Worker in front of the static cockpit. The rules engine runs in the
 // browser for the UI and here for automation callers (n8n, Make, scripts), so
@@ -79,40 +80,60 @@ async function readJsonBody(c: { req: { text: () => Promise<string> } }): Promis
   }
 }
 
-app.options('/api/*', (c) => c.body(null, 204, corsHeaders(c)))
+app.options('/api/*', (c) => {
+  const requestId = createRequestId()
+  return c.body(null, 204, { ...corsHeaders(c), 'x-request-id': requestId })
+})
 
-app.get('/api/health', (c) => c.json({ ok: true, app: 'argania-chaine-import-export' }, 200, corsHeaders(c)))
+app.get('/api/health', (c) => {
+  const requestId = createRequestId()
+  return c.json({ ok: true, app: 'argania-chaine-import-export', requestId }, 200, { ...corsHeaders(c), 'x-request-id': requestId })
+})
 
 /** Exécute la chaîne complète et renvoie le paquet d'orchestration. */
 app.post('/api/chain', async (c) => {
   const auth = authorize(c)
-  if (!auth.ok) return c.json({ error: auth.error }, 401, corsHeaders(c))
+  if (!auth.ok) {
+    const requestId = createRequestId()
+    return c.json({ error: auth.error, requestId }, 401, { ...corsHeaders(c), 'x-request-id': requestId })
+  }
 
   const body = await readJsonBody(c)
-  if (!body) return c.json({ error: 'corps JSON invalide' }, 400, corsHeaders(c))
+  if (!body) {
+    const requestId = createRequestId()
+    return c.json({ error: 'corps JSON invalide', requestId }, 400, { ...corsHeaders(c), 'x-request-id': requestId })
+  }
 
   const scenario = parseScenario(body.scenario)
   if (!scenario) {
-    return c.json({ error: `scénario invalide : ${String(body.scenario)}` }, 400, corsHeaders(c))
+    const requestId = createRequestId()
+    return c.json({ error: `scénario invalide : ${String(body.scenario)}`, requestId }, 400, { ...corsHeaders(c), 'x-request-id': requestId })
   }
-  return c.json(toOrchestration(runChain(scenario)), 200, corsHeaders(c))
+  const requestId = createRequestId()
+  return c.json({ ...toOrchestration(runChain(scenario)), requestId }, 200, { ...corsHeaders(c), 'x-request-id': requestId })
 })
 
 /** Exécute la chaîne et ne renvoie qu'une étape, pour un nœud n8n par étape. */
 app.get('/api/chain/:step', (c) => {
   const auth = authorize(c)
-  if (!auth.ok) return c.json({ error: auth.error }, 401, corsHeaders(c))
+  if (!auth.ok) {
+    const requestId = createRequestId()
+    return c.json({ error: auth.error, requestId }, 401, { ...corsHeaders(c), 'x-request-id': requestId })
+  }
 
   const step = c.req.param('step').toUpperCase()
   if (!STEP_IDS.includes(step as (typeof STEP_IDS)[number])) {
-    return c.json({ error: `étape inconnue : ${step}`, etapes: STEP_IDS }, 404, corsHeaders(c))
+    const requestId = createRequestId()
+    return c.json({ error: `étape inconnue : ${step}`, etapes: STEP_IDS, requestId }, 404, { ...corsHeaders(c), 'x-request-id': requestId })
   }
 
   const scenario = parseScenario(c.req.query('scenario'))
   if (!scenario) {
-    return c.json({ error: `scénario invalide : ${String(c.req.query('scenario'))}` }, 400, corsHeaders(c))
+    const requestId = createRequestId()
+    return c.json({ error: `scénario invalide : ${String(c.req.query('scenario'))}`, requestId }, 400, { ...corsHeaders(c), 'x-request-id': requestId })
   }
 
+  const requestId = createRequestId()
   const payload = toOrchestration(runChain(scenario))
   const etape = payload.etapes.find((e) => e.id === step)
   return c.json(
@@ -125,13 +146,17 @@ app.get('/api/chain/:step', (c) => {
       etape_bloquante: payload.etape_bloquante,
       etape,
       journal: payload.journal.filter((row) => row.step === step),
+      requestId,
     },
     200,
-    corsHeaders(c),
+    { ...corsHeaders(c), 'x-request-id': requestId },
   )
 })
 
-app.all('/api/*', (c) => c.json({ error: 'Not found' }, 404, corsHeaders(c)))
+app.all('/api/*', (c) => {
+  const requestId = createRequestId()
+  return c.json({ error: 'Not found', requestId }, 404, { ...corsHeaders(c), 'x-request-id': requestId })
+})
 
 app.all('*', (c) => c.env.ASSETS.fetch(c.req.raw))
 
