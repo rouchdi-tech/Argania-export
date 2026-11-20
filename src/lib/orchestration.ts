@@ -5,7 +5,7 @@
  * déterministe et documentée (docs/workflow/README.md).
  */
 
-import type { Anomaly, Result } from './engine'
+import type { Anomaly, Result } from './engine.ts'
 
 export type StepId = 'L0' | 'L1' | 'L2' | 'L3' | 'L4' | 'L5' | 'L6'
 export type StepState = 'valide' | 'a_valider' | 'bloque'

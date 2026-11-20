@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "livrables": "vite build --config scripts/livrables/vite.config.ts && node .tools/livrables/build.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "node --test --experimental-strip-types tests/engine.test.ts"
+    "test": "node --test --experimental-strip-types tests/*.test.ts"
   },
   "dependencies": {
     "hono": "^4.13.0",

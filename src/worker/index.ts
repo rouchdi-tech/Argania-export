@@ -1,7 +1,7 @@
 import { Hono } from 'hono'
-import type { Scenario } from '../lib/dataset'
-import { runChain } from '../lib/engine'
-import { STEP_IDS, toOrchestration } from '../lib/orchestration'
+import type { Scenario } from '../lib/dataset.ts'
+import { runChain } from '../lib/engine.ts'
+import { STEP_IDS, toOrchestration } from '../lib/orchestration.ts'
 
 // The Worker in front of the static cockpit. The rules engine runs in the
 // browser for the UI and here for automation callers (n8n, Make, scripts), so
