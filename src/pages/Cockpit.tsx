@@ -8,6 +8,7 @@ import { runChain, type Severity } from '../lib/engine'
 import { decimal, money, num, pct, stamp } from '../lib/format'
 import { STEPS } from '../lib/steps'
 import { cx } from '../lib/cx'
+import { classifyUiState } from '../lib/uiState'
 
 const ARCHITECTURE = [
   { n: '01', title: 'Entrées', text: 'CSV/XLSX estimatifs : partenaires, cotations, facture, colisage, événements, risques, budgets.' },
@@ -549,11 +550,11 @@ export function Cockpit() {
               label="Filtrer les événements de suivi"
             />
           </div>
-          {displayedTimeline.length ? (
-            <Timeline entries={displayedTimeline} />
-          ) : (
-            <p className="text-[13px] text-muted">Aucun événement à surveiller sur ce run.</p>
-          )}
+          {(() => {
+            const state = classifyUiState({ data: displayedTimeline, isEmpty: (d) => d.length === 0 })
+            if (state.status === 'ready') return <Timeline entries={state.data} />
+            return <p className="text-[13px] text-muted">Aucun événement à surveiller sur ce run.</p>
+          })()}
         </Panel>
 
         <Panel>

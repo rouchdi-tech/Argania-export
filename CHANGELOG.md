@@ -1,0 +1,82 @@
+# Journal des versions — Chaîne IA export (Argania)
+
+Toutes les versions notables du projet sont consignées ici. Le format suit
+[Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le versionnage
+sémantique. Le projet produit des documents **préparatoires** : aucun système
+officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
+
+## [Non publié]
+
+### Ajouté
+
+- Helpers d'état d'interface purs dans `src/lib/uiState.ts` : `severityTone`,
+  `statusLabel`, `PillTone` et `classifyUiState` (chargement, erreur, vide, prêt).
+- `tests/ui-resilience.test.ts` : états vide et erreur, validateurs de contrat,
+  identifiants de requête, corps de requête vide.
+
+### Modifié
+
+- `src/components/ui.tsx` réexporte les helpers extraits au lieu de les définir.
+- Le cockpit s'appuie sur `classifyUiState` pour l'état vide de la chronologie.
+
+## [1.0.0] — 2026-11-20
+
+Première version complète : une opération d'exportation, sept étapes, sept
+livrables natifs, un moteur déterministe et une API pour les orchestrateurs.
+
+### Ajouté
+
+- Chaîne d'export L0–L6 : sourcing, conformité, transport, douane, suivi,
+  paiement et analyse post-opérationnelle, sur un jeu de données unique
+  (`EXP-2026-014`).
+- Moteur de règles déterministe : dix-huit règles versionnées dont cinq
+  bloquantes, sept prompts bornés (l'IA rédige, extrait et classe ; elle ne
+  calcule ni ne décide).
+- Cockpit React 19 / Vite 8 : économie de l'opération, chaîne de traitement
+  cliquable, suivi d'expédition, alertes filtrables, journal d'exécution,
+  comparaison nominal / perturbé.
+- Exports natifs XLSX, DOCX, CSV, JSON et impression PDF, générés côté
+  navigateur par des écrivains OOXML internes (aucune dépendance).
+- Worker Cloudflare (Hono) : `GET /api/health`, `POST /api/chain`,
+  `GET /api/chain/:step`, avec le même moteur que l'interface.
+- Paquet d'orchestration partagé (identifiant de run, statuts, indicateurs,
+  anomalies, alertes, journal) et schémas de contrat avec validateurs runtime
+  dans `src/lib/contract.ts`.
+- Identifiants de requête (`requestId` et en-tête `X-Request-Id`) sur toutes
+  les réponses de l'API.
+- Workflow n8n importable à sept garde-fous, ses jeux de données et sa
+  documentation d'import.
+- Livrables documentaires : rapport professionnel, cartographie des sept étapes,
+  fiches techniques, jeux de données d'entrée, prompts et règles, journaux
+  nominal et perturbé, comparatif manuel/automatisé, dossier d'export, dossier
+  Word, présentation et vidéo explicative.
+
+### Modifié
+
+- README restructuré en quatorze sections : sommaire, diagrammes Mermaid,
+  catalogues de règles, tableau de preuves et arborescence du dépôt.
+- Livrables régénérés : la capture du cockpit figure en page 6 du rapport PDF
+  et dans le DOCX.
+- Logigramme d'une page généré depuis le SVG par `scripts/gen-logigramme.py`
+  (SVG, PNG et PDF).
+- Workflow CI : contrôle des types, tests unitaires, build et intégrité de la
+  documentation.
+
+### Corrigé
+
+- Comptage des livrables aligné sur les huit livrables numérotés.
+- Référence de preuve restaurée dans le tableau du README.
+
+### Sécurité
+
+- Jeton `ARGANIA_TOKEN` obligatoire dès que le Worker tourne en production.
+- CORS limité aux origines déclarées dans `ALLOWED_ORIGINS`.
+- Corps JSON et valeurs de scénario validés avant exécution du moteur.
+
+### Tests
+
+- `tests/engine.test.ts` : valeurs canoniques du run nominal et garde-fous du
+  run perturbé.
+- `tests/orchestration.test.ts` : contrat du paquet à sept étapes.
+- `tests/worker-api.test.ts` : santé, CORS, jeton, requêtes malformées.
+- `tests/golden.test.ts` : snapshots stables des charges nominale et perturbée.

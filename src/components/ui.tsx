@@ -37,7 +37,8 @@ export function PageTitle({ children, lead }: { children: ReactNode; lead?: Reac
   )
 }
 
-export type PillTone = 'neutral' | 'ok' | 'warn' | 'danger' | 'violet' | 'outline'
+import type { PillTone } from '../lib/uiState'
+export type { PillTone } from '../lib/uiState'
 
 export function Pill({ tone = 'neutral', children, className }: { tone?: PillTone; children: ReactNode; className?: string }) {
   return (
@@ -293,29 +294,4 @@ export function ExportButton({ onClick, children }: { onClick: () => void; child
   )
 }
 
-export function severityTone(severity: string): PillTone {
-  return severity === 'bloquant' ? 'danger' : severity === 'majeur' ? 'warn' : 'neutral'
-}
-
-export function statusLabel(status: string) {
-  const map: Record<string, PillTone> = {
-    conforme: 'ok',
-    confirmé: 'ok',
-    dérivé: 'violet',
-    'à valider': 'warn',
-    'à vérifier': 'warn',
-    alerte: 'warn',
-    manquant: 'danger',
-    bloquant: 'danger',
-    couvert: 'ok',
-    partiel: 'warn',
-    'non couvert': 'danger',
-    ok: 'ok',
-    bloqué: 'danger',
-    élevé: 'warn',
-    critique: 'danger',
-    moyen: 'neutral',
-    faible: 'ok',
-  }
-  return map[status] ?? 'neutral'
-}
+export { severityTone, statusLabel } from '../lib/uiState'
