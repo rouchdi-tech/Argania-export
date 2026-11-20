@@ -1,0 +1,66 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: Publier la version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Installer les dépendances
+        run: npm install --no-audit --no-fund
+
+      - name: Contrôle des types
+        run: npm run typecheck
+
+      - name: Tests unitaires
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Créer la Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          version="${tag#v}"
+
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag déjà publiée : rien à faire."
+            exit 0
+          fi
+
+          # Une étiquette annotée porte ses notes (git tag -a) ; sinon GitHub
+          # génère la liste des changements depuis l'étiquette précédente.
+          if [ "$(git cat-file -t "$tag")" = "tag" ] && [ -n "$(git tag -l --format='%(contents:body)' "$tag")" ]; then
+            notes="--notes-from-tag"
+          else
+            notes="--generate-notes"
+          fi
+
+          prerelease=""
+          case "$version" in
+            *-*) prerelease="--prerelease" ;;
+          esac
+
+          gh release create "$tag" \
+            --verify-tag \
+            --title "Chaîne IA export — $tag" \
+            $notes $prerelease
+
+          echo "Release $tag publiée."
