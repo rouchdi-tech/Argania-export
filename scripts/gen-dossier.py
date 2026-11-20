@@ -560,7 +560,7 @@ blocks.append(table(
     ],
     widths=[30, 70],
 ))
-blocks.append(para("Voir docs/produit/README.md et NOMENCLATURE.csv pour la nomenclature "
+blocks.append(para("Voir docs/produit/README.md et NOMENCLATURE.xlsx pour la nomenclature "
                    "complète (BOM) et les visuels.", size=17))
 
 blocks.append(page_break())
