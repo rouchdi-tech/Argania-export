@@ -5,20 +5,6 @@ Toutes les versions notables du projet sont consignées ici. Le format suit
 sémantique. Le projet produit des documents **préparatoires** : aucun système
 officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
 
-## [Non publié]
-
-### Ajouté
-
-- Helpers d'état d'interface purs dans `src/lib/uiState.ts` : `severityTone`,
-  `statusLabel`, `PillTone` et `classifyUiState` (chargement, erreur, vide, prêt).
-- `tests/ui-resilience.test.ts` : états vide et erreur, validateurs de contrat,
-  identifiants de requête, corps de requête vide.
-
-### Modifié
-
-- `src/components/ui.tsx` réexporte les helpers extraits au lieu de les définir.
-- Le cockpit s'appuie sur `classifyUiState` pour l'état vide de la chronologie.
-
 ## [1.0.0] — 2026-11-20
 
 Première version complète : une opération d'exportation, sept étapes, sept
@@ -50,6 +36,10 @@ livrables natifs, un moteur déterministe et une API pour les orchestrateurs.
   fiches techniques, jeux de données d'entrée, prompts et règles, journaux
   nominal et perturbé, comparatif manuel/automatisé, dossier d'export, dossier
   Word, présentation et vidéo explicative.
+- Helpers d'état d'interface purs dans `src/lib/uiState.ts` : `severityTone`,
+  `statusLabel`, `PillTone` et `classifyUiState` (chargement, erreur, vide, prêt).
+- `tests/ui-resilience.test.ts` : états vide et erreur, validateurs de contrat,
+  identifiants de requête, corps de requête vide.
 
 ### Modifié
 
@@ -61,6 +51,8 @@ livrables natifs, un moteur déterministe et une API pour les orchestrateurs.
   (SVG, PNG et PDF).
 - Workflow CI : contrôle des types, tests unitaires, build et intégrité de la
   documentation.
+- `src/components/ui.tsx` réexporte les helpers extraits au lieu de les définir.
+- Le cockpit s'appuie sur `classifyUiState` pour l'état vide de la chronologie.
 
 ### Corrigé
 
@@ -80,3 +72,5 @@ livrables natifs, un moteur déterministe et une API pour les orchestrateurs.
 - `tests/orchestration.test.ts` : contrat du paquet à sept étapes.
 - `tests/worker-api.test.ts` : santé, CORS, jeton, requêtes malformées.
 - `tests/golden.test.ts` : snapshots stables des charges nominale et perturbée.
+- `tests/ui-resilience.test.ts` : états vide, erreur et chargement, validateurs
+  de contrat et corps de requête vide.
