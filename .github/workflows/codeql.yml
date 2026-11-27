@@ -10,6 +10,10 @@ on:
 
 permissions:
   contents: read
+  # L'action analyse interroge le run courant (télémétrie et état du job) :
+  # sans actions: read, l'appel à l'API renvoie 403 et le job se termine en
+  # « configuration error ».
+  actions: read
   security-events: write
 
 jobs:
