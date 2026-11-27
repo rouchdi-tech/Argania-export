@@ -18,6 +18,12 @@ concurrency:
 jobs:
   deploy:
     name: Publier la documentation
+    # GitHub Pages n'est pas disponible pour un dépôt privé sur le plan actuel :
+    # chaque push sur main échouait sur « Get Pages site failed ». Le job reste
+    # donc sauté tant que la variable de dépôt PAGES_ENABLED n'est pas à 'true'
+    # (Settings → Secrets and variables → Actions → Variables), à poser une fois
+    # Pages disponible (dépôt rendu public ou plan supérieur).
+    if: vars.PAGES_ENABLED == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
