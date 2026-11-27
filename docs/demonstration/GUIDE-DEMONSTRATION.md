@@ -9,17 +9,20 @@ choix de transport, d'assurance et de paiement.
 
 ## 1. Prérequis
 
-- Node.js 20+ (testé avec Node 24) et npm.
+- Node.js 20+ (testé avec Node 24) et bun — seul gestionnaire de paquets du
+dépôt, comme en CI et dans le `Dockerfile`.
 - Un navigateur récent.
 - Aucune clé, aucun compte, aucun service externe : tout tourne en local.
 
 ## 2. Lancer le projet
 
 ```sh
-npm install
-npm run dev      # http://localhost:5305
-npm run build    # dist/client + dist/argania_export/index.js
-npm run typecheck
+bun install
+bun run dev         # http://localhost:5305
+bun run build       # dist/client + dist/argania_export/index.js
+bun run typecheck   # TypeScript strict
+bun run test        # moteur, orchestration, Worker, snapshots
+bun run test:demos  # démonstrateurs adil-decision et exportflow (34 tests)
 ```
 
 Le serveur démarre sur `http://localhost:5305`. La route `/` est le cockpit,

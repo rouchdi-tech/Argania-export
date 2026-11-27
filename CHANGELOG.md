@@ -37,6 +37,10 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
 
 ### Modifié
 
+- Documentation alignée sur bun, seul gestionnaire de paquets : README, guide de
+  démonstration, contribution, modèle de pull request, dossier de conformité,
+  parcours jury, workflow n8n, démonstrateurs et index des livrables (y compris
+  les générateurs `scripts/livrables/`) ne citent plus npm.
 - CI alignée sur le seul verrou commité (`bun.lock`) : `bun install --frozen-lockfile`
   remplace `npm install`, avec matrice Node 22/24, seuils de couverture (90 % lignes,
   80 % branches, 90 % fonctions) et job de régénération des livrables.
@@ -44,6 +48,11 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
   `package.json`, `bun.lock` et `wrangler.jsonc` ; la sortie du Worker devient
   `dist/argania_export/index.js`, reprise dans le `Dockerfile`, `deploy.json` et
   le [guide de démonstration](docs/demonstration/GUIDE-DEMONSTRATION.md).
+- Job de régénération rendu vérifiable : la génération est ancrée sur un horodatage
+  fixe ([`scripts/livrables/clock.ts`](scripts/livrables/clock.ts), surchargeable par
+  `ARGANIA_RUN_AT` ou `SOURCE_DATE_EPOCH`), donc `runChain` reçoit une date de run
+  imposée et les propriétés Office sont datées pareil ; la CI compare ensuite le
+  dossier régénéré au dépôt avec `git diff --exit-code`.
 - Le générateur `scripts/livrables/entry.ts` produit désormais l'index des livrables
   avec la formulation « neuf pièces » (huit générées, vidéo à part), pour que la
   régénération ne réécrive pas la documentation dans l'ancienne formulation.

@@ -15,16 +15,16 @@ bienvenues, dans le respect du périmètre décrit ci-dessous.
 ## Avant d’ouvrir une pull request
 
 ```sh
-npm install
-npm run typecheck
-npm test
-npm run build
+bun install
+bun run typecheck
+bun run test
+bun run build
 ```
 
 Pour les changements documentaires :
 
 ```sh
-npm run livrables   # si les livrables générés sont concernés
+bun run livrables   # si les livrables générés sont concernés
 ```
 
 Vérifiez que les liens Markdown du `README.md` pointent vers des fichiers
