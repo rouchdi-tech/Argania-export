@@ -11,6 +11,9 @@ updates:
     groups:
       outillage:
         patterns: ['*']
+        exclude-patterns: ['typescript']
+      typescript:
+        patterns: ['typescript']
 
   - package-ecosystem: github-actions
     directory: /
