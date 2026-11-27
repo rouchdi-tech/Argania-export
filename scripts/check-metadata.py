@@ -2,20 +2,19 @@
 """Valide réellement les métadonnées du dépôt : YAML, issue forms et CITATION.cff.
 
 Dépendances : `pip install pyyaml jsonschema`.
-Les schémas officiels sont téléchargés une fois puis mis en cache hors du dépôt.
+Les schémas officiels sont versionnés dans `scripts/schemas/` : aucun accès
+réseau n'est nécessaire, ni sur un poste hors ligne, ni en CI.
 """
 from __future__ import annotations
 
 import json
 import sys
-import tempfile
-import urllib.request
 from pathlib import Path
 
 import jsonschema
 import yaml
 
-CACHE = Path(tempfile.gettempdir()) / 'argania-schemas'
+SCHEMAS = Path('scripts/schemas')
 ECHECS: list[str] = []
 
 
@@ -28,22 +27,12 @@ Chargeur.yaml_implicit_resolvers = {
     for initiale, resolvers in yaml.SafeLoader.yaml_implicit_resolvers.items()
 }
 
-SCHEMAS = {
-    'issue-forms.json': 'https://json.schemastore.org/github-issue-forms.json',
-    'issue-config.json': 'https://json.schemastore.org/github-issue-config.json',
-    'cff-1.2.0.json': (
-        'https://raw.githubusercontent.com/citation-file-format/'
-        'citation-file-format/1.2.0/schema.json'
-    ),
-}
 
-
-def schema(nom: str) -> dict:
-    CACHE.mkdir(parents=True, exist_ok=True)
-    chemin = CACHE / nom
+def schema(nom: str) -> dict | None:
+    chemin = SCHEMAS / nom
     if not chemin.exists():
-        with urllib.request.urlopen(SCHEMAS[nom], timeout=60) as reponse:
-            chemin.write_bytes(reponse.read())
+        ECHECS.append(f'schéma absent : {chemin}')
+        return None
     return json.loads(chemin.read_text(encoding='utf-8'))
 
 
@@ -58,8 +47,11 @@ def charger(chemin: Path):
 def valider(chemin: Path, donnees, nom_schema: str) -> None:
     if donnees is None:
         return
+    modele = schema(nom_schema)
+    if modele is None:
+        return
     try:
-        jsonschema.validate(donnees, schema(nom_schema))
+        jsonschema.validate(donnees, modele)
         print(f'[ok] {chemin} conforme à {nom_schema}')
     except jsonschema.ValidationError as erreur:
         ECHECS.append(f'{chemin} : {erreur.message} (à {list(erreur.path)})')

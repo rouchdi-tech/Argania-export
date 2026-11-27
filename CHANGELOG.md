@@ -28,6 +28,8 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
 - CodeQL, Dependabot et `bun audit` en CI ; `CODEOWNERS` et configuration des modèles
   d'issue (formulaires seuls, contacts sécurité et discussions).
 - Résumé anglais en tête du README.
+- Schémas de validation versionnés dans [`scripts/schemas/`](scripts/schemas/README.md) :
+  `check-metadata.py` ne dépend plus d'un accès réseau.
 
 ### Modifié
 
