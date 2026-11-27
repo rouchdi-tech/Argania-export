@@ -11,7 +11,6 @@ on:
 permissions:
   contents: read
   security-events: write
-  actions: read
 
 jobs:
   analyse:
@@ -20,13 +19,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # JavaScript/TypeScript s'analyse sans compilation : ni autobuild ni
+      # étape de build ne sont nécessaires.
       - uses: github/codeql-action/init@v3
         with:
           languages: javascript-typescript
+          build-mode: none
           queries: security-and-quality
 
-      - uses: github/codeql-action/autobuild@v3
-
       - uses: github/codeql-action/analyze@v3
-        with:
-          category: '/language:javascript-typescript'

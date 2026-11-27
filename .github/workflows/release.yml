@@ -30,7 +30,7 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: '1.x'
 
       - name: Installer les dépendances
         run: bun install --frozen-lockfile
@@ -47,8 +47,11 @@ jobs:
       - name: Créer la Release
         env:
           GH_TOKEN: ${{ github.token }}
+          # L'entrée de workflow_dispatch passe par l'environnement : elle n'est
+          # jamais interpolée directement dans le script shell.
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: |
-          tag="${{ inputs.tag || github.ref_name }}"
+          tag="$TAG"
           version="${tag#v}"
           title="Chaîne IA export — $tag"
           notes_file="${RUNNER_TEMP:-/tmp}/release-notes.md"

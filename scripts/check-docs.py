@@ -11,7 +11,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-RACINE = Path('.')
 LIEN = re.compile(r'!?\[[^\]]*\]\((?!https?:|mailto:|#)([^)\s]+)')
 CLOTURE = re.compile(r'^\s*(```|~~~)')
 

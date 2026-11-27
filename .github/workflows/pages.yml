@@ -12,7 +12,8 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # Un déploiement Pages interrompu peut laisser le site dans un état partiel.
+  cancel-in-progress: false
 
 jobs:
   deploy:

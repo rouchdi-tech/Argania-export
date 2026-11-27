@@ -33,7 +33,7 @@ jobs:
       # versions. Les scripts restent exécutés par Node.
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: '1.x'
 
       - name: Installer les dépendances
         run: bun install --frozen-lockfile
@@ -54,23 +54,32 @@ jobs:
           node --experimental-strip-types scripts/gen-nomenclature.ts
           git diff --exit-code -- docs/produit/NOMENCLATURE.xlsx
 
-  couverture:
-    name: Couverture des tests
+  qualite:
+    name: Couverture et dépendances
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: '1.x'
+
       - run: bun install --frozen-lockfile
+
+      # Les scripts `test:coverage` de package.json ne sont pas commités :
+      # la commande est explicite pour que la CI ne dépende pas d'eux.
       - name: Seuils de couverture (90 % lignes, 80 % branches, 90 % fonctions)
         run: >
           node --test --experimental-test-coverage
           --test-coverage-lines=90 --test-coverage-branches=80
           --test-coverage-functions=90 --experimental-strip-types tests/*.test.ts
+
+      - name: Audit des dépendances
+        run: bun audit
 
   documentation:
     name: Documentation et métadonnées
@@ -106,7 +115,7 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: '1.x'
 
       - run: bun install --frozen-lockfile
 
@@ -114,14 +123,3 @@ jobs:
         run: |
           bun run livrables
           python scripts/check-claims.py
-
-  securite:
-    name: Dépendances
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-      - name: Audit des dépendances
-        run: bun audit

@@ -67,23 +67,26 @@ def valider(chemin: Path, donnees, nom_schema: str) -> None:
 
 
 def main() -> int:
-    tous = sorted(Path('.github/ISSUE_TEMPLATE').glob('*.yml'))
-    formulaires = [chemin for chemin in tous if chemin.name != 'config.yml']
     workflows = sorted(Path('.github/workflows').glob('*.yml'))
-
+    modeles = sorted(Path('.github/ISSUE_TEMPLATE').glob('*.yml'))
+    formulaires = [chemin for chemin in modeles if chemin.name != 'config.yml']
     config = Path('.github/ISSUE_TEMPLATE/config.yml')
-    for chemin in workflows + tous:
-        donnees = charger(chemin)
-        if donnees is not None:
+    citation = Path('CITATION.cff')
+
+    # Chaque fichier n'est lu et analysé qu'une fois, puis réutilisé.
+    contenus = {}
+    for chemin in workflows + modeles + [citation]:
+        contenus[chemin] = charger(chemin)
+        if contenus[chemin] is not None:
             print(f'[yaml] {chemin} : valide')
 
     for chemin in formulaires:
-        valider(chemin, charger(chemin), 'issue-forms.json')
+        valider(chemin, contenus[chemin], 'issue-forms.json')
 
     if config.exists():
-        valider(config, charger(config), 'issue-config.json')
+        valider(config, contenus[config], 'issue-config.json')
 
-    valider(Path('CITATION.cff'), charger(Path('CITATION.cff')), 'cff-1.2.0.json')
+    valider(citation, contenus[citation], 'cff-1.2.0.json')
 
     if ECHECS:
         print('\nÉchecs :')

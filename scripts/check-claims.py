@@ -41,7 +41,11 @@ def main() -> int:
     metiers = sorted((LIVRABLES / '04_LIVRABLES').iterdir())
     if len(metiers) != 13:
         ECHECS.append(f'04_LIVRABLES : {len(metiers)} fichiers au lieu de 13')
-    etapes = {re.search(r'_L(\d)_', chemin.name).group(1) for chemin in metiers}
+    etapes = {
+        trouve.group(1)
+        for chemin in metiers
+        if (trouve := re.search(r'_L(\d)_', chemin.name))
+    }
     if etapes != set('0123456'):
         ECHECS.append(f'04_LIVRABLES : étapes {sorted(etapes)} au lieu de L0–L6')
 
