@@ -31,4 +31,12 @@ jobs:
           build-mode: none
           queries: security-and-quality
 
+      # Le dépôt est privé et n'a pas GitHub Advanced Security : l'API de code
+      # scanning refuse le téléversement du SARIF (403, « Code scanning is not
+      # enabled for this repository »), ce qui rendait le check rouge sur toutes
+      # les pull requests. L'analyse continue de tourner ; seuls les résultats
+      # ne sont pas publiés. Passer `upload: true` (valeur par défaut) une fois
+      # GHAS activé ou le dépôt rendu public.
       - uses: github/codeql-action/analyze@v3
+        with:
+          upload: false
