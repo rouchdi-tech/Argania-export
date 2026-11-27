@@ -132,7 +132,7 @@ Chaque étape a sa fiche : [`etapes/L0.md`](etapes/L0.md) … [`etapes/L6.md`](e
 ## Déploiement
 
 1. Servir l'application (le moteur répond sur `/api/chain`) :
-   `npm run dev` en local, `npm run build` puis déploiement du Worker ensuite.
+   `bun run dev` en local, `bun run build` puis déploiement du Worker ensuite.
 2. Importer le workflow : [`n8n/README.md`](n8n/README.md).
 3. Renseigner les variables d'environnement n8n :
 
