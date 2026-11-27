@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ExportFlow AI — Maroc &amp; International</title>
+  <meta name="description" content="Simulateur déterministe d’exportation : Incoterms 2020, 7 étapes et 7 livrables, référentiels ADIL, OMD et OMC.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">EF</span>
+        <div class="brand-text">
+          <strong>ExportFlow AI</strong>
+          <span>Maroc &amp; International</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="meta">
+          <span id="dossier-pill" class="pill pill-dark">EXP-MA-2026-001</span>
+          <span id="version-pill" class="pill pill-ghost">v1.0</span>
+          <span id="anomaly-pill" class="pill pill-danger">0 anomalie</span>
+        </div>
+        <div class="scenario-switch" role="group" aria-label="Jeu de données">
+          <button type="button" data-scenario="nominal" class="is-active">Cas nominal</button>
+          <button type="button" data-scenario="perturbe">Cas perturbé</button>
+        </div>
+        <button type="button" id="reset" class="btn btn-outline">Cas fil rouge</button>
+      </div>
+    </header>
+
+    <nav class="viewnav" id="viewnav" aria-label="Navigation principale">
+      <button type="button" data-view="saisie" class="is-active">1 · Saisie</button>
+      <button type="button" data-view="incoterms">2 · Incoterms 2020</button>
+      <button type="button" data-view="referentiels">3 · Référentiels</button>
+      <button type="button" data-view="chaine">4 · Chaîne &amp; livrables</button>
+      <button type="button" data-view="journal">5 · Journal &amp; exports</button>
+    </nav>
+
+    <section class="kpis" id="kpis" aria-label="Indicateurs de synthèse"></section>
+
+    <main class="main">
+      <section class="view is-active" id="view-saisie">
+        <div class="view-head">
+          <div>
+            <p class="eyebrow">Étape d’entrée</p>
+            <h1>Le dossier d’exportation</h1>
+            <p class="lede">Les champs alimentent un moteur déterministe : <strong>11 Incoterms 2020</strong>, coûts, risques,
+              documents, <strong>7 étapes</strong> et <strong>7 livrables</strong> régénérés sous le même <code>ID-DOSSIER</code>.</p>
+          </div>
+          <div class="head-note">
+            <span class="badge badge-sim">Simulation pédagogique</span>
+            <p>Aucune déclaration n’est déposée, aucun paiement exécuté. Vérification experte obligatoire.</p>
+          </div>
+        </div>
+        <div class="form-layout">
+          <form id="form" class="form" autocomplete="off"></form>
+          <aside class="form-aside" id="dictionary"></aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-incoterms">
+        <div id="incoterms-view"></div>
+      </section>
+
+      <section class="view" id="view-referentiels">
+        <div class="view-head">
+          <div>
+            <p class="eyebrow">Connecteurs &amp; référentiels</p>
+            <h1>ADIL · OMD · OMC</h1>
+            <p class="lede">Trois sources, trois piliers — juridique, économique, environnemental. Les points marqués
+              <span class="tag">Dossier</span> s’appliquent aux données saisies.</p>
+          </div>
+          <div class="head-note">
+            <span class="badge badge-warn">Référentiel simulé</span>
+            <p>Architecture prête pour une API ou un RAG documentaire. Les libellés ne constituent pas un avis juridique.</p>
+          </div>
+        </div>
+        <div class="filters" id="ref-filters"></div>
+        <div class="ref-grid" id="ref-grid"></div>
+      </section>
+
+      <section class="view" id="view-chaine">
+        <div class="view-head">
+          <div>
+            <p class="eyebrow">Workflow obligatoire</p>
+            <h1>7 étapes, 7 livrables</h1>
+            <p class="lede">Chaque livrable est régénéré à chaque modification des entrées. La validation humaine est
+              horodatée, réinitialisée dès qu’une donnée change.</p>
+          </div>
+          <div class="head-note">
+            <span class="badge badge-info">L0 → L6</span>
+            <p>Statuts : <strong>prêt</strong>, <strong>à vérifier</strong>, <strong>bloqué</strong>, puis <strong>validé</strong> par un humain.</p>
+          </div>
+        </div>
+        <div class="chain-strip" id="chain-strip"></div>
+        <div class="steps" id="steps"></div>
+      </section>
+
+      <section class="view" id="view-journal">
+        <div class="view-head">
+          <div>
+            <p class="eyebrow">Traçabilité</p>
+            <h1>Journal d’exécution &amp; exports</h1>
+            <p class="lede">Chaque calcul, changement de scénario, validation et export est horodaté et rattaché à
+              l’<code>ID-DOSSIER</code>.</p>
+          </div>
+          <div class="head-note">
+            <span class="badge badge-info">Exports réels</span>
+            <p>JSON structuré, CSV compatible tableur, vue d’impression PDF via le navigateur.</p>
+          </div>
+        </div>
+        <div class="journal-grid">
+          <div id="journal-counters" class="counters"></div>
+          <div class="card export-card" id="export-card"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Journal d’exécution</h2>
+            <div class="filters-inline" id="log-filters"></div>
+          </div>
+          <div id="journal-table"></div>
+        </div>
+        <div class="guard-grid" id="guards"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p><strong>ExportFlow AI</strong> — aide à la décision et à la préparation documentaire. Données fictives et estimatives,
+        référentiels simulés. Aucun dépôt officiel auprès de l’ADIL, de l’OMD ou de l’OMC, aucun paiement ni contrat exécuté.</p>
+      <p class="footer-meta">Moteur déterministe · 11 Incoterms 2020 · 7 livrables L0–L6 · journal horodaté</p>
+    </footer>
+  </div>
+
+  <div id="print-root" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

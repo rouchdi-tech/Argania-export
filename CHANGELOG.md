@@ -30,12 +30,20 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
 - Résumé anglais en tête du README.
 - Schémas de validation versionnés dans [`scripts/schemas/`](scripts/schemas/README.md) :
   `check-metadata.py` ne dépend plus d'un accès réseau.
+- Démonstrateurs autonomes [`adil-decision/`](adil-decision/README.md) et
+  [`exportflow/`](exportflow/README.md) versionnés avec leurs tests, exécutés par
+  `bun run test:demos` en local et en CI ; `package.json` et `bun.lock` sont
+  désormais commités.
 
 ### Modifié
 
 - CI alignée sur le seul verrou commité (`bun.lock`) : `bun install --frozen-lockfile`
   remplace `npm install`, avec matrice Node 22/24, seuils de couverture (90 % lignes,
   80 % branches, 90 % fonctions) et job de régénération des livrables.
+- Paquet renommé `argania-export` (au lieu de `creative-agency`) dans
+  `package.json`, `bun.lock` et `wrangler.jsonc` ; la sortie du Worker devient
+  `dist/argania_export/index.js`, reprise dans le `Dockerfile`, `deploy.json` et
+  le [guide de démonstration](docs/demonstration/GUIDE-DEMONSTRATION.md).
 - Le générateur `scripts/livrables/entry.ts` produit désormais l'index des livrables
   avec la formulation « neuf pièces » (huit générées, vidéo à part), pour que la
   régénération ne réécrive pas la documentation dans l'ancienne formulation.

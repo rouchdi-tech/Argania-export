@@ -13,4 +13,4 @@ COPY --from=build /app/dist ./dist
 COPY --from=build /app/wrangler.jsonc ./wrangler.jsonc
 COPY --from=build /app/package.json ./package.json
 EXPOSE 8080
-CMD ["node", "node_modules/wrangler/bin/wrangler.js", "dev", "dist/creative_agency/index.js", "--config", "wrangler.jsonc", "--assets", "dist/client", "--no-bundle", "--local", "--ip", "0.0.0.0", "--port", "8080", "--show-interactive-dev-session=false", "--log-level", "warn"]
+CMD ["node", "node_modules/wrangler/bin/wrangler.js", "dev", "dist/argania_export/index.js", "--config", "wrangler.jsonc", "--assets", "dist/client", "--no-bundle", "--local", "--ip", "0.0.0.0", "--port", "8080", "--show-interactive-dev-session=false", "--log-level", "warn"]

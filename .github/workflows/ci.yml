@@ -44,6 +44,11 @@ jobs:
       - name: Tests unitaires
         run: bun run test
 
+      # Les deux démonstrateurs sont des pages autonomes, avec leurs propres
+      # tests Node : ils n'entrent pas dans le build Vite de l'application.
+      - name: Tests des démonstrateurs
+        run: bun run test:demos
+
       - name: Build
         run: bun run build
 
@@ -70,8 +75,8 @@ jobs:
 
       - run: bun install --frozen-lockfile
 
-      # Les scripts `test:coverage` de package.json ne sont pas commités :
-      # la commande est explicite pour que la CI ne dépende pas d'eux.
+      # La commande reste explicite plutôt que de passer par `bun run
+      # test:coverage`, pour que les seuils soient visibles dans le journal.
       - name: Seuils de couverture (90 % lignes, 80 % branches, 90 % fonctions)
         run: >
           node --test --experimental-test-coverage

@@ -18,7 +18,7 @@ choix de transport, d'assurance et de paiement.
 ```sh
 npm install
 npm run dev      # http://localhost:5305
-npm run build    # dist/client + dist/creative_agency/index.js
+npm run build    # dist/client + dist/argania_export/index.js
 npm run typecheck
 ```
 

@@ -1,5 +1,5 @@
 {
-  "name": "creative-agency",
+  "name": "argania-export",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -9,7 +9,12 @@
     "preview": "vite preview",
     "livrables": "vite build --config scripts/livrables/vite.config.ts && node .tools/livrables/build.mjs",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.scripts.json",
-    "test": "node --test --experimental-strip-types tests/*.test.ts"
+    "test": "node --test --experimental-strip-types tests/*.test.ts",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-lines=90 --test-coverage-branches=80 --test-coverage-functions=90 --experimental-strip-types tests/*.test.ts",
+    "check:docs": "python scripts/check-docs.py",
+    "check:metadata": "python scripts/check-metadata.py",
+    "check:claims": "python scripts/check-claims.py",
+    "test:demos": "node --test \"adil-decision/tests/*.test.js\" \"exportflow/tests/*.test.js\""
   },
   "dependencies": {
     "hono": "^4.13.0",
