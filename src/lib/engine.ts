@@ -155,15 +155,22 @@ const LEVEL = (criticality: number) =>
  * modifiée, un test) sans dupliquer les règles : le calcul reste le même code.
  * `runSuffix` distingue ces rejeux dans l’identifiant de run, qui reste unique
  * et traçable (par exemple « V1 » pour une variante à une seule entrée).
+ * `runAtOverride` ancre l’horodatage du run (et donc son identifiant) sur une
+ * date imposée, pour que la génération des livrables soit reproductible.
  */
-export function runChain(scenario: Scenario, datasetOverride?: Dataset, runSuffix?: string): Result {
+export function runChain(
+  scenario: Scenario,
+  datasetOverride?: Dataset,
+  runSuffix?: string,
+  runAtOverride?: string,
+): Result {
   const dataset = datasetOverride ?? getDataset(scenario)
   const op = dataset.operation
   const invoiceTotal = op.invoiceQty * op.unitPrice
   const anomalies: Anomaly[] = []
   const alerts: Alert[] = []
   const logs: LogRow[] = []
-  const runAt = new Date().toISOString()
+  const runAt = runAtOverride ?? new Date().toISOString()
   const runId = `RUN-${runAt.replace(/[-:TZ.]/g, '').slice(0, 14)}-${scenario === 'nominal' ? 'N' : 'P'}${runSuffix ? `-${runSuffix}` : ''}`
 
   const log = (step: string, action: string, rule: string, detail: string, status: LogRow['status'] = 'ok') =>

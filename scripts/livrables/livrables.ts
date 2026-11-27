@@ -17,6 +17,7 @@ import {
 import { STEPS } from '../../src/lib/steps'
 import type { SheetSpec } from '../../src/lib/xlsx'
 import { blocking, ficheRows, operationRows, statutOf, VALUES } from './docs'
+import { GENERATED_AT } from './clock'
 
 const { eur, mad, pct, dec, int, dateFr } = VALUES
 const num = (v: number | null | undefined, digits = 2) => (v === null || v === undefined ? '' : Number(v.toFixed(digits)))
@@ -546,7 +547,7 @@ export function l6RegenerationSheets(n: Result, p: Result, v: Result, change: Si
   const procedure: (string | number)[][] = [
     ['Livrable démontré', 'L6 — tableau de bord des coûts, délais et écarts, plan d’amélioration'],
     ['Preuve apportée', 'Régénération du tableau de bord après modification d’une donnée d’entrée'],
-    ['Commande', 'npm run livrables'],
+    ['Commande', 'bun run livrables'],
     ['Moteur', 'src/lib/engine.ts — runChain(scenario, dataset), exécuté par Node après compilation Vite'],
     ['Jeu de départ', `scénario nominal — ${n.runId} (${dateFr(n.runAt)})`],
     ['Rejeu 1 — entrées multiples', `scénario perturbé — ${p.runId} (${dateFr(p.runAt)})`],
@@ -555,7 +556,7 @@ export function l6RegenerationSheets(n: Result, p: Result, v: Result, change: Si
     ['Journal L6', `${journal.length} lignes horodatées sur les trois runs`],
     ['Réconciliation', n.l6.reconciled && p.l6.reconciled && v.l6.reconciled ? 'vérifiée sur les trois runs' : 'à vérifier'],
     ['Saisie manuelle', 'aucune : montants, écarts et KPI sont recalculés par le moteur'],
-    ['Généré le', dateFr(new Date().toISOString())],
+    ['Généré le', dateFr(GENERATED_AT)],
     ['Mention', MENTION],
   ]
 
