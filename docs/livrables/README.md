@@ -2,13 +2,13 @@
 
 Opération **EXP-2026-014** · run nominal **RUN-20261119215309-N** · 1 200 flacons · 28 800,00 EUR · Casablanca → Lyon.
 
-Ces fichiers sont **générés depuis le code** par `npm run livrables` : ils reprennent les résultats du moteur
+Ces fichiers sont **générés depuis le code** par `bun run livrables` : ils reprennent les résultats du moteur
 de règles (`src/lib/engine.ts`), pas une saisie manuelle. Les données sont estimatives et fictives ;
 aucun système officiel n’est connecté, aucun document n’est déposé.
 
 ## Les neuf pièces du cahier des charges
 
-`npm run livrables` produit huit de ces neuf pièces (n° 1–7 et 9) ; la vidéo (n° 8)
+`bun run livrables` produit huit de ces neuf pièces (n° 1–7 et 9) ; la vidéo (n° 8)
 reste produite par la chaîne vidéo décrite plus haut.
 
 | # | Livrable | Fichiers |
@@ -64,7 +64,7 @@ d’entrée changent, produit un second tableau de bord horodaté. Le détail es
 ## Régénérer
 
 ```sh
-npm run livrables
+bun run livrables
 ```
 
 Le script compile `scripts/livrables/` avec Vite, exécute le moteur sur les deux scénarios puis réécrit

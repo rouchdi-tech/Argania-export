@@ -3,7 +3,7 @@
  *
  * Toutes les valeurs proviennent de src/lib/engine.ts exécuté ici : les
  * documents, classeurs et journaux sont donc strictement cohérents avec
- * l’application. Usage : npm run livrables
+ * l’application. Usage : bun run livrables
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -441,13 +441,13 @@ function indexMarkdown() {
     '',
     `Opération **${op.id}** · run nominal **${RUN}** · ${int.format(op.qty)} flacons · ${eur(op.invoiceQty * op.unitPrice)} · Casablanca → Lyon.`,
     '',
-    'Ces fichiers sont **générés depuis le code** par `npm run livrables` : ils reprennent les résultats du moteur',
+    'Ces fichiers sont **générés depuis le code** par `bun run livrables` : ils reprennent les résultats du moteur',
     'de règles (`src/lib/engine.ts`), pas une saisie manuelle. Les données sont estimatives et fictives ;',
     'aucun système officiel n’est connecté, aucun document n’est déposé.',
     '',
     '## Les neuf pièces du cahier des charges',
     '',
-    '`npm run livrables` produit huit de ces neuf pièces (n° 1–7 et 9) ; la vidéo (n° 8)',
+    '`bun run livrables` produit huit de ces neuf pièces (n° 1–7 et 9) ; la vidéo (n° 8)',
     'reste produite par la chaîne vidéo décrite plus haut.',
     '',
     '| # | Livrable | Fichiers |',
@@ -503,7 +503,7 @@ function indexMarkdown() {
     '## Régénérer',
     '',
     '```sh',
-    'npm run livrables',
+    'bun run livrables',
     '```',
     '',
     'Le script compile `scripts/livrables/` avec Vite, exécute le moteur sur les deux scénarios puis réécrit',

@@ -40,9 +40,9 @@ FCA Casablanca (Aïn Sebaâ) → Lyon · 100 cartons, 5 palettes, 500 kg brut.
 ## Les trois commandes à montrer
 
 ```sh
-npm run dev        # cockpit sur http://localhost:5305
-npm test           # moteur, orchestration, Worker, snapshots
-npm run livrables  # régénère huit pièces et le manifeste
+bun run dev        # cockpit sur http://localhost:5305
+bun run test       # moteur, orchestration, Worker, snapshots
+bun run livrables  # régénère huit pièces et le manifeste
 ```
 
 Contrôles de cohérence ajoutés à la CI : `python scripts/check-docs.py`,

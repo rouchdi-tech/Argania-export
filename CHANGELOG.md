@@ -37,6 +37,10 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
 
 ### Modifié
 
+- Documentation alignée sur bun, seul gestionnaire de paquets : README, guide de
+  démonstration, contribution, modèle de pull request, dossier de conformité,
+  parcours jury, workflow n8n, démonstrateurs et index des livrables (y compris
+  les générateurs `scripts/livrables/`) ne citent plus npm.
 - CI alignée sur le seul verrou commité (`bun.lock`) : `bun install --frozen-lockfile`
   remplace `npm install`, avec matrice Node 22/24, seuils de couverture (90 % lignes,
   80 % branches, 90 % fonctions) et job de régénération des livrables.

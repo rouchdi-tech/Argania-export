@@ -129,13 +129,14 @@ arrêter la chaîne et empêcher la diffusion d'un dossier incohérent.
 
 ## 5. Démarrage
 
-Prérequis : Node.js 20 ou supérieur (la CI utilise Node 22) et npm.
+Prérequis : Node.js 20 ou supérieur (la CI utilise Node 22) et bun — seul gestionnaire
+de paquets du dépôt, comme en CI et dans le `Dockerfile`.
 
 ```sh
-npm install
-npm run dev        # http://localhost:5305
-npm run typecheck  # TypeScript strict
-npm run build      # dist/client + Worker Cloudflare
+bun install
+bun run dev        # http://localhost:5305
+bun run typecheck  # TypeScript strict
+bun run build      # dist/client + Worker Cloudflare (dist/argania_export/index.js)
 ```
 
 | Route | Contenu |
@@ -361,9 +362,11 @@ python -m http.server 8099 --directory docs
 
 | Commande | Effet |
 | --- | --- |
-| `npm run typecheck` | Contrôle TypeScript strict |
-| `npm run build` | Build client + Worker Cloudflare |
-| `npm run livrables` | Régénère les livrables et leur manifeste dans `docs/livrables/` |
+| `bun run typecheck` | Contrôle TypeScript strict |
+| `bun run test` | Tests unitaires du moteur, de l'orchestration, du Worker et des snapshots |
+| `bun run test:demos` | Tests des deux démonstrateurs (`adil-decision/`, `exportflow/`), 34 tests |
+| `bun run build` | Build client + Worker Cloudflare |
+| `bun run livrables` | Régénère les livrables et leur manifeste dans `docs/livrables/` |
 | `python scripts/gen-dossier.py` | Reconstruit le dossier de soutenance Word |
 | `python scripts/gen-dossier-export.py` | Reconstruit le dossier d'export PDF de 21 pages |
 | `python scripts/gen-annexes-export.py` | Régénère les cinq annexes PNG |

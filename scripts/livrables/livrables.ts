@@ -546,7 +546,7 @@ export function l6RegenerationSheets(n: Result, p: Result, v: Result, change: Si
   const procedure: (string | number)[][] = [
     ['Livrable démontré', 'L6 — tableau de bord des coûts, délais et écarts, plan d’amélioration'],
     ['Preuve apportée', 'Régénération du tableau de bord après modification d’une donnée d’entrée'],
-    ['Commande', 'npm run livrables'],
+    ['Commande', 'bun run livrables'],
     ['Moteur', 'src/lib/engine.ts — runChain(scenario, dataset), exécuté par Node après compilation Vite'],
     ['Jeu de départ', `scénario nominal — ${n.runId} (${dateFr(n.runAt)})`],
     ['Rejeu 1 — entrées multiples', `scénario perturbé — ${p.runId} (${dateFr(p.runAt)})`],
