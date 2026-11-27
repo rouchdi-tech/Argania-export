@@ -11,7 +11,7 @@ Avant d'activer le workflow, vérifier ces points dans l'ordre.
 ## 2. URL du moteur
 
 - [ ] Nœud **Exécuter le moteur** pointe sur `ARGANIA_API_URL` (ex. `http://localhost:5305`)
-- [ ] Port du moteur ouvert et l'application démarrée (`npm run dev`)
+- [ ] Port du moteur ouvert et l'application démarrée (`bun run dev`)
 - [ ] Test curl sans n8n réussi :
 
 ```sh

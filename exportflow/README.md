@@ -68,7 +68,7 @@ exportflow/
 ## Tests et vérifications
 
 ```sh
-npm run test:exportflow   # 12 tests node:test sur le moteur et les exporteurs
+bun run test:demos        # 12 tests node:test sur le moteur et les exporteurs
 ```
 
 La suite couvre les deux scénarios (recommandation, coûts, CO₂e, anomalies, statuts), la règle modale

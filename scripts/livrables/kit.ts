@@ -37,6 +37,8 @@ export type DocMeta = {
   mention?: string
   /** Texte de gauche du pied de page. */
   footerLeft?: string
+  /** Horodatage des propriétés du fichier ; figé pour une génération reproductible. */
+  generatedAt?: string
 }
 
 const HEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
@@ -297,7 +299,7 @@ export function buildDocxRich(blocks: Block[], meta: DocMeta) {
     })
     .join('')
 
-  const now = new Date().toISOString().slice(0, 19) + 'Z'
+  const now = (meta.generatedAt ?? new Date().toISOString()).slice(0, 19) + 'Z'
 
   files.push({
     name: '[Content_Types].xml',

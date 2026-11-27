@@ -124,7 +124,21 @@ jobs:
 
       - run: bun install --frozen-lockfile
 
-      - name: Générer puis vérifier le dossier produit
+      # La génération est ancrée sur un horodatage fixe (scripts/livrables/clock.ts),
+      # donc une régénération doit laisser le dossier versionné intact. Toute
+      # différence signale soit une sortie non déterministe, soit des livrables
+      # commités qui ne correspondent plus au moteur ni aux textes.
+      - name: Générer le dossier produit
+        run: bun run livrables
+
+      - name: Vérifier que la génération est reproductible
         run: |
-          bun run livrables
-          python scripts/check-claims.py
+          git diff --exit-code
+          test -z "$(git status --porcelain)" || {
+            echo "::error::La régénération crée des fichiers non suivis ou modifiés."
+            git status --porcelain
+            exit 1
+          }
+
+      - name: Vérifier les chiffres annoncés
+        run: python scripts/check-claims.py
