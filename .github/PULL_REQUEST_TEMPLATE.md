@@ -10,11 +10,11 @@ Décrivez le changement et le problème qu’il résout.
 
 ## Vérifications
 
-- [ ] `npm run typecheck`
-- [ ] `npm test`
-- [ ] `npm run build`
+- [ ] `bun run typecheck`
+- [ ] `bun run test`
+- [ ] `bun run build`
 - [ ] Liens et fichiers cités dans le `README.md` valides
-- [ ] `npm run livrables` si des livrables générés changent
+- [ ] `bun run livrables` si des livrables générés changent
 
 ## Preuves
 

@@ -883,11 +883,11 @@ export function preuvesBlocks(n: Result, p: Result): Block[] {
     {
       type: 'bullets',
       items: [
-        'npm install puis npm run dev — l’application répond sur http://localhost:5305.',
+        'bun install puis bun run dev — l’application répond sur http://localhost:5305.',
         'Cockpit : basculer le rail gauche entre « jeu nominal » et « jeu perturbé » ; les sept livrables et le journal sont recalculés au même identifiant.',
         'API nominal : curl -s -X POST http://localhost:5305/api/chain -H "content-type: application/json" -d "{\\"scenario\\":\\"nominal\\"}"',
         'API étape : curl -s "http://localhost:5305/api/chain/L3?scenario=perturbe" — attendu : statut bloqué, anomalie RG-L3-01.',
-        'Régénérer ce dossier : npm run livrables — Word, PDF et Excel sont réécrits dans docs/livrables/.',
+        'Régénérer ce dossier : bun run livrables — Word, PDF et Excel sont réécrits dans docs/livrables/.',
       ],
     },
     {

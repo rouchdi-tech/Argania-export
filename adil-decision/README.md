@@ -128,7 +128,7 @@ sauvegarde, après confirmation). Si le stockage est bloqué ou plein, l’appli
 ## Tests
 
 ```sh
-npm run test:adil
+bun run test:demos   # les 22 tests de ce démonstrateur
 ```
 
 22 tests couvrent les trois circuits, les scores et complétudes, les règles déclenchées, l’arbitrage par sévérité,

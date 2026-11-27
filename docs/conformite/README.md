@@ -33,7 +33,7 @@ modifiées, produit un second tableau de bord horodaté
 ## 2. Les neuf pièces du dossier à remettre
 
 Huit de ces pièces sont générées dans [`docs/livrables/`](../livrables/) par
-`npm run livrables` (n° 1–7 et 9) ; la neuvième, la vidéo (n° 8), est produite par la
+`bun run livrables` (n° 1–7 et 9) ; la neuvième, la vidéo (n° 8), est produite par la
 chaîne de [`docs/video/`](../video/README.md). La pièce n° 4 regroupe les sept livrables
 métier L0–L6, soit 13 fichiers natifs.
 
@@ -71,11 +71,11 @@ d’exécution. La correspondance est directe :
 ## 4. Reproductibilité
 
 ```sh
-npm install
-npm run typecheck
-npm test
-npm run build
-npm run livrables
+bun install
+bun run typecheck
+bun run test
+bun run build
+bun run livrables
 ```
 
 Les livrables sont produits depuis le moteur, pas saisis à la main. Le
