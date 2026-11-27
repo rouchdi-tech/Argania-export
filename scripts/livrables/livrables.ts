@@ -17,6 +17,7 @@ import {
 import { STEPS } from '../../src/lib/steps'
 import type { SheetSpec } from '../../src/lib/xlsx'
 import { blocking, ficheRows, operationRows, statutOf, VALUES } from './docs'
+import { GENERATED_AT } from './clock'
 
 const { eur, mad, pct, dec, int, dateFr } = VALUES
 const num = (v: number | null | undefined, digits = 2) => (v === null || v === undefined ? '' : Number(v.toFixed(digits)))
@@ -555,7 +556,7 @@ export function l6RegenerationSheets(n: Result, p: Result, v: Result, change: Si
     ['Journal L6', `${journal.length} lignes horodatées sur les trois runs`],
     ['Réconciliation', n.l6.reconciled && p.l6.reconciled && v.l6.reconciled ? 'vérifiée sur les trois runs' : 'à vérifier'],
     ['Saisie manuelle', 'aucune : montants, écarts et KPI sont recalculés par le moteur'],
-    ['Généré le', dateFr(new Date().toISOString())],
+    ['Généré le', dateFr(GENERATED_AT)],
     ['Mention', MENTION],
   ]
 

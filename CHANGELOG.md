@@ -48,6 +48,11 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
   `package.json`, `bun.lock` et `wrangler.jsonc` ; la sortie du Worker devient
   `dist/argania_export/index.js`, reprise dans le `Dockerfile`, `deploy.json` et
   le [guide de démonstration](docs/demonstration/GUIDE-DEMONSTRATION.md).
+- Job de régénération rendu vérifiable : la génération est ancrée sur un horodatage
+  fixe ([`scripts/livrables/clock.ts`](scripts/livrables/clock.ts), surchargeable par
+  `ARGANIA_RUN_AT` ou `SOURCE_DATE_EPOCH`), donc `runChain` reçoit une date de run
+  imposée et les propriétés Office sont datées pareil ; la CI compare ensuite le
+  dossier régénéré au dépôt avec `git diff --exit-code`.
 - Le générateur `scripts/livrables/entry.ts` produit désormais l'index des livrables
   avec la formulation « neuf pièces » (huit générées, vidéo à part), pour que la
   régénération ne réécrive pas la documentation dans l'ancienne formulation.

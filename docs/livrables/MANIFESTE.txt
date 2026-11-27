@@ -2,9 +2,9 @@ Manifeste de génération — dossier de livrables
 
 Opération        : EXP-2026-014
 Entreprise       : Argania Cosmétique SARL
-Run nominal      : RUN-20261119215309-N (2026-11-19T21:53:09.006Z)
-Run perturbé     : RUN-20261119215309-P (2026-11-19T21:53:09.019Z)
-Généré le        : 2026-11-19T21:53:09.538Z
+Run nominal      : RUN-20260302090000-N (2026-03-02T09:00:00.000Z)
+Run perturbé     : RUN-20260302090000-P (2026-03-02T09:00:00.000Z)
+Généré le        : 2026-03-02T09:00:00.000Z
 Source           : src/lib/engine.ts + src/lib/dataset.ts (compilés par Vite, exécutés par Node)
 
 Anomalies nominal : 4 (0 bloquante(s))
@@ -36,6 +36,6 @@ Fichiers :
   docs/livrables/07_JOURNAL_nominal.xlsx  28111 o  — Journal du run nominal
   docs/livrables/07_JOURNAL_perturbe.xlsx  33948 o  — Journal du run perturbé
   docs/livrables/09_BENCHMARK_MANUEL_AUTOMATISE.xlsx  18501 o  — Comparatif et hypothèses
-  docs/livrables/README.md  6265 o  — Index des livrables
+  docs/livrables/README.md  6549 o  — Index des livrables
 
 Mention : données estimatives et fictives ; aucun système officiel connecté, aucun dépôt, aucun paiement.

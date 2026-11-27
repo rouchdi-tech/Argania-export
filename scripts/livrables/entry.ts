@@ -11,6 +11,7 @@ import { runChain } from '../../src/lib/engine'
 import { COMPANY, PROMPTS, RULES, getDataset } from '../../src/lib/dataset'
 import { buildXlsx, type SheetSpec } from '../../src/lib/xlsx'
 import { buildDocxRich, buildPdf, type Block, type DocMeta } from './kit'
+import { GENERATED_AT } from './clock'
 import { cartographieBlocks, preuvesBlocks, reportBlocks, VALUES } from './docs'
 import {
   automationSheets,
@@ -36,8 +37,10 @@ const SUB = path.join(OUT, '04_LIVRABLES')
 
 const { eur, dec, int, pct, statutOf } = VALUES
 
-const nominal = runChain('nominal')
-const perturbe = runChain('perturbe')
+// L'horodatage est ancré (voir clock.ts) : deux exécutions produisent des
+// fichiers identiques, ce que la CI vérifie par `git diff --exit-code`.
+const nominal = runChain('nominal', undefined, undefined, GENERATED_AT)
+const perturbe = runChain('perturbe', undefined, undefined, GENERATED_AT)
 
 // Rejeu à une seule entrée modifiée : le coût réalisé du poste B4 change.
 const base = getDataset('nominal')
@@ -55,6 +58,7 @@ const variante = runChain(
     budget: base.budget.map((b) => (b.id === CHANGEMENT.id ? { ...b, actual: CHANGEMENT.after } : b)),
   },
   'V1',
+  GENERATED_AT,
 )
 const op = nominal.dataset.operation
 const RUN = nominal.runId
@@ -77,6 +81,7 @@ const docMeta: DocMeta = {
   operationId: op.id,
   mention: 'DONNÉES ESTIMATIVES',
   footerLeft: `${COMPANY.name} · chaîne IA export · document préparatoire`,
+  generatedAt: GENERATED_AT,
 }
 
 function writeDocx(file: string, blocks: Block[], meta: DocMeta, role: string) {
@@ -527,7 +532,7 @@ function manifest() {
     `Entreprise       : ${COMPANY.name}`,
     `Run nominal      : ${nominal.runId} (${nominal.runAt})`,
     `Run perturbé     : ${perturbe.runId} (${perturbe.runAt})`,
-    `Généré le        : ${new Date().toISOString()}`,
+    `Généré le        : ${GENERATED_AT}`,
     `Source           : src/lib/engine.ts + src/lib/dataset.ts (compilés par Vite, exécutés par Node)`,
     '',
     `Anomalies nominal : ${nominal.anomalies.length} (${nominal.anomalies.filter((a) => a.severity === 'bloquant').length} bloquante(s))`,

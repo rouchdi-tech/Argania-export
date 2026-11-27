@@ -1,6 +1,6 @@
 # Livrables — chaîne IA export (Argania Cosmétique)
 
-Opération **EXP-2026-014** · run nominal **RUN-20261119215309-N** · 1 200 flacons · 28 800,00 EUR · Casablanca → Lyon.
+Opération **EXP-2026-014** · run nominal **RUN-20260302090000-N** · 1 200 flacons · 28 800,00 EUR · Casablanca → Lyon.
 
 Ces fichiers sont **générés depuis le code** par `bun run livrables` : ils reprennent les résultats du moteur
 de règles (`src/lib/engine.ts`), pas une saisie manuelle. Les données sont estimatives et fictives ;
