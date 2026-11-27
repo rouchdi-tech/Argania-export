@@ -1,0 +1,54 @@
+# Contribuer
+
+Merci de l’intérêt porté à **Chaîne IA export — Argania**. Ce dépôt est un projet
+académique de fin de module ; les corrections, remarques et améliorations sont
+bienvenues, dans le respect du périmètre décrit ci-dessous.
+
+## Périmètre
+
+- Le projet illustre une opération d’exportation **fictive** (`EXP-2026-014`).
+- Aucun système officiel (PortNet, ADII, CPNP, ONSSA) n’est connecté.
+- Aucune donnée réelle de douane, de paiement ou d’assurance ne doit être ajoutée.
+- Les calculs, contrôles et arbitrages restent **déterministes** : l’IA rédige,
+  elle ne calcule ni ne décide.
+
+## Avant d’ouvrir une pull request
+
+```sh
+npm install
+npm run typecheck
+npm test
+npm run build
+```
+
+Pour les changements documentaires :
+
+```sh
+npm run livrables   # si les livrables générés sont concernés
+```
+
+Vérifiez que les liens Markdown du `README.md` pointent vers des fichiers
+existants : la CI exécute ce contrôle.
+
+## Convention de commits
+
+Les messages suivent une forme lisible et au présent :
+
+```text
+Ajoute le contrôle de cohérence du poids taxable
+Corrige le calcul de la couverture des risques
+Documente la conformité au cahier des charges
+```
+
+## Règles de contenu
+
+- Données estimatives et fictives : le préciser dans tout nouveau document.
+- Pas de secret, de jeton ni de donnée personnelle dans le dépôt.
+- Un chiffre affiché doit être reproductible par le moteur ou tracé dans un
+  journal d’exécution.
+- Les documents officiels simulés portent la mention « préparatoire, non déposé ».
+
+## Signaler un problème
+
+Utilisez les modèles d’issue prévus dans `.github/ISSUE_TEMPLATE/`. Pour un
+problème de sécurité, suivez [`SECURITY.md`](SECURITY.md).

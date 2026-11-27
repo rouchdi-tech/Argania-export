@@ -14,10 +14,11 @@ l'automatisation et les preuves. L'application elle-même est décrite dans le
 | [`video/`](video/README.md) | Vidéo narrée de 6 min 45, 19 séquences habillées, voix neuronale et musique douce, portrait de l'auteur et dépôt GitHub, et sa chaîne de production | `video/chaine-ia-export.mp4` |
 | [`images/`](images) | Six captures d'écran du run nominal et le logigramme du workflow (SVG vectoriel + PNG 3000 × 3804) | `images/logigramme-workflow.svg` |
 | [`produit/`](produit/README.md) | Dossier produit : fiche produit, caractéristiques, conditionnement, nomenclature (BOM), visuels | `produit/README.md` |
+| [`conformite/`](conformite/README.md) | Table de contrôle du cahier des charges : sept étapes et neuf pièces, reliées aux fichiers du dépôt | `conformite/README.md` |
 | [`scripts/analyse-kpi.R`](../scripts/analyse-kpi.R) | Analyse R des KPI logistique + graphiques PNG | `scripts/analyse-kpi.R` |
 | [`dashboard/`](dashboard/index.html) | Tableau de bord interactif (style Power BI) des KPI logistique de l'opération | `dashboard/index.html` |
 | [`dossier-export/`](dossier-export/README.md) | Dossier d'export en 21 pages : catalogue de valeur, marché, arbitrages, coûts, chaîne documentaire en 11 étapes, chronologie, KPI, risques, conformité et annexes (DUM, facture, CMR, liste de colisage, certificat ONSSA) | `dossier-export/DOSSIER-EXPORT-Argania.pdf` |
-| [`livrables/`](livrables/README.md) | Les neuf livrables générés depuis le moteur : rapport, cartographie, fiches techniques, XLSX/DOCX/PDF, datasets, journal, benchmark | `livrables/README.md` |
+| [`livrables/`](livrables/README.md) | Huit des neuf pièces du dossier, générées par le moteur (n° 1–7 et 9) : rapport, cartographie, fiches techniques, sept livrables métier L0–L6, datasets, journaux et benchmark. La pièce n° 8, la vidéo, est dans [`video/`](video/README.md) | `livrables/README.md` |
 
 ## Lire le support de soutenance
 

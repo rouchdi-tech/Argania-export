@@ -11,6 +11,7 @@ chaque calcul et chaque document sont rattachés à la même opération : `EXP-2
 ![Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020)
 ![Règles](https://img.shields.io/badge/r%C3%A8gles-18%20%C2%B7%205%20bloquantes-5b14f5)
 ![Données](https://img.shields.io/badge/donn%C3%A9es-estimatives%20%C2%B7%20fictives-b45309)
+![Licence](https://img.shields.io/badge/licence-MIT-22c55e)
 
 > **Le principe.** Les calculs, contrôles et arbitrages sont déterministes et rejouables.
 > L'IA rédige, extrait et classe — elle ne calcule ni ne décide. L'humain valide.
@@ -297,6 +298,25 @@ Tout le dossier de soutenance est rangé dans [`docs/`](docs/README.md).
 | [`docs/video/`](docs/video/README.md) | Vidéo de 6 min 45, 19 séquences, voix neuronale, sous-titrée, et sa chaîne de production |
 | [`docs/dashboard/index.html`](docs/dashboard/index.html) | Tableau de bord autonome, sans build, aligné sur le moteur |
 | [`docs/produit/README.md`](docs/produit/README.md) | Dossier produit : fiche, conditionnement, nomenclature (BOM) et visuels |
+| [`docs/conformite/README.md`](docs/conformite/README.md) | Table de contrôle : les sept étapes et les neuf pièces du cahier des charges, reliées aux fichiers du dépôt |
+
+### Conformité au cahier des charges
+
+Le dépôt couvre les sept étapes du sujet et les neuf pièces du dossier à remettre.
+La table de contrôle complète, avec les écarts assumés, est dans
+[`docs/conformite/README.md`](docs/conformite/README.md).
+
+| # | Pièce exigée | Où elle se trouve |
+| --- | --- | --- |
+| 1 | Rapport professionnel | [`01_RAPPORT_PROFESSIONNEL.pdf`](docs/livrables/01_RAPPORT_PROFESSIONNEL.pdf) |
+| 2 | Cartographie et flux | [`02_CARTOGRAPHIE_7_ETAPES.pdf`](docs/livrables/02_CARTOGRAPHIE_7_ETAPES.pdf) |
+| 3 | Fiches techniques L0–L6 | [`03_FICHES_TECHNIQUES_AUTOMATISATION.xlsx`](docs/livrables/03_FICHES_TECHNIQUES_AUTOMATISATION.xlsx) |
+| 4 | Sept livrables métier | [`04_LIVRABLES/`](docs/livrables/04_LIVRABLES/) |
+| 5 | Jeux de données et dictionnaire | [`05_DATASETS_ENTREE.xlsx`](docs/livrables/05_DATASETS_ENTREE.xlsx) |
+| 6 | Prompts, règles et workflow | [`06_PROMPTS_REGLES_WORKFLOW.xlsx`](docs/livrables/06_PROMPTS_REGLES_WORKFLOW.xlsx) |
+| 7 | Captures et journaux | [`07_PREUVES_CAPTURES_JOURNAUX.docx`](docs/livrables/07_PREUVES_CAPTURES_JOURNAUX.docx) |
+| 8 | Vidéo de démonstration | [`chaine-ia-export.mp4`](docs/video/chaine-ia-export.mp4) |
+| 9 | Benchmark manuel / automatisé | [`09_BENCHMARK_MANUEL_AUTOMATISE.xlsx`](docs/livrables/09_BENCHMARK_MANUEL_AUTOMATISE.xlsx) |
 
 ### Arborescence
 
@@ -311,7 +331,7 @@ Tout le dossier de soutenance est rangé dans [`docs/`](docs/README.md).
 ├── scripts/             # générateurs de documents, images et logigramme
 ├── docs/                # documentation, workflow n8n, livrables et dossier
 ├── public/              # ressources statiques
-├── .github/workflows/   # CI : types, tests, build et intégrité documentaire
+├── .github/             # CI, modèles d'issue et de pull request
 └── package.json         # scripts et dépendances
 ```
 
@@ -337,7 +357,8 @@ python -m http.server 8099 --directory docs
 | --- | --- |
 | 18 règles, dont 5 bloquantes | [`src/lib/dataset.ts`](src/lib/dataset.ts), tableau `RULES` |
 | 26 entrées de journal | [`docs/livrables/07_JOURNAL_nominal.xlsx`](docs/livrables/07_JOURNAL_nominal.xlsx) |
-| Huit livrables numérotés et run courant | [`docs/livrables/MANIFESTE.txt`](docs/livrables/MANIFESTE.txt) |
+| Huit pièces générées (n° 1–7 et 9) et run courant | [`docs/livrables/MANIFESTE.txt`](docs/livrables/MANIFESTE.txt) |
+| Vidéo de démonstration | [`docs/video/chaine-ia-export.mp4`](docs/video/chaine-ia-export.mp4) |
 | Capture du cockpit dans le rapport | [`docs/livrables/01_RAPPORT_PROFESSIONNEL.pdf`](docs/livrables/01_RAPPORT_PROFESSIONNEL.pdf), page 6 |
 | Deux scénarios, 12 anomalies | Bouton « Perturbé » dans le cockpit ; 2 bloquantes |
 | Workflow de 17 nœuds | [`docs/workflow/n8n/argania-export-7-etapes.json`](docs/workflow/n8n/argania-export-7-etapes.json) |
@@ -364,6 +385,8 @@ python -m http.server 8099 --directory docs
 
 Projet professionnel de fin de module (2026) : rendre une opération d'exportation
 marocaine reproductible, contrôlée et auditable, du sourcing au paiement.
+
+Code distribué sous [licence MIT](LICENSE).
 
 ---
 

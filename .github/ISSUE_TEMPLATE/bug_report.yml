@@ -1,0 +1,47 @@
+name: Signaler une anomalie
+description: Un calcul, un rendu ou un document ne correspond pas au résultat attendu.
+title: "[Anomalie] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci de décrire précisément l’écart observé. N’incluez aucune donnée réelle
+        de douane, de paiement ou d’assurance.
+  - type: textarea
+    id: constat
+    attributes:
+      label: Constat
+      description: Ce qui se produit, avec la valeur ou le fichier concerné.
+    validations:
+      required: true
+  - type: textarea
+    id: attendu
+    attributes:
+      label: Résultat attendu
+      description: Ce que le moteur ou le document devrait produire.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Étapes de reproduction
+      description: Scénario (nominal ou perturbé), étape L0–L6, commande ou clic.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version ou commit
+      placeholder: "1.0.0 ou SHA du commit"
+  - type: dropdown
+    id: zone
+    attributes:
+      label: Zone concernée
+      options:
+        - Moteur de règles
+        - Interface / cockpit
+        - Exports XLSX / DOCX / PDF
+        - Worker / API
+        - Documentation / livrables
+        - Autre

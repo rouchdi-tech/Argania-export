@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Si vous utilisez ce projet dans un travail académique, citez-le ainsi."
+title: "Chaîne IA export — Argania Cosmétique"
+abstract: >-
+  Chaîne d’automatisation déterministe pour une opération d’exportation
+  marocaine fictive : sept étapes métier (L0–L6) et leurs sept livrables natifs,
+  réunis dans un dossier de neuf pièces ; dix-huit règles versionnées, sept
+  prompts bornés et un journal d’exécution. L’IA rédige et extrait ; les calculs
+  et arbitrages sont déterministes.
+authors:
+  - family-names: Rouchdi
+    given-names: Aymane
+    affiliation: ENCG Settat
+date-released: 2026-11-20
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/rouchdi-tech/Argania-export"
+url: "https://github.com/rouchdi-tech/Argania-export"
+keywords:
+  - import-export
+  - douane
+  - Maroc
+  - Incoterms 2020
+  - automatisation
+  - intelligence artificielle
+  - moteur de règles
+  - traçabilité

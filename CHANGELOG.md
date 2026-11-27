@@ -5,6 +5,18 @@ Toutes les versions notables du projet sont consignées ici. Le format suit
 sémantique. Le projet produit des documents **préparatoires** : aucun système
 officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
 
+## [Unreleased]
+
+### Ajouté
+
+- Dossier de conformité [`docs/conformite/README.md`](docs/conformite/README.md) :
+  correspondance entre les sept étapes, les neuf pièces du cahier des charges et
+  les fichiers du dépôt, avec les écarts assumés.
+- Fichiers communautaires GitHub : licence MIT, guide de contribution, politique
+  de sécurité, citation académique et modèles d’issue et de pull request.
+- Inventaire des livrables complété avec la vidéo de démonstration (pièce n° 8) :
+  huit pièces générées (n° 1–7 et 9), la vidéo restant hors de `docs/livrables/`.
+
 ## [1.0.0] — 2026-11-20
 
 Première version complète : une opération d'exportation, sept étapes, sept
@@ -56,7 +68,7 @@ livrables natifs, un moteur déterministe et une API pour les orchestrateurs.
 
 ### Corrigé
 
-- Comptage des livrables aligné sur les huit livrables numérotés.
+- Comptage des pièces aligné sur les huit fichiers numérotés effectivement générés (n° 1–7 et 9).
 - Référence de preuve restaurée dans le tableau du README.
 
 ### Sécurité

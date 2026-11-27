@@ -6,7 +6,13 @@ Ces fichiers sont **générés depuis le code** par `npm run livrables` : ils re
 de règles (`src/lib/engine.ts`), pas une saisie manuelle. Les données sont estimatives et fictives ;
 aucun système officiel n’est connecté, aucun document n’est déposé.
 
-## Ce que contient ce dossier
+La pièce n° 8 du cahier des charges — la vidéo de démonstration — est produite par la chaîne
+décrite dans [`docs/video/README.md`](../video/README.md) et n’est pas régénérée par `npm run livrables`.
+
+## Les neuf pièces du cahier des charges
+
+`npm run livrables` produit huit de ces neuf pièces (n° 1–7 et 9) ; la vidéo (n° 8)
+reste produite par la chaîne vidéo décrite plus haut.
 
 | # | Livrable | Fichiers |
 | --- | --- | --- |
@@ -17,6 +23,7 @@ aucun système officiel n’est connecté, aucun document n’est déposé.
 | 5 | Jeux de données nominal et perturbé, dictionnaire des champs | `05_DATASETS_ENTREE.xlsx` |
 | 6 | Prompts, scripts, paramétrages, règles, workflow exportable | `06_PROMPTS_REGLES_WORKFLOW.xlsx` + `docs/workflow/n8n/` |
 | 7 | Captures d’écran et journaux d’exécution | `07_PREUVES_CAPTURES_JOURNAUX.docx` · `07_JOURNAL_*.xlsx` |
+| 8 | Vidéo de démonstration (produite séparément) | [`../video/chaine-ia-export.mp4`](../video/chaine-ia-export.mp4) |
 | 9 | Tableau comparatif manuel / automatisé et hypothèses | `09_BENCHMARK_MANUEL_AUTOMATISE.xlsx` |
 
 ## Livrables métier (étape par étape)
