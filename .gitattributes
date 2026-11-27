@@ -6,3 +6,9 @@
 *.xlsx  -text
 *.png   -text
 *.mp4   -text
+# Journal CSV : le générateur écrit des fins de ligne CRLF (ouverture Excel FR).
+# Sans règle explicite, git stocke le blob en LF et le checkout Linux restitue
+# LF : la régénération produit alors un CRLF différent du blob et le contrôle de
+# reproductibilité échoue. `eol=crlf` fige LF dans l'index et CRLF dans l'arbre
+# de travail, sur tous les systèmes.
+*.csv   text eol=crlf
