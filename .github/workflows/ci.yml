@@ -6,28 +6,46 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
 jobs:
   verify:
-    name: Types et build
+    name: Types, tests et build (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22', '24']
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: ${{ matrix.node }}
+
+      # Le seul verrou commité est bun.lock : la CI installe avec bun, comme
+      # le Dockerfile, pour que le clone, l'image et la CI résolvent les mêmes
+      # versions. Les scripts restent exécutés par Node.
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
 
       - name: Installer les dépendances
-        run: npm install --no-audit --no-fund
+        run: bun install --frozen-lockfile
 
       - name: Contrôle des types
-        run: npm run typecheck
+        run: bun run typecheck
 
       - name: Tests unitaires
-        run: npm test
+        run: bun run test
 
       - name: Build
-        run: npm run build
+        run: bun run build
 
       # Le classeur est dérivé du CSV : le régénérer doit laisser le dépôt intact
       # et le script refuse toute ligne ou tout niveau non réconcilié.
@@ -36,42 +54,74 @@ jobs:
           node --experimental-strip-types scripts/gen-nomenclature.ts
           git diff --exit-code -- docs/produit/NOMENCLATURE.xlsx
 
-  docs:
-    name: Intégrité de la documentation
+  couverture:
+    name: Couverture des tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - name: Seuils de couverture (90 % lignes, 80 % branches, 90 % fonctions)
+        run: >
+          node --test --experimental-test-coverage
+          --test-coverage-lines=90 --test-coverage-branches=80
+          --test-coverage-functions=90 --experimental-strip-types tests/*.test.ts
+
+  documentation:
+    name: Documentation et métadonnées
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Vérifier les liens et fichiers cités
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Dépendances de validation
+        run: pip install pyyaml jsonschema
+
+      - name: Liens Markdown de toute la documentation
+        run: python scripts/check-docs.py
+
+      - name: YAML, formulaires d'issue et CITATION.cff
+        run: python scripts/check-metadata.py
+
+      - name: Chiffres annoncés et livrables
+        run: python scripts/check-claims.py
+
+  regeneration:
+    name: Régénération des livrables
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - run: bun install --frozen-lockfile
+
+      - name: Générer puis vérifier le dossier produit
         run: |
-          python3 - <<'PY'
-          import pathlib, re, sys
+          bun run livrables
+          python scripts/check-claims.py
 
-          racine = pathlib.Path('.')
-          texte = (racine / 'README.md').read_text(encoding='utf-8')
-          fautes = []
-
-          # liens Markdown relatifs vers un fichier du dépôt
-          for cible in re.findall(r'\]\((?!https?:)([^)#]+)', texte):
-              if not (racine / cible).exists():
-                  fautes.append(f'README.md → {cible}')
-
-          # images Markdown locales (les badges externes sont ignorés)
-          for image in re.findall(r'!\[[^\]]*\]\(([^)]+)\)', texte):
-              if image.startswith(('http://', 'https://')):
-                  continue
-              if not (racine / image).exists():
-                  fautes.append(f'image manquante : {image}')
-
-          # le workflow n8n doit rester du JSON valide de 7 étapes
-          import json
-          wf = json.loads((racine / 'docs/workflow/n8n/argania-export-7-etapes.json').read_text(encoding='utf-8'))
-          gardes = [n['name'] for n in wf['nodes'] if n['name'].endswith('· garde-fou')]
-          if len(gardes) != 7:
-              fautes.append(f"garde-fous : {len(gardes)} au lieu de 7")
-
-          if fautes:
-              print('\n'.join(fautes))
-              sys.exit(1)
-          print('Documentation cohérente : liens, images et workflow valides.')
-          PY
+  securite:
+    name: Dépendances
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Audit des dépendances
+        run: bun audit

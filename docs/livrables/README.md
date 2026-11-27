@@ -6,9 +6,6 @@ Ces fichiers sont **générés depuis le code** par `npm run livrables` : ils re
 de règles (`src/lib/engine.ts`), pas une saisie manuelle. Les données sont estimatives et fictives ;
 aucun système officiel n’est connecté, aucun document n’est déposé.
 
-La pièce n° 8 du cahier des charges — la vidéo de démonstration — est produite par la chaîne
-décrite dans [`docs/video/README.md`](../video/README.md) et n’est pas régénérée par `npm run livrables`.
-
 ## Les neuf pièces du cahier des charges
 
 `npm run livrables` produit huit de ces neuf pièces (n° 1–7 et 9) ; la vidéo (n° 8)

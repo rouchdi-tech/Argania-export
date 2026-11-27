@@ -1,5 +1,7 @@
 # Conformité au cahier des charges
 
+Feuillet d'une page à imprimer pour la soutenance : [`PARCOURS-JURY.md`](PARCOURS-JURY.md).
+
 Ce dossier relie chaque exigence du sujet **« Projet professionnel de fin de module —
 AI-Powered Import-Export »** aux fichiers réellement présents dans le dépôt. Il sert de
 table de contrôle pour la soutenance : une ligne par étape, une ligne par pièce à remettre.

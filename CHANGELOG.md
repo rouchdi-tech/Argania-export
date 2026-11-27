@@ -16,6 +16,27 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
   de sécurité, citation académique et modèles d’issue et de pull request.
 - Inventaire des livrables complété avec la vidéo de démonstration (pièce n° 8) :
   huit pièces générées (n° 1–7 et 9), la vidéo restant hors de `docs/livrables/`.
+- Feuillet [`docs/conformite/PARCOURS-JURY.md`](docs/conformite/PARCOURS-JURY.md) :
+  une page à imprimer pour la soutenance.
+- Contrôles de cohérence exécutables en local et en CI :
+  [`scripts/check-docs.py`](scripts/check-docs.py) (liens de toute la documentation),
+  [`scripts/check-metadata.py`](scripts/check-metadata.py) (YAML, formulaires d'issue,
+  `CITATION.cff`) et [`scripts/check-claims.py`](scripts/check-claims.py) (manifeste,
+  nombre de livrables, nœuds du workflow).
+- Publication de `docs/` sur GitHub Pages : support de soutenance et tableau de bord
+  lisibles par un simple lien.
+- CodeQL, Dependabot et `bun audit` en CI ; `CODEOWNERS` et configuration des modèles
+  d'issue (formulaires seuls, contacts sécurité et discussions).
+- Résumé anglais en tête du README.
+
+### Modifié
+
+- CI alignée sur le seul verrou commité (`bun.lock`) : `bun install --frozen-lockfile`
+  remplace `npm install`, avec matrice Node 22/24, seuils de couverture (90 % lignes,
+  80 % branches, 90 % fonctions) et job de régénération des livrables.
+- Le générateur `scripts/livrables/entry.ts` produit désormais l'index des livrables
+  avec la formulation « neuf pièces » (huit générées, vidéo à part), pour que la
+  régénération ne réécrive pas la documentation dans l'ancienne formulation.
 
 ## [1.0.0] — 2026-11-20
 

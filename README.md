@@ -17,6 +17,16 @@ chaque calcul et chaque document sont rattachés à la même opération : `EXP-2
 > L'IA rédige, extrait et classe — elle ne calcule ni ne décide. L'humain valide.
 > Aucun système officiel n'est connecté : la chaîne produit des documents préparatoires.
 
+## Overview (EN)
+
+Deterministic import-export automation for a fictional Moroccan shipment (Argania Cosmétique,
+`EXP-2026-014`: 1,200 argan-oil bottles, FCA Casablanca → Lyon). Seven business steps (L0–L6)
+produce seven native deliverables under one operation ID, backed by 18 versioned rules
+(5 blocking), 7 bounded AI prompts and a 26-entry execution log. The AI drafts and extracts;
+calculations, checks and decisions stay deterministic and replayable. No official system
+(PortNet, ADII, CPNP, ONSSA) is connected, so every document is preparatory. The nine-piece
+compliance map is in [`docs/conformite/README.md`](docs/conformite/README.md).
+
 ## Sommaire
 
 1. [Le cas en 60 secondes](#1-le-cas-en-60-secondes)
@@ -335,7 +345,12 @@ La table de contrôle complète, avec les écarts assumés, est dans
 └── package.json         # scripts et dépendances
 ```
 
-GitHub affiche les fichiers HTML comme du code. Pour lire le support en diapositives :
+Le support de soutenance et le tableau de bord sont publiés sur GitHub Pages :
+
+- <https://rouchdi-tech.github.io/Argania-export/presentation/index.html>
+- <https://rouchdi-tech.github.io/Argania-export/dashboard/index.html>
+
+En local, ou si Pages n'est pas activé :
 
 ```sh
 python -m http.server 8099 --directory docs

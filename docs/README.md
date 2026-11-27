@@ -15,6 +15,7 @@ l'automatisation et les preuves. L'application elle-même est décrite dans le
 | [`images/`](images) | Six captures d'écran du run nominal et le logigramme du workflow (SVG vectoriel + PNG 3000 × 3804) | `images/logigramme-workflow.svg` |
 | [`produit/`](produit/README.md) | Dossier produit : fiche produit, caractéristiques, conditionnement, nomenclature (BOM), visuels | `produit/README.md` |
 | [`conformite/`](conformite/README.md) | Table de contrôle du cahier des charges : sept étapes et neuf pièces, reliées aux fichiers du dépôt | `conformite/README.md` |
+| [`conformite/PARCOURS-JURY.md`](conformite/PARCOURS-JURY.md) | Feuillet d'une page à imprimer : le cas, les sept étapes, les neuf pièces, trois commandes, cinq chiffres et trois pièges | `conformite/PARCOURS-JURY.md` |
 | [`scripts/analyse-kpi.R`](../scripts/analyse-kpi.R) | Analyse R des KPI logistique + graphiques PNG | `scripts/analyse-kpi.R` |
 | [`dashboard/`](dashboard/index.html) | Tableau de bord interactif (style Power BI) des KPI logistique de l'opération | `dashboard/index.html` |
 | [`dossier-export/`](dossier-export/README.md) | Dossier d'export en 21 pages : catalogue de valeur, marché, arbitrages, coûts, chaîne documentaire en 11 étapes, chronologie, KPI, risques, conformité et annexes (DUM, facture, CMR, liste de colisage, certificat ONSSA) | `dossier-export/DOSSIER-EXPORT-Argania.pdf` |
@@ -22,7 +23,12 @@ l'automatisation et les preuves. L'application elle-même est décrite dans le
 
 ## Lire le support de soutenance
 
-GitHub affiche les fichiers HTML comme du code. Pour le voir en diapositives,
+Le support et le tableau de bord sont publiés sur GitHub Pages :
+
+- <https://rouchdi-tech.github.io/Argania-export/presentation/index.html>
+- <https://rouchdi-tech.github.io/Argania-export/dashboard/index.html>
+
+En local, ou si Pages n'est pas activé,
 servir le dossier `docs` :
 
 ```sh
