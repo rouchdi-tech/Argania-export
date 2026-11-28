@@ -1,12 +1,12 @@
 # Vidéo explicative — comment elle est fabriquée
 
-`chaine-ia-export.mp4` — **6 min 45**, 1920 × 1080 à 30 i/s, H.264 + AAC
+`chaine-ia-export.mp4` — **7 min 27**, 1920 × 1080 à 30 i/s, H.264 + AAC
 stéréo 48 kHz, sous-titres dans `sous-titres.srt`.
 
 - **Voix** : neuronale française `fr-FR-DeniseNeural` (Microsoft Edge TTS),
   débit ralenti de 4 %, hauteur abaissée de 2 Hz, normalisée à −16 LUFS,
   avec un léger nettoyage (coupe-bas, présence à 3,2 kHz, compression douce).
-- **Image** : dix-neuf séquences dessinées par ffmpeg (typographie, chiffres,
+- **Image** : vingt séquences dessinées par ffmpeg (typographie, chiffres,
   filets) sur **cadrage fixe** — aucun zoom animé, qui faisait vibrer le texte
   d'une image à l'autre —, habillage commun (en-tête marque + auteur, pied de
   page numéroté) et **fondu par le noir de 0,6 s** entre chaque séquence.
@@ -16,10 +16,16 @@ stéréo 48 kHz, sous-titres dans `sous-titres.srt`.
   la clôture, encadré d'un filet fin.
 - **Musique** : pad d'ambiance généré localement (quatre accords, boucle de
   40 s), mixé à 24 dB sous la voix (−40 LUFS contre −16 LUFS), avec fondu
-  d'entrée et de sortie.
+  d'entrée. Sur les deux dernières séquences, il laisse place à une **montée
+  rythmée à 116 BPM** (grosse caisse, basse, arpège clair, souffle de mesure)
+  en crescendo : la clôture annonce la suite du projet et donne envie de
+  suivre son évolution. Aucun échantillon externe, donc aucune question de
+  droits.
 - **Ouverture / clôture** : « Bonjour » et présentation de l'auteur au début,
   « Merci — à bientôt » à la fin, avec l'adresse du dépôt GitHub où le code,
-  les données et les livrables sont organisés.
+  les données et les livrables sont organisés. La clôture s'ouvre sur la
+  séquence « Amélioration continue » (ce qui est stable, ce qu'on ajuste, ce
+  qui vient), portée par la montée musicale.
 
 ## Sommaire
 
@@ -43,7 +49,8 @@ stéréo 48 kHz, sous-titres dans `sous-titres.srt`.
 | 05:11 | Les pièces du dossier — DUM, facture, CMR, colisage, certificat ONSSA |
 | 05:36 | Conclusion — des règles, une IA bornée, un humain |
 | 05:53 | Documentation et dépôt — dossier, étude, guide, 25 diapositives |
-| 06:16 | Merci — à bientôt, dépôt GitHub |
+| 06:16 | Amélioration continue — ce qui est stable, ce qu'on ajuste, ce qui vient |
+| 06:53 | Merci — à bientôt, dépôt GitHub |
 
 ## Chaîne de production
 
@@ -57,7 +64,7 @@ render-scenes.py (ffmpeg) ──► stills/scene-01…19.png
                           chaine-ia-export.mp4 + sous-titres.srt
 ```
 
-1. **`script.json`** — les dix-neuf séquences : identifiant, titre, texte parlé,
+1. **`script.json`** — les vingt séquences : identifiant, titre, texte parlé,
    scène, voix et débit. Les nombres sont écrits en toutes lettres pour que la
    synthèse les prononce correctement ; les phrases restent courtes.
 2. **`tts.py`** — `edge-tts`, voix `fr-FR-DeniseNeural`, un MP3 par séquence

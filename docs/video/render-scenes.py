@@ -1,11 +1,11 @@
-"""Rend les 19 séquences de la vidéo en images 1920x1080 avec ffmpeg.
+"""Rend les 20 séquences de la vidéo en images 1920x1080 avec ffmpeg.
 
 Aucune capture d'écran : chaque scène est dessinée (fonds, filets, typographie)
 directement par les filtres ffmpeg, ce qui garantit un rendu net au format vidéo
 et reproductible sans navigateur.
 
 Usage : python docs/video/render-scenes.py
-Sortie : docs/video/stills/scene-01.png … scene-19.png
+Sortie : docs/video/stills/scene-01.png … scene-20.png
 """
 
 import json
@@ -516,6 +516,35 @@ SCENES.append({
     ],
 })
 
+
+# — 20 · amélioration continue (clôture, avant les remerciements) ----------
+SCENES.append({
+    "bg": VIOLET,
+    "accentbar": (250, 300),
+    "elements": [
+        text(140, 150, 30, MUTED_D, "LA SUITE  ·  AMÉLIORATION CONTINUE", REG),
+        text(140, 226, 84, "0xf5f5f7", "Ce projet ne s'arrête pas.", BOLD),
+        text(140, 330, 84, "0x9d8cff", "Il s'ajuste, version après version.", BOLD),
+        box(140, 470, 1640, 2, "0x33304a"),
+        text(140, 510, 24, GOLD, "CE QUI EST STABLE", BOLD),
+        text(140, 552, 26, "0xb9b9c2", "Un identifiant unique", REG),
+        text(140, 594, 26, "0xb9b9c2", "Des règles qui calculent", REG),
+        text(140, 636, 26, "0xb9b9c2", "Un journal qui trace", REG),
+        text(660, 510, 24, GOLD, "CE QU'ON AJUSTE", BOLD),
+        text(660, 552, 26, "0xb9b9c2", "Un scénario, un seuil", REG),
+        text(660, 594, 26, "0xb9b9c2", "Un graphique, un texte", REG),
+        text(660, 636, 26, "0xb9b9c2", "Un livrable, un contrôle", REG),
+        text(1180, 510, 24, GOLD, "CE QUI VIENT", BOLD),
+        text(1180, 552, 26, "0xb9b9c2", "Nouveaux cas perturbés", REG),
+        text(1180, 594, 26, "0xb9b9c2", "Autres marchés, autres flux", REG),
+        text(1180, 636, 26, "0xb9b9c2", "Chaque écart mesuré", REG),
+        box(140, 720, 1640, 2, "0x33304a"),
+        text(140, 762, 40, "0xf5f5f7", "Une version, un commit : l'écart entre deux états est visible.", BOLD),
+        text(140, 830, 28, "0x9a9aa2", "Rien n'est figé. Ce qui était juste hier devient perfectible demain — et c'est vérifiable.", LIGHT),
+        box(140, 930, 1640, 2, "0x33304a"),
+        text(140, 960, 26, "0x7d7d8a", "L'amélioration continue n'est pas une promesse : c'est une méthode de travail.", REG),
+    ],
+})
 
 def main() -> None:
     TMP.mkdir(parents=True, exist_ok=True)

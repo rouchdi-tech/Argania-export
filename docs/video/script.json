@@ -116,10 +116,16 @@
       "texte": "Rien de tout cela ne tient au hasard. Le dossier professionnel, l'étude de marché sourcée, le guide de démonstration et les vingt-cinq diapositives sont rangés avec le code, les données et les livrables sur mon dépôt GitHub : Rouchdi Tech, Argania Export. La vidéo raconte ; la documentation permet de vérifier, puis de refaire."
     },
     {
-      "id": "16-merci",
+      "id": "16-amelioration",
+      "titre": "Amélioration continue — la suite",
+      "scene": 20,
+      "texte": "Et ce projet ne s'arrête pas là. Un tableau de bord, un rapport, une chaîne de décisions : tout cela se retouche à chaque passage. On ajoute un scénario, on ajuste un seuil, on refait un graphique, on clarifie un texte. Chaque version laisse une trace : un identifiant, un commit, un écart mesuré. Ce qui était juste hier devient perfectible demain. L'amélioration continue n'est donc pas une promesse affichée en fin de dossier : c'est une méthode, avec des preuves. Alors, la suite ? Elle est déjà en cours."
+    },
+    {
+      "id": "17-merci",
       "titre": "Merci — à bientôt",
       "scene": 17,
-      "texte": "Merci de votre attention. Tout le travail — le code, les données, les livrables et la vidéo — est organisé sur mon dépôt GitHub : Rouchdi Tech, Argania Export. L'adresse complète est affichée à l'écran. Si vous retenez une chose : les règles calculent, l'intelligence artificielle rédige, et l'humain décide. Les données présentées sont estimatives et fictives. Merci, et à bientôt."
+      "texte": "Merci de votre attention. Tout le travail — le code, les données, les livrables et la vidéo — est organisé sur mon dépôt GitHub : Rouchdi Tech, Argania Export. L'adresse complète est affichée à l'écran. Si vous retenez une chose : les règles calculent, l'intelligence artificielle rédige, et l'humain décide. Et restez à l'écoute : la prochaine version s'écrit déjà. Les données présentées sont estimatives et fictives. Merci, et à bientôt."
     }
   ]
 }

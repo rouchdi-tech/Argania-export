@@ -10,7 +10,9 @@ Usage : python docs/video/build.py
 Montage : fondu par le noir de 0,6 s entre chaque séquence (xfade / acrossfade),
 images fixes strictement immobiles (aucun zoom animé : le recadrage image par
 image provoquait un tremblement visible), musique d'ambiance générée localement
-(pad doux, 40 s bouclées) mixée à bas niveau sous la voix.
+(pad doux, 40 s bouclées) mixée à bas niveau sous la voix, puis montée rythmée
+à 116 BPM en crescendo sur les deux dernières séquences (amélioration continue
+et remerciements) pour clore sur l'évolution du projet.
 """
 
 import array
@@ -107,6 +109,71 @@ def make_music(path: Path, seconds: float = 40.0) -> None:
         w.writeframes(buf.tobytes())
 
 
+def make_outro(path: Path, seconds: float = 26.0) -> None:
+    """Montée rythmée et lumineuse pour la fin : kick, charley, basse, arpège
+    ascendant et souffle de montée. Tout est synthétisé ici, sans échantillon,
+    donc sans question de droits ; le niveau monte jusqu'à la dernière image."""
+    bpm = 116.0
+    beat = 60.0 / bpm
+    bar = beat * 4.0
+    # Progression qui monte (la mineur, fa, do, sol), une octave au-dessus du pad.
+    chords = [(220.00, 261.63, 329.63), (174.61, 220.00, 261.63),
+              (261.63, 329.63, 392.00), (196.00, 246.94, 293.66)]
+    roots = [110.00, 87.31, 130.81, 98.00]
+    frames = int(SR * seconds)
+    rnd_state = [20260114]
+
+    def noise() -> float:
+        rnd_state[0] = (1103515245 * rnd_state[0] + 12345) & 0x7FFFFFFF
+        return rnd_state[0] / 0x3FFFFFFF - 1.0
+
+    buf = array.array("h")
+    for n in range(frames):
+        t = n / SR
+        bar_i = int(t // bar) % len(chords)
+        local = t - int(t // bar) * bar
+        chord = chords[bar_i]
+        v = 0.0
+
+        # Grosse caisse sur chaque temps : sinus qui descend, amorti court.
+        phase = t % beat
+        if phase < 0.22:
+            f = 46.0 + 96.0 * math.exp(-phase * 34.0)
+            v += 0.80 * math.sin(2 * math.pi * f * phase) * math.exp(-phase * 11.0)
+
+        # Charley sur les croches : bruit très court et filtré par l'amorti.
+        hat = t % (beat / 2.0)
+        if hat < 0.05:
+            v += 0.15 * noise() * math.exp(-hat * 85.0)
+
+        # Basse : croches sur la fondamentale de l'accord.
+        bass = t % (beat / 2.0)
+        v += 0.26 * math.sin(2 * math.pi * roots[bar_i] * t) * math.exp(-bass * 4.5)
+
+        # Arpège ascendant en doubles-croches, timbre clair (harmoniques 2 et 3).
+        step = int((t % beat) / (beat / 4.0)) % 4
+        note = chord[step % len(chord)] * (2.0 if step == 3 else 1.0)
+        arp = t % (beat / 4.0)
+        v += (0.20 * math.sin(2 * math.pi * note * t)
+              + 0.09 * math.sin(4 * math.pi * note * t)
+              + 0.04 * math.sin(6 * math.pi * note * t)) * math.exp(-arp * 8.0)
+
+        # Souffle de montée sur la fin de chaque mesure.
+        if local > bar - 0.9:
+            v += 0.09 * noise() * ((local - (bar - 0.9)) / 0.9) ** 2
+
+        # Crescendo : le morceau s'ouvre jusqu'à la dernière seconde.
+        gain = 0.62 + 0.38 * min(1.0, t / max(1.0, seconds * 0.65))
+        v *= gain * 0.62
+        buf.append(int(max(-1.0, min(1.0, v)) * 32767))
+
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(buf.tobytes())
+
+
 def main() -> None:
     data = json.loads((VIDEO / "script.json").read_text(encoding="utf-8"))
     TMP.mkdir(exist_ok=True)
@@ -173,8 +240,15 @@ def main() -> None:
               f"{'  (réutilisé)' if fresh else ''}", flush=True)
 
     total = round(sum(durs) - TRANS * (len(durs) - 1), 3)
+
+    # Musique : pad discret sous la voix, puis montée rythmée sur les deux
+    # dernières séquences (amélioration continue + remerciements).
+    outro_len = round(durs[-2] + durs[-1] - TRANS, 3) if len(durs) > 1 else 0.0
+    outro_start = round(total - outro_len, 3)
     music = TMP / "musique.wav"
+    outro = TMP / "outro.wav"
     make_music(music)
+    make_outro(outro, outro_len)
 
     # Chaîne de fondus enchaînés : une seule passe, un seul encodage final.
     inputs = [TMP / f"{i:02d}.mp4" for i in range(len(durs))]
@@ -196,8 +270,14 @@ def main() -> None:
         f"[{len(durs)}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,"
         f"lowpass=f=1400,aecho=0.8:0.85:120|260:0.22|0.14,"
         f"atrim=0:{total},volume=0.28,"
-        f"afade=t=in:st=0:d=2.5,afade=t=out:st={total - 3.5:.2f}:d=3.5[mus];"
-        f"[a{len(durs) - 1}][mus]amix=inputs=2:duration=first:normalize=0,"
+        f"afade=t=in:st=0:d=2.5,"
+        f"afade=t=out:st={max(0.0, outro_start - 1.0):.2f}:d=2.4[mus];"
+        f"[{len(durs) + 1}:a]aresample=48000,"
+        f"aformat=sample_fmts=fltp:channel_layouts=stereo,"
+        f"highpass=f=42,volume=0.62,"
+        f"afade=t=in:st=0:d=1.1,"
+        f"afade=t=out:st={max(0.0, outro_len - 1.8):.2f}:d=1.8[out];"
+        f"[a{len(durs) - 1}][mus][out]amix=inputs=3:duration=first:normalize=0,"
         "alimiter=limit=0.95[a]"
     )
     graph = ";".join(parts + a_parts) + ";" + mix
@@ -208,6 +288,7 @@ def main() -> None:
     for seg_file in inputs:
         cmd += ["-i", seg_file.relative_to(VIDEO).as_posix()]
     cmd += ["-stream_loop", "-1", "-i", music.relative_to(VIDEO).as_posix()]
+    cmd += ["-i", outro.relative_to(VIDEO).as_posix()]
     cmd += [
         "-filter_complex", graph,
         "-map", "[v]", "-map", "[a]",
