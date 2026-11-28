@@ -31,7 +31,8 @@ function copyHeaders(source, url) {
 }
 
 function withRangeSupport(response, url) {
-  if (!response.body) return response;
+  // On réécrit aussi les réponses sans corps (HEAD, 304) : sinon le cache long
+  // de /video/ ne serait posé que sur les GET complets.
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,

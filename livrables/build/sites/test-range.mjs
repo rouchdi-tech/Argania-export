@@ -14,8 +14,9 @@ const fullHash = sha(file);
 // reproduit exactement ces en-têtes pour que le test couvre ce cas.
 const env = {
   ASSETS: {
-    async fetch() {
-      return new Response(file, {
+    // Comme le stockage réel, une requête HEAD renvoie les en-têtes sans corps.
+    async fetch(request) {
+      return new Response(request && request.method === "HEAD" ? null : file, {
         status: 200,
         headers: {
           "content-type": "video/mp4",
@@ -95,12 +96,14 @@ const check = (label, condition, detail = "") => {
   check("bytes hors limites → 416", res.status === 416, String(res.status));
 }
 
-// 7. HEAD avec Range : en-têtes seulement.
+// 7. HEAD avec Range : sans corps, la taille reste inconnue (le stockage ne
+//    l'annonce pas), donc pas de 206 possible ; on garantit seulement que la
+//    réponse reste utilisable et correctement mise en cache.
 {
   const res = await call("bytes=0-1023", "HEAD");
   check(
-    "HEAD + Range → 206 sans corps",
-    res.status === 206 && res.headers.get("content-length") === "1024" && (res.body === null),
+    "HEAD + Range → 200 sans corps, accept-ranges annoncé",
+    res.status === 200 && res.body === null && res.headers.get("accept-ranges") === "bytes",
     String(res.status)
   );
 }
@@ -118,6 +121,15 @@ const check = (label, condition, detail = "") => {
     "200 sur /video/ → cache immutable",
     full.headers.get("cache-control") === "public, max-age=31536000, immutable",
     String(full.headers.get("cache-control"))
+  );
+  const head = await worker.fetch(
+    new Request("https://example.test/video/chaine-ia-export.mp4", { method: "HEAD" }),
+    env
+  );
+  check(
+    "HEAD sans Range sur /video/ → cache immutable",
+    head.headers.get("cache-control") === "public, max-age=31536000, immutable" && head.body === null,
+    String(head.headers.get("cache-control"))
   );
   const pages = await worker.fetch(new Request("https://example.test/index.html"), env);
   check(
