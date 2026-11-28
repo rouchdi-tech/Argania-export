@@ -102,6 +102,38 @@ cd .tools && unzip -q ffmpeg.zip && mv ffmpeg-*/* . && cd ..
 seuls le MP4, le SRT, le script, le portrait (`assets/auteur.png`) et les
 programmes sont versionnés.
 
+## Version web publiée
+
+Le tableau de bord en ligne (`docs/dashboard/`) intègre un lecteur qui pointe
+sur une copie allégée de la vidéo : `docs/dashboard/video/chaine-ia-export.mp4`
+(7,3 Mo, 1920 × 1080, H.264 + AAC mono, en-tête `moov` en tête pour démarrer
+avant la fin du téléchargement), avec l'affiche `video/affiche.jpg`.
+
+Sites limite chaque fichier à 10 Mio : le MP4 source (17,8 Mo) ne peut pas être
+publié tel quel. Pour régénérer la copie web après une nouvelle version :
+
+```sh
+.tools/bin/ffmpeg.exe -i docs/video/chaine-ia-export.mp4 \
+  -vf "fps=30,scale=1920:-2:flags=lanczos" \
+  -c:v libx264 -preset slow -crf 34 -tune stillimage -pix_fmt yuv420p \
+  -c:a aac -b:a 64k -ac 1 -movflags +faststart \
+  docs/dashboard/video/chaine-ia-export.mp4
+.tools/bin/ffmpeg.exe -ss 6 -i docs/video/chaine-ia-export.mp4 \
+  -frames:v 1 -vf scale=1280:-2 docs/dashboard/video/affiche.jpg
+```
+
+Le worker du site (`livrables/build/sites/worker.js`) rétablit les requêtes
+`Range` que le stockage statique n'annonce pas : sans elles, le navigateur
+déclare la vidéo non déplaçable et le curseur revient au début. Ce comportement
+est couvert par `livrables/build/sites/test-range.mjs`.
+
+Tout ce qui est servi sous `/video/` reçoit
+`Cache-Control: public, max-age=31536000, immutable` : le lecteur ne
+télécharge plus 7,5 Mo à chaque visite. Conséquence à connaître : pour
+remplacer la vidéo en ligne, il faut lui donner un **nouveau nom de fichier**
+(et mettre à jour le lien de `docs/dashboard/index.html`), sinon les
+navigateurs continuent d'afficher la version mise en cache pendant un an.
+
 ## Ce que la vidéo ne fait pas
 
 - La voix est synthétique : elle lit un texte écrit, elle n'improvise rien.

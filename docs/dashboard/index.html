@@ -236,6 +236,11 @@
 
   canvas { max-height: 300px; }
 
+  /* Vidéo de démonstration */
+  .video-lead { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 0 0 14px; }
+  .video-frame { background: var(--night); border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(20, 10, 60, .18); }
+  .video-frame video { display: block; width: 100%; height: auto; max-height: 70vh; background: var(--night); }
+
   /* Footer */
   footer {
     text-align: center;
@@ -281,7 +286,7 @@
     header { position: static; box-shadow: none; padding: 12px 0; background: #fff !important; color: var(--night); }
     .logo { border-color: var(--border); background: var(--accent-soft); color: var(--accent-deep); }
     header p { opacity: 1; color: var(--muted); }
-    .slicer-group, .print-btn, .filters { display: none !important; }
+    .slicer-group, .print-btn, .filters, #video-demo { display: none !important; }
     .kpi, .card { break-inside: avoid; box-shadow: none; border: 1px solid var(--border); animation: none; background: #fff; }
     .card:hover, .kpi:hover { transform: none; box-shadow: none; }
     footer { margin-top: 8px; }
@@ -345,6 +350,22 @@
       <div class="table-wrap">
         <table class="table" id="riskTable"></table>
       </div>
+    </div>
+    <div class="card span-12" id="video-demo">
+      <h3>Vidéo de démonstration — 7 min 27</h3>
+      <p class="video-lead">
+        Visite filmée du projet en 20 séquences : contexte de l'opération EXP-2026-014,
+        règles de calcul, tableau de bord, livrables Excel et PDF, puis perspective
+        d'amélioration continue.
+      </p>
+      <div class="video-frame">
+        <video controls preload="metadata" playsinline poster="video/affiche.jpg" width="1920" height="1080">
+          <source src="video/chaine-ia-export.mp4" type="video/mp4" />
+          Votre navigateur ne peut pas lire cette vidéo.
+          <a href="video/chaine-ia-export.mp4">Télécharger le fichier MP4 (7,5 Mo)</a>.
+        </video>
+      </div>
+      <p class="note">Version allégée pour le web (1920 × 1080, H.264) ; le fichier source et les sous-titres restent dans le dépôt, sous <code>docs/video/</code>.</p>
     </div>
     <div class="card span-12">
       <h3>Livrables de pilotage</h3>

@@ -1,0 +1,9 @@
+{
+  "siteId": "3f7c1a4e-9b2d-4c58-8a61-2d0e5b7c9f34",
+  "name": "Argania Export — Dashboard",
+  "previewUrl": "https://argania-export-dashboard-y7d9px-preview.freebuff.site",
+  "productionUrl": "https://argania-export-dashboard-y7d9px.freebuff.site",
+  "source": "docs/dashboard",
+  "staging": "livrables/build/sites/public",
+  "manifest": "livrables/build/sites/deploy.json"
+}
