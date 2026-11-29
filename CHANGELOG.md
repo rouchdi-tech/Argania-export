@@ -34,8 +34,11 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
   refait une seconde passe, valide les formats (PDF, DOCX, XLSX, JSON, CSV) et le
   manifeste, puis échoue en nommant les fichiers divergents. Exécuté par
   `bun run check:livrables` et par le job `regeneration` de la CI.
-- Publication de `docs/` sur GitHub Pages : support de soutenance et tableau de bord
-  lisibles par un simple lien.
+- Support de soutenance publié avec le tableau de bord sur le site Freebuff :
+  [`livrables/build/sites/deploy.sh`](livrables/build/sites/deploy.sh) embarque
+  `docs/presentation/index.html` et les cinq images qu'il affiche, vérifiés avant
+  déploiement ; le deck est servi à
+  <https://argania-export-dashboard-y7d9px.freebuff.site/presentation/index.html>.
 - CodeQL, Dependabot et `bun audit` en CI ; `CODEOWNERS` et configuration des modèles
   d'issue (formulaires seuls, contacts sécurité et discussions).
 - Résumé anglais en tête du README.
@@ -48,6 +51,10 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
 
 ### Corrigé
 
+- Liens du support de soutenance dans `README.md` et `docs/README.md` : GitHub Pages
+  n'étant pas disponible pour un dépôt privé sur le plan actuel, ses URL
+  `rouchdi-tech.github.io` répondaient 404. Elles pointent désormais sur le site
+  publié, la commande de service local restant pour le développement.
 - Durée et nombre de séquences de la vidéo dans le `README.md` racine : 7 min 36 et
   20 séquences, au lieu de 6 min 45 et 19.
 - `cout_fret_maghreb_eur` de `operation.json` ramené à 2 618,67 EUR : 2331 était le
