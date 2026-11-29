@@ -12,3 +12,8 @@ dist
 docs/video/tmp/
 docs/video/narration/
 docs/video/stills/
+
+# caches et sorties générées localement
+__pycache__/
+*.pyc
+livrables/build/sites/public/

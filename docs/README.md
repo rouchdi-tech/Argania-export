@@ -11,7 +11,7 @@ l'automatisation et les preuves. L'application elle-même est décrite dans le
 | [`presentation/`](presentation/index.html) | Support de soutenance, 25 diapositives A4 paysage (dont le logigramme du workflow), imprimable en PDF | `presentation/index.html` |
 | [`demonstration/`](demonstration/GUIDE-DEMONSTRATION.md) | Guide de démonstration de 6 minutes, chiffres attendus, questions courantes | `demonstration/GUIDE-DEMONSTRATION.md` |
 | [`workflow/`](workflow/README.md) | Workflow automatisé : contrat d'API, statuts, n8n, une fiche par étape | `workflow/README.md` |
-| [`video/`](video/README.md) | Vidéo narrée de 7 min 36, 20 séquences habillées, voix neuronale, pad d'ambiance puis montée rythmée sur l'amélioration continue du projet, portrait de l'auteur et dépôt GitHub, et sa chaîne de production | `video/chaine-ia-export.mp4` |
+| [`video/`](video/README.md) | Vidéo narrée de 7 min 36, 20 séquences habillées, voix neuronale, pad d'ambiance puis montée rythmée et clôture animée « la suite », portrait de l'auteur et dépôt GitHub, et sa chaîne de production | `video/chaine-ia-export.mp4` |
 | [`images/`](images) | Six captures d'écran du run nominal et le logigramme du workflow (SVG vectoriel + PNG 3000 × 3804) | `images/logigramme-workflow.svg` |
 | [`produit/`](produit/README.md) | Dossier produit : fiche produit, caractéristiques, conditionnement, nomenclature (BOM), visuels | `produit/README.md` |
 | [`conformite/`](conformite/README.md) | Table de contrôle du cahier des charges : sept étapes et neuf pièces, reliées aux fichiers du dépôt | `conformite/README.md` |

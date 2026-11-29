@@ -125,8 +125,10 @@ Elles ont été prises sur le jeu nominal, en 1440 px de large.
 `docs/video/chaine-ia-export.mp4` — 7 min 36, voix neuronale française,
 musique douce, sous-titres dans `docs/video/sous-titres.srt`. Aucune capture
 d'écran : vingt séquences typographiques habillées, sur cadrage fixe, reliées
-par des fondus au noir, avec une ouverture « Bonjour » (portrait de l'auteur) et
-une clôture « Merci, à bientôt » qui rappelle l'adresse du dépôt GitHub. La
+par des fondus au noir, avec une ouverture « Bonjour » (portrait de l'auteur),
+un « Merci, à bientôt » qui rappelle l'adresse du dépôt GitHub, puis dix
+secondes de clôture animée « La suite » : la prochaine version s'écrit déjà,
+portée par la montée musicale jusqu'au noir. La
 séquence « Les pièces du dossier » montre les cinq annexes réelles (DUM,
 facture, CMR, colisage, certificat ONSSA).
 
@@ -151,6 +153,7 @@ facture, CMR, colisage, certificat ONSSA).
 | 05:36 | Conclusion | des règles, une IA bornée, un humain |
 | 05:53 | Documentation et dépôt | dossier, étude, guide, 25 diapositives |
 | 06:16 | Merci | à bientôt |
+| 07:26 | La suite (animée) | la prochaine version s'écrit déjà, adresse du dépôt |
 
 Utilisation : en ouverture de soutenance ou en secours si la démonstration en
 direct échoue. À annoncer : voix de synthèse, séquences animées (pas une capture
