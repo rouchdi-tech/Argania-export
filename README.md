@@ -346,12 +346,12 @@ La table de contrôle complète, avec les écarts assumés, est dans
 └── package.json         # scripts et dépendances
 ```
 
-Le tableau de bord est publié en ligne :
-<https://argania-export-dashboard-y7d9px.freebuff.site>.
+Le support de soutenance et le tableau de bord sont publiés en ligne :
 
-Le support de soutenance reste dans le dépôt —
-[`docs/presentation/index.html`](docs/presentation/index.html) — car GitHub Pages
-n'est pas disponible pour un dépôt privé sur le plan actuel. Il se sert en local :
+- <https://argania-export-dashboard-y7d9px.freebuff.site/presentation/index.html>
+- <https://argania-export-dashboard-y7d9px.freebuff.site>
+
+En local, servir le dossier `docs` :
 
 ```sh
 python -m http.server 8099 --directory docs

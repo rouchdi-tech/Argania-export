@@ -23,12 +23,12 @@ l'automatisation et les preuves. L'application elle-même est décrite dans le
 
 ## Lire le support de soutenance
 
-Le tableau de bord est publié en ligne :
-<https://argania-export-dashboard-y7d9px.freebuff.site>. Le support de soutenance
-est le fichier [`presentation/index.html`](presentation/index.html) ; GitHub Pages
-n'étant pas disponible pour ce dépôt privé sur le plan actuel, il se sert en local.
+Le support de soutenance et le tableau de bord sont publiés en ligne :
 
-Servir le dossier `docs` :
+- <https://argania-export-dashboard-y7d9px.freebuff.site/presentation/index.html>
+- <https://argania-export-dashboard-y7d9px.freebuff.site>
+
+En local, servir le dossier `docs` :
 
 ```sh
 python -m http.server 8099 --directory docs
