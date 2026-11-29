@@ -1,3 +1,10 @@
+# Fins de ligne : tout fichier texte est stocké en LF et extrait en LF, quel que
+# soit le poste. Sans cette règle, `core.autocrlf=true` (Windows) extrait le
+# texte en CRLF : l'index retient la taille du fichier converti (6 649 o pour un
+# index de 6 549 o) et `git status` signale comme modifiés des fichiers que
+# `bun run livrables` vient d'écrire en LF, alors que le contenu est identique.
+* text=auto eol=lf
+
 # Livrables binaires : aucune conversion de fin de ligne ni de diff texte.
 # Sans ces règles, un PDF contenant des octets CRLF serait normalisé au commit
 # et réécrit au checkout, ce qui corrompt le fichier.
@@ -5,7 +12,11 @@
 *.docx  -text
 *.xlsx  -text
 *.png   -text
+*.jpg   -text
+*.jpeg  -text
 *.mp4   -text
+*.zip   -text
+
 # Journal CSV : le générateur écrit des fins de ligne CRLF (ouverture Excel FR).
 # Sans règle explicite, git stocke le blob en LF et le checkout Linux restitue
 # LF : la régénération produit alors un CRLF différent du blob et le contrôle de

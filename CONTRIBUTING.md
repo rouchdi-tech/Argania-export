@@ -35,6 +35,18 @@ Les totaux affichés (28 800 EUR, 312 480 MAD, 50,2 %, 456 s, 7,8 Mo…) sont re
 par `python scripts/check-chiffres.py` : modifiez la source (`operation.json`,
 `durees.json`, la fiche L3), pas le chiffre dans la prose.
 
+## Fins de ligne
+
+`.gitattributes` fige le texte en LF (`* text=auto eol=lf`), quel que soit le
+poste. Sans cette règle, un Windows en `core.autocrlf=true` réextrait le texte en
+CRLF et `git status` signale comme modifiés des fichiers que `bun run livrables`
+vient d’écrire en LF, alors que leur contenu est identique.
+
+Une seule exception : les journaux CSV (`*.csv text eol=crlf`), que le générateur
+écrit en CRLF pour Excel. Ne les convertissez pas et ne les ouvrez pas en
+réécrivant les fins de ligne : `bun run check:livrables` compare les octets et
+échouera au moindre écart.
+
 ## Convention de commits
 
 Les messages suivent une forme lisible et au présent :
