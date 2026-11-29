@@ -346,12 +346,12 @@ La table de contrôle complète, avec les écarts assumés, est dans
 └── package.json         # scripts et dépendances
 ```
 
-Le support de soutenance et le tableau de bord sont publiés sur GitHub Pages :
+Le tableau de bord est publié en ligne :
+<https://argania-export-dashboard-y7d9px.freebuff.site>.
 
-- <https://rouchdi-tech.github.io/Argania-export/presentation/index.html>
-- <https://rouchdi-tech.github.io/Argania-export/dashboard/index.html>
-
-En local, ou si Pages n'est pas activé :
+Le support de soutenance reste dans le dépôt —
+[`docs/presentation/index.html`](docs/presentation/index.html) — car GitHub Pages
+n'est pas disponible pour un dépôt privé sur le plan actuel. Il se sert en local :
 
 ```sh
 python -m http.server 8099 --directory docs
