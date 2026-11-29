@@ -29,8 +29,9 @@ stéréo 48 kHz, sous-titres dans `sous-titres.srt`.
   suivre son évolution. Aucun échantillon externe, donc aucune question de
   droits.
 - **Ouverture / clôture** : « Bonjour » et présentation de l'auteur au début,
-  « Merci — à bientôt » à la fin, avec l'adresse du dépôt GitHub où le code,
-  les données et les livrables sont organisés. La clôture s'ouvre sur la
+  « Merci — à bientôt » avec l'adresse du dépôt GitHub où le code, les données
+  et les livrables sont organisés, puis dix secondes d'animation « La suite ·
+  NEXT » : la prochaine version s'écrit déjà. La clôture s'ouvre sur la
   séquence « Amélioration continue » (ce qui est stable, ce qu'on ajuste, ce
   qui vient), portée par la montée musicale.
 
@@ -65,7 +66,7 @@ stéréo 48 kHz, sous-titres dans `sous-titres.srt`.
 ```
 script.json ──► tts.py (voix neuronale) ──► narration/*.mp3
                                                 │
-render-scenes.py (ffmpeg) ──► stills/scene-01…19.png
+render-scenes.py (ffmpeg) ──► stills/scene-01…20.png
                                                 │
                                           build.py (ffmpeg)
                                                 │
@@ -76,7 +77,7 @@ render-scenes.py (ffmpeg) ──► stills/scene-01…19.png
    scène, voix et débit. Les nombres sont écrits en toutes lettres pour que la
    synthèse les prononce correctement ; les phrases restent courtes.
 2. **`tts.py`** — `edge-tts`, voix `fr-FR-DeniseNeural`, un MP3 par séquence
-   (391 s de parole au total). Trois tentatives par séquence en cas de réseau.
+   (432 s de parole au total). Trois tentatives par séquence en cas de réseau.
    `tts.ps1` reste disponible en secours hors ligne (voix Windows historique,
    qualité moindre).
 3. **`render-scenes.py`** — dessine chaque séquence en 1920 × 1080 avec les
@@ -118,7 +119,7 @@ sur une copie allégée de la vidéo : `docs/dashboard/video/chaine-ia-export-v2
 (7,8 Mo, 1920 × 1080, H.264 + AAC mono, en-tête `moov` en tête pour démarrer
 avant la fin du téléchargement), avec l'affiche `video/affiche.jpg`.
 
-Sites limite chaque fichier à 10 Mio : le MP4 source (17,8 Mo) ne peut pas être
+Sites limite chaque fichier à 10 Mio : le MP4 source (18,6 Mo) ne peut pas être
 publié tel quel. Pour régénérer la copie web après une nouvelle version :
 
 ```sh

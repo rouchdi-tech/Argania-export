@@ -128,9 +128,9 @@ d'écran : vingt séquences typographiques habillées, sur cadrage fixe, reliée
 par des fondus au noir, avec une ouverture « Bonjour » (portrait de l'auteur),
 un « Merci, à bientôt » qui rappelle l'adresse du dépôt GitHub, puis dix
 secondes de clôture animée « La suite » : la prochaine version s'écrit déjà,
-portée par la montée musicale jusqu'au noir. La
-séquence « Les pièces du dossier » montre les cinq annexes réelles (DUM,
-facture, CMR, colisage, certificat ONSSA).
+portée par la montée musicale jusqu'au noir. La séquence « Les pièces du
+dossier » montre les cinq annexes réelles (DUM, facture, CMR, colisage,
+certificat ONSSA).
 
 | Temps | Séquence | Message à retenir |
 | --- | --- | --- |
@@ -152,7 +152,8 @@ facture, CMR, colisage, certificat ONSSA).
 | 05:11 | Les pièces du dossier | DUM, facture, CMR, colisage, certificat ONSSA |
 | 05:36 | Conclusion | des règles, une IA bornée, un humain |
 | 05:53 | Documentation et dépôt | dossier, étude, guide, 25 diapositives |
-| 06:16 | Merci | à bientôt |
+| 06:16 | Amélioration continue | ce qui est stable, ce qu'on ajuste, ce qui vient |
+| 06:53 | Merci | à bientôt, adresse du dépôt GitHub |
 | 07:26 | La suite (animée) | la prochaine version s'écrit déjà, adresse du dépôt |
 
 Utilisation : en ouverture de soutenance ou en secours si la démonstration en
