@@ -46,7 +46,8 @@ bun run livrables  # régénère huit pièces et le manifeste
 ```
 
 Contrôles de cohérence ajoutés à la CI : `python scripts/check-docs.py`,
-`python scripts/check-metadata.py`, `python scripts/check-claims.py`.
+`python scripts/check-metadata.py`, `python scripts/check-claims.py`,
+`python scripts/check-chiffres.py`.
 
 ## Les cinq chiffres à annoncer
 

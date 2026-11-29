@@ -14,6 +14,7 @@
     "check:docs": "python scripts/check-docs.py",
     "check:metadata": "python scripts/check-metadata.py",
     "check:claims": "python scripts/check-claims.py",
+    "check:chiffres": "python scripts/check-chiffres.py",
     "test:demos": "node --test \"adil-decision/tests/*.test.js\" \"exportflow/tests/*.test.js\""
   },
   "dependencies": {

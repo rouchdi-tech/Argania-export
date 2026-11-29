@@ -109,8 +109,9 @@ cd .tools && unzip -q ffmpeg.zip && mv ffmpeg-*/* . && cd ..
 ```
 
 `narration/`, `stills/` et `tmp/` sont des intermédiaires ignorés par Git ;
-seuls le MP4, le SRT, le script, le portrait (`assets/auteur.png`) et les
-programmes sont versionnés.
+seuls le MP4, le SRT, `script.json`, `durees.json` (minutages produits par
+`build.py`, source des tableaux de ce fichier et du guide), le portrait
+(`assets/auteur.png`) et les programmes sont versionnés.
 
 ## Version web publiée
 

@@ -306,7 +306,7 @@ Tout le dossier de soutenance est rangé dans [`docs/`](docs/README.md).
 | [`docs/livrables/`](docs/livrables/README.md) | Livrables générés depuis le moteur (Word, PDF, Excel) et manifeste |
 | [`docs/dossier/DOSSIER-ARGANIA.docx`](docs/dossier/DOSSIER-ARGANIA.docx) | Dossier de soutenance Word : marché, arbitrages, chaîne et preuves |
 | [`docs/dossier-export/`](docs/dossier-export/README.md) | Dossier d'export de 21 pages et cinq annexes (DUM, facture, CMR, colisage, ONSSA) |
-| [`docs/video/`](docs/video/README.md) | Vidéo de 6 min 45, 19 séquences, voix neuronale, sous-titrée, et sa chaîne de production |
+| [`docs/video/`](docs/video/README.md) | Vidéo de 7 min 36, 20 séquences, voix neuronale, sous-titrée, et sa chaîne de production |
 | [`docs/dashboard/index.html`](docs/dashboard/index.html) | Tableau de bord autonome, sans build, aligné sur le moteur |
 | [`docs/produit/README.md`](docs/produit/README.md) | Dossier produit : fiche, conditionnement, nomenclature (BOM) et visuels |
 | [`docs/conformite/README.md`](docs/conformite/README.md) | Table de contrôle : les sept étapes et les neuf pièces du cahier des charges, reliées aux fichiers du dépôt |

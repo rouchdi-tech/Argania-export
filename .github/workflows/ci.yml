@@ -108,6 +108,9 @@ jobs:
       - name: Chiffres annoncés et livrables
         run: python scripts/check-claims.py
 
+      - name: Totaux dérivés de leur source
+        run: python scripts/check-chiffres.py
+
   regeneration:
     name: Régénération des livrables
     runs-on: ubuntu-latest
@@ -142,3 +145,6 @@ jobs:
 
       - name: Vérifier les chiffres annoncés
         run: python scripts/check-claims.py
+
+      - name: Vérifier les totaux annoncés
+        run: python scripts/check-chiffres.py

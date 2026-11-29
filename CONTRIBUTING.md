@@ -30,6 +30,10 @@ bun run livrables   # si les livrables générés sont concernés
 Vérifiez que les liens Markdown du `README.md` pointent vers des fichiers
 existants : la CI exécute ce contrôle.
 
+Les totaux affichés (28 800 EUR, 312 480 MAD, 50,2 %, 456 s, 7,8 Mo…) sont relus
+par `python scripts/check-chiffres.py` : modifiez la source (`operation.json`,
+`durees.json`, la fiche L3), pas le chiffre dans la prose.
+
 ## Convention de commits
 
 Les messages suivent une forme lisible et au présent :

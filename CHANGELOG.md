@@ -23,6 +23,10 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
   [`scripts/check-metadata.py`](scripts/check-metadata.py) (YAML, formulaires d'issue,
   `CITATION.cff`) et [`scripts/check-claims.py`](scripts/check-claims.py) (manifeste,
   nombre de livrables, nœuds du workflow).
+- Contrôle des totaux annoncés : [`scripts/check-chiffres.py`](scripts/check-chiffres.py)
+  relit `operation.json`, la fiche douanière L3, `durees.json`, les tailles réelles
+  des deux MP4 et `calculs.py`, puis compare chaque occurrence dans les Markdown et
+  HTML suivis à sa source, ancres de contexte à l'appui (nominal et perturbé).
 - Publication de `docs/` sur GitHub Pages : support de soutenance et tableau de bord
   lisibles par un simple lien.
 - CodeQL, Dependabot et `bun audit` en CI ; `CODEOWNERS` et configuration des modèles
@@ -34,6 +38,13 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
   [`exportflow/`](exportflow/README.md) versionnés avec leurs tests, exécutés par
   `bun run test:demos` en local et en CI ; `package.json` et `bun.lock` sont
   désormais commités.
+
+### Corrigé
+
+- Durée et nombre de séquences de la vidéo dans le `README.md` racine : 7 min 36 et
+  20 séquences, au lieu de 6 min 45 et 19.
+- `cout_fret_maghreb_eur` de `operation.json` ramené à 2 618,67 EUR : 2331 était le
+  poids taxable, et l'écart annoncé (−116,97 EUR) suppose 2 618,67.
 
 ### Modifié
 
