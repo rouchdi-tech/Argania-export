@@ -122,7 +122,7 @@ Elles ont été prises sur le jeu nominal, en 1440 px de large.
 
 ## 9. Vidéo de démonstration
 
-`docs/video/chaine-ia-export.mp4` — 7 min 27, voix neuronale française,
+`docs/video/chaine-ia-export.mp4` — 7 min 36, voix neuronale française,
 musique douce, sous-titres dans `docs/video/sous-titres.srt`. Aucune capture
 d'écran : vingt séquences typographiques habillées, sur cadrage fixe, reliées
 par des fondus au noir, avec une ouverture « Bonjour » (portrait de l'auteur) et

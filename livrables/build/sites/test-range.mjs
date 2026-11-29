@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 
 import worker from "./worker.js";
 
-const file = new Uint8Array(readFileSync(new URL("./public/video/chaine-ia-export.mp4", import.meta.url)));
+const file = new Uint8Array(readFileSync(new URL("./public/video/chaine-ia-export-v2.mp4", import.meta.url)));
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const fullHash = sha(file);
 
@@ -29,7 +29,7 @@ const env = {
 
 const call = (range, method = "GET") =>
   worker.fetch(
-    new Request("https://example.test/video/chaine-ia-export.mp4", { method, headers: range ? { range } : {} }),
+    new Request("https://example.test/video/chaine-ia-export-v2.mp4", { method, headers: range ? { range } : {} }),
     env
   );
 
@@ -123,7 +123,7 @@ const check = (label, condition, detail = "") => {
     String(full.headers.get("cache-control"))
   );
   const head = await worker.fetch(
-    new Request("https://example.test/video/chaine-ia-export.mp4", { method: "HEAD" }),
+    new Request("https://example.test/video/chaine-ia-export-v2.mp4", { method: "HEAD" }),
     env
   );
   check(

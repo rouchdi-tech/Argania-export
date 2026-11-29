@@ -23,7 +23,7 @@ MANIFEST="$ROOT/livrables/build/sites/deploy.json"
 XLSX="pilotage-export/Argania_Performance_Pilotage_Export.xlsx"
 PDF="pilotage-export/Argania_Performance_Rapport_KPI.pdf"
 HTML="pilotage-export/Argania_Performance_Pilotage_Export.html"
-VIDEO="video/chaine-ia-export.mp4"
+VIDEO="video/chaine-ia-export-v2.mp4"
 POSTER="video/affiche.jpg"
 
 [ -f "$SRC/index.html" ] || { echo "ERREUR: $SRC/index.html introuvable" >&2; exit 1; }

@@ -34,6 +34,15 @@ PRE, POST = 0.5, 0.8   # silence avant / après chaque phrase
 TRANS = 0.6            # durée de la transition entre deux séquences
 SR = 48000
 
+# Animation de clôture « la suite », muette puis portée par la musique : elle
+# est dessinée image par image (et non collée en image fixe) pour annoncer la
+# prochaine version sans ajouter de narration.
+OUTRO_SECONDS = 10.0
+FONT_DIR = TMP / "fonts"
+FONT_BOLD = FONT_DIR / "segoeuib.ttf"
+FONT_REG = FONT_DIR / "segoeui.ttf"
+FONT_LIGHT = FONT_DIR / "segoeuil.ttf"
+
 # Accords du fond musical (la mineur, fa, do, sol) — 10 s chacun.
 CHORDS = [
     (220.00, 261.63, 329.63),
@@ -109,10 +118,11 @@ def make_music(path: Path, seconds: float = 40.0) -> None:
         w.writeframes(buf.tobytes())
 
 
-def make_outro(path: Path, seconds: float = 26.0) -> None:
+def make_outro(path: Path, seconds: float = 26.0, crescendo_s: float | None = None) -> None:
     """Montée rythmée et lumineuse pour la fin : kick, charley, basse, arpège
     ascendant et souffle de montée. Tout est synthétisé ici, sans échantillon,
-    donc sans question de droits ; le niveau monte jusqu'à la dernière image."""
+    donc sans question de droits ; le niveau monte jusqu'au point demandé puis
+    tient, ce qui laisse la musique au premier plan pendant l'animation finale."""
     bpm = 116.0
     beat = 60.0 / bpm
     bar = beat * 4.0
@@ -162,8 +172,9 @@ def make_outro(path: Path, seconds: float = 26.0) -> None:
         if local > bar - 0.9:
             v += 0.09 * noise() * ((local - (bar - 0.9)) / 0.9) ** 2
 
-        # Crescendo : le morceau s'ouvre jusqu'à la dernière seconde.
-        gain = 0.62 + 0.38 * min(1.0, t / max(1.0, seconds * 0.65))
+        # Crescendo : le morceau s'ouvre jusqu'au point demandé, puis tient.
+        span = crescendo_s if crescendo_s else seconds
+        gain = 0.62 + 0.38 * min(1.0, t / max(1.0, span * 0.65))
         v *= gain * 0.62
         buf.append(int(max(-1.0, min(1.0, v)) * 32767))
 
@@ -172,6 +183,81 @@ def make_outro(path: Path, seconds: float = 26.0) -> None:
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes(buf.tobytes())
+
+
+def make_outro_anim(path: Path, seconds: float = OUTRO_SECONDS) -> None:
+    """Animation de clôture (muette) : « la suite » apparaît, un filet se trace,
+    une barre se remplit. Chaque mouvement est une interpolation continue de
+    position ou de largeur calculée par ffmpeg, jamais un redimensionnement
+    d'image : le texte reste net, sans vibration d'une image à l'autre."""
+    for font in (FONT_BOLD, FONT_REG, FONT_LIGHT):
+        if not font.exists():
+            raise SystemExit(
+                f"police manquante : {font.name} — lancer d'abord render-scenes.py"
+            )
+
+    txt = TMP / "txt-outro"
+    txt.mkdir(parents=True, exist_ok=True)
+
+    def textfile(name: str, content: str) -> str:
+        target = txt / f"{name}.txt"
+        target.write_text(content, encoding="utf-8", newline="\n")
+        return target.relative_to(VIDEO).as_posix()
+
+    def draw(x: str, y: float, size: int, color: str, name: str, content: str,
+             font: Path = FONT_BOLD, at: float = 0.0, drift: float = 0.0) -> str:
+        rise = f"{y}-{drift}*min(1,max(0,(t-{at})/0.8))" if drift else str(y)
+        return (
+            f"drawtext=fontfile='{font.relative_to(VIDEO).as_posix()}'"
+            f":textfile='{textfile(name, content)}'"
+            f":fontcolor={color}:fontsize={size}:x={x}:y='{rise}'"
+            f":alpha='if(lt(t,{at}),0,min(1,(t-{at})/0.8))'"
+            ":expansion=none"
+        )
+
+    def bar(x: int, y: int, width: str, height: int, color: str) -> str:
+        return f"drawbox=x={x}:y={y}:w='{width}':h={height}:color={color}@1:t=fill"
+
+    chain = [
+        # Habillage commun : en-tête, pied, filets (identiques aux séquences).
+        bar(96, 94, "1728", 1, "0x33304a"),
+        bar(96, 1006, "1728", 1, "0x33304a"),
+        draw("96", 50, 22, "0x7d7d8a", "01-header",
+             "ARGANIA COSMÉTIQUE  ·  EXP-2026-014", FONT_REG, 0.2),
+        draw("w-text_w-96", 50, 22, "0x7d7d8a", "02-auteur",
+             "AYMANE ROUCHDI  ·  ENCG SETTAT", FONT_REG, 0.2),
+        draw("96", 1024, 20, "0x7d7d8a", "03-pied",
+             "Chaîne IA export  ·  projet professionnel 2026", FONT_REG, 0.2),
+        draw("w-text_w-96", 1024, 20, "0x7d7d8a", "04-fin", "FIN", FONT_REG, 0.2),
+        # Annonce de la suite.
+        draw("140", 296, 34, "0xffd166", "05-kicker", "LA SUITE  ·  NEXT",
+             FONT_BOLD, 0.35),
+        draw("140", 366, 108, "0xf5f5f7", "06-titre", "La prochaine version",
+             FONT_BOLD, 0.75, 26),
+        draw("140", 496, 108, "0x9d8cff", "07-titre-2", "s'écrit déjà.",
+             FONT_BOLD, 1.35, 26),
+        # Filet qui se trace, puis le détail et l'adresse du dépôt.
+        bar(140, 664, "max(1,min(1640,(t-2.0)*1640/2.4))", 2, "0x33304a"),
+        draw("140", 716, 34, "0xb9b9c2", "08-detail",
+             "Nouveaux scénarios  ·  nouveaux marchés  ·  chaque écart mesuré",
+             FONT_LIGHT, 2.6, 14),
+        draw("140", 786, 34, "0xffd166", "09-depot",
+             "github.com/rouchdi-tech/Argania-export", FONT_BOLD, 3.3, 14),
+        # Barre qui se remplit jusqu'à l'image finale : la suite est en cours.
+        bar(140, 884, "max(1,min(1640,(t-0.8)*1640/8.4))", 4, "0x7c5cff"),
+    ]
+
+    run([
+        str(FFMPEG), "-y", "-v", "error",
+        "-f", "lavfi", "-i", f"color=c=0x141026:s={W}x{H}:d={seconds}:r={FPS}",
+        "-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=stereo:d={seconds}",
+        "-vf", ",".join(chain) + ",format=yuv420p",
+        "-map", "0:v", "-map", "1:a",
+        "-t", str(seconds), "-r", str(FPS),
+        "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+        path.relative_to(VIDEO).as_posix(),
+    ], cwd=VIDEO)
 
 
 def main() -> None:
@@ -239,19 +325,30 @@ def main() -> None:
         print(f"{seg['id']:18} voix {voice:5.1f}s   segment {dur:5.1f}s"
               f"{'  (réutilisé)' if fresh else ''}", flush=True)
 
+    # Animation de clôture, après les remerciements : elle n'a pas de voix, elle
+    # est portée par la montée musicale et se termine sur le noir.
+    anim = TMP / "outro-anim.mp4"
+    make_outro_anim(anim)
+    durs.append(OUTRO_SECONDS)
+    print(f"{'18-outro-anim':18} animation {OUTRO_SECONDS:5.1f}s (sans voix)",
+          flush=True)
+
     total = round(sum(durs) - TRANS * (len(durs) - 1), 3)
 
-    # Musique : pad discret sous la voix, puis montée rythmée sur les deux
-    # dernières séquences (amélioration continue + remerciements).
-    outro_len = round(durs[-2] + durs[-1] - TRANS, 3) if len(durs) > 1 else 0.0
+    # Musique : pad discret sous la voix, puis montée rythmée sur les trois
+    # derniers plans (amélioration continue, remerciements, animation finale).
+    # Le crescendo atteint son sommet à l'entrée de l'animation et tient
+    # ensuite, pour que la clôture ne s'essouffle pas.
+    outro_len = round(sum(durs[-3:]) - 2 * TRANS, 3) if len(durs) >= 3 else 0.0
+    crescendo_s = max(1.0, round(outro_len - OUTRO_SECONDS, 3))
     outro_start = round(total - outro_len, 3)
     music = TMP / "musique.wav"
     outro = TMP / "outro.wav"
     make_music(music)
-    make_outro(outro, outro_len)
+    make_outro(outro, outro_len, crescendo_s)
 
     # Chaîne de fondus enchaînés : une seule passe, un seul encodage final.
-    inputs = [TMP / f"{i:02d}.mp4" for i in range(len(durs))]
+    inputs = [TMP / f"{i:02d}.mp4" for i in range(len(durs) - 1)] + [anim]
     parts, acc = [], durs[0]
     for i in range(1, len(durs)):
         offset = round(acc - TRANS, 3)
@@ -261,8 +358,11 @@ def main() -> None:
         )
         acc = round(acc + durs[i] - TRANS, 3)
 
+    # L'animation finale est muette : elle ne passe pas par le fondu enchaîné
+    # audio (qui la raccourcissait sans rien ajouter). La chaîne audio s'arrête
+    # aux remerciements ; la montée musicale, elle, couvre jusqu'à la fin.
     a_parts, acc = [], durs[0]
-    for i in range(1, len(durs)):
+    for i in range(1, len(segs)):
         src = "0:a" if i == 1 else f"a{i - 1}"
         a_parts.append(f"[{src}][{i}:a]acrossfade=d={TRANS}:c1=tri:c2=tri[a{i}]")
 
@@ -276,9 +376,12 @@ def main() -> None:
         f"aformat=sample_fmts=fltp:channel_layouts=stereo,"
         f"highpass=f=42,volume=0.62,"
         f"afade=t=in:st=0:d=1.1,"
-        f"afade=t=out:st={max(0.0, outro_len - 1.8):.2f}:d=1.8[out];"
-        f"[a{len(durs) - 1}][mus][out]amix=inputs=3:duration=first:normalize=0,"
-        "alimiter=limit=0.95[a]"
+        f"afade=t=out:st={max(0.0, outro_len - 1.8):.2f}:d=1.8,"
+        # La montée est calée sur son début réel : sans ce décalage elle jouait
+        # depuis l'image zéro et laissait la fin de la vidéo muette.
+        f"adelay={int(round(outro_start * 1000))}|{int(round(outro_start * 1000))}[out];"
+        f"[a{len(segs) - 1}][mus][out]amix=inputs=3:duration=longest:normalize=0,"
+        f"atrim=0:{total},alimiter=limit=0.95[a]"
     )
     graph = ";".join(parts + a_parts) + ";" + mix
     graph += f";[v{len(durs) - 1}]fade=t=in:st=0:d=0.8,fade=t=out:st={total - 1.2:.2f}:d=1.2,format=yuv420p[v]"
@@ -315,7 +418,10 @@ def main() -> None:
         })
 
     (VIDEO / "durees.json").write_text(
-        json.dumps({"total_s": total, "segments": entries}, ensure_ascii=False, indent=2),
+        json.dumps(
+            {"total_s": total, "outro_anim_s": OUTRO_SECONDS, "segments": entries},
+            ensure_ascii=False, indent=2,
+        ),
         encoding="utf-8",
     )
 

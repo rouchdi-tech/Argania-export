@@ -1,6 +1,6 @@
 # Vidéo explicative — comment elle est fabriquée
 
-`chaine-ia-export.mp4` — **7 min 27**, 1920 × 1080 à 30 i/s, H.264 + AAC
+`chaine-ia-export.mp4` — **7 min 36**, 1920 × 1080 à 30 i/s, H.264 + AAC
 stéréo 48 kHz, sous-titres dans `sous-titres.srt`.
 
 - **Voix** : neuronale française `fr-FR-DeniseNeural` (Microsoft Edge TTS),
@@ -12,11 +12,18 @@ stéréo 48 kHz, sous-titres dans `sous-titres.srt`.
   page numéroté) et **fondu par le noir de 0,6 s** entre chaque séquence.
   La séquence « Les pièces du dossier » pose les cinq annexes réelles du
   dossier d'export (DUM, facture, CMR, colisage, certificat ONSSA).
+- **Clôture animée** : les dix dernières secondes sont une animation dessinée
+  image par image par ffmpeg (`drawtext` / `drawbox`, sans montage externe) :
+  « La suite · NEXT » apparaît, les deux lignes montent en fondu, un filet se
+  trace, le détail puis l'adresse du dépôt arrivent, et une barre se remplit
+  jusqu'au noir. Aucun redimensionnement d'image : le texte ne tremble pas.
+  Elle est muette, portée par la montée musicale qui atteint son sommet à son
+  entrée puis tient jusqu'au fondu final.
 - **Auteur** : portrait détouré en 3:4 (`assets/auteur.png`) à l'ouverture et à
   la clôture, encadré d'un filet fin.
 - **Musique** : pad d'ambiance généré localement (quatre accords, boucle de
   40 s), mixé à 24 dB sous la voix (−40 LUFS contre −16 LUFS), avec fondu
-  d'entrée. Sur les deux dernières séquences, il laisse place à une **montée
+  d'entrée. Sur les trois derniers plans, il laisse place à une **montée
   rythmée à 116 BPM** (grosse caisse, basse, arpège clair, souffle de mesure)
   en crescendo : la clôture annonce la suite du projet et donne envie de
   suivre son évolution. Aucun échantillon externe, donc aucune question de
@@ -51,6 +58,7 @@ stéréo 48 kHz, sous-titres dans `sous-titres.srt`.
 | 05:53 | Documentation et dépôt — dossier, étude, guide, 25 diapositives |
 | 06:16 | Amélioration continue — ce qui est stable, ce qu'on ajuste, ce qui vient |
 | 06:53 | Merci — à bientôt, dépôt GitHub |
+| 07:26 | La suite — NEXT (animation de clôture, sans voix) |
 
 ## Chaîne de production
 
@@ -76,10 +84,11 @@ render-scenes.py (ffmpeg) ──► stills/scene-01…19.png
    l'habillage commun et la pagination (numérotée selon l'ordre de la vidéo,
    lu dans `script.json`). Les textes passent par des fichiers (`textfile=`)
    pour éviter tout problème d'échappement et d'accents.
-4. **`build.py`** — assemble les séquences fixes par fondus au noir (`xfade` /
-   `acrossfade`, 0,6 s), génère la musique, la mixe sous la voix, puis écrit
-   les sous-titres et `durees.json`. Les segments déjà rendus sont réutilisés
-   si leurs sources n'ont pas changé.
+4. **`build.py`** — dessine l'animation de clôture (`make_outro_anim`),
+   assemble les séquences par fondus au noir (`xfade` / `acrossfade`, 0,6 s),
+   génère la musique (pad puis montée à 116 BPM maintenue jusqu'à la fin), la
+   mixe sous la voix, puis écrit les sous-titres et `durees.json`. Les segments
+   déjà rendus sont réutilisés si leurs sources n'ont pas changé.
 
 ## Reconstruire
 
@@ -105,8 +114,8 @@ programmes sont versionnés.
 ## Version web publiée
 
 Le tableau de bord en ligne (`docs/dashboard/`) intègre un lecteur qui pointe
-sur une copie allégée de la vidéo : `docs/dashboard/video/chaine-ia-export.mp4`
-(7,3 Mo, 1920 × 1080, H.264 + AAC mono, en-tête `moov` en tête pour démarrer
+sur une copie allégée de la vidéo : `docs/dashboard/video/chaine-ia-export-v2.mp4`
+(7,8 Mo, 1920 × 1080, H.264 + AAC mono, en-tête `moov` en tête pour démarrer
 avant la fin du téléchargement), avec l'affiche `video/affiche.jpg`.
 
 Sites limite chaque fichier à 10 Mio : le MP4 source (17,8 Mo) ne peut pas être
@@ -117,7 +126,7 @@ publié tel quel. Pour régénérer la copie web après une nouvelle version :
   -vf "fps=30,scale=1920:-2:flags=lanczos" \
   -c:v libx264 -preset slow -crf 34 -tune stillimage -pix_fmt yuv420p \
   -c:a aac -b:a 64k -ac 1 -movflags +faststart \
-  docs/dashboard/video/chaine-ia-export.mp4
+  docs/dashboard/video/chaine-ia-export-v2.mp4
 .tools/bin/ffmpeg.exe -ss 6 -i docs/video/chaine-ia-export.mp4 \
   -frames:v 1 -vf scale=1280:-2 docs/dashboard/video/affiche.jpg
 ```
@@ -129,7 +138,7 @@ est couvert par `livrables/build/sites/test-range.mjs`.
 
 Tout ce qui est servi sous `/video/` reçoit
 `Cache-Control: public, max-age=31536000, immutable` : le lecteur ne
-télécharge plus 7,5 Mo à chaque visite. Conséquence à connaître : pour
+télécharge plus 7,8 Mo à chaque visite. Conséquence à connaître : pour
 remplacer la vidéo en ligne, il faut lui donner un **nouveau nom de fichier**
 (et mettre à jour le lien de `docs/dashboard/index.html`), sinon les
 navigateurs continuent d'afficher la version mise en cache pendant un an.
