@@ -24,7 +24,8 @@ bun run build
 Pour les changements documentaires :
 
 ```sh
-bun run livrables   # si les livrables générés sont concernés
+bun run livrables        # si les livrables générés sont concernés
+bun run check:livrables  # régénère et vérifie : deux passes, formats, manifeste
 ```
 
 Vérifiez que les liens Markdown du `README.md` pointent vers des fichiers

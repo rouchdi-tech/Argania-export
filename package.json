@@ -15,6 +15,7 @@
     "check:metadata": "python scripts/check-metadata.py",
     "check:claims": "python scripts/check-claims.py",
     "check:chiffres": "python scripts/check-chiffres.py",
+    "check:livrables": "node scripts/check-livrables.mjs",
     "test:demos": "node --test \"adil-decision/tests/*.test.js\" \"exportflow/tests/*.test.js\""
   },
   "dependencies": {

@@ -2,7 +2,10 @@
 """Vérifie que chaque total annoncé dans la documentation dérive de sa source.
 
 Sources de vérité, relues à chaque exécution :
-- `docs/workflow/n8n/operation.json` — l'opération EXP-2026-014 ;
+- `tests/golden/orchestration-nominal.json` et `orchestration-perturbe.json` —
+  la sortie du moteur (`toOrchestration(runChain(...))`) pour les deux jeux,
+  figée et vérifiée par `tests/golden.test.ts` ;
+- `docs/workflow/n8n/operation.json` — l'opération EXP-2026-014 (entrées) ;
 - `docs/livrables/04_LIVRABLES/EXP-2026-014_L3_nominal.json` — la fiche douanière ;
 - `docs/video/durees.json` — les minutages produits par `docs/video/build.py` ;
 - les deux MP4 (taille réelle sur disque) ;
@@ -26,11 +29,11 @@ classe de caractères et ferment les faux positifs connus — un total groupé
 (« 2 331 ») n'est pas un coefficient (« 333 »), et « 10,85 MAD/EUR » n'est pas une
 valeur en douane.
 
-Deux chiffres par total quand le dossier illustre les deux jeux : le nominal
-vient de `operation.json`, le perturbé (`variantes`) est la valeur figée du
-tableau de bord, reproduite par les tables de `docs/workflow/etapes/L5.md` et
-`L6.md`. Ce second jeu n'est pas recalculé ici : le script vérifie qu'il ne
-dérive pas d'un document à l'autre, pas qu'il sorte du moteur.
+Deux chiffres par total quand le dossier illustre les deux jeux : le nominal est
+l'indicateur du golden nominal, la variante (`variantes`) celui du golden
+perturbé quand il diffère. Aucun KPI du dossier export n'est écrit en dur ici,
+et `operation.json` doit concorder avec le nominal du moteur — sans quoi le
+moteur et l'opération décrivent deux dossiers différents.
 """
 from __future__ import annotations
 
@@ -48,6 +51,8 @@ RACINE = Path(__file__).resolve().parent.parent
 OPERATION = RACINE / 'docs/workflow/n8n/operation.json'
 L3 = RACINE / 'docs/livrables/04_LIVRABLES/EXP-2026-014_L3_nominal.json'
 DUREES = RACINE / 'docs/video/durees.json'
+NOMINAL = RACINE / 'tests/golden/orchestration-nominal.json'
+PERTURBE = RACINE / 'tests/golden/orchestration-perturbe.json'
 CALCULS = RACINE / 'livrables/build/calculs.py'
 VIDEO_WEB = RACINE / 'docs/dashboard/video/chaine-ia-export-v2.mp4'
 VIDEO_MASTER = RACINE / 'docs/video/chaine-ia-export.mp4'
@@ -130,6 +135,19 @@ def taille_mo(chemin: Path) -> float:
         return 0.0
 
 
+def indicateur(charge: dict, etape: str, cle: str) -> float:
+    """Indicateur d'une étape dans un payload d'orchestration du moteur."""
+    for pas in charge.get('etapes', []):
+        if pas.get('id') == etape:
+            valeur = pas.get('indicateurs', {}).get(cle)
+            if valeur is not None:
+                return float(valeur)
+            ECHECS.append(f'golden : indicateur {etape}.{cle} absent')
+            return 0.0
+    ECHECS.append(f'golden : étape {etape} absente')
+    return 0.0
+
+
 def charger_calculs():
     """Réimporte calculs.py : ses asserts valident les six dossiers du TD."""
     try:
@@ -145,7 +163,8 @@ def charger_calculs():
 # ---------------------------------------------------------------------------
 # Relations entre les champs de la source
 # ---------------------------------------------------------------------------
-def verifier_relations(op: dict, l3: dict, durees: dict, calculs) -> int:
+def verifier_relations(op: dict, l3: dict, durees: dict, calculs,
+                       nominal: dict, perturbe: dict) -> int:
     controles = 0
 
     def attendre(condition: bool, message: str) -> None:
@@ -204,11 +223,52 @@ def verifier_relations(op: dict, l3: dict, durees: dict, calculs) -> int:
         f'coût {total} contre budget {budget} ≠ {op.get("ecart_budget_pourcent")} %',
     )
 
+    # Le poids taxable du dossier est le plus grand des deux poids taxables.
     poids = max(op.get('poids_brut_approx_kg', 0), op.get('volume_m3', 0) * 333)
-    attendre(poids == 2331, f'poids taxable max(brut ; volume × 333) = {poids} kg')
+
+    # Le nominal du moteur doit décrire la même opération que operation.json.
+    attendre(
+        nominal['operation']['valeur_totale'] == valeur,
+        f'moteur nominal {nominal["operation"]["valeur_totale"]} ≠ opération {valeur}',
+    )
+    attendre(
+        indicateur(nominal, 'L3', 'valeur_douane_mad') == douane,
+        'moteur nominal : valeur en douane L3 ≠ operation.json',
+    )
+    for etape, cle, champ, attendu in (
+        ('L6', 'marge_pct', 'marge_nette_pourcent', marge_pct),
+        ('L5', 'couverture_pct', 'couverture_risques_pourcent',
+         op.get('couverture_risques_pourcent')),
+        ('L6', 'ecart_pct', 'ecart_budget_pourcent',
+         op.get('ecart_budget_pourcent')),
+        ('L4', 'retard_h', 'retard_h', op.get('retard_h')),
+        ('L2', 'poids_taxable_kg', 'poids taxable', poids),
+    ):
+        moteur = indicateur(nominal, etape, cle)
+        attendre(
+            abs(moteur - attendu) < 1e-9,
+            f'moteur nominal {etape}.{cle} = {moteur} ≠ {champ} = {attendu}',
+        )
 
     champs = op.get('champs_douane_utilisables', '')
-    attendre(champs == '12/16', f'champs douaniers « {champs} » au lieu de 12/16')
+    champs_moteur = (
+        f'{int(indicateur(nominal, "L3", "champs_exploitables"))}/'
+        f'{int(indicateur(nominal, "L3", "champs_total"))}'
+    )
+    attendre(
+        champs == champs_moteur,
+        f'champs douaniers « {champs} » ≠ moteur nominal « {champs_moteur} »',
+    )
+
+    # Le transport du jeu perturbé confirme le coût Maghreb de operation.json.
+    attendre(
+        indicateur(nominal, 'L2', 'transport_eur') == atlas,
+        'moteur nominal : transport L2 ≠ cout_fret_atlas_eur',
+    )
+    attendre(
+        indicateur(perturbe, 'L2', 'transport_eur') == maghreb,
+        'moteur perturbé : transport L2 ≠ cout_fret_maghreb_eur',
+    )
 
     segments = durees.get('segments', [])
     total_s = durees.get('total_s', 0)
@@ -323,12 +383,27 @@ def verifier_documents(totaux: list[Total]) -> tuple[int, int]:
 
 
 # ---------------------------------------------------------------------------
-def totaux_du_dossier(op: dict, durees: dict) -> list[Total]:
-    """Chaque total, sa source et les formulations qui l'annoncent."""
+def totaux_du_dossier(durees: dict, nominal: dict,
+                      perturbe: dict) -> list[Total]:
+    """Chaque total, sa source (sortie du moteur) et ses formulations."""
+
+    def variantes(valeur: float, autre: float) -> tuple[tuple[str, float], ...]:
+        return () if abs(autre - valeur) < 1e-9 else (('perturbé', autre),)
+
+    valeur_op = float(nominal['operation']['valeur_totale'])
+    douane = indicateur(nominal, 'L3', 'valeur_douane_mad')
+    champs = indicateur(nominal, 'L3', 'champs_exploitables')
+    champs_total = int(indicateur(nominal, 'L3', 'champs_total'))
+    marge = indicateur(nominal, 'L6', 'marge_pct')
+    couverture = indicateur(nominal, 'L5', 'couverture_pct')
+    ecart_budget = indicateur(nominal, 'L6', 'ecart_pct')
+    retard = indicateur(nominal, 'L4', 'retard_h')
+    poids = indicateur(nominal, 'L2', 'poids_taxable_kg')
+
     return [
         Total(
             "valeur de l'opération",
-            op['valeur_totale_eur'],
+            valeur_op,
             0,
             'EUR',
             (
@@ -342,7 +417,7 @@ def totaux_du_dossier(op: dict, durees: dict) -> list[Total]:
         ),
         Total(
             'valeur en douane',
-            op['valuation_domicile_mad'],
+            douane,
             0,
             'MAD',
             (
@@ -354,53 +429,59 @@ def totaux_du_dossier(op: dict, durees: dict) -> list[Total]:
         ),
         Total(
             'marge nette',
-            op['marge_nette_pourcent'],
+            marge,
             1,
             '%',
             (
-                r'marge[^\n,;%]{0,40}?' + TAUX + PCT,
-                r'marge\s+[\d\u00a0\u202f ,.]+\s*EUR\s*\(\s*' + TAUX + PCT,
+                r'(?i)marge(?:\s+(?:nette|brute))?\s+' + TAUX + PCT,
+                r'(?i)label:\s*"Marge (?:nette|brute)"\s*,\s*value:\s*"'
+                + TAUX + PCT,
+                r'(?i)marge\s+[\d\u00a0\u202f ,.]+\s*EUR\s*\(\s*' + TAUX + PCT,
                 TAUX + r'\s*%\s*de marge',
             ),
-            variantes=(('perturbé', 49.8),),
+            variantes=variantes(marge, indicateur(perturbe, 'L6', 'marge_pct')),
         ),
         Total(
             'couverture des risques',
-            op['couverture_risques_pourcent'],
+            couverture,
             1,
             '%',
             (
                 r'[Cc]ouverture[^\n]{0,26}?' + TAUX + PCT,
                 TAUX + r'\s*%\s*couvert',
             ),
-            variantes=(('perturbé', 75.0),),
+            variantes=variantes(
+                couverture, indicateur(perturbe, 'L5', 'couverture_pct')
+            ),
         ),
         Total(
             'écart de budget',
-            op['ecart_budget_pourcent'],
+            ecart_budget,
             1,
             '%',
             (
-                r'budg[ée]t[ée]s\s*\(\+' + TAUX + PCT + r'\)',
+                r'(?i)budg[ée]t[ée]s\s*\(\+' + TAUX + PCT + r'\)',
                 r'\(\+' + TAUX + PCT + r'\s*du budget\)',
-                r'marge[^\n]{0,30}?[ée]cart\s*\+\s*' + TAUX + PCT,
+                r'(?i)marge[^\n]{0,30}?[ée]cart\s*\+\s*' + TAUX + PCT,
                 r'\+\s*' + TAUX + PCT + r'\s*budget',
             ),
-            variantes=(('perturbé', 5.1),),
+            variantes=variantes(
+                ecart_budget, indicateur(perturbe, 'L6', 'ecart_pct')
+            ),
         ),
         Total(
             'retard de livraison',
-            op['retard_h'],
+            retard,
             1,
             'h',
             (
-                r'retard[^\n]{0,24}?' + TAUX + r'\s*h\b',
+                r'(?i)retard[^\n]{0,24}?' + TAUX + r'\s*h\b',
                 TAUX + r'\s*h\s+de retard',
             ),
         ),
         Total(
             'poids taxable',
-            max(op['poids_brut_approx_kg'], op['volume_m3'] * 333),
+            poids,
             0,
             'kg',
             (
@@ -449,15 +530,19 @@ def totaux_du_dossier(op: dict, durees: dict) -> list[Total]:
         ),
         Total(
             'champs douaniers exploitables',
-            12,
+            champs,
             0,
-            'champs sur 16',
+            f'champs sur {champs_total}',
             (
-                r'(?i)champs douaniers[^\n]{0,24}?(?P<n>\d{1,2})\s*/\s*16',
-                r'(?P<n>\d{1,2})\s*/\s*16\s*champs',
-                r'(?P<n>\d{1,2})\s+champs exploitables sur\s+16',
+                r'(?i)champs douaniers[^\n]{0,24}?(?P<n>\d{1,2})\s*/\s*'
+                + str(champs_total),
+                r'(?P<n>\d{1,2})\s*/\s*' + str(champs_total) + r'\s*champs',
+                r'(?P<n>\d{1,2})\s+champs exploitables sur\s*'
+                + str(champs_total),
             ),
-            variantes=(('perturbé', 10),),
+            variantes=variantes(
+                champs, indicateur(perturbe, 'L3', 'champs_exploitables')
+            ),
         ),
     ]
 
@@ -475,12 +560,14 @@ def main() -> int:
     op = charger_json(OPERATION, 'operation.json')
     l3 = charger_json(L3, 'fiche douanière L3')
     durees = charger_json(DUREES, 'durees.json')
+    nominal = charger_json(NOMINAL, 'golden nominal')
+    perturbe = charger_json(PERTURBE, 'golden perturbé')
     if ECHECS:
         return rapporter()
 
     calculs = charger_calculs() if CALCULS.exists() else None
-    relations = verifier_relations(op, l3, durees, calculs)
-    totaux = totaux_du_dossier(op, durees)
+    relations = verifier_relations(op, l3, durees, calculs, nominal, perturbe)
+    totaux = totaux_du_dossier(durees, nominal, perturbe)
     occurrences, fichiers = verifier_documents(totaux)
 
     if ECHECS:

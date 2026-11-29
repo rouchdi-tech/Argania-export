@@ -26,7 +26,14 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
 - Contrôle des totaux annoncés : [`scripts/check-chiffres.py`](scripts/check-chiffres.py)
   relit `operation.json`, la fiche douanière L3, `durees.json`, les tailles réelles
   des deux MP4 et `calculs.py`, puis compare chaque occurrence dans les Markdown et
-  HTML suivis à sa source, ancres de contexte à l'appui (nominal et perturbé).
+  HTML suivis à sa source, ancres de contexte à l'appui. Les deux jeux viennent
+  des goldens du moteur (`tests/golden/orchestration-*.json`), donc aucune valeur
+  de KPI n'est écrite en dur dans le contrôle.
+- Régénération des livrables vérifiable : [`scripts/check-livrables.mjs`](scripts/check-livrables.mjs)
+  régénère `docs/livrables/`, compare octet par octet (fins de ligne normalisées),
+  refait une seconde passe, valide les formats (PDF, DOCX, XLSX, JSON, CSV) et le
+  manifeste, puis échoue en nommant les fichiers divergents. Exécuté par
+  `bun run check:livrables` et par le job `regeneration` de la CI.
 - Publication de `docs/` sur GitHub Pages : support de soutenance et tableau de bord
   lisibles par un simple lien.
 - CodeQL, Dependabot et `bun audit` en CI ; `CODEOWNERS` et configuration des modèles
