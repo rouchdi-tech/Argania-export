@@ -75,6 +75,10 @@ def do_pdf(src: str, dst: str, max_width: int = 1600, quality: int = 82) -> None
                     page.replace_image(xref, stream=data)
                 except Exception:
                     continue
+    try:
+        doc.subset_fonts()
+    except Exception:
+        pass
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     doc.save(dst, garbage=4, deflate=True, deflate_images=True,
              deflate_fonts=True, clean=True)

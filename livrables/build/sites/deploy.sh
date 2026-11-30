@@ -8,10 +8,10 @@
 #    docs/presentation/index.html et les images docs/images/ qu'il affiche ; la
 #    bibliothèque de documents docs/documents/index.html est publiée sous
 #    /documents/ avec les documents qu'elle référence, y compris des versions
-#    web allégées du dossier PDF, du rapport et des visuels produit (originaux
-#    intacts dans le dépôt). Le site est plafonné à 10 Mio au total : les deux
-#    pièces qui ne tiennent pas (étude de marché PDF, preuves des journaux)
-#    restent dans le dépôt et la page les signale ;
+#    web allégées du dossier PDF, de l'étude de marché, du rapport et des
+#    visuels produit (originaux intacts dans le dépôt). Le site est plafonné à
+#    10 Mio au total : la seule pièce qui ne tient pas (preuves des journaux)
+#    reste dans le dépôt et la page la signale ;
 # 2. contrôle que la page, les trois fichiers Argania_Performance_*, la vidéo
 #    (sous la limite de 10 Mio par fichier imposée par Sites), le support avec
 #    ses images et chaque document publié de la bibliothèque sont présents et
@@ -135,6 +135,7 @@ DOC_FILES=(
 # quantifie celles du Word et convertit les visuels en JPEG.
 DOC_WEB_PDF=(
   dossier-export/DOSSIER-EXPORT-Argania.pdf
+  marche/ETUDE-MARCHE.pdf
   livrables/01_RAPPORT_PROFESSIONNEL.pdf
 )
 DOC_WEB_DOCX=(
@@ -150,7 +151,6 @@ DOC_WEB_IMG=(
 # publier — même allégés, ils ne tiendraient pas sous le plafond. Chacun doit
 # exister dans docs/ et être annoncé par la page avec un champ « repo: ».
 DOC_REPO=(
-  marche/ETUDE-MARCHE.pdf
   livrables/07_PREUVES_CAPTURES_JOURNAUX.docx
 )
 
