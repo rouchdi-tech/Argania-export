@@ -308,6 +308,7 @@
       <button class="slicer" aria-pressed="false" onclick="setScenario('perturbe', this)">Perturbé</button>
     </div>
     <button class="print-btn" type="button" onclick="window.print()">Imprimer / PDF</button>
+    <a class="print-btn" href="documents/index.html" style="text-decoration:none;display:inline-flex;align-items:center">Tous les documents</a>
   </div>
 </header>
 
@@ -359,13 +360,13 @@
         continue, puis une clôture animée qui annonce la suite.
       </p>
       <div class="video-frame">
-        <video controls preload="metadata" playsinline poster="video/affiche.jpg" width="1920" height="1080">
-          <source src="video/chaine-ia-export-v2.mp4" type="video/mp4" />
+        <video controls preload="metadata" playsinline poster="video/affiche.jpg" width="1280" height="720">
+          <source src="video/chaine-ia-export-v3.mp4" type="video/mp4" />
           Votre navigateur ne peut pas lire cette vidéo.
-          <a href="video/chaine-ia-export-v2.mp4">Télécharger le fichier MP4 (7,8 Mo)</a>.
+          <a href="video/chaine-ia-export-v3.mp4">Télécharger le fichier MP4 (2,9 Mo)</a>.
         </video>
       </div>
-      <p class="note">Version allégée pour le web (1920 × 1080, H.264) ; le fichier source et les sous-titres restent dans le dépôt, sous <code>docs/video/</code>.</p>
+      <p class="note">Version allégée pour le web (1280 × 720, H.264) ; le fichier source et les sous-titres restent dans le dépôt, sous <code>docs/video/</code>.</p>
     </div>
     <div class="card span-12">
       <h3>Livrables de pilotage</h3>
@@ -386,6 +387,10 @@
         <a href="pilotage-export/Argania_Performance_Pilotage_Export.html"
            style="padding:10px 16px;border-radius:999px;background:var(--accent-soft);color:var(--accent-deep);text-decoration:none;font:600 13px/1 Inter,sans-serif">
           Aperçu navigateur du classeur
+        </a>
+        <a href="documents/index.html"
+           style="padding:10px 16px;border-radius:999px;background:#fff;border:1px solid var(--border);color:var(--night);text-decoration:none;font:600 13px/1 Inter,sans-serif">
+          Tous les documents du dossier
         </a>
       </p>
     </div>

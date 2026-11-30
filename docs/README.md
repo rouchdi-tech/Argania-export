@@ -18,6 +18,7 @@ l'automatisation et les preuves. L'application elle-même est décrite dans le
 | [`conformite/PARCOURS-JURY.md`](conformite/PARCOURS-JURY.md) | Feuillet d'une page à imprimer : le cas, les sept étapes, les neuf pièces, trois commandes, cinq chiffres et trois pièges | `conformite/PARCOURS-JURY.md` |
 | [`scripts/analyse-kpi.R`](../scripts/analyse-kpi.R) | Analyse R des KPI logistique + graphiques PNG | `scripts/analyse-kpi.R` |
 | [`dashboard/`](dashboard/index.html) | Tableau de bord interactif (style Power BI) des KPI logistique de l'opération | `dashboard/index.html` |
+| [`documents/`](documents/index.html) | Bibliothèque publiée avec le site : tous les documents du dépôt classés en sept rubriques (dossier, pièces d'export, livrables, workflow, produit, pilotage, repères visuels). Les documents légers y sont téléchargeables ; les fichiers lourds restent dans le dépôt et la page les signale | `documents/index.html` |
 | [`dossier-export/`](dossier-export/README.md) | Dossier d'export en 21 pages : catalogue de valeur, marché, arbitrages, coûts, chaîne documentaire en 11 étapes, chronologie, KPI, risques, conformité et annexes (DUM, facture, CMR, liste de colisage, certificat ONSSA) | `dossier-export/DOSSIER-EXPORT-Argania.pdf` |
 | [`livrables/`](livrables/README.md) | Huit des neuf pièces du dossier, générées par le moteur (n° 1–7 et 9) : rapport, cartographie, fiches techniques, sept livrables métier L0–L6, datasets, journaux et benchmark. La pièce n° 8, la vidéo, est dans [`video/`](video/README.md) | `livrables/README.md` |
 
@@ -26,6 +27,7 @@ l'automatisation et les preuves. L'application elle-même est décrite dans le
 Le support de soutenance et le tableau de bord sont publiés en ligne :
 
 - <https://argania-export-dashboard-y7d9px.freebuff.site/presentation/index.html>
+- <https://argania-export-dashboard-y7d9px.freebuff.site/documents/index.html> — la bibliothèque de documents
 - <https://argania-export-dashboard-y7d9px.freebuff.site>
 
 En local, servir le dossier `docs` :

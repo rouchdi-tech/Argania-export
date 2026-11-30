@@ -116,22 +116,29 @@ seuls le MP4, le SRT, `script.json`, `durees.json` (minutages produits par
 ## Version web publiée
 
 Le tableau de bord en ligne (`docs/dashboard/`) intègre un lecteur qui pointe
-sur une copie allégée de la vidéo : `docs/dashboard/video/chaine-ia-export-v2.mp4`
-(7,8 Mo, 1920 × 1080, H.264 + AAC mono, en-tête `moov` en tête pour démarrer
+sur une copie allégée de la vidéo : `docs/dashboard/video/chaine-ia-export-v3.mp4`
+(2,9 Mo, 1280 × 720, H.264 + AAC mono, en-tête `moov` en tête pour démarrer
 avant la fin du téléchargement), avec l'affiche `video/affiche.jpg`.
 
-Sites limite chaque fichier à 10 Mio : le MP4 source (18,6 Mo) ne peut pas être
-publié tel quel. Pour régénérer la copie web après une nouvelle version :
+Sites plafonne l'upload d'un site entier à 10 Mio : le MP4 source (18,6 Mo) ne
+peut pas être publié tel quel, et la copie web doit elle-même rester légère pour
+laisser la place à la bibliothèque de documents. La piste audio (voix narrée)
+occupe à elle seule près de la moitié du poids : c'est elle qui fixe le plancher,
+d'où le 720p et l'audio mono à 24 kbit/s. Pour régénérer la copie web après une
+nouvelle version :
 
 ```sh
 .tools/bin/ffmpeg.exe -i docs/video/chaine-ia-export.mp4 \
-  -vf "fps=30,scale=1920:-2:flags=lanczos" \
-  -c:v libx264 -preset slow -crf 34 -tune stillimage -pix_fmt yuv420p \
-  -c:a aac -b:a 64k -ac 1 -movflags +faststart \
-  docs/dashboard/video/chaine-ia-export-v2.mp4
+  -vf "fps=24,scale=1280:-2:flags=lanczos" \
+  -c:v libx264 -preset slow -crf 40 -pix_fmt yuv420p \
+  -c:a aac -b:a 24k -ac 1 -movflags +faststart \
+  docs/dashboard/video/chaine-ia-export-v3.mp4
 .tools/bin/ffmpeg.exe -ss 6 -i docs/video/chaine-ia-export.mp4 \
   -frames:v 1 -vf scale=1280:-2 docs/dashboard/video/affiche.jpg
 ```
+
+Le nom de fichier change à chaque réencodage (`-v2`, `-v3`…) : la section
+« Cache » plus bas explique pourquoi c'est obligatoire.
 
 Le worker du site (`livrables/build/sites/worker.js`) rétablit les requêtes
 `Range` que le stockage statique n'annonce pas : sans elles, le navigateur
@@ -140,7 +147,7 @@ est couvert par `livrables/build/sites/test-range.mjs`.
 
 Tout ce qui est servi sous `/video/` reçoit
 `Cache-Control: public, max-age=31536000, immutable` : le lecteur ne
-télécharge plus 7,8 Mo à chaque visite. Conséquence à connaître : pour
+télécharge plus 2,9 Mo à chaque visite. Conséquence à connaître : pour
 remplacer la vidéo en ligne, il faut lui donner un **nouveau nom de fichier**
 (et mettre à jour le lien de `docs/dashboard/index.html`), sinon les
 navigateurs continuent d'afficher la version mise en cache pendant un an.

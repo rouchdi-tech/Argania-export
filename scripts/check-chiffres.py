@@ -54,7 +54,7 @@ DUREES = RACINE / 'docs/video/durees.json'
 NOMINAL = RACINE / 'tests/golden/orchestration-nominal.json'
 PERTURBE = RACINE / 'tests/golden/orchestration-perturbe.json'
 CALCULS = RACINE / 'livrables/build/calculs.py'
-VIDEO_WEB = RACINE / 'docs/dashboard/video/chaine-ia-export-v2.mp4'
+VIDEO_WEB = RACINE / 'docs/dashboard/video/chaine-ia-export-v3.mp4'
 VIDEO_MASTER = RACINE / 'docs/video/chaine-ia-export.mp4'
 
 ESPACES = '\u00a0\u202f\u2009\u2007 '
@@ -517,7 +517,7 @@ def totaux_du_dossier(durees: dict, nominal: dict,
             'Mo',
             (
                 r'MP4\s*\(\s*' + DECIMAL + r'\s*Mo\s*\)',
-                DECIMAL + r'\s*Mo,\s*1920\s*×',
+                DECIMAL + r'\s*Mo,\s*1280\s*×',
                 r't[ée]l[ée]charge plus\s*' + DECIMAL + r'\s*Mo',
             ),
         ),

@@ -9,6 +9,18 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
 
 ### Ajouté
 
+- Bibliothèque de documents publiée avec le tableau de bord
+  ([`docs/documents/index.html`](docs/documents/index.html)) : les fichiers du
+  dépôt classés en sept rubriques — dossier et documentation, pièces d’export et
+  douane (DUM, facture, CMR, liste de colisage, certificat ONSSA), livrables
+  générés, workflow et automatisation, produit, pilotage et démonstration,
+  repères visuels — chacun consultable ou téléchargeable. `deploy.sh` copie les
+  documents légers sous `/documents/fichiers/`, laisse les fichiers lourds dans
+  le dépôt (la page les signale et indique leur chemin), et vérifie que la page
+  et le staging concordent, ainsi que le plafond de 10 Mio du site.
+- Vidéo web réencodée en 1280 × 720 (`chaine-ia-export-v3.mp4`, 2,9 Mo au lieu
+  de 7,8) pour laisser la place à la bibliothèque sous le plafond d’upload du
+  site ; le nouveau nom de fichier contourne le cache immuable des navigateurs.
 - Dossier de conformité [`docs/conformite/README.md`](docs/conformite/README.md) :
   correspondance entre les sept étapes, les neuf pièces du cahier des charges et
   les fichiers du dépôt, avec les écarts assumés.

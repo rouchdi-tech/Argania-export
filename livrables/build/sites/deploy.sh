@@ -5,11 +5,16 @@
 #
 # 1. recopie docs/dashboard/ (source versionnée dans le dépôt) vers le staging
 #    public livrables/build/sites/public/, ainsi que le support de soutenance
-#    docs/presentation/index.html et les images docs/images/ qu'il affiche ;
+#    docs/presentation/index.html et les images docs/images/ qu'il affiche ; la
+#    bibliothèque de documents docs/documents/index.html est publiée sous
+#    /documents/ avec les documents légers qu'elle référence. Le site est
+#    plafonné à 10 Mio au total : les fichiers lourds (dossier PDF, rapport,
+#    preuves, visuels produit) restent dans le dépôt et la page les signale ;
 # 2. contrôle que la page, les trois fichiers Argania_Performance_*, la vidéo
-#    (sous la limite de 10 Mio par fichier imposée par Sites) et le support avec
-#    ses images sont présents et non vides, et que les liens pointent bien sur
-#    ces noms ;
+#    (sous la limite de 10 Mio par fichier imposée par Sites), le support avec
+#    ses images et chaque document publié de la bibliothèque sont présents et
+#    non vides, que les liens pointent bien sur ces noms et que le total du
+#    staging reste sous la limite d'upload du site ;
 # 3. récapitule la commande de déploiement à lancer juste après.
 #
 # Le déploiement lui-même passe par le service Sites de Freebuff (aucun CLI ni
@@ -25,7 +30,7 @@ MANIFEST="$ROOT/livrables/build/sites/deploy.json"
 XLSX="pilotage-export/Argania_Performance_Pilotage_Export.xlsx"
 PDF="pilotage-export/Argania_Performance_Rapport_KPI.pdf"
 HTML="pilotage-export/Argania_Performance_Pilotage_Export.html"
-VIDEO="video/chaine-ia-export-v2.mp4"
+VIDEO="video/chaine-ia-export-v3.mp4"
 POSTER="video/affiche.jpg"
 
 [ -f "$SRC/index.html" ] || { echo "ERREUR: $SRC/index.html introuvable" >&2; exit 1; }
@@ -46,6 +51,126 @@ cp "$PRESENTATION" "$STAGE/presentation/index.html"
 for img in "${DECK_IMAGES[@]}"; do
   if [ ! -f "$IMAGES/$img" ]; then
     echo "ERREUR: image du support introuvable : docs/images/$img" >&2
+    exit 1
+  fi
+  cp "$IMAGES/$img" "$STAGE/images/$img"
+done
+
+echo "→ Bibliothèque de documents $ROOT/docs/documents → $STAGE/documents"
+DOCS_SRC="$ROOT/docs"
+DOCS_DST="$STAGE/documents"
+DOC_PAGE="$DOCS_SRC/documents/index.html"
+[ -f "$DOC_PAGE" ] || { echo "ERREUR: $DOC_PAGE introuvable" >&2; exit 1; }
+
+# Tout fichier listé ici est copié sous /documents/fichiers/ et doit être cité
+# par la page. Ajouter un document = l'ajouter à cette liste et à la page ; le
+# contrôle plus bas refuse l'écart dans les deux sens. Seuls les documents
+# légers sont publiés : le site est plafonné à 10 Mio au total.
+DOC_FILES=(
+  dossier-export/README.md
+  dossier-export/annexes/01-DUM-declaration-douane.png
+  dossier-export/annexes/02-facture.png
+  dossier-export/annexes/03-cmr-lettre-de-voiture.png
+  dossier-export/annexes/04-liste-de-colisage.png
+  dossier-export/annexes/05-certificat-onssa.png
+  dossier/DOSSIER-ARGANIA.docx
+  marche/ETUDE-MARCHE.md
+  demonstration/GUIDE-DEMONSTRATION.pdf
+  demonstration/GUIDE-DEMONSTRATION.md
+  conformite/PARCOURS-JURY.md
+  conformite/README.md
+  livrables/02_CARTOGRAPHIE_7_ETAPES.pdf
+  livrables/02_CARTOGRAPHIE_7_ETAPES.docx
+  livrables/03_FICHES_TECHNIQUES_AUTOMATISATION.xlsx
+  livrables/05_DATASETS_ENTREE.xlsx
+  livrables/06_PROMPTS_REGLES_WORKFLOW.xlsx
+  livrables/07_JOURNAL_nominal.xlsx
+  livrables/07_JOURNAL_perturbe.xlsx
+  livrables/09_BENCHMARK_MANUEL_AUTOMATISE.xlsx
+  livrables/MANIFESTE.txt
+  livrables/README.md
+  livrables/04_LIVRABLES/EXP-2026-014_L0_nominal.xlsx
+  livrables/04_LIVRABLES/EXP-2026-014_L1_nominal.docx
+  livrables/04_LIVRABLES/EXP-2026-014_L1_nominal.xlsx
+  livrables/04_LIVRABLES/EXP-2026-014_L2_nominal.xlsx
+  livrables/04_LIVRABLES/EXP-2026-014_L3_nominal.docx
+  livrables/04_LIVRABLES/EXP-2026-014_L3_nominal.xlsx
+  livrables/04_LIVRABLES/EXP-2026-014_L3_nominal.json
+  livrables/04_LIVRABLES/EXP-2026-014_L4_nominal.csv
+  livrables/04_LIVRABLES/EXP-2026-014_L4_nominal.xlsx
+  livrables/04_LIVRABLES/EXP-2026-014_L5_nominal.xlsx
+  livrables/04_LIVRABLES/EXP-2026-014_L6_nominal.pdf
+  livrables/04_LIVRABLES/EXP-2026-014_L6_nominal.xlsx
+  livrables/04_LIVRABLES/EXP-2026-014_L6_regeneration.xlsx
+  workflow/README.md
+  workflow/etapes/L0.md
+  workflow/etapes/L1.md
+  workflow/etapes/L2.md
+  workflow/etapes/L3.md
+  workflow/etapes/L4.md
+  workflow/etapes/L5.md
+  workflow/etapes/L6.md
+  workflow/n8n/README.md
+  workflow/n8n/README-IMPORT.md
+  workflow/n8n/IMPORT-CHECKLIST.md
+  workflow/n8n/argania-export-7-etapes.json
+  workflow/n8n/operation.json
+  workflow/n8n/datasets/partenaires-sourcing.json
+  workflow/n8n/datasets/comparateur-transport.json
+  workflow/n8n/datasets/douane-positions.json
+  workflow/n8n/datasets/incidents-l4.json
+  workflow/n8n/datasets/regles-l5.json
+  workflow/n8n/datasets/tarifs-paiement.json
+  produit/README.md
+  produit/NOMENCLATURE.xlsx
+  produit/NOMENCLATURE.csv
+  produit/images/prompts.md
+)
+
+# Fichiers lourds (plusieurs centaines de Ko chacun) : la page les liste et
+# renvoie au dépôt, sans les publier — le site ne peut pas les contenir en plus
+# de la vidéo et des images. Chacun doit exister dans docs/ et être annoncé par
+# la page avec un champ « repo: ».
+DOC_REPO=(
+  dossier-export/DOSSIER-EXPORT-Argania.pdf
+  marche/ETUDE-MARCHE.pdf
+  livrables/01_RAPPORT_PROFESSIONNEL.pdf
+  livrables/01_RAPPORT_PROFESSIONNEL.docx
+  livrables/07_PREUVES_CAPTURES_JOURNAUX.docx
+  produit/images/01-flacon-hero.png
+  produit/images/03-rituel-argan.png
+  produit/images/05-palette-expedition.png
+)
+
+# Repères visuels : servis depuis /images/ (partagés avec le support de
+# soutenance) et non recopiés sous /documents/fichiers/.
+DOC_MEDIA=(
+  01-cockpit.png
+  02-sourcing.png
+  03-conformite.png
+  04-douane.png
+  05-performance.png
+  06-dossier.png
+  logigramme-workflow.png
+  logigramme-workflow.svg
+  logigramme-workflow.pdf
+)
+
+mkdir -p "$DOCS_DST/fichiers"
+cp "$DOC_PAGE" "$DOCS_DST/index.html"
+for rel in "${DOC_FILES[@]}"; do
+  src_file="$DOCS_SRC/$rel"
+  dst_file="$DOCS_DST/fichiers/$rel"
+  if [ ! -f "$src_file" ]; then
+    echo "ERREUR: document introuvable : docs/$rel" >&2
+    exit 1
+  fi
+  mkdir -p "$(dirname "$dst_file")"
+  cp "$src_file" "$dst_file"
+done
+for img in "${DOC_MEDIA[@]}"; do
+  if [ ! -f "$IMAGES/$img" ]; then
+    echo "ERREUR: image de la bibliothèque introuvable : docs/images/$img" >&2
     exit 1
   fi
   cp "$IMAGES/$img" "$STAGE/images/$img"
@@ -100,7 +225,58 @@ if [ "$refs" -ne "${#DECK_IMAGES[@]}" ]; then
   echo "  ✗ le support référence $refs images, ${#DECK_IMAGES[@]} copiées" >&2; fail=1
 fi
 
+# Bibliothèque de documents : chaque fichier copié doit être cité par la page et
+# réciproquement, et aucun fichier ne doit dépasser la limite de Sites.
+DOC_PAGE_STAGED="$DOCS_DST/index.html"
+for rel in "${DOC_FILES[@]}"; do
+  check_file "documents/fichiers/$rel" 100
+  grep -Fq "fichiers/$rel" "$DOC_PAGE_STAGED" \
+    || { echo "  ✗ document non cité par la page : $rel" >&2; fail=1; }
+  doc_size=$(wc -c < "$DOCS_DST/fichiers/$rel")
+  if [ "$doc_size" -gt 10485760 ]; then
+    echo "  ✗ document trop lourd ($doc_size o) : $rel" >&2; fail=1
+  fi
+done
+for rel in "${DOC_REPO[@]}"; do
+  [ -f "$DOCS_SRC/$rel" ] \
+    || { echo "  ✗ fichier lourd introuvable dans le dépôt : docs/$rel" >&2; fail=1; }
+  [ ! -e "$DOCS_DST/fichiers/$rel" ] \
+    || { echo "  ✗ fichier lourd publié par erreur : $rel" >&2; fail=1; }
+  grep -Fq "repo: '$rel'" "$DOC_PAGE_STAGED" \
+    || { echo "  ✗ fichier lourd non signalé par la page : $rel" >&2; fail=1; }
+done
+doc_refs=$(grep -o 'fichiers/[A-Za-z0-9._/-]*' "$DOC_PAGE_STAGED" | sort -u | wc -l)
+if [ "$doc_refs" -ne "${#DOC_FILES[@]}" ]; then
+  echo "  ✗ la page cite $doc_refs fichiers, ${#DOC_FILES[@]} copiés" >&2; fail=1
+fi
+for img in "${DOC_MEDIA[@]}"; do
+  check_file "images/$img" 1000
+  grep -Fq "../images/$img" "$DOC_PAGE_STAGED" \
+    || { echo "  ✗ repère visuel non cité par la page : $img" >&2; fail=1; }
+done
+media_refs=$(grep -o '\.\./images/[A-Za-z0-9._-]*' "$DOC_PAGE_STAGED" | sort -u | wc -l)
+if [ "$media_refs" -ne "${#DOC_MEDIA[@]}" ]; then
+  echo "  ✗ la page cite $media_refs repères visuels, ${#DOC_MEDIA[@]} copiés" >&2; fail=1
+fi
+for rel in pilotage-export/Argania_Performance_Pilotage_Export.xlsx \
+           pilotage-export/Argania_Performance_Rapport_KPI.pdf \
+           pilotage-export/Argania_Performance_Pilotage_Export.html \
+           video/chaine-ia-export-v3.mp4 \
+           presentation/index.html; do
+  grep -Fq "../$rel" "$DOC_PAGE_STAGED" \
+    || { echo "  ✗ lien absent de la bibliothèque : ../$rel" >&2; fail=1; }
+done
+
+# Sites plafonne l'upload d'un site : le staging complet doit tenir dessous.
+total_bytes=$(find "$STAGE" -type f -printf '%s\n' | awk '{ n += $1 } END { print n + 0 }')
+if [ "$total_bytes" -gt 10485760 ]; then
+  echo "  ✗ staging trop lourd ($total_bytes o > 10 Mio) : alléger avant de déployer" >&2; fail=1
+else
+  echo "  ✓ staging sous la limite de 10 Mio ($total_bytes o)"
+fi
+
 [ "$fail" -eq 0 ] && echo "  ✓ les 4 liens du tableau de bord et les ${#DECK_IMAGES[@]} images du support pointent sur les fichiers copiés"
+[ "$fail" -eq 0 ] && echo "  ✓ la bibliothèque cite les ${#DOC_FILES[@]} documents copiés sous /documents/fichiers/"
 
 [ -f "$MANIFEST" ] || { echo "ERREUR: manifeste $MANIFEST introuvable" >&2; exit 1; }
 
@@ -114,6 +290,8 @@ cat <<EOF
 Staging prêt : $STAGE
 Manifeste    : $MANIFEST
 Support      : /presentation/index.html (images sous /images/)
+Documents    : /documents/index.html (fichiers sous /documents/fichiers/)
+               les fichiers lourds restent dans le dépôt et sont signalés par la page
 Site         : 3f7c1a4e-9b2d-4c58-8a61-2d0e5b7c9f34
   preview    : https://argania-export-dashboard-y7d9px-preview.freebuff.site
   production : https://argania-export-dashboard-y7d9px.freebuff.site

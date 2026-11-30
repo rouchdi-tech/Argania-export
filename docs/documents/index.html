@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Documents — Chaîne IA export · Argania Cosmétique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #eef0f4;
+    --card: rgba(255,255,255,0.94);
+    --night: #12111a;
+    --accent: #5b14f5;
+    --accent-deep: #4207c4;
+    --accent-2: #7c5cff;
+    --accent-soft: #ede7ff;
+    --muted: #62626e;
+    --border: #e4e4ea;
+    --ok: #13764a;
+    --warn: #b42318;
+    --info: #2b5bd7;
+    --shadow: 0 4px 20px rgba(30, 20, 70, .08), 0 1px 3px rgba(0,0,0,.05);
+    --shadow-hover: 0 8px 30px rgba(30, 20, 70, .14), 0 2px 6px rgba(0,0,0,.06);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--night);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 2px; }
+
+  header {
+    background: linear-gradient(120deg, #12111a 0%, #241a4d 55%, var(--accent-deep) 100%);
+    color: #fff;
+    padding: 22px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: 0 4px 24px rgba(20, 10, 60, .28);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-left { display: flex; align-items: center; gap: 14px; }
+  .logo {
+    width: 44px; height: 44px;
+    background: rgba(255,255,255,.12);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 700; letter-spacing: .5px;
+    border: 1px solid rgba(255,255,255,.25);
+  }
+  header h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.3px; }
+  header p { margin: 2px 0 0; font-size: 12.5px; opacity: .82; }
+  .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .header-actions a {
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-size: 12.5px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background .2s ease;
+  }
+  .header-actions a:hover { background: rgba(255,255,255,.16); }
+  .header-actions a.solid { background: #fff; color: var(--accent-deep); border-color: #fff; font-weight: 600; }
+  .header-actions a.solid:hover { background: var(--accent-soft); }
+
+  .container { max-width: 1440px; margin: 0 auto; padding: 24px 28px 40px; }
+
+  .lead-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid rgba(255,255,255,.7);
+    box-shadow: var(--shadow);
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    justify-content: space-between;
+  }
+  .lead-card p { font-size: 14px; line-height: 1.55; color: var(--muted); max-width: 70ch; }
+  .lead-card strong { color: var(--night); }
+  .lead-stats { display: flex; gap: 22px; flex-wrap: wrap; }
+  .lead-stats div { text-align: center; min-width: 78px; }
+  .lead-stats b { display: block; font-size: 24px; font-weight: 800; letter-spacing: -.5px; color: var(--accent-deep); }
+  .lead-stats span { font-size: 11px; text-transform: uppercase; letter-spacing: .7px; color: var(--muted); font-weight: 600; }
+
+  .toolbar {
+    position: sticky;
+    top: 88px;
+    z-index: 90;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(238,240,244,.92);
+    backdrop-filter: blur(8px);
+    padding: 10px 0 12px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+  }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px; }
+  .toc a {
+    border: 1px solid var(--border);
+    background: #f6f6f9;
+    color: var(--muted);
+    border-radius: 20px;
+    padding: 6px 13px;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .toc a:hover { color: var(--night); border-color: #cfcfd8; background: #fff; }
+  .search { display: flex; align-items: center; gap: 8px; }
+  .search input {
+    font-family: inherit;
+    font-size: 13px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #fff;
+    min-width: 240px;
+    color: var(--night);
+  }
+  .search input::placeholder { color: #9a9aa6; }
+
+  section { margin-bottom: 34px; scroll-margin-top: 150px; }
+  .section-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+  section h2 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -.2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  section h2::before {
+    content: '';
+    width: 5px; height: 18px;
+    background: linear-gradient(180deg, var(--accent) 0%, var(--accent-2) 100%);
+    border-radius: 3px;
+  }
+  .count { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .section-lead { font-size: 13px; color: var(--muted); line-height: 1.55; margin: 6px 0 14px; max-width: 85ch; }
+
+  .docs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+    gap: 14px;
+  }
+  .doc {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid rgba(255,255,255,.7);
+    box-shadow: var(--shadow);
+    padding: 16px 18px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .doc:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .doc h4 { font-size: 14px; font-weight: 600; line-height: 1.35; }
+  .doc p { font-size: 12.5px; line-height: 1.5; color: var(--muted); flex: 1 1 auto; }
+  .kind {
+    align-self: flex-start;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #f3f4f6;
+    color: var(--muted);
+  }
+  .kind.pdf { background: #fee4e2; color: #912018; }
+  .kind.docx { background: #e3ecff; color: #1d47b8; }
+  .kind.xlsx { background: #d1fae5; color: #065f46; }
+  .kind.md { background: var(--accent-soft); color: var(--accent-deep); }
+  .kind.json, .kind.csv, .kind.txt { background: #f3f4f6; color: #4b4b57; }
+  .kind.png, .kind.svg, .kind.mp4 { background: #e6f6fb; color: #0b5f75; }
+  .kind.html { background: #fff3e0; color: #8a4b00; }
+  .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .acts a {
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--night);
+    transition: background .15s ease;
+  }
+  .acts a:hover { background: #f3f4f6; }
+  .acts a.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .acts a.primary:hover { background: var(--accent-deep); }
+  .repo-note {
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--muted);
+    background: #f6f6f9;
+    border: 1px dashed #d4d4de;
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .repo-note code { font-size: 11px; color: var(--night); word-break: break-all; }
+  .doc.repo { border-style: dashed; }
+
+  .doc.with-thumb { padding-top: 12px; }
+  .thumb {
+    display: block;
+    background: #f6f6f9;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    height: 210px;
+    overflow: hidden;
+    margin-bottom: 4px;
+  }
+  .thumb img {
+    width: 100%; height: 100%;
+    object-fit: contain;
+    object-position: top center;
+    display: block;
+  }
+
+  .table-wrap { overflow-x: auto; border-radius: 10px; background: var(--card); box-shadow: var(--shadow); margin-top: 14px; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+  th, td { padding: 11px 14px; text-align: left; vertical-align: top; }
+  thead th {
+    background: linear-gradient(115deg, var(--accent-deep) 0%, var(--accent) 100%);
+    color: #fff;
+    font-weight: 600;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+  thead th:first-child { border-top-left-radius: 10px; }
+  thead th:last-child { border-top-right-radius: 10px; }
+  tbody td { border-bottom: 1px solid var(--border); }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--accent-soft); }
+  td.lvl { font-weight: 700; color: var(--accent-deep); white-space: nowrap; }
+  td .filelink {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 10px;
+    margin: 0 6px 6px 0;
+    color: var(--night);
+  }
+  td .filelink:hover { background: #fff; border-color: #cfcfd8; }
+
+  .empty { font-size: 13px; color: var(--muted); padding: 10px 0; }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 10px;
+    line-height: 1.6;
+  }
+  footer strong { color: var(--accent-deep); }
+
+  @media (max-width: 900px) {
+    header { flex-direction: column; gap: 12px; text-align: center; }
+    .header-left { justify-content: center; }
+    .toolbar { top: 128px; }
+  }
+  @media (max-width: 600px) {
+    .container { padding: 14px; }
+    .search input { min-width: 0; width: 100%; }
+    .search { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-left">
+    <div class="logo" aria-hidden="true">AC</div>
+    <div>
+      <h1>Documents — Chaîne IA export</h1>
+      <p>Argania Cosmétique SARL · opération EXP-2026-014 · tout le dossier du dépôt, classé par rubrique</p>
+    </div>
+  </div>
+  <nav class="header-actions" aria-label="Autres vues du site">
+    <a href="../index.html">Tableau de bord</a>
+    <a href="../presentation/index.html">Support de soutenance</a>
+  </nav>
+</header>
+
+<main class="container">
+  <div class="lead-card">
+    <p>
+      Cette page rassemble <strong>les documents du dépôt</strong> — dossier, livrables générés,
+      pièces d’export, workflow, produit, pilotage et repères visuels — chacun rattaché à sa
+      rubrique, avec ouverture dans le navigateur ou téléchargement. Les fichiers sont les
+      versions versionnées dans le dépôt&nbsp;: aucun n’est retouché pour le site. Les pièces
+      les plus lourdes restent dans le dépôt et sont signalées comme telles ; toutes les
+      autres sont consultables et téléchargeables ici.
+    </p>
+    <div class="lead-stats">
+      <div><b id="statDocs">—</b><span>documents</span></div>
+      <div><b id="statHosted">—</b><span>en ligne</span></div>
+      <div><b id="statSections">—</b><span>rubriques</span></div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <nav class="toc" id="toc" aria-label="Rubriques"></nav>
+    <div class="search">
+      <label for="q" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Rechercher un document</label>
+      <input id="q" type="search" placeholder="Rechercher un document…" autocomplete="off" />
+    </div>
+  </div>
+
+  <div id="sections"></div>
+  <p class="empty" id="empty" hidden>Aucun document ne correspond à cette recherche.</p>
+</main>
+
+<footer>
+  Données estimatives et fictives · documents préparatoires, aucune déclaration déposée ·
+  <strong>AYMANE ROUCHDI</strong> (Apogée 24010384) — ENCG SETTAT · Projet professionnel 2026
+</footer>
+
+<script>
+const DOCS = [
+  /* 1. Dossier & documentation */
+  { s: 'dossier', k: 'PDF', t: 'Dossier d’export — dossier complet',
+    d: 'Catalogue de valeur, marché, arbitrages, coûts, chaîne documentaire étape par étape, chronologie, KPI, risques, conformité et annexes.',
+    repo: 'dossier-export/DOSSIER-EXPORT-Argania.pdf' },
+  { s: 'dossier', k: 'DOCX', t: 'Dossier de soutenance (Word)',
+    d: 'Version modifiable du dossier de soutenance : marché, arbitrages, chaîne et preuves.',
+    f: 'fichiers/dossier/DOSSIER-ARGANIA.docx' },
+  { s: 'dossier', k: 'MD', t: 'Notice du dossier d’export',
+    d: 'Sommaire du dossier d’export : plan, sources et pièces annexées.',
+    f: 'fichiers/dossier-export/README.md' },
+  { s: 'dossier', k: 'PDF', t: 'Étude de marché (PDF)',
+    d: 'Marché de l’huile d’argan : sources datées et trois arbitrages justifiés (transport, assurance, paiement).',
+    repo: 'marche/ETUDE-MARCHE.pdf' },
+  { s: 'dossier', k: 'MD', t: 'Étude de marché (Markdown)',
+    d: 'Source de l’étude de marché, avec ses liens et ses notes de périmètre.',
+    f: 'fichiers/marche/ETUDE-MARCHE.md' },
+  { s: 'dossier', k: 'PDF', t: 'Guide de démonstration (PDF)',
+    d: 'Le parcours de soutenance, les chiffres à annoncer et les questions courantes.',
+    f: 'fichiers/demonstration/GUIDE-DEMONSTRATION.pdf' },
+  { s: 'dossier', k: 'MD', t: 'Guide de démonstration (Markdown)',
+    d: 'Source du guide : déroulé, points de contrôle et réponses préparées.',
+    f: 'fichiers/demonstration/GUIDE-DEMONSTRATION.md' },
+  { s: 'dossier', k: 'MD', t: 'Feuillet jury — une page',
+    d: 'Le cas, les sept étapes, les pièces attendues, trois commandes, les chiffres clés et les pièges.',
+    f: 'fichiers/conformite/PARCOURS-JURY.md' },
+  { s: 'dossier', k: 'MD', t: 'Table de conformité au cahier des charges',
+    d: 'Correspondance entre les sept étapes, les pièces demandées et les fichiers du dépôt, écarts assumés.',
+    f: 'fichiers/conformite/README.md' },
+
+  /* 2. Pièces d’export & douane */
+  { s: 'pieces', k: 'PNG', img: true, t: 'DUM — déclaration unique de marchandises',
+    d: 'Pièce douanière simulée : régime, bureaux, valeur en douane et positions tarifaires.',
+    f: 'fichiers/dossier-export/annexes/01-DUM-declaration-douane.png' },
+  { s: 'pieces', k: 'PNG', img: true, t: 'Facture commerciale',
+    d: 'Facture d’export : désignation, Incoterms, valeur et conditions de règlement.',
+    f: 'fichiers/dossier-export/annexes/02-facture.png' },
+  { s: 'pieces', k: 'PNG', img: true, t: 'CMR — lettre de voiture',
+    d: 'Contrat de transport routier Casablanca → Lyon : expéditeur, transporteur, relais.',
+    f: 'fichiers/dossier-export/annexes/03-cmr-lettre-de-voiture.png' },
+  { s: 'pieces', k: 'PNG', img: true, t: 'Liste de colisage',
+    d: 'Colis, dimensions, poids brut et net, marques et numéros d’expédition.',
+    f: 'fichiers/dossier-export/annexes/04-liste-de-colisage.png' },
+  { s: 'pieces', k: 'PNG', img: true, t: 'Certificat ONSSA',
+    d: 'Certificat sanitaire exigé à l’importation des produits cosmétiques.',
+    f: 'fichiers/dossier-export/annexes/05-certificat-onssa.png' },
+
+  /* 3. Livrables générés */
+  { s: 'livrables', k: 'PDF', t: 'Rapport professionnel (PDF)',
+    d: 'Contexte, méthode, résultats mesurés et recommandations, généré par le moteur.',
+    repo: 'livrables/01_RAPPORT_PROFESSIONNEL.pdf' },
+  { s: 'livrables', k: 'DOCX', t: 'Rapport professionnel (Word)',
+    d: 'Version modifiable du rapport professionnel.',
+    repo: 'livrables/01_RAPPORT_PROFESSIONNEL.docx' },
+  { s: 'livrables', k: 'PDF', t: 'Cartographie des sept étapes (PDF)',
+    d: 'Les sept étapes de la chaîne, leurs garde-fous et leurs sorties.',
+    f: 'fichiers/livrables/02_CARTOGRAPHIE_7_ETAPES.pdf' },
+  { s: 'livrables', k: 'DOCX', t: 'Cartographie des sept étapes (Word)',
+    d: 'Version modifiable de la cartographie.',
+    f: 'fichiers/livrables/02_CARTOGRAPHIE_7_ETAPES.docx' },
+  { s: 'livrables', k: 'XLSX', t: 'Fiches techniques d’automatisation',
+    d: 'Une fiche par étape : entrées, règles, sorties et contrôles.',
+    f: 'fichiers/livrables/03_FICHES_TECHNIQUES_AUTOMATISATION.xlsx' },
+  { s: 'livrables', k: 'XLSX', t: 'Datasets d’entrée',
+    d: 'Les jeux de données d’entrée qui alimentent le moteur pour les deux scénarios.',
+    f: 'fichiers/livrables/05_DATASETS_ENTREE.xlsx' },
+  { s: 'livrables', k: 'XLSX', t: 'Prompts, règles et workflow',
+    d: 'Prompts, règles de décision et enchaînement des nœuds du workflow.',
+    f: 'fichiers/livrables/06_PROMPTS_REGLES_WORKFLOW.xlsx' },
+  { s: 'livrables', k: 'XLSX', t: 'Journal — run nominal',
+    d: 'Trace horodatée du déroulement nominal, étape par étape.',
+    f: 'fichiers/livrables/07_JOURNAL_nominal.xlsx' },
+  { s: 'livrables', k: 'XLSX', t: 'Journal — run perturbé',
+    d: 'Trace du scénario perturbé : incidents, doublons et blocages.',
+    f: 'fichiers/livrables/07_JOURNAL_perturbe.xlsx' },
+  { s: 'livrables', k: 'DOCX', t: 'Preuves — captures des journaux',
+    d: 'Captures d’écran qui accompagnent les deux journaux d’exécution.',
+    repo: 'livrables/07_PREUVES_CAPTURES_JOURNAUX.docx' },
+  { s: 'livrables', k: 'XLSX', t: 'Benchmark manuel / automatisé',
+    d: 'Comparaison du temps et du coût de production entre les deux modes.',
+    f: 'fichiers/livrables/09_BENCHMARK_MANUEL_AUTOMATISE.xlsx' },
+  { s: 'livrables', k: 'TXT', t: 'Manifeste des livrables',
+    d: 'Inventaire signé des fichiers générés, avec leurs empreintes.',
+    f: 'fichiers/livrables/MANIFESTE.txt' },
+  { s: 'livrables', k: 'MD', t: 'Notice des livrables',
+    d: 'Ce que contient chaque pièce générée et comment la relire.',
+    f: 'fichiers/livrables/README.md' },
+
+  /* 4. Workflow & automatisation */
+  { s: 'workflow', k: 'MD', t: 'Workflow — vue d’ensemble',
+    d: 'Contrat d’API, statuts, principes d’automatisation et fiche par étape.',
+    f: 'fichiers/workflow/README.md' },
+  { s: 'workflow', k: 'MD', t: 'Étape L0 — Sourcing et partenaires',
+    d: 'Métier, responsable de décision, statuts nominal et perturbé, livrables produits.',
+    f: 'fichiers/workflow/etapes/L0.md' },
+  { s: 'workflow', k: 'MD', t: 'Étape L1 — Réglementations',
+    d: 'Contrôles de conformité à l’import et pièces exigées.',
+    f: 'fichiers/workflow/etapes/L1.md' },
+  { s: 'workflow', k: 'MD', t: 'Étape L2 — Logistique et documents',
+    d: 'Organisation du transport et constitution du dossier documentaire.',
+    f: 'fichiers/workflow/etapes/L2.md' },
+  { s: 'workflow', k: 'MD', t: 'Étape L3 — Préparation douanière',
+    d: 'Fiche douanière, champs exploitables et contrôles associés.',
+    f: 'fichiers/workflow/etapes/L3.md' },
+  { s: 'workflow', k: 'MD', t: 'Étape L4 — Expédition et traçabilité',
+    d: 'Suivi des événements, détection des incidents et réserves.',
+    f: 'fichiers/workflow/etapes/L4.md' },
+  { s: 'workflow', k: 'MD', t: 'Étape L5 — Financement et risques',
+    d: 'Règles de décision financières et couverture des risques.',
+    f: 'fichiers/workflow/etapes/L5.md' },
+  { s: 'workflow', k: 'MD', t: 'Étape L6 — Analyse post-opérationnelle',
+    d: 'Bilan, écarts et enseignements de l’opération.',
+    f: 'fichiers/workflow/etapes/L6.md' },
+  { s: 'workflow', k: 'MD', t: 'n8n — import et exécution',
+    d: 'Le workflow à importer et la façon de le faire tourner.',
+    f: 'fichiers/workflow/n8n/README.md' },
+  { s: 'workflow', k: 'MD', t: 'n8n — guide d’import détaillé',
+    d: 'Installation pas à pas, sans écrire de code.',
+    f: 'fichiers/workflow/n8n/README-IMPORT.md' },
+  { s: 'workflow', k: 'MD', t: 'n8n — checklist d’import',
+    d: 'Les points à vérifier avant d’activer le workflow.',
+    f: 'fichiers/workflow/n8n/IMPORT-CHECKLIST.md' },
+  { s: 'workflow', k: 'JSON', t: 'Workflow n8n — sept étapes',
+    d: 'Le graphe complet, prêt à importer dans n8n.',
+    f: 'fichiers/workflow/n8n/argania-export-7-etapes.json' },
+  { s: 'workflow', k: 'JSON', t: 'Opération EXP-2026-014',
+    d: 'Les entrées de l’opération : produit, quantités, valeurs, partenaires.',
+    f: 'fichiers/workflow/n8n/operation.json' },
+  { s: 'workflow', k: 'JSON', t: 'Jeu de données — partenaires',
+    d: 'Partenaires de sourcing et critères de sélection.',
+    f: 'fichiers/workflow/n8n/datasets/partenaires-sourcing.json' },
+  { s: 'workflow', k: 'JSON', t: 'Jeu de données — transport',
+    d: 'Offres de transport comparées et règles de choix.',
+    f: 'fichiers/workflow/n8n/datasets/comparateur-transport.json' },
+  { s: 'workflow', k: 'JSON', t: 'Jeu de données — douane',
+    d: 'Positions tarifaires et champs douaniers attendus.',
+    f: 'fichiers/workflow/n8n/datasets/douane-positions.json' },
+  { s: 'workflow', k: 'JSON', t: 'Jeu de données — incidents',
+    d: 'Incidents d’expédition utilisés par l’étape de suivi.',
+    f: 'fichiers/workflow/n8n/datasets/incidents-l4.json' },
+  { s: 'workflow', k: 'JSON', t: 'Jeu de données — règles de décision',
+    d: 'Règles et seuils appliqués par le moteur.',
+    f: 'fichiers/workflow/n8n/datasets/regles-l5.json' },
+  { s: 'workflow', k: 'JSON', t: 'Jeu de données — paiement',
+    d: 'Conditions de règlement et tarifs bancaires.',
+    f: 'fichiers/workflow/n8n/datasets/tarifs-paiement.json' },
+
+  /* 5. Produit */
+  { s: 'produit', k: 'MD', t: 'Dossier produit',
+    d: 'Fiche produit, caractéristiques, conditionnement et nomenclature.',
+    f: 'fichiers/produit/README.md' },
+  { s: 'produit', k: 'XLSX', t: 'Nomenclature (BOM)',
+    d: 'Composants, quantités et coûts de la nomenclature produit.',
+    f: 'fichiers/produit/NOMENCLATURE.xlsx' },
+  { s: 'produit', k: 'CSV', t: 'Nomenclature (CSV)',
+    d: 'Même nomenclature, en texte séparé par virgules.',
+    f: 'fichiers/produit/NOMENCLATURE.csv' },
+  { s: 'produit', k: 'PNG', img: true, t: 'Visuel — flacon',
+    d: 'Flacon verre ambré du produit expédié.',
+    repo: 'produit/images/01-flacon-hero.png' },
+  { s: 'produit', k: 'PNG', img: true, t: 'Visuel — rituel',
+    d: 'Mise en situation du produit.',
+    repo: 'produit/images/03-rituel-argan.png' },
+  { s: 'produit', k: 'PNG', img: true, t: 'Visuel — palette d’expédition',
+    d: 'Palette et conditionnement retenus pour l’expédition.',
+    repo: 'produit/images/05-palette-expedition.png' },
+  { s: 'produit', k: 'MD', t: 'Prompts des visuels',
+    d: 'Les consignes de génération des visuels produit.',
+    f: 'fichiers/produit/images/prompts.md' },
+
+  /* 6. Pilotage & démonstration */
+  { s: 'pilotage', k: 'XLSX', t: 'Classeur de pilotage',
+    d: 'Classeur Excel du tableau de bord : tableaux filtrables et graphiques.',
+    f: '../pilotage-export/Argania_Performance_Pilotage_Export.xlsx' },
+  { s: 'pilotage', k: 'PDF', t: 'Rapport de performance (PDF)',
+    d: 'Lecture commentée des KPI de l’opération, générée avec le tableau de bord.',
+    f: '../pilotage-export/Argania_Performance_Rapport_KPI.pdf' },
+  { s: 'pilotage', k: 'HTML', t: 'Aperçu navigateur du classeur',
+    d: 'Le classeur de pilotage consultable directement dans le navigateur.',
+    f: '../pilotage-export/Argania_Performance_Pilotage_Export.html' },
+  { s: 'pilotage', k: 'HTML', t: 'Support de soutenance',
+    d: 'Le deck de soutenance publié, imprimable en PDF, une diapositive par page.',
+    f: '../presentation/index.html' },
+  { s: 'pilotage', k: 'MP4', t: 'Vidéo de démonstration',
+    d: 'La visite guidée du projet et de ses livrables, en version web.',
+    f: '../video/chaine-ia-export-v3.mp4' },
+
+  /* 7. Repères visuels */
+  { s: 'reperes', k: 'PNG', img: true, t: 'Capture — cockpit',
+    d: 'Vue d’ensemble du tableau de bord.',
+    f: '../images/01-cockpit.png' },
+  { s: 'reperes', k: 'PNG', img: true, t: 'Capture — sourcing',
+    d: 'Comparaison des partenaires et décision de sourcing.',
+    f: '../images/02-sourcing.png' },
+  { s: 'reperes', k: 'PNG', img: true, t: 'Capture — conformité',
+    d: 'Contrôles de conformité et pièces attendues.',
+    f: '../images/03-conformite.png' },
+  { s: 'reperes', k: 'PNG', img: true, t: 'Capture — douane',
+    d: 'Fiche douanière et champs exploitables.',
+    f: '../images/04-douane.png' },
+  { s: 'reperes', k: 'PNG', img: true, t: 'Capture — performance',
+    d: 'Coûts, délais et gains de l’opération.',
+    f: '../images/05-performance.png' },
+  { s: 'reperes', k: 'PNG', img: true, t: 'Capture — dossier',
+    d: 'Dossier documentaire consolidé.',
+    f: '../images/06-dossier.png' },
+  { s: 'reperes', k: 'PNG', img: true, t: 'Logigramme du workflow (PNG)',
+    d: 'Le workflow complet, des données d’entrée au dossier de clôture.',
+    f: '../images/logigramme-workflow.png' },
+  { s: 'reperes', k: 'SVG', t: 'Logigramme du workflow (SVG)',
+    d: 'Version vectorielle, nette à toute échelle.',
+    f: '../images/logigramme-workflow.svg' },
+  { s: 'reperes', k: 'PDF', t: 'Logigramme du workflow (PDF)',
+    d: 'Version imprimable du logigramme.',
+    f: '../images/logigramme-workflow.pdf' }
+];
+
+const SECTIONS = [
+  { id: 'dossier',   t: 'Dossier et documentation',
+    l: 'Les documents qui présentent le projet : dossier d’export complet, dossier de soutenance, étude de marché, guide de démonstration, feuillet jury et table de conformité.' },
+  { id: 'pieces',    t: 'Pièces d’export et douane',
+    l: 'Les pièces du dossier documentaire de l’opération, reproduites en images : DUM, facture, CMR, liste de colisage et certificat ONSSA. Documents simulés, aucun dépôt officiel.' },
+  { id: 'livrables', t: 'Livrables générés',
+    l: 'Les pièces produites par le moteur : rapport, cartographie, fiches techniques, livrables métier L0 à L6, datasets, journaux, preuves et benchmark.' },
+  { id: 'workflow',  t: 'Workflow et automatisation',
+    l: 'Le processus déclenché, contrôlé et audité : vue d’ensemble, fiche par étape, import n8n et jeux de données du workflow.' },
+  { id: 'produit',   t: 'Produit et visuels',
+    l: 'Le produit expédié : dossier produit, nomenclature et visuels de conditionnement.' },
+  { id: 'pilotage',  t: 'Pilotage et démonstration',
+    l: 'Le tableau de bord interactif, son classeur, son rapport de performance, le support de soutenance et la vidéo de démonstration.' },
+  { id: 'reperes',   t: 'Repères visuels',
+    l: 'Captures d’écran des étapes clés et logigramme du workflow, dans leurs formats de consultation et d’impression.' }
+];
+
+const LEVELS = [
+  { lvl: 'L0', sortie: 'Sourcing et sélection des partenaires',
+    files: [['XLSX', 'fichiers/livrables/04_LIVRABLES/EXP-2026-014_L0_nominal.xlsx']] },
+  { lvl: 'L1', sortie: 'Vérification des réglementations',
+    files: [['DOCX', 'fichiers/livrables/04_LIVRABLES/EXP-2026-014_L1_nominal.docx'],
+            ['XLSX', 'fichiers/livrables/04_LIVRABLES/EXP-2026-014_L1_nominal.xlsx']] },
+  { lvl: 'L2', sortie: 'Organisation logistique et documentaire',
+    files: [['XLSX', 'fichiers/livrables/04_LIVRABLES/EXP-2026-014_L2_nominal.xlsx']] },
+  { lvl: 'L3', sortie: 'Préparation douanière',
+    files: [['DOCX', 'fichiers/livrables/04_LIVRABLES/EXP-2026-014_L3_nominal.docx'],
+            ['XLSX', 'fichiers/livrables/04_LIVRABLES/EXP-2026-014_L3_nominal.xlsx'],
+            ['JSON', 'fichiers/livrables/04_LIVRABLES/EXP-2026-014_L3_nominal.json']] },
+  { lvl: 'L4', sortie: 'Expédition et traçabilité',
+    files: [['CSV', 'fichiers/livrables/04_LIVRABLES/EXP-2026-014_L4_nominal.csv'],
+            ['XLSX', 'fichiers/livrables/04_LIVRABLES/EXP-2026-014_L4_nominal.xlsx']] },
+  { lvl: 'L5', sortie: 'Financement et gestion des risques',
+    files: [['XLSX', 'fichiers/livrables/04_LIVRABLES/EXP-2026-014_L5_nominal.xlsx']] },
+  { lvl: 'L6', sortie: 'Analyse post-opérationnelle',
+    files: [['PDF', 'fichiers/livrables/04_LIVRABLES/EXP-2026-014_L6_nominal.pdf'],
+            ['XLSX', 'fichiers/livrables/04_LIVRABLES/EXP-2026-014_L6_nominal.xlsx'],
+            ['XLSX', 'fichiers/livrables/04_LIVRABLES/EXP-2026-014_L6_regeneration.xlsx']] }
+];
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const name = (p) => p.split('/').pop();
+
+function docCard(d) {
+  const hosted = Boolean(d.f);
+  const thumb = d.img && hosted
+    ? `<a class="thumb" href="${esc(d.f)}" target="_blank" rel="noopener"><img src="${esc(d.f)}" alt="${esc(d.t)}" loading="lazy" /></a>`
+    : '';
+  const acts = hosted
+    ? `<div class="acts">
+        <a class="primary" href="${esc(d.f)}" target="_blank" rel="noopener">Ouvrir</a>
+        <a href="${esc(d.f)}" download>Télécharger</a>
+      </div>`
+    : `<p class="repo-note">Fichier lourd, conservé dans le dépôt&nbsp;: <code>docs/${esc(d.repo)}</code></p>`;
+  const hay = [d.t, d.d, d.k, d.repo || ''].join(' ').toLowerCase();
+  return `
+    <article class="doc${d.img && hosted ? ' with-thumb' : ''}${hosted ? '' : ' repo'}" data-search="${esc(hay)}">
+      <span class="kind ${esc(d.k.toLowerCase())}">${esc(d.k)}</span>
+      ${thumb}
+      <h4>${esc(d.t)}</h4>
+      <p>${esc(d.d)}</p>
+      ${acts}
+    </article>`;
+}
+
+function levelsTable() {
+  const rows = LEVELS.map((r) => `
+    <tr>
+      <td class="lvl">${r.lvl}</td>
+      <td>${esc(r.sortie)}</td>
+      <td>${r.files.map(([k, f]) => `<a class="filelink" href="${esc(f)}" download>${k} · ${esc(name(f))}</a>`).join('')}</td>
+    </tr>`).join('');
+  return `
+    <div class="table-wrap" id="levels">
+      <table>
+        <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Les sept livrables métier L0 à L6</caption>
+        <thead><tr><th scope="col">Étape</th><th scope="col">Sortie</th><th scope="col">Fichiers</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+}
+
+function render() {
+  const sectionsEl = document.getElementById('sections');
+  const tocEl = document.getElementById('toc');
+  sectionsEl.innerHTML = SECTIONS.map((s) => {
+    const docs = DOCS.filter((d) => d.s === s.id);
+    const extra = s.id === 'livrables' ? levelsTable() : '';
+    return `
+      <section id="${s.id}" data-section="${s.id}">
+        <div class="section-head">
+          <h2>${esc(s.t)}</h2>
+          <span class="count">${docs.length} document${docs.length > 1 ? 's' : ''}</span>
+        </div>
+        <p class="section-lead">${s.l}</p>
+        <div class="docs">${docs.map(docCard).join('')}</div>
+        ${extra}
+      </section>`;
+  }).join('');
+
+  tocEl.innerHTML = SECTIONS.map((s) => `<a href="#${s.id}">${esc(s.t)}</a>`).join('');
+
+  const levelsTotal = LEVELS.reduce((n, r) => n + r.files.length, 0);
+  document.getElementById('statDocs').textContent = DOCS.length + levelsTotal;
+  document.getElementById('statHosted').textContent =
+    DOCS.filter((d) => d.f).length + levelsTotal;
+  document.getElementById('statSections').textContent = SECTIONS.length;
+}
+
+function filter() {
+  const q = document.getElementById('q').value
+    .trim().toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  let visible = 0;
+  document.querySelectorAll('section[data-section]').forEach((sec) => {
+    let shown = 0;
+    sec.querySelectorAll('article.doc').forEach((card) => {
+      const hay = (card.dataset.search || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const hit = !q || hay.includes(q);
+      card.hidden = !hit;
+      if (hit) shown += 1;
+    });
+    const count = sec.querySelector('.count');
+    if (count) count.textContent = `${shown} document${shown > 1 ? 's' : ''}`;
+    const levels = sec.querySelector('#levels');
+    if (levels) levels.hidden = Boolean(q);
+    sec.hidden = shown === 0;
+    visible += shown;
+  });
+  document.getElementById('empty').hidden = visible > 0;
+}
+
+render();
+document.getElementById('q').addEventListener('input', filter);
+</script>
+</body>
+</html>
