@@ -81,6 +81,9 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
 
 ### Modifié
 
+- Support de soutenance : le logigramme de la diapositive 18 est servi en SVG
+  (`docs/images/logigramme-workflow.svg`) au lieu du rendu PNG 3000 × 3804, pour
+  rester net à tout zoom ; géométrie et légende de la diapositive inchangées.
 - Documentation alignée sur bun, seul gestionnaire de paquets : README, guide de
   démonstration, contribution, modèle de pull request, dossier de conformité,
   parcours jury, workflow n8n, démonstrateurs et index des livrables (y compris

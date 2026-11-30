@@ -45,7 +45,7 @@ cp -R "$SRC/." "$STAGE/"
 echo "→ Support de soutenance $ROOT/docs/presentation → $STAGE/presentation"
 PRESENTATION="$ROOT/docs/presentation/index.html"
 IMAGES="$ROOT/docs/images"
-DECK_IMAGES=(01-cockpit.png 02-sourcing.png 04-douane.png 05-performance.png logigramme-workflow.png)
+DECK_IMAGES=(01-cockpit.png 02-sourcing.png 04-douane.png 05-performance.png logigramme-workflow.svg)
 
 [ -f "$PRESENTATION" ] || { echo "ERREUR: $PRESENTATION introuvable" >&2; exit 1; }
 mkdir -p "$STAGE/presentation" "$STAGE/images"
