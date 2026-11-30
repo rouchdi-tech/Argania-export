@@ -211,7 +211,15 @@
     .kpi .value { font-size: 20px; }
     .card .big { font-size: 22px; }
     .step { min-height: 0; padding: 8px; }
-    .frame img { height: 150px; flex: 0 0 150px; }
+    /* À l'impression le cadre se règle sur son image : la capture prend toute
+       la largeur disponible et la légende reste collée dessous, au lieu de
+       garder la hauteur fixe choisie pour l'écran, qui laissait un vide sous
+       la légende. */
+    .frame:not(.diagram) { height: auto !important; }
+    .frame:not(.diagram) img { width: 100%; height: auto; flex: 0 0 auto; }
+    /* Capture de douane : elle occupe toute la largeur de la page, on la bride
+       pour que l'image et sa légende tiennent sous les trois cartes. */
+    .frame.wide { width: 54%; margin-left: auto; margin-right: auto; align-self: start; }
     .frame.diagram { height: 420px; }
     .frame.diagram img { height: auto; flex: 1 1 auto; }
     .deck, .slide { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -539,7 +547,7 @@
       <div class="card"><h4>L3 · valeur en douane</h4><p class="big">312 480<span class="unit">MAD</span></p><p class="small muted">28 800 EUR × 10,85 (hypothèse)</p><p class="small" style="margin-top:8px">12 champs sur 16 exploitables, 4 contrôles conformes sur 6, deux positions candidates à faire trancher.</p></div>
       <div class="card"><h4>Garde-fou L3</h4><p class="big">4 contrôles</p><p class="small muted">quantité facture / colisage · poids brut / net · cohérence valeur · statut « préparatoire »</p><p class="small" style="margin-top:8px">Un écart de quantité arrête la chaîne : le dossier n'est pas diffusé.</p></div>
     </div>
-    <div class="frame" style="height:272px; margin-top:14px"><img src="../images/04-douane.png" alt="Préparation douanière L3"><div class="cap">L3 — valeur en douane, champs exploitables, contrôles de cohérence et garde-fou « aucune DUM déposée »</div></div>
+    <div class="frame wide" style="height:272px; margin-top:14px"><img src="../images/04-douane.png" alt="Préparation douanière L3"><div class="cap">L3 — valeur en douane, champs exploitables, contrôles de cohérence et garde-fou « aucune DUM déposée »</div></div>
     <div class="foot"><span>DOCX natif paginé pour L1 et L3, avec en-tête d'opération et mention « données estimatives »</span><span>13 / 25</span></div>
   </section>
 

@@ -81,6 +81,13 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
 
 ### Modifié
 
+- Mise en page à l’impression du support de soutenance : les quatre captures
+  (diapositives 12, 13, 15 et 22) remplissent désormais leur cadre — le cadre se
+  règle sur l’image et la légende reste collée dessous, au lieu de garder la
+  hauteur fixe de l’écran qui laissait un vide sous la légende. Dans le PDF
+  exporté, les captures passent de 23–64 mm de large à 67–150 mm (305 à 678 dpi)
+  et la capture de douane, pleine largeur, est bridée à 54 % pour que la légende
+  reste au-dessus du pied de page. La diapositive 18 n’est pas touchée.
 - Support de soutenance : le logigramme de la diapositive 18 est servi en SVG
   (`docs/images/logigramme-workflow.svg`) au lieu du rendu PNG 3000 × 3804, pour
   rester net à tout zoom ; géométrie et légende de la diapositive inchangées.
