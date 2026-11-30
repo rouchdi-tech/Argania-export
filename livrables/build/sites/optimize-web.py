@@ -6,10 +6,13 @@ Le dépôt garde les originaux pleine qualité (rapport imprimable, visuels
 10 Mio imposé par Sites.
 
     python livrables/build/sites/optimize-web.py image <src.png> <dst.jpg> [largeur] [qualité]
+    python livrables/build/sites/optimize-web.py png   <src.png> <dst.png> [couleurs]
     python livrables/build/sites/optimize-web.py pdf   <src.pdf> <dst.pdf> [largeur] [qualité]
-    python livrables/build/sites/optimize-web.py docx  <src.docx> <dst.docx> [largeur]
+    python livrables/build/sites/optimize-web.py docx  <src.docx> <dst.docx> [largeur] [couleurs]
 
 - ``image`` : réencode en JPEG progressif, largeur plafonnée ;
+- ``png``   : quantifie une capture en 256 couleurs, mêmes dimensions et même
+  nom (gain de 40 à 60 % sur les captures d'interface, sans écart visible) ;
 - ``pdf``   : réduit et réencode les images intégrées en JPEG, le texte reste
   vectoriel et sélectionnable ;
 - ``docx``  : réduit et quantifie les images de ``word/media/`` en PNG (même
@@ -52,6 +55,23 @@ def do_image(src: str, dst: str, max_width: int = 1280, quality: int = 82) -> No
         fh.write(data)
 
 
+def do_png(src: str, dst: str, colors: int = 256) -> None:
+    with Image.open(src) as im:
+        im = im.convert("RGB").quantize(
+            colors=colors, method=Image.Quantize.MEDIANCUT,
+            dither=Image.Dither.FLOYDSTEINBERG)
+        buf = io.BytesIO()
+        im.save(buf, "PNG", optimize=True)
+    data = buf.getvalue()
+    if os.path.getsize(src) <= len(data):
+        if os.path.abspath(src) != os.path.abspath(dst):
+            with open(dst, "wb") as fh:
+                fh.write(open(src, "rb").read())
+        return
+    with open(dst, "wb") as fh:
+        fh.write(data)
+
+
 def do_pdf(src: str, dst: str, max_width: int = 1600, quality: int = 82) -> None:
     doc = pymupdf.open(src)
     seen: set[int] = set()
@@ -85,7 +105,7 @@ def do_pdf(src: str, dst: str, max_width: int = 1600, quality: int = 82) -> None
     doc.close()
 
 
-def do_docx(src: str, dst: str, max_width: int = 1600) -> None:
+def do_docx(src: str, dst: str, max_width: int = 1600, colors: int = 256) -> None:
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     with zipfile.ZipFile(src) as zin, \
             zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zout:
@@ -95,7 +115,7 @@ def do_docx(src: str, dst: str, max_width: int = 1600) -> None:
                 try:
                     with Image.open(io.BytesIO(data)) as im:
                         im = _shrink(im.convert("RGB"), max_width)
-                        im = im.quantize(colors=256, method=Image.Quantize.MEDIANCUT,
+                        im = im.quantize(colors=colors, method=Image.Quantize.MEDIANCUT,
                                          dither=Image.Dither.FLOYDSTEINBERG)
                         buf = io.BytesIO()
                         im.save(buf, "PNG", optimize=True)
@@ -121,6 +141,8 @@ def main(argv: list[str]) -> int:
     before = os.path.getsize(src)
     if kind == "image":
         do_image(src, dst, *nums)
+    elif kind == "png":
+        do_png(src, dst, *nums)
     elif kind == "pdf":
         do_pdf(src, dst, *nums)
     elif kind == "docx":

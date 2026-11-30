@@ -139,7 +139,8 @@ DOC_WEB_PDF=(
   livrables/01_RAPPORT_PROFESSIONNEL.pdf
 )
 DOC_WEB_DOCX=(
-  livrables/01_RAPPORT_PROFESSIONNEL.docx
+  "livrables/01_RAPPORT_PROFESSIONNEL.docx|1600|256"
+  "livrables/07_PREUVES_CAPTURES_JOURNAUX.docx|1600|256"
 )
 DOC_WEB_IMG=(
   produit/images/01-flacon-hero.png
@@ -148,11 +149,10 @@ DOC_WEB_IMG=(
 )
 
 # Fichiers lourds restants : la page les liste et renvoie au dépôt, sans les
-# publier — même allégés, ils ne tiendraient pas sous le plafond. Chacun doit
-# exister dans docs/ et être annoncé par la page avec un champ « repo: ».
-DOC_REPO=(
-  livrables/07_PREUVES_CAPTURES_JOURNAUX.docx
-)
+# publier (même allégés, ils ne tiendraient pas sous le plafond). Chacun doit
+# exister dans docs/ et être annoncé par la page avec un champ « repo: ». La
+# liste est vide aujourd'hui : toutes les pièces ont une version web.
+DOC_REPO=()
 
 # Repères visuels : servis depuis /images/ (partagés avec le support de
 # soutenance) et non recopiés sous /documents/fichiers/.
@@ -189,15 +189,17 @@ PYTHON=$(command -v python3 || command -v python || true)
 for rel in "${DOC_WEB_PDF[@]}"; do
   "$PYTHON" "$OPTIMIZE" pdf "$DOCS_SRC/$rel" "$DOCS_DST/fichiers/$rel" 1600 82
 done
-for rel in "${DOC_WEB_DOCX[@]}"; do
-  "$PYTHON" "$OPTIMIZE" docx "$DOCS_SRC/$rel" "$DOCS_DST/fichiers/$rel" 1600
+for spec in "${DOC_WEB_DOCX[@]}"; do
+  IFS='|' read -r rel width colors <<< "$spec"
+  "$PYTHON" "$OPTIMIZE" docx "$DOCS_SRC/$rel" "$DOCS_DST/fichiers/$rel" "$width" "$colors"
 done
 for rel in "${DOC_WEB_IMG[@]}"; do
   "$PYTHON" "$OPTIMIZE" image "$DOCS_SRC/$rel" "$DOCS_DST/fichiers/${rel%.png}.jpg" 1280 82
 done
 
 # Tout ce qui est publié : les copies à l'identique plus les versions web.
-DOC_ALL=("${DOC_FILES[@]}" "${DOC_WEB_PDF[@]}" "${DOC_WEB_DOCX[@]}")
+DOC_ALL=("${DOC_FILES[@]}" "${DOC_WEB_PDF[@]}")
+for spec in "${DOC_WEB_DOCX[@]}"; do DOC_ALL+=("${spec%%|*}"); done
 for rel in "${DOC_WEB_IMG[@]}"; do DOC_ALL+=("${rel%.png}.jpg"); done
 
 for img in "${DOC_MEDIA[@]}"; do
@@ -206,6 +208,14 @@ for img in "${DOC_MEDIA[@]}"; do
     exit 1
   fi
   cp "$IMAGES/$img" "$STAGE/images/$img"
+done
+
+# Captures du site : PNG quantifié sur place (même nom, mêmes dimensions), les
+# originaux restant intacts dans le dépôt. Gain ~1,6 Mio, sans écart perceptible
+# sur des captures d'interface — c'est ce qui fait tenir les preuves des journaux.
+echo "→ Captures du site en PNG 256 couleurs"
+for f in "$STAGE"/images/*.png; do
+  "$PYTHON" "$OPTIMIZE" png "$f" "$f" 256
 done
 
 fail=0
@@ -269,14 +279,19 @@ for rel in "${DOC_ALL[@]}"; do
     echo "  ✗ document trop lourd ($doc_size o) : $rel" >&2; fail=1
   fi
 done
-for rel in "${DOC_REPO[@]}"; do
-  [ -f "$DOCS_SRC/$rel" ] \
-    || { echo "  ✗ fichier lourd introuvable dans le dépôt : docs/$rel" >&2; fail=1; }
-  [ ! -e "$DOCS_DST/fichiers/$rel" ] \
-    || { echo "  ✗ fichier lourd publié par erreur : $rel" >&2; fail=1; }
-  grep -Fq "repo: '$rel'" "$DOC_PAGE_STAGED" \
-    || { echo "  ✗ fichier lourd non signalé par la page : $rel" >&2; fail=1; }
-done
+if [ "${#DOC_REPO[@]}" -gt 0 ]; then
+  for rel in "${DOC_REPO[@]}"; do
+    [ -f "$DOCS_SRC/$rel" ] \
+      || { echo "  ✗ fichier lourd introuvable dans le dépôt : docs/$rel" >&2; fail=1; }
+    [ ! -e "$DOCS_DST/fichiers/$rel" ] \
+      || { echo "  ✗ fichier lourd publié par erreur : $rel" >&2; fail=1; }
+    grep -Fq "repo: '$rel'" "$DOC_PAGE_STAGED" \
+      || { echo "  ✗ fichier lourd non signalé par la page : $rel" >&2; fail=1; }
+  done
+fi
+if grep -Fq "repo: '" "$DOC_PAGE_STAGED" && [ "${#DOC_REPO[@]}" -eq 0 ]; then
+  echo "  ✗ la page renvoie au dépôt alors que tout est publié" >&2; fail=1
+fi
 doc_refs=$(grep -o 'fichiers/[A-Za-z0-9._/-]*' "$DOC_PAGE_STAGED" | sort -u | wc -l)
 if [ "$doc_refs" -ne "${#DOC_ALL[@]}" ]; then
   echo "  ✗ la page cite $doc_refs fichiers, ${#DOC_ALL[@]} copiés" >&2; fail=1
@@ -324,7 +339,7 @@ Manifeste    : $MANIFEST
 Support      : /presentation/index.html (images sous /images/)
 Documents    : /documents/index.html (fichiers sous /documents/fichiers/)
                ${#DOC_FILES[@]} copies du dépôt + ${#DOC_WEB_PDF[@]} PDF, ${#DOC_WEB_DOCX[@]} Word et ${#DOC_WEB_IMG[@]} visuels allégés
-               les ${#DOC_REPO[@]} pièces restantes sont dans le dépôt, signalées par la page
+               captures du site en PNG 256 couleurs, originaux intacts dans le dépôt
 Site         : 3f7c1a4e-9b2d-4c58-8a61-2d0e5b7c9f34
   preview    : https://argania-export-dashboard-y7d9px-preview.freebuff.site
   production : https://argania-export-dashboard-y7d9px.freebuff.site

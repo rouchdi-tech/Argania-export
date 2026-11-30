@@ -15,16 +15,16 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
   douane (DUM, facture, CMR, liste de colisage, certificat ONSSA), livrables
   générés, workflow et automatisation, produit, pilotage et démonstration,
   repères visuels — chacun consultable ou téléchargeable. `deploy.sh` copie les
-  documents sous `/documents/fichiers/`, laisse dans le dépôt la seule pièce
-  qui ne tient pas (preuves des journaux — la page la signale et indique son
-  chemin), et vérifie que la page et le staging concordent, ainsi que le
-  plafond de 10 Mio du site.
-- Dossier d’export, étude de marché, rapport professionnel et visuels produit
-  publiés avec la bibliothèque : `optimize-web.py` en produit des copies web
-  allégées (dossier 3,7 Mo → 0,93 Mo, rapport 0,50 → 0,21 Mo, Word
-  0,58 → 0,19 Mo, étude de marché 0,32 → 0,29 Mo par réduction des polices,
-  visuels 1,17 → 0,14 Mo chacun) qui tiennent sous le plafond de 10 Mio, les
-  originaux restant intacts dans le dépôt. Le texte des PDF demeure vectoriel.
+  documents sous `/documents/fichiers/`, sert les captures en PNG 256 couleurs
+  (aucun écart perceptible, originaux intacts dans le dépôt) et vérifie que la
+  page et le staging concordent, ainsi que le plafond de 10 Mio du site.
+- Toutes les pièces du dépôt sont désormais publiées avec la bibliothèque :
+  `optimize-web.py` en produit des copies web allégées (dossier 3,7 Mo → 0,93,
+  rapport 0,50 → 0,21, Word 0,58 → 0,19, preuves des journaux 2,2 → 1,21,
+  étude de marché 0,32 → 0,29 par réduction des polices, visuels 1,17 → 0,14
+  chacun), les captures d’interface étant servies en PNG 256 couleurs
+  (2,64 → 1,03 Mo). Le site tient à 9,74 Mo sous le plafond de 10 Mio et les
+  originaux restent intacts dans le dépôt. Le texte des PDF demeure vectoriel.
 - Vidéo web réencodée en 1280 × 720 (`chaine-ia-export-v3.mp4`, 2,9 Mo au lieu
   de 7,8) pour laisser la place à la bibliothèque sous le plafond d’upload du
   site ; le nouveau nom de fichier contourne le cache immuable des navigateurs.
