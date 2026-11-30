@@ -15,9 +15,15 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
   douane (DUM, facture, CMR, liste de colisage, certificat ONSSA), livrables
   générés, workflow et automatisation, produit, pilotage et démonstration,
   repères visuels — chacun consultable ou téléchargeable. `deploy.sh` copie les
-  documents légers sous `/documents/fichiers/`, laisse les fichiers lourds dans
-  le dépôt (la page les signale et indique leur chemin), et vérifie que la page
-  et le staging concordent, ainsi que le plafond de 10 Mio du site.
+  documents sous `/documents/fichiers/`, laisse dans le dépôt les deux pièces
+  qui ne tiennent pas (étude de marché PDF, preuves des journaux — la page les
+  signale et indique leur chemin), et vérifie que la page et le staging
+  concordent, ainsi que le plafond de 10 Mio du site.
+- Dossier d’export, rapport professionnel et visuels produit publiés avec la
+  bibliothèque : `optimize-web.py` en produit des copies web allégées (dossier
+  3,7 Mo → 0,93 Mo, rapport 0,50 → 0,21 Mo, Word 0,58 → 0,19 Mo, visuels
+  1,17 → 0,14 Mo chacun) qui tiennent sous le plafond de 10 Mio, les originaux
+  restant intacts dans le dépôt. Le texte des PDF demeure vectoriel.
 - Vidéo web réencodée en 1280 × 720 (`chaine-ia-export-v3.mp4`, 2,9 Mo au lieu
   de 7,8) pour laisser la place à la bibliothèque sous le plafond d’upload du
   site ; le nouveau nom de fichier contourne le cache immuable des navigateurs.

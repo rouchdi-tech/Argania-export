@@ -314,10 +314,11 @@
     <p>
       Cette page rassemble <strong>les documents du dépôt</strong> — dossier, livrables générés,
       pièces d’export, workflow, produit, pilotage et repères visuels — chacun rattaché à sa
-      rubrique, avec ouverture dans le navigateur ou téléchargement. Les fichiers sont les
-      versions versionnées dans le dépôt&nbsp;: aucun n’est retouché pour le site. Les pièces
-      les plus lourdes restent dans le dépôt et sont signalées comme telles ; toutes les
-      autres sont consultables et téléchargeables ici.
+      rubrique, avec ouverture dans le navigateur ou téléchargement. Les fichiers sont ceux du
+      dépôt&nbsp;; les pièces les plus lourdes sont publiées en version web allégée (images
+      recompressées, texte intact) pour tenir sous le plafond du site. Seules deux pièces
+      restent dans le dépôt, signalées comme telles ; toutes les autres sont consultables et
+      téléchargeables ici.
     </p>
     <div class="lead-stats">
       <div><b id="statDocs">—</b><span>documents</span></div>
@@ -347,8 +348,8 @@
 const DOCS = [
   /* 1. Dossier & documentation */
   { s: 'dossier', k: 'PDF', t: 'Dossier d’export — dossier complet',
-    d: 'Catalogue de valeur, marché, arbitrages, coûts, chaîne documentaire étape par étape, chronologie, KPI, risques, conformité et annexes.',
-    repo: 'dossier-export/DOSSIER-EXPORT-Argania.pdf' },
+    d: 'Catalogue de valeur, marché, arbitrages, coûts, chaîne documentaire étape par étape, chronologie, KPI, risques, conformité et annexes. Version web allégée : images recompressées, texte intact.',
+    f: 'fichiers/dossier-export/DOSSIER-EXPORT-Argania.pdf' },
   { s: 'dossier', k: 'DOCX', t: 'Dossier de soutenance (Word)',
     d: 'Version modifiable du dossier de soutenance : marché, arbitrages, chaîne et preuves.',
     f: 'fichiers/dossier/DOSSIER-ARGANIA.docx' },
@@ -393,11 +394,11 @@ const DOCS = [
 
   /* 3. Livrables générés */
   { s: 'livrables', k: 'PDF', t: 'Rapport professionnel (PDF)',
-    d: 'Contexte, méthode, résultats mesurés et recommandations, généré par le moteur.',
-    repo: 'livrables/01_RAPPORT_PROFESSIONNEL.pdf' },
+    d: 'Contexte, méthode, résultats mesurés et recommandations, généré par le moteur. Version web allégée, texte intact.',
+    f: 'fichiers/livrables/01_RAPPORT_PROFESSIONNEL.pdf' },
   { s: 'livrables', k: 'DOCX', t: 'Rapport professionnel (Word)',
     d: 'Version modifiable du rapport professionnel.',
-    repo: 'livrables/01_RAPPORT_PROFESSIONNEL.docx' },
+    f: 'fichiers/livrables/01_RAPPORT_PROFESSIONNEL.docx' },
   { s: 'livrables', k: 'PDF', t: 'Cartographie des sept étapes (PDF)',
     d: 'Les sept étapes de la chaîne, leurs garde-fous et leurs sorties.',
     f: 'fichiers/livrables/02_CARTOGRAPHIE_7_ETAPES.pdf' },
@@ -503,13 +504,13 @@ const DOCS = [
     f: 'fichiers/produit/NOMENCLATURE.csv' },
   { s: 'produit', k: 'PNG', img: true, t: 'Visuel — flacon',
     d: 'Flacon verre ambré du produit expédié.',
-    repo: 'produit/images/01-flacon-hero.png' },
+    f: 'fichiers/produit/images/01-flacon-hero.jpg' },
   { s: 'produit', k: 'PNG', img: true, t: 'Visuel — rituel',
     d: 'Mise en situation du produit.',
-    repo: 'produit/images/03-rituel-argan.png' },
+    f: 'fichiers/produit/images/03-rituel-argan.jpg' },
   { s: 'produit', k: 'PNG', img: true, t: 'Visuel — palette d’expédition',
     d: 'Palette et conditionnement retenus pour l’expédition.',
-    repo: 'produit/images/05-palette-expedition.png' },
+    f: 'fichiers/produit/images/05-palette-expedition.jpg' },
   { s: 'produit', k: 'MD', t: 'Prompts des visuels',
     d: 'Les consignes de génération des visuels produit.',
     f: 'fichiers/produit/images/prompts.md' },

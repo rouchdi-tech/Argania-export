@@ -7,9 +7,11 @@
 #    public livrables/build/sites/public/, ainsi que le support de soutenance
 #    docs/presentation/index.html et les images docs/images/ qu'il affiche ; la
 #    bibliothèque de documents docs/documents/index.html est publiée sous
-#    /documents/ avec les documents légers qu'elle référence. Le site est
-#    plafonné à 10 Mio au total : les fichiers lourds (dossier PDF, rapport,
-#    preuves, visuels produit) restent dans le dépôt et la page les signale ;
+#    /documents/ avec les documents qu'elle référence, y compris des versions
+#    web allégées du dossier PDF, du rapport et des visuels produit (originaux
+#    intacts dans le dépôt). Le site est plafonné à 10 Mio au total : les deux
+#    pièces qui ne tiennent pas (étude de marché PDF, preuves des journaux)
+#    restent dans le dépôt et la page les signale ;
 # 2. contrôle que la page, les trois fichiers Argania_Performance_*, la vidéo
 #    (sous la limite de 10 Mio par fichier imposée par Sites), le support avec
 #    ses images et chaque document publié de la bibliothèque sont présents et
@@ -127,19 +129,29 @@ DOC_FILES=(
   produit/images/prompts.md
 )
 
-# Fichiers lourds (plusieurs centaines de Ko chacun) : la page les liste et
-# renvoie au dépôt, sans les publier — le site ne peut pas les contenir en plus
-# de la vidéo et des images. Chacun doit exister dans docs/ et être annoncé par
-# la page avec un champ « repo: ».
-DOC_REPO=(
+# Pièces publiées en version web allégée : le dépôt garde les originaux
+# (impression, retouche), seules ces copies passent sous /documents/fichiers/.
+# optimize-web.py réencode les images des PDF (texte vectoriel intact),
+# quantifie celles du Word et convertit les visuels en JPEG.
+DOC_WEB_PDF=(
   dossier-export/DOSSIER-EXPORT-Argania.pdf
-  marche/ETUDE-MARCHE.pdf
   livrables/01_RAPPORT_PROFESSIONNEL.pdf
+)
+DOC_WEB_DOCX=(
   livrables/01_RAPPORT_PROFESSIONNEL.docx
-  livrables/07_PREUVES_CAPTURES_JOURNAUX.docx
+)
+DOC_WEB_IMG=(
   produit/images/01-flacon-hero.png
   produit/images/03-rituel-argan.png
   produit/images/05-palette-expedition.png
+)
+
+# Fichiers lourds restants : la page les liste et renvoie au dépôt, sans les
+# publier — même allégés, ils ne tiendraient pas sous le plafond. Chacun doit
+# exister dans docs/ et être annoncé par la page avec un champ « repo: ».
+DOC_REPO=(
+  marche/ETUDE-MARCHE.pdf
+  livrables/07_PREUVES_CAPTURES_JOURNAUX.docx
 )
 
 # Repères visuels : servis depuis /images/ (partagés avec le support de
@@ -168,6 +180,26 @@ for rel in "${DOC_FILES[@]}"; do
   mkdir -p "$(dirname "$dst_file")"
   cp "$src_file" "$dst_file"
 done
+
+echo "→ Versions web allégées (originaux intacts dans le dépôt)"
+OPTIMIZE="$ROOT/livrables/build/sites/optimize-web.py"
+[ -f "$OPTIMIZE" ] || { echo "ERREUR: $OPTIMIZE introuvable" >&2; exit 1; }
+PYTHON=$(command -v python3 || command -v python || true)
+[ -n "$PYTHON" ] || { echo "ERREUR: python introuvable (Pillow et PyMuPDF requis)" >&2; exit 1; }
+for rel in "${DOC_WEB_PDF[@]}"; do
+  "$PYTHON" "$OPTIMIZE" pdf "$DOCS_SRC/$rel" "$DOCS_DST/fichiers/$rel" 1600 82
+done
+for rel in "${DOC_WEB_DOCX[@]}"; do
+  "$PYTHON" "$OPTIMIZE" docx "$DOCS_SRC/$rel" "$DOCS_DST/fichiers/$rel" 1600
+done
+for rel in "${DOC_WEB_IMG[@]}"; do
+  "$PYTHON" "$OPTIMIZE" image "$DOCS_SRC/$rel" "$DOCS_DST/fichiers/${rel%.png}.jpg" 1280 82
+done
+
+# Tout ce qui est publié : les copies à l'identique plus les versions web.
+DOC_ALL=("${DOC_FILES[@]}" "${DOC_WEB_PDF[@]}" "${DOC_WEB_DOCX[@]}")
+for rel in "${DOC_WEB_IMG[@]}"; do DOC_ALL+=("${rel%.png}.jpg"); done
+
 for img in "${DOC_MEDIA[@]}"; do
   if [ ! -f "$IMAGES/$img" ]; then
     echo "ERREUR: image de la bibliothèque introuvable : docs/images/$img" >&2
@@ -228,7 +260,7 @@ fi
 # Bibliothèque de documents : chaque fichier copié doit être cité par la page et
 # réciproquement, et aucun fichier ne doit dépasser la limite de Sites.
 DOC_PAGE_STAGED="$DOCS_DST/index.html"
-for rel in "${DOC_FILES[@]}"; do
+for rel in "${DOC_ALL[@]}"; do
   check_file "documents/fichiers/$rel" 100
   grep -Fq "fichiers/$rel" "$DOC_PAGE_STAGED" \
     || { echo "  ✗ document non cité par la page : $rel" >&2; fail=1; }
@@ -246,8 +278,8 @@ for rel in "${DOC_REPO[@]}"; do
     || { echo "  ✗ fichier lourd non signalé par la page : $rel" >&2; fail=1; }
 done
 doc_refs=$(grep -o 'fichiers/[A-Za-z0-9._/-]*' "$DOC_PAGE_STAGED" | sort -u | wc -l)
-if [ "$doc_refs" -ne "${#DOC_FILES[@]}" ]; then
-  echo "  ✗ la page cite $doc_refs fichiers, ${#DOC_FILES[@]} copiés" >&2; fail=1
+if [ "$doc_refs" -ne "${#DOC_ALL[@]}" ]; then
+  echo "  ✗ la page cite $doc_refs fichiers, ${#DOC_ALL[@]} copiés" >&2; fail=1
 fi
 for img in "${DOC_MEDIA[@]}"; do
   check_file "images/$img" 1000
@@ -276,7 +308,7 @@ else
 fi
 
 [ "$fail" -eq 0 ] && echo "  ✓ les 4 liens du tableau de bord et les ${#DECK_IMAGES[@]} images du support pointent sur les fichiers copiés"
-[ "$fail" -eq 0 ] && echo "  ✓ la bibliothèque cite les ${#DOC_FILES[@]} documents copiés sous /documents/fichiers/"
+[ "$fail" -eq 0 ] && echo "  ✓ la bibliothèque cite les ${#DOC_ALL[@]} documents copiés sous /documents/fichiers/"
 
 [ -f "$MANIFEST" ] || { echo "ERREUR: manifeste $MANIFEST introuvable" >&2; exit 1; }
 
@@ -291,7 +323,8 @@ Staging prêt : $STAGE
 Manifeste    : $MANIFEST
 Support      : /presentation/index.html (images sous /images/)
 Documents    : /documents/index.html (fichiers sous /documents/fichiers/)
-               les fichiers lourds restent dans le dépôt et sont signalés par la page
+               ${#DOC_FILES[@]} copies du dépôt + ${#DOC_WEB_PDF[@]} PDF, ${#DOC_WEB_DOCX[@]} Word et ${#DOC_WEB_IMG[@]} visuels allégés
+               les ${#DOC_REPO[@]} pièces restantes sont dans le dépôt, signalées par la page
 Site         : 3f7c1a4e-9b2d-4c58-8a61-2d0e5b7c9f34
   preview    : https://argania-export-dashboard-y7d9px-preview.freebuff.site
   production : https://argania-export-dashboard-y7d9px.freebuff.site
