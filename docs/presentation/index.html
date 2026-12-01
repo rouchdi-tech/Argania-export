@@ -217,6 +217,13 @@
        tiennent déjà la page au format du dessin : l'agrandissement les ferait
        déborder. */
     .slide:first-of-type, .slide.tight { width: 100%; height: 100vh; zoom: 1; }
+    /* Les deux diapositives les plus chargées (réponse hybride, jeu perturbé)
+       sont composées un peu plus petit : avec les polices d'une autre machine,
+       plus larges, leur pied de page passait sous la feuille et disparaissait.
+       Le cadre de composition s'élargit d'autant, donc le texte tient sur moins
+       de lignes. Contrôlé par scripts/check-presentation-print.py. */
+    .slide.dense { width: calc(100% / 1.12); height: calc(100vh / 1.12); zoom: 1.12; }
+    .slide.denser { width: calc(100% / 1.10); height: calc(100vh / 1.10); zoom: 1.10; }
     /* Les diapositives qui se terminent par des cartes, un tableau ou un cadre
        marquent ce bloc `fill` : il prend la hauteur laissée libre, ses cartes
        s'étirent, et 10 px le séparent du filet de pied de page. Sans cela, cinq
@@ -452,7 +459,7 @@
   </section>
 
   <!-- 08 ----------------------------------------------------------------->
-  <section class="slide light">
+  <section class="slide light dense">
     <div class="page-no">08 / 25</div>
     <div class="kicker"><span class="dot"></span>Réponse</div>
     <h2>Hybride : des règles, une IA bornée, un humain</h2>
@@ -641,7 +648,7 @@
   </section>
 
   <!-- 13 ----------------------------------------------------------------->
-  <section class="slide">
+  <section class="slide denser">
     <div class="page-no">16 / 25</div>
     <div class="kicker"><span class="dot"></span>Garde-fous</div>
     <h2>Le jeu perturbé prouve la chaîne</h2>

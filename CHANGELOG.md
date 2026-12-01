@@ -112,6 +112,14 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
   de même son panneau de code et sa table. Le vide maximal avant le pied passe
   de 41 à 9 mm, la moyenne de 11 à 4 mm, pour un plafond de 30 mm : le contrôle
   d'impression garde 21 mm de marge sur les polices d'une autre machine.
+- Contrôle d'impression, polices d'une autre machine : les diapositives 8
+  (réponse hybride) et 16 (jeu perturbé), les plus chargées du support, sont
+  composées à 1/1,12 et 1/1,10 au lieu de 1/1,14 (classes `dense` et `denser`).
+  Avec les polices de l'intégration continue, plus larges que celles du poste,
+  leur pied de page passait sous la feuille : le contrôle échouait sur ces deux
+  pages depuis sa mise en place. Le cadre de composition s'élargit d'autant et
+  le texte tient sur moins de lignes. Vérifié avec une police large
+  (Verdana/DejaVu) : vide maximal 7 mm, plus aucune page sans pied de page.
 - Mise en page à l’impression du support de soutenance : les quatre captures
   (diapositives 12, 13, 15 et 22) remplissent désormais leur cadre — le cadre se
   règle sur l’image et la légende reste collée dessous, au lieu de garder la
