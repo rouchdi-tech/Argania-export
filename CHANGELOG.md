@@ -98,11 +98,17 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
   diapositive 22, déjà pleines au format du dessin, sont exclues de
   l’agrandissement ; captures et logigramme sont plafonnés en hauteur pour ne
   jamais déborder. Impression papier : « ajuster à la page ».
-- Support de soutenance, deux diapositives qui gardaient une bande blanche : le
-  contrat d'API (19) étire son panneau de code et sa table sur la hauteur
-  laissée libre, la conclusion (25) centre sa bande de KPI entre le texte et le
-  pied de page. Le vide maximal avant le pied passe de 41 à 27 mm, sous le
-  plafond de 30 mm du contrôle d'impression.
+- Support de soutenance, bandes blanches à l'impression : les diapositives qui
+  se terminent par des cartes, un tableau ou un cadre déclarent ce bloc `fill`.
+  Il prend la hauteur laissée libre — cartes étirées, lignes de tableau
+  réparties, capture centrée, puces réparties sur la colonne — et s'arrête à
+  10 px du pied de page. Huit diapositives portent la classe — sommaire (2),
+  architecture (9), sept étapes (10), L2/L4 (14), L5/L6 (15), limites (23),
+  feuille de route (24), conclusion (25) — et le contrat d'API (19) étire de
+  même son panneau de code et sa table. Le vide maximal avant
+  le pied passe de 41 à 13 mm, la moyenne de 11 à 6 mm, pour un plafond de
+  30 mm : le contrôle d'impression garde 17 mm de marge sur les polices d'une
+  autre machine.
 - Mise en page à l’impression du support de soutenance : les quatre captures
   (diapositives 12, 13, 15 et 22) remplissent désormais leur cadre — le cadre se
   règle sur l’image et la légende reste collée dessous, au lieu de garder la
