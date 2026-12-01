@@ -32,7 +32,10 @@ bun run check:impression   # rend le support en PDF et vérifie chaque page
 Après une modification de `docs/presentation/index.html`, `check:impression`
 rend le support par Chrome headless et échoue si une page déborde ou garde plus
 de 30 mm de vide avant le pied de page. Sans Chrome ni PyMuPDF, il se déclare
-ignoré au lieu d'échouer.
+ignoré au lieu d'échouer. Pour contrôler un PDF déjà rendu — le PDF de travail de
+la racine, un export de la production — sans rendre la page source :
+`python scripts/check-presentation-print.py --pdf CHEMIN` (mêmes règles, PyMuPDF
+seul suffit).
 
 Vérifiez que les liens Markdown du `README.md` pointent vers des fichiers
 existants : la CI exécute ce contrôle.

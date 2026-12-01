@@ -17,13 +17,19 @@ voit qu'à l'impression. Ce script rend le PDF en headless et vérifie :
 Le rendu vient de `docs/presentation/index.html` (la source versionnée), pas du
 PDF de travail de la racine : c'est ce fichier qui est publié.
 
+`--pdf CHEMIN` mesure un PDF déjà rendu au lieu de rendre la page source : c'est
+la façon de contrôler un export donné (le PDF de travail, ou celui que sert le
+site en production) avec exactement les mêmes règles, sans script jetable.
+Seul PyMuPDF est alors nécessaire.
+
 Dépendances : Chrome (ou Chromium) et PyMuPDF (`pip install pymupdf`).
 Sans l'un des deux, le contrôle est déclaré ignoré (code 0) : un clone neuf ou
 la CI sans navigateur ne doivent pas échouer sur un outil absent. Un PDF rendu
 qui viole les règles, lui, fait échouer le contrôle (code 1).
 
-Usage : python scripts/check-presentation-print.py [--garder]
+Usage : python scripts/check-presentation-print.py [--garder] [--pdf CHEMIN]
         `--garder` conserve le PDF rendu et affiche son chemin.
+        `--pdf CHEMIN` contrôle ce PDF au lieu de rendre la page source.
 """
 from __future__ import annotations
 
@@ -218,7 +224,8 @@ def controler_page(page, numero: int) -> tuple[float | None, list[str]]:
     return vide, locale
 
 
-def controler(pdf: Path) -> None:
+def controler(pdf: Path, fourni: bool = False) -> None:
+    """Contrôle un PDF ; `fourni` signale un export mesuré via `--pdf`."""
     try:
         import pymupdf
     except ImportError:  # pragma: no cover - outil absent
@@ -227,10 +234,17 @@ def controler(pdf: Path) -> None:
     document = pymupdf.open(pdf)
     attendues = diapositives()
     if document.page_count != attendues:
-        ECHECS.append(
-            f'{document.page_count} pages pour {attendues} diapositives — '
-            'une diapositive a débordé sur une page supplémentaire'
-        )
+        if fourni:
+            ECHECS.append(
+                f'{document.page_count} pages pour {attendues} diapositives dans '
+                'la source — cet export ne correspond pas au support versionné, '
+                'ou une de ses diapositives a débordé sur une page supplémentaire'
+            )
+        else:
+            ECHECS.append(
+                f'{document.page_count} pages pour {attendues} diapositives — '
+                'une diapositive a débordé sur une page supplémentaire'
+            )
 
     vides: list[float] = []
     for index, page in enumerate(document, start=1):
@@ -262,7 +276,22 @@ def main() -> int:
     arguments = argparse.ArgumentParser(description=__doc__)
     arguments.add_argument('--garder', action='store_true',
                            help='conserve le PDF rendu et affiche son chemin')
+    arguments.add_argument('--pdf', metavar='CHEMIN', type=Path,
+                           help='contrôle ce PDF déjà rendu (par exemple un export '
+                                'de la production) au lieu de rendre la page source')
     options = arguments.parse_args()
+
+    if options.pdf is not None:
+        if not options.pdf.is_file():
+            arguments.error(f'PDF introuvable : {options.pdf}')
+        print(f'Contrôle du PDF fourni : {options.pdf}')
+        controler(options.pdf, fourni=True)
+        if ECHECS:
+            print('Impression non conforme :')
+            for echec in ECHECS:
+                print(' -', echec)
+            return 1
+        return 0
 
     if navigateur() is None:
         print('Contrôle d\'impression ignoré : aucun Chrome/Chromium trouvé '

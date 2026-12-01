@@ -43,7 +43,9 @@ choisir « ajuster à la page » pour le ramener au format de la feuille.
 
 Après toute retouche de la mise en page du support, `bun run check:impression`
 rend ce PDF par Chrome headless et échoue si une page déborde ou garde plus de
-30 mm de vide avant son pied de page.
+30 mm de vide avant son pied de page. L'option `--pdf CHEMIN` applique les mêmes
+règles à un PDF déjà rendu (export de la production, PDF de travail) au lieu de
+rendre la page source.
 
 ## Ordre de lecture conseillé
 
