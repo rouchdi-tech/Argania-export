@@ -81,6 +81,15 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
 
 ### Modifié
 
+- Support de soutenance : la page d’impression prend le ratio du dessin
+  (297 × 185,6 mm, 16:10) au lieu de l’A4 paysage, qui laissait une bande
+  blanche de 30 à 40 % sous chaque diapositive. La mise en page est composée à
+  1/1,14 puis remontée par `zoom`, ce qui grossit texte et blocs sans déformer
+  les ratios : le vide de bas de page passe de 76–100 mm à moins de 20 mm sur
+  21 diapositives (maximum 41 mm sur la page de code). Couverture et
+  diapositive 22, déjà pleines au format du dessin, sont exclues de
+  l’agrandissement ; captures et logigramme sont plafonnés en hauteur pour ne
+  jamais déborder. Impression papier : « ajuster à la page ».
 - Mise en page à l’impression du support de soutenance : les quatre captures
   (diapositives 12, 13, 15 et 22) remplissent désormais leur cadre — le cadre se
   règle sur l’image et la légende reste collée dessous, au lieu de garder la

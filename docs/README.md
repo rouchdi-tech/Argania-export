@@ -8,7 +8,7 @@ l'automatisation et les preuves. L'application elle-même est décrite dans le
 | --- | --- | --- |
 | [`dossier/`](dossier/DOSSIER-ARGANIA.docx) | Dossier de soutenance Word regroupant marché, arbitrages, chaîne et preuves | `dossier/DOSSIER-ARGANIA.docx` |
 | [`marche/`](marche/ETUDE-MARCHE.md) | Étude de marché sourcée et trois arbitrages justifiés : transport, assurance, paiement | `marche/ETUDE-MARCHE.md` |
-| [`presentation/`](presentation/index.html) | Support de soutenance, 25 diapositives A4 paysage (dont le logigramme du workflow), imprimable en PDF | `presentation/index.html` |
+| [`presentation/`](presentation/index.html) | Support de soutenance, 25 diapositives 16:10 (dont le logigramme du workflow), imprimable en PDF au format du support | `presentation/index.html` |
 | [`demonstration/`](demonstration/GUIDE-DEMONSTRATION.md) | Guide de démonstration de 6 minutes, chiffres attendus, questions courantes | `demonstration/GUIDE-DEMONSTRATION.md` |
 | [`workflow/`](workflow/README.md) | Workflow automatisé : contrat d'API, statuts, n8n, une fiche par étape | `workflow/README.md` |
 | [`video/`](video/README.md) | Vidéo narrée de 7 min 36, 20 séquences habillées, voix neuronale, pad d'ambiance puis montée rythmée et clôture animée « la suite », portrait de l'auteur et dépôt GitHub, et sa chaîne de production | `video/chaine-ia-export.mp4` |
@@ -37,8 +37,9 @@ python -m http.server 8099 --directory docs
 # puis http://localhost:8099/presentation/index.html
 ```
 
-Le bouton « Imprimer / PDF » du bandeau produit un PDF A4 paysage, une
-diapositive par page.
+Le bouton « Imprimer / PDF » du bandeau produit un PDF au format du support
+(297 × 185,6 mm, 16:10), une diapositive par page. À l'impression papier,
+choisir « ajuster à la page » pour le ramener au format de la feuille.
 
 ## Ordre de lecture conseillé
 

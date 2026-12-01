@@ -299,7 +299,7 @@ Tout le dossier de soutenance est rangé dans [`docs/`](docs/README.md).
 | Document | Contenu |
 | --- | --- |
 | [`docs/marche/ETUDE-MARCHE.md`](docs/marche/ETUDE-MARCHE.md) | Étude de marché sourcée et trois arbitrages justifiés : transport, assurance, paiement |
-| [`docs/presentation/index.html`](docs/presentation/index.html) | Support de soutenance, 25 diapositives A4 paysage imprimables en PDF |
+| [`docs/presentation/index.html`](docs/presentation/index.html) | Support de soutenance, 25 diapositives 16:10 imprimables en PDF au format du support |
 | [`docs/demonstration/GUIDE-DEMONSTRATION.md`](docs/demonstration/GUIDE-DEMONSTRATION.md) | Parcours de démonstration, chiffres attendus, questions courantes |
 | [`docs/workflow/`](docs/workflow/README.md) | Contrat d'API, statuts, workflow n8n et une fiche par étape |
 | [`docs/images/logigramme-workflow.pdf`](docs/images/logigramme-workflow.pdf) | Logigramme du workflow : décisions oui/non par étape, statuts et chemin de blocage unique |
