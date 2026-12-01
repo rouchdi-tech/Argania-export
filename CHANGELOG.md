@@ -53,6 +53,14 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
   refait une seconde passe, valide les formats (PDF, DOCX, XLSX, JSON, CSV) et le
   manifeste, puis échoue en nommant les fichiers divergents. Exécuté par
   `bun run check:livrables` et par le job `regeneration` de la CI.
+- Contrôle d'impression du support :
+  [`scripts/check-presentation-print.py`](scripts/check-presentation-print.py)
+  rend `docs/presentation/index.html` en PDF par Chrome headless puis mesure
+  chaque page — format 297 × 185,6 mm, une page par diapositive, numéro présent
+  sur la bonne page, aucun texte, image ou tracé hors de la feuille, filet de
+  pied de page présent, et moins de 30 mm de vide avant ce filet. Sans Chrome ni
+  PyMuPDF, le contrôle se déclare ignoré au lieu d'échouer. Exécuté par
+  `bun run check:impression` et par le job `documentation` de la CI.
 - Support de soutenance publié avec le tableau de bord sur le site Freebuff :
   [`livrables/build/sites/deploy.sh`](livrables/build/sites/deploy.sh) embarque
   `docs/presentation/index.html` et les cinq images qu'il affiche, vérifiés avant
@@ -90,6 +98,11 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
   diapositive 22, déjà pleines au format du dessin, sont exclues de
   l’agrandissement ; captures et logigramme sont plafonnés en hauteur pour ne
   jamais déborder. Impression papier : « ajuster à la page ».
+- Support de soutenance, deux diapositives qui gardaient une bande blanche : le
+  contrat d'API (19) étire son panneau de code et sa table sur la hauteur
+  laissée libre, la conclusion (25) centre sa bande de KPI entre le texte et le
+  pied de page. Le vide maximal avant le pied passe de 41 à 27 mm, sous le
+  plafond de 30 mm du contrôle d'impression.
 - Mise en page à l’impression du support de soutenance : les quatre captures
   (diapositives 12, 13, 15 et 22) remplissent désormais leur cadre — le cadre se
   règle sur l’image et la légende reste collée dessous, au lieu de garder la

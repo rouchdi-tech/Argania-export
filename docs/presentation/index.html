@@ -711,9 +711,12 @@
     <div class="page-no">19 / 25</div>
     <div class="kicker"><span class="dot"></span>Contrat d'API</div>
     <h2>Deux routes, une vérité de calcul</h2>
-    <div class="grid g2" style="align-items:start; margin-top:8px">
-      <div>
-        <pre class="code"><span class="k">POST</span> /api/chain
+    <!-- Les deux colonnes occupent la hauteur laissée libre : le contrat et la
+         table s'étirent plutôt que de laisser une bande blanche au-dessus du
+         pied de page (contrôlée par scripts/check-presentation-print.py). -->
+    <div class="grid g2" style="align-items:stretch; margin-top:8px; flex:1; min-height:0">
+      <div style="display:flex">
+        <pre class="code" style="flex:1"><span class="k">POST</span> /api/chain
 { <span class="k">"scenario"</span>: <span class="s">"nominal"</span> | <span class="s">"perturbe"</span> }
 
 <span class="k">200</span> {
@@ -728,8 +731,8 @@
 <span class="k">GET</span> /api/chain/L3?scenario=perturbe
 → une étape + ses lignes de journal</pre>
       </div>
-      <div>
-        <table>
+      <div style="display:flex; flex-direction:column">
+        <table style="flex:1">
           <thead><tr><th>Code</th><th>Situation</th></tr></thead>
           <tbody>
             <tr><td class="num">200</td><td>Run exécuté ; le statut des étapes est dans le corps</td></tr>
@@ -885,7 +888,10 @@
       produisent les chiffres et arrêtent la chaîne quand une donnée ne tient pas.
       L'humain valide, et sa décision est consignée au même endroit que la preuve.
     </p>
-    <div class="grid g3" style="margin-top:24px">
+    <!-- La bande de KPI se centre dans la hauteur restante : sans cela elle
+         laisse ~29 mm de vide avant le pied de page, à la limite du contrôle
+         d'impression (scripts/check-presentation-print.py). -->
+    <div class="grid g3" style="margin-top:auto; margin-bottom:auto">
       <div class="kpi"><div class="label">Reproductible</div><div class="value">&lt; 1 s</div><div class="note">sept livrables régénérés</div></div>
       <div class="kpi"><div class="label">Contrôlé</div><div class="value">4</div><div class="note">contrôles bloquants</div></div>
       <div class="kpi"><div class="label">Auditable</div><div class="value">26</div><div class="note">entrées de journal par run</div></div>

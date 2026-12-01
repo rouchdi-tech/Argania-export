@@ -16,6 +16,7 @@
     "check:claims": "python scripts/check-claims.py",
     "check:chiffres": "python scripts/check-chiffres.py",
     "check:livrables": "node scripts/check-livrables.mjs",
+    "check:impression": "python scripts/check-presentation-print.py",
     "test:demos": "node --test \"adil-decision/tests/*.test.js\" \"exportflow/tests/*.test.js\""
   },
   "dependencies": {

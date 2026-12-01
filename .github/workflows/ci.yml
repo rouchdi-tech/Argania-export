@@ -111,6 +111,14 @@ jobs:
       - name: Totaux dérivés de leur source
         run: python scripts/check-chiffres.py
 
+      # Le support est composé au ratio du canevas avec un `zoom` de 1,14 : un
+      # réglage trop fort pousse le pied de page hors de la feuille, et le défaut
+      # ne se voit qu'à l'impression. Le contrôle rend le PDF par Chrome headless.
+      - name: Support de soutenance imprimable
+        run: |
+          pip install pymupdf
+          python scripts/check-presentation-print.py
+
   regeneration:
     name: Régénération des livrables
     runs-on: ubuntu-latest

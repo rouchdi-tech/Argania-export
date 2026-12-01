@@ -41,6 +41,10 @@ Le bouton « Imprimer / PDF » du bandeau produit un PDF au format du support
 (297 × 185,6 mm, 16:10), une diapositive par page. À l'impression papier,
 choisir « ajuster à la page » pour le ramener au format de la feuille.
 
+Après toute retouche de la mise en page du support, `bun run check:impression`
+rend ce PDF par Chrome headless et échoue si une page déborde ou garde plus de
+30 mm de vide avant son pied de page.
+
 ## Ordre de lecture conseillé
 
 1. **Étude de marché** — sur quel marché l'opération est construite, et pourquoi ce transport, cette assurance, ce paiement.
