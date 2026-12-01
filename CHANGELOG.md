@@ -61,7 +61,8 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
   pied de page présent, et moins de 30 mm de vide avant ce filet. Sans Chrome ni
   PyMuPDF, le contrôle se déclare ignoré au lieu d'échouer. L'option
   `--pdf CHEMIN` mesure un PDF déjà rendu (PDF de travail, export de la
-  production) au lieu de rendre la page source. Exécuté par
+  production) au lieu de rendre la page source, et `--detail` affiche le vide
+  mesuré page par page. Exécuté par
   `bun run check:impression` et par le job `documentation` de la CI.
 - Support de soutenance publié avec le tableau de bord sur le site Freebuff :
   [`livrables/build/sites/deploy.sh`](livrables/build/sites/deploy.sh) embarque

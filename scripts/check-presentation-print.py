@@ -20,16 +20,18 @@ PDF de travail de la racine : c'est ce fichier qui est publié.
 `--pdf CHEMIN` mesure un PDF déjà rendu au lieu de rendre la page source : c'est
 la façon de contrôler un export donné (le PDF de travail, ou celui que sert le
 site en production) avec exactement les mêmes règles, sans script jetable.
-Seul PyMuPDF est alors nécessaire.
+Seul PyMuPDF est alors nécessaire. `--detail` ajoute le vide mesuré page par
+page : on voit ainsi où se situent les diapositives encore les plus vides.
 
 Dépendances : Chrome (ou Chromium) et PyMuPDF (`pip install pymupdf`).
 Sans l'un des deux, le contrôle est déclaré ignoré (code 0) : un clone neuf ou
 la CI sans navigateur ne doivent pas échouer sur un outil absent. Un PDF rendu
 qui viole les règles, lui, fait échouer le contrôle (code 1).
 
-Usage : python scripts/check-presentation-print.py [--garder] [--pdf CHEMIN]
+Usage : python scripts/check-presentation-print.py [--garder] [--pdf CHEMIN] [--detail]
         `--garder` conserve le PDF rendu et affiche son chemin.
         `--pdf CHEMIN` contrôle ce PDF au lieu de rendre la page source.
+        `--detail` affiche le vide mesuré page par page.
 """
 from __future__ import annotations
 
@@ -224,8 +226,9 @@ def controler_page(page, numero: int) -> tuple[float | None, list[str]]:
     return vide, locale
 
 
-def controler(pdf: Path, fourni: bool = False) -> None:
-    """Contrôle un PDF ; `fourni` signale un export mesuré via `--pdf`."""
+def controler(pdf: Path, fourni: bool = False, detail: bool = False) -> None:
+    """Contrôle un PDF ; `fourni` signale un export mesuré via `--pdf`,
+    `detail` demande le vide mesuré page par page."""
     try:
         import pymupdf
     except ImportError:  # pragma: no cover - outil absent
@@ -246,11 +249,10 @@ def controler(pdf: Path, fourni: bool = False) -> None:
                 'une diapositive a débordé sur une page supplémentaire'
             )
 
-    vides: list[float] = []
+    vides: list[tuple[int, float | None]] = []
     for index, page in enumerate(document, start=1):
         vide, _ = controler_page(page, index)
-        if vide is not None:
-            vides.append(vide)
+        vides.append((index, vide))
         # Le numéro de diapositive doit apparaître, et sur la bonne page : un
         # décalage signale une diapositive coupée en deux.
         attendu = f'{index:02d} / {attendues:02d}'
@@ -260,15 +262,29 @@ def controler(pdf: Path, fourni: bool = False) -> None:
                 'le contenu de la page ne correspond plus à sa diapositive'
             )
 
+    if detail:
+        print('Vide mesuré page par page, avant le pied de page :')
+        for index, vide in vides:
+            if vide is None:
+                print(f'  page {index:02d} : pied de page introuvable')
+            else:
+                print(f'  page {index:02d} : {vide:5.1f} mm')
+
     if ECHECS:
         return
 
-    pire = max(vides) if vides else 0
+    mesures = [vide for _, vide in vides if vide is not None]
+    if not mesures:
+        print(f'Impression conforme : {document.page_count} pages, aucun débordement.')
+        return
+    # Page la plus vide : elle fixe la marge restante sous le plafond.
+    pire_page, pire = max(((index, vide) for index, vide in vides
+                           if vide is not None), key=lambda paire: paire[1])
     print(
         f'Impression conforme : {document.page_count} pages '
         f'de 297,0 × 185,6 mm, aucun débordement, '
-        f'vide maximal {pire:.0f} mm avant le pied de page '
-        f'(moyenne {sum(vides) / len(vides):.0f} mm, plafond {VIDE_MAX_MM:.0f} mm).'
+        f'vide maximal {pire:.1f} mm page {pire_page} avant le pied de page '
+        f'(moyenne {sum(mesures) / len(mesures):.1f} mm, plafond {VIDE_MAX_MM:.0f} mm).'
     )
 
 
@@ -279,13 +295,15 @@ def main() -> int:
     arguments.add_argument('--pdf', metavar='CHEMIN', type=Path,
                            help='contrôle ce PDF déjà rendu (par exemple un export '
                                 'de la production) au lieu de rendre la page source')
+    arguments.add_argument('--detail', action='store_true',
+                           help='affiche le vide mesuré page par page')
     options = arguments.parse_args()
 
     if options.pdf is not None:
         if not options.pdf.is_file():
             arguments.error(f'PDF introuvable : {options.pdf}')
         print(f'Contrôle du PDF fourni : {options.pdf}')
-        controler(options.pdf, fourni=True)
+        controler(options.pdf, fourni=True, detail=options.detail)
         if ECHECS:
             print('Impression non conforme :')
             for echec in ECHECS:
@@ -302,7 +320,7 @@ def main() -> int:
     try:
         pdf = travail / 'support.pdf'
         rendre(pdf)
-        controler(pdf)
+        controler(pdf, detail=options.detail)
         if ECHECS:
             print('Impression non conforme :')
             for echec in ECHECS:
