@@ -228,6 +228,12 @@
     /* Deux colonnes de listes trop courtes : les puces se répartissent sur la
        hauteur au lieu de laisser un trou avant l'encadré. */
     .fill ul.clean { flex: 1; display: flex; flex-direction: column; justify-content: space-around; }
+    /* Colonne de blocs plus courte que la page : la carte prend la hauteur
+       libre plutôt que de laisser une bande sous le dernier bloc, et la note
+       qui la suit reste collée à elle. La colonne doit être étirée par la
+       grille `fill` qui la contient. */
+    .fill .spread { display: flex; flex-direction: column; }
+    .fill .spread > .card { flex: 1 1 auto; }
     /* Capture à côté d'une colonne de texte : elle garde sa hauteur (plafond de
        340 px) et se centre dans la place libre plutôt que de flotter en haut. */
     .fill .frame:not(.diagram) { align-self: center; }
@@ -341,7 +347,7 @@
     <div class="page-no">04 / 25</div>
     <div class="kicker"><span class="dot"></span>Cas fil rouge</div>
     <h2>Argania expédie 1 200 flacons à Lyon</h2>
-    <div class="grid g2" style="margin-top:6px; align-items:start">
+    <div class="grid g2 fill" style="margin-top:6px">
       <div>
         <table>
           <tbody>
@@ -547,7 +553,7 @@
     <div class="page-no">12 / 25</div>
     <div class="kicker"><span class="dot"></span>L0 · Sourcing</div>
     <h2>Scores calculés, décision humaine</h2>
-    <div class="grid g2" style="grid-template-columns: 1.05fr 1fr; align-items:start; margin-top:6px">
+    <div class="grid g2 fill" style="grid-template-columns: 1.05fr 1fr; align-items:start; margin-top:6px">
       <div>
         <table>
           <thead><tr><th>Partenaire</th><th class="num">Prix</th><th class="num">Volume</th><th class="num">Score</th></tr></thead>
@@ -772,7 +778,7 @@
       <div class="kpi"><div class="label">Journal</div><div class="value">26</div><div class="note">entrées horodatées</div></div>
       <div class="kpi"><div class="label">Anomalies</div><div class="value">4</div><div class="note">dont 0 bloquante</div></div>
     </div>
-    <div class="grid g2" style="margin-top:16px; align-items:start">
+    <div class="grid g2 fill" style="margin-top:16px">
       <div>
         <h3>Exemples de règles</h3>
         <table>
@@ -785,7 +791,7 @@
           </tbody>
         </table>
       </div>
-      <div>
+      <div class="spread">
         <h3>Preuve de régénération</h3>
         <p class="small">Changer une entrée ne demande aucun retraitement manuel : le moteur recalcule les sept étapes et réécrit le journal, au même identifiant d'opération.</p>
         <div class="card" style="margin-top:10px"><h4>Comparatif</h4><p>16 h de production manuelle → 2,1 h. Coût de production 4 000 MAD → 525 MAD. Traçabilité « mémoire » → 18 règles versionnées et un journal exportable.</p></div>
@@ -824,7 +830,7 @@
     <div class="page-no">22 / 25</div>
     <div class="kicker"><span class="dot"></span>Le dépôt</div>
     <h2>Sept livrables, et tout ce qui les explique</h2>
-    <div class="grid g2" style="margin-top:6px; align-items:start">
+    <div class="grid g2 fill" style="margin-top:6px">
       <div class="frame" style="height:300px"><img src="../images/01-cockpit.png" alt="Cockpit de la chaîne"><div class="cap">Cockpit — sept étapes, indicateurs du run, anomalies et accès au dossier</div></div>
       <div class="grid" style="gap:10px">
         <div class="card"><h4>Application</h4><p>Cockpit, sept pages d'étape, dossier de preuves, exports XLSX / DOCX / CSV / JSON / Markdown, impression PDF.</p></div>
