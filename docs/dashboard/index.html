@@ -184,6 +184,59 @@
   .span-8 { grid-column: span 8; }
   .span-12 { grid-column: span 12; }
 
+  /* Navigation de sections */
+  html { scroll-padding-top: 106px; }
+  .section-nav {
+    position: sticky; top: 88px; z-index: 90;
+    display: flex; flex-wrap: wrap; gap: 6px;
+    padding: 10px 0 12px; margin: -6px 0 4px;
+    background: linear-gradient(180deg, rgba(238,240,244,.97) 62%, rgba(238,240,244,0));
+  }
+  .section-nav a {
+    border: 1px solid var(--border); background: #fff; color: var(--muted);
+    border-radius: 999px; padding: 7px 12px; text-decoration: none;
+    font-size: 11.5px; font-weight: 600; letter-spacing: .1px;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .section-nav a:hover { background: var(--accent-soft); border-color: var(--accent-2); color: var(--accent-deep); }
+
+  /* Chaîne des sept étapes */
+  .chain { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+  .step-card {
+    display: flex; flex-direction: column; gap: 6px;
+    border: 1px solid var(--border); border-radius: 12px;
+    background: linear-gradient(180deg, #fff 0%, #fafaff 100%);
+    padding: 12px; min-height: 152px;
+  }
+  .step-card .code { font-size: 13px; font-weight: 800; color: var(--accent-deep); letter-spacing: .4px; }
+  .step-card .job { font-size: 12.5px; font-weight: 600; line-height: 1.25; }
+  .step-card .deliverable { flex: 1; font-size: 11px; line-height: 1.45; color: var(--muted); }
+  .step-card .meta { font-size: 10.5px; color: var(--muted); }
+  .step-card .flag {
+    align-self: flex-start; padding: 3px 8px; border-radius: 999px;
+    background: #fee4e2; color: #912018;
+    font-size: 9.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase;
+  }
+  .step-card.blocked { border-color: #f0b4ae; background: linear-gradient(180deg, #fff 0%, #fff7f6 100%); }
+
+  /* Règles et méthode */
+  code.rule { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: var(--accent-deep); }
+  .table td.rule-expr { font-size: 12px; color: var(--muted); }
+  .table th.on { background: var(--accent-deep); }
+  .table td.on { background: var(--accent-soft); }
+  .method {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 8px 24px; padding-left: 18px;
+    font-size: 12.5px; line-height: 1.55; color: var(--muted);
+  }
+  .method strong { color: var(--night); }
+
+  @media (max-width: 1200px) { .chain { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 900px) {
+    .section-nav { position: static; }
+    .chain { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
   /* Filters */
   .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
   .filter {
@@ -286,7 +339,8 @@
     header { position: static; box-shadow: none; padding: 12px 0; background: #fff !important; color: var(--night); }
     .logo { border-color: var(--border); background: var(--accent-soft); color: var(--accent-deep); }
     header p { opacity: 1; color: var(--muted); }
-    .slicer-group, .print-btn, .filters, #video-demo { display: none !important; }
+    .slicer-group, .print-btn, .filters, .section-nav, #video-demo { display: none !important; }
+    .step-card { break-inside: avoid; }
     .kpi, .card { break-inside: avoid; box-shadow: none; border: 1px solid var(--border); animation: none; background: #fff; }
     .card:hover, .kpi:hover { transform: none; box-shadow: none; }
     footer { margin-top: 8px; }
@@ -313,17 +367,57 @@
 </header>
 
 <main class="container">
+  <nav class="section-nav" aria-label="Sections du tableau de bord">
+    <a href="#valeurs">Valeur</a>
+    <a href="#comparaison">Scénarios</a>
+    <a href="#chaine">Chaîne L0–L6</a>
+    <a href="#regles">18 règles</a>
+    <a href="#transport">Transport</a>
+    <a href="#couts">Coûts</a>
+    <a href="#risques">Risques</a>
+    <a href="#journal">Journal</a>
+    <a href="#methode">Méthode</a>
+    <a href="#video-demo">Vidéo</a>
+    <a href="#livrables">Livrables</a>
+  </nav>
+
   <div class="kpi-row" id="kpiRow" aria-live="polite"></div>
   <p class="ref-note" id="refNote" hidden>Écarts calculés par rapport au run nominal, par le même moteur de règles.</p>
 
   <div class="grid">
+    <div class="card span-4" id="valeurs">
+      <h3>Décomposition de la valeur</h3>
+      <canvas id="chartValue" role="img" aria-label="Répartition du chiffre d'affaires entre achat, coûts logistiques et marge nette"></canvas>
+      <p class="summary" id="valueSummary"></p>
+      <p class="note">Chiffre d'affaires 28 800,00 EUR (1 200 × 24,00) ; coût d'achat 11 040,00 EUR (1 200 × 9,20).</p>
+    </div>
+    <div class="card span-8" id="comparaison">
+      <h3>Ce qui change d'un scénario à l'autre</h3>
+      <div class="table-wrap">
+        <table class="table compare" id="compareTable"></table>
+      </div>
+      <p class="note">La colonne du scénario affiché est surlignée. Les deux jeux passent par le même moteur : seule l'entrée change.</p>
+    </div>
+    <div class="card span-12" id="chaine">
+      <h3>Chaîne des sept étapes — L0 à L6</h3>
+      <div class="chain" id="chainGrid"></div>
+      <p class="note" id="chainNote"></p>
+    </div>
+    <div class="card span-12" id="regles">
+      <h3>Les 18 règles versionnées</h3>
+      <div class="filters" id="ruleFilters" role="group" aria-label="Filtrer les règles par étape"></div>
+      <div class="table-wrap">
+        <table class="table" id="rulesTable"></table>
+      </div>
+      <p class="note">Cinq règles sont bloquantes : elles arrêtent la chaîne et empêchent la diffusion d'un dossier incohérent.</p>
+    </div>
     <div class="card span-6">
-      <h3>Comparateur transport — coût complet (EUR)</h3>
+      <h3 id="transport">Comparateur transport — coût complet (EUR)</h3>
       <canvas id="chartTransport" role="img" aria-label="Coût complet par transitaire, en euros"></canvas>
       <p class="note" id="transportNote"></p>
     </div>
     <div class="card span-6">
-      <h3>Budget vs réalisé (EUR)</h3>
+      <h3 id="couts">Budget vs réalisé (EUR)</h3>
       <canvas id="chartCosts" role="img" aria-label="Budget et coûts réalisés par ligne de coût, en euros"></canvas>
       <p class="summary" id="costSummary"></p>
     </div>
@@ -340,17 +434,26 @@
       <canvas id="chartTime" role="img" aria-label="Heures de production manuelles et automatisées"></canvas>
     </div>
     <div class="card span-12">
-      <h3>Journal d'expédition — événements</h3>
+      <h3 id="journal">Journal d'expédition — événements</h3>
       <div class="filters" id="eventFilters" role="group" aria-label="Filtrer les événements de suivi"></div>
       <div class="table-wrap">
         <table class="table" id="eventsTable"></table>
       </div>
     </div>
     <div class="card span-12">
-      <h3>Registre de risques</h3>
+      <h3 id="risques">Registre de risques</h3>
       <div class="table-wrap">
         <table class="table" id="riskTable"></table>
       </div>
+    </div>
+    <div class="card span-12" id="methode">
+      <h3>Méthode, hypothèses et limites</h3>
+      <ul class="method">
+        <li><strong>Calculs déterministes.</strong> Mêmes entrées, mêmes sorties : scores, poids taxable, valeur en douane, criticité et réconciliation sont calculés hors modèle. L'IA rédige, extrait et synthétise ; elle ne calcule pas et ne décide pas.</li>
+        <li><strong>Hypothèses de travail.</strong> 1 EUR = 10,85 MAD ; 1 m³ = 333 kg ; assurance ad valorem 0,35 % ; coût de possession 8 % par an ; coût horaire chargé 250 MAD/h.</li>
+        <li><strong>Aucun système officiel connecté.</strong> PortNet, ADII, CPNP et ONSSA ne sont pas branchés : les documents produits sont préparatoires, jamais des déclarations déposées.</li>
+        <li><strong>Données fictives.</strong> Prix, cotations, notes de partenaires et coûts sont estimatifs et pédagogiques ; ils donnent des ordres de grandeur, pas une vérité comptable.</li>
+      </ul>
     </div>
     <div class="card span-12" id="video-demo">
       <h3>Vidéo de démonstration — 7 min 36</h3>
@@ -369,7 +472,7 @@
       <p class="note">Version allégée pour le web (1280 × 720, H.264) ; le fichier source et les sous-titres restent dans le dépôt, sous <code>docs/video/</code>.</p>
     </div>
     <div class="card span-12">
-      <h3>Livrables de pilotage</h3>
+      <h3 id="livrables">Livrables de pilotage</h3>
       <p style="color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 14px">
         Classeur Excel interactif (9 feuilles, 10 tableaux filtrables, 8 graphiques)
         et rapport PDF de performance commenté, générés depuis le même jeu de données
@@ -402,6 +505,54 @@
 </footer>
 
 <script>
+const RULES = [
+  { id: 'RG-L0-01', step: 'L0', type: 'garde-fou', expression: 'Σ poids critères = 100 ; sinon scores non calculés et statut « bloqué »', blocking: true },
+  { id: 'RG-L0-02', step: 'L0', type: 'calcul', expression: 'score_prix = 5 × min(prix) / prix ; score_volume = 5 × volume / max(volume)', blocking: false },
+  { id: 'RG-L0-03', step: 'L0', type: 'calcul', expression: 'score_final = Σ(poids × note) / (Σ poids × 5) × 100', blocking: false },
+  { id: 'RG-L1-01', step: 'L1', type: 'contrôle', expression: 'obligation sans source ou sans date → statut « non sourcé » + anomalie majeure', blocking: false },
+  { id: 'RG-L1-02', step: 'L1', type: 'calcul', expression: 'part sourcée = obligations sourcées / obligations applicables', blocking: false },
+  { id: 'RG-L2-01', step: 'L2', type: 'calcul', expression: 'poids taxable = max(poids brut ; volume × 333 kg/m³)', blocking: false },
+  { id: 'RG-L2-02', step: 'L2', type: 'calcul', expression: 'coût complet = fret × (1 + BAF) + assurance + (valeur × 8 % / 365 × jours)', blocking: false },
+  { id: 'RG-L2-03', step: 'L2', type: 'validation', expression: 'offre éligible si délai ≤ 8 jours ; écart < 2 % → retenir la plus rapide', blocking: false },
+  { id: 'RG-L3-01', step: 'L3', type: 'contrôle', expression: 'quantité facture ≠ quantité colisage → contrôle bloquant, dossier non validé', blocking: true },
+  { id: 'RG-L3-02', step: 'L3', type: 'contrôle', expression: 'poids brut ≤ poids net → incohérence bloquante', blocking: true },
+  { id: 'RG-L3-03', step: 'L3', type: 'garde-fou', expression: 'aucune DUM déposée : sortie « dossier préparatoire, non officiel »', blocking: true },
+  { id: 'RG-L4-01', step: 'L4', type: 'contrôle', expression: 'identifiant d’événement déjà ingéré → doublon ignoré + anomalie', blocking: false },
+  { id: 'RG-L4-02', step: 'L4', type: 'contrôle', expression: 'livraison horodatée avant l’arrivée → incohérence de séquence (majeure)', blocking: false },
+  { id: 'RG-L4-03', step: 'L4', type: 'calcul', expression: 'retard = horodatage − ETA ; alerte si > 0', blocking: false },
+  { id: 'RG-L5-01', step: 'L5', type: 'calcul', expression: 'criticité = probabilité × gravité ; niveau : ≤4 faible, 5–9 moyen, 10–16 élevé, ≥17 critique', blocking: false },
+  { id: 'RG-L5-02', step: 'L5', type: 'validation', expression: 'montant ≥ 25 000 EUR et risque d’impayé ≥ 10 → crédit documentaire recommandé', blocking: false },
+  { id: 'RG-L6-01', step: 'L6', type: 'contrôle', expression: 'Σ lignes de coût = total ; sinon réconciliation refusée', blocking: true },
+  { id: 'RG-L6-02', step: 'L6', type: 'calcul', expression: 'écart % > 10 % → ligne signalée au plan d’amélioration', blocking: false },
+];
+
+const CHAIN = [
+  { code: 'L0', job: 'Achats / développement', deliverable: 'Matrice de sélection scorée, note de marché, décision du comité' },
+  { code: 'L1', job: 'Conformité / qualité', deliverable: 'Fiche réglementaire sourcée, check-list documentaire' },
+  { code: 'L2', job: 'Transport', deliverable: 'Comparateur de cotations, dossier d’expédition' },
+  { code: 'L3', job: 'Déclarant / douane', deliverable: 'Fiche douanière préparatoire, contrôles de cohérence' },
+  { code: 'L4', job: 'Exploitation', deliverable: 'Journal d’événements, rapport d’écarts client' },
+  { code: 'L5', job: 'Finance / risk manager', deliverable: 'Registre de risques, note de choix du paiement' },
+  { code: 'L6', job: 'Direction', deliverable: 'Tableau de bord des coûts, plan d’amélioration' },
+];
+
+const BLOCKED = {
+  nominal: {},
+  perturbe: {
+    L0: 'Scores non calculés',
+    L3: '2 contrôles bloquants',
+  },
+};
+
+const COMPARE = [
+  ['Transport retenu', 'Atlas Freight — 2 501,70 EUR', 'Maghreb Logistique — 2 618,67 EUR'],
+  ['Coût complet réalisé', '3 300,20 EUR (+1,2 %)', '3 429,80 EUR (+5,1 %)'],
+  ['Champs douaniers exploitables', '12 / 16', '10 / 16'],
+  ['Couverture des risques', '81,3 % — exposition 20 160 EUR', '75,0 % — exposition 20 160 EUR'],
+  ['Marge nette', '50,2 % — 14 459,80 EUR', '49,8 % — 14 330,20 EUR'],
+  ['Anomalies', '4 — 0 bloquante', '12 — 2 bloquantes'],
+];
+
 const DATA = {
   nominal: {
     kpis: [
@@ -425,6 +576,7 @@ const DATA = {
     },
     costs: { labels: ["Fret + BAF","Assurance","Emballage","Transport local","Douane","Certification","Banque"], budget: [2400,100,180,120,90,300,72], actual: [2350.40,100.80,196,145,110,320,78] },
     costSummary: "Réalisé 3 300,20 EUR · écart +38,20 EUR (+1,2 % du budget) · réconciliation vérifiée",
+    value: { achat: 11040, logistique: 3300.20, marge: 14459.80 },
     risk: { covered: 81.3, exposed: 18.7 },
     douane: { ok: 12, nok: 4 },
     time: { manuel: 16, auto: 2.1 },
@@ -473,6 +625,7 @@ const DATA = {
     },
     costs: { labels: ["Fret + BAF","Assurance","Emballage","Transport local","Douane","Certification","Banque"], budget: [2400,100,180,120,90,300,72], actual: [2480,100.80,196,145,110,320,78] },
     costSummary: "Réalisé 3 429,80 EUR · écart +167,80 EUR (+5,1 % du budget) · réconciliation vérifiée",
+    value: { achat: 11040, logistique: 3429.80, marge: 14330.20 },
     risk: { covered: 75.0, exposed: 25.0 },
     douane: { ok: 10, nok: 6 },
     time: { manuel: 16, auto: 2.1 },
@@ -505,6 +658,8 @@ const DATA = {
 
 let current = 'nominal';
 let eventFilter = 'tous';
+let ruleFilter = 'tous';
+const eur = (n) => n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' EUR';
 const charts = {};
 
 if (window.Chart) {
@@ -535,6 +690,80 @@ function renderKPIs() {
     </div>`
   ).join('');
   document.getElementById('refNote').hidden = current === 'nominal';
+}
+
+function renderValueChart() {
+  const d = DATA[current].value;
+  const total = d.achat + d.logistique + d.marge;
+  const pct = (n) => (Math.round((n / total) * 1000) / 10).toLocaleString('fr-FR');
+  document.getElementById('valueSummary').textContent =
+    `Achat ${eur(d.achat)} · logistique ${eur(d.logistique)} · marge ${eur(d.marge)} (${pct(d.marge)} % du CA)`;
+  if (!window.Chart) return;
+  charts.value?.destroy();
+  charts.value = new Chart(document.getElementById('chartValue'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Achat marchandise', 'Coûts logistiques', 'Marge nette'],
+      datasets: [{ data: [d.achat, d.logistique, d.marge], backgroundColor: ['#c9c9d1', '#5b14f5', '#13764a'], borderWidth: 0, hoverOffset: 8 }],
+    },
+    options: { responsive: true, maintainAspectRatio: true, cutout: '62%', plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, padding: 12 } } } },
+  });
+}
+
+function renderComparison() {
+  const active = current === 'nominal' ? 1 : 2;
+  document.getElementById('compareTable').innerHTML =
+    '<caption class="sr-only">Comparaison du run nominal et du run perturbé</caption>' +
+    '<thead><tr><th scope="col">Indicateur</th>' +
+    `<th scope="col" class="${active === 1 ? 'on' : ''}">Nominal</th>` +
+    `<th scope="col" class="${active === 2 ? 'on' : ''}">Perturbé</th></tr></thead><tbody>` +
+    COMPARE.map((r) =>
+      `<tr><td><strong>${r[0]}</strong></td><td class="${active === 1 ? 'on' : ''}">${r[1]}</td><td class="${active === 2 ? 'on' : ''}">${r[2]}</td></tr>`
+    ).join('') +
+    '</tbody>';
+}
+
+function renderChain() {
+  const blocked = BLOCKED[current] || {};
+  document.getElementById('chainGrid').innerHTML = CHAIN.map((s) => {
+    const rules = RULES.filter((r) => r.step === s.code);
+    const blocking = rules.filter((r) => r.blocking).length;
+    const flag = blocked[s.code];
+    return `<article class="step-card${flag ? ' blocked' : ''}">
+      <span class="code">${s.code}</span>
+      <span class="job">${s.job}</span>
+      <span class="deliverable">${s.deliverable}</span>
+      ${flag ? `<span class="flag">${flag}</span>` : ''}
+      <span class="meta">${rules.length} règles · ${blocking} bloquante${blocking > 1 ? 's' : ''}</span>
+    </article>`;
+  }).join('');
+  document.getElementById('chainNote').textContent = current === 'nominal'
+    ? 'Chaque étape reçoit le travail de la précédente sans ressaisie ; cinq règles peuvent arrêter la chaîne et empêcher la diffusion d’un dossier incohérent.'
+    : 'Deux garde-fous se déclenchent : L0 (poids des critères à 110 %, scores non calculés) et L3 (1 200 flacons facturés contre 1 140 colisés, dossier non validé).';
+}
+
+function renderRules() {
+  const chips = [
+    { id: 'tous', label: `Toutes (${RULES.length})` },
+    { id: 'bloquantes', label: `Bloquantes (${RULES.filter((r) => r.blocking).length})` },
+  ].concat(['L0', 'L1', 'L2', 'L3', 'L4', 'L5', 'L6'].map((s) => ({ id: s, label: `${s} (${RULES.filter((r) => r.step === s).length})` })));
+  document.getElementById('ruleFilters').innerHTML = chips.map((c) =>
+    `<button type="button" class="filter ${ruleFilter === c.id ? 'active' : ''}" aria-pressed="${ruleFilter === c.id}" onclick="setRuleFilter('${c.id}')">${c.label}</button>`
+  ).join('');
+  const rows = RULES.filter((r) => ruleFilter === 'tous' || (ruleFilter === 'bloquantes' ? r.blocking : r.step === ruleFilter));
+  document.getElementById('rulesTable').innerHTML =
+    '<caption class="sr-only">Les dix-huit règles versionnées du moteur</caption>' +
+    '<thead><tr><th scope="col">Règle</th><th scope="col">Étape</th><th scope="col">Type</th><th scope="col">Expression</th><th scope="col">Portée</th></tr></thead><tbody>' +
+    rows.map((r) =>
+      `<tr><td><code class="rule">${r.id}</code></td><td>${r.step}</td><td>${r.type}</td><td class="rule-expr">${r.expression}</td>` +
+      `<td>${r.blocking ? '<span class="badge warn">bloquante</span>' : '<span class="badge muted">non bloquante</span>'}</td></tr>`
+    ).join('') +
+    '</tbody>';
+}
+
+function setRuleFilter(id) {
+  ruleFilter = id;
+  renderRules();
 }
 
 function renderCharts() {
@@ -654,6 +883,10 @@ function renderRisks() {
 function render() {
   renderKPIs();
   renderCharts();
+  renderValueChart();
+  renderComparison();
+  renderChain();
+  renderRules();
   renderEvents();
   renderRisks();
 }

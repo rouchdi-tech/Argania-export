@@ -9,6 +9,12 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
 
 ### Ajouté
 
+- Tableau de bord enrichi ([`docs/dashboard/index.html`](docs/dashboard/index.html)) :
+  décomposition du chiffre d’affaires (achat, logistique, marge nette),
+  comparateur nominal / perturbé, chaîne des sept étapes L0–L6 avec leurs règles
+  et les deux garde-fous déclenchés en scénario perturbé, registre filtrable des
+  18 règles versionnées, navigation par sections et encart méthode, hypothèses et
+  limites. Les montants sont repris du moteur : la page n’en recalcule aucun.
 - Bibliothèque de documents publiée avec le tableau de bord
   ([`docs/documents/index.html`](docs/documents/index.html)) : les fichiers du
   dépôt classés en sept rubriques — dossier et documentation, pièces d’export et
