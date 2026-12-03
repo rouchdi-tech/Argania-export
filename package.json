@@ -17,6 +17,7 @@
     "check:chiffres": "python scripts/check-chiffres.py",
     "check:livrables": "node scripts/check-livrables.mjs",
     "check:impression": "python scripts/check-presentation-print.py",
+    "check:dashboard": "node --experimental-strip-types scripts/check-dashboard.ts",
     "test:demos": "node --test \"adil-decision/tests/*.test.js\" \"exportflow/tests/*.test.js\""
   },
   "dependencies": {

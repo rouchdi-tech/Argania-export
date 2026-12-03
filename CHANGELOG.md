@@ -9,6 +9,12 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
 
 ### Ajouté
 
+- Contrôle d’alignement du tableau de bord (`scripts/check-dashboard.ts`,
+  `bun run check:dashboard`, exécuté en CI) : il relit le bloc de données de
+  `docs/dashboard/index.html`, exécute le moteur et échoue si les 18 règles, les
+  KPI des deux scénarios, les séries des graphiques, le registre des risques ou
+  le comparateur nominal / perturbé divergent de `src/lib/dataset.ts` et
+  `src/lib/engine.ts`.
 - Tableau de bord enrichi ([`docs/dashboard/index.html`](docs/dashboard/index.html)) :
   décomposition du chiffre d’affaires (achat, logistique, marge nette),
   comparateur nominal / perturbé, chaîne des sept étapes L0–L6 avec leurs règles

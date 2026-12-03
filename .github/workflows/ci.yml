@@ -44,6 +44,12 @@ jobs:
       - name: Tests unitaires
         run: bun run test
 
+      # Le tableau de bord est servi sans build : ses règles et ses chiffres sont
+      # recopiés dans la page. Le contrôle les compare au moteur et échoue dès
+      # qu'un montant, une règle ou une ligne du comparateur diverge.
+      - name: Tableau de bord aligné sur le moteur
+        run: bun run check:dashboard
+
       # Les deux démonstrateurs sont des pages autonomes, avec leurs propres
       # tests Node : ils n'entrent pas dans le build Vite de l'application.
       - name: Tests des démonstrateurs
