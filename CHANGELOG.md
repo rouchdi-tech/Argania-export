@@ -9,6 +9,71 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
 
 ### Ajouté
 
+- Contrôle d’alignement des documents publiés (`scripts/check-dashboard.ts`,
+  `bun run check:dashboard`, exécuté en CI) : il relit le bloc de données de
+  `docs/dashboard/index.html`, aplatit le texte des 25 diapositives de
+  `docs/presentation/index.html`, exécute le moteur et échoue si les 18 règles,
+  les KPI des deux scénarios, les séries des graphiques, le registre des risques,
+  le comparateur nominal / perturbé, un montant du support ou la décision du
+  comité divergent de `src/lib/dataset.ts` et `src/lib/engine.ts`.
+- Support de soutenance corrigé : la diapositive 12 attribuait à tort la
+  commande pilote à Naturelle Distribution le 10/11/2026 ; elle reprend la
+  décision consignée dans le jeu de données (Botanique & Co, 06/10/2026).
+- Contrôles bloquants alignés sur le moteur : le benchmark BM6 et la
+  diapositive 25 annonçaient 4 contrôles alors que `RULES` en compte 5. Le
+  contrôle compare désormais le benchmark et chaque mention du support
+  (diapositives 01, 08, 10, 21, 25) au nombre de règles bloquantes.
+- Tableau de bord corrigé : la chaîne perturbée affichait « L3 : 2 contrôles
+  bloquants » alors qu’un seul contrôle L3 est bloquant dans le run (CH1,
+  `RG-L3-01`) ; le nombre de règles bloquantes de l’étape (3) reste affiché à
+  part. Le contrôle compare le badge aux contrôles bloquants du moteur.
+- Comptes de règles du tableau de bord dérivés de `RULES` : navigation, titre
+  de section, note, note de chaîne et légende du tableau ne sont plus écrits en
+  dur (« 18 règles », « cinq règles »). Le contrôle vérifie que ces textes
+  suivent une règle ajoutée ou rendue bloquante.
+- Compte d’étapes de la chaîne dérivé de `CHAIN` : le titre « sept étapes —
+  L0 à L6 » et la note « Les deux jeux » sont calculés, et le contrôle échoue
+  sur tout compte figé restant dans les textes du tableau de bord.
+- Supports : un balayage confronte chaque compte de règles, d’étapes, de
+  contrôles, de diapositives et de prompts du support de soutenance aux valeurs
+  du moteur (`RULES`, `PROMPTS`, étapes) et au nombre réel de diapositives.
+  « Les deux diapositives suivantes » devient « les diapositives suivantes »,
+  seul compte de diapositives qui ne pouvait pas être dérivé.
+- Diapositive 13 : la carte « Garde-fou L3 » annonçait « 4 contrôles » (le nombre
+  de contrôles *conformes* du run nominal) et omettait l’incoterm, l’origine et
+  l’espèce. Elle affiche les 6 contrôles de cohérence du moteur, comme
+  `scripts/livrables/docs.ts`, avec le contrôle correspondant.
+- Supports, hors périmètre déjà couvert : les comptes de nœuds n8n du support
+  sont confrontés au workflow publié (`docs/workflow/n8n/…json` : 17 nœuds,
+  2 nœuds SMTP, 2 réponses HTTP, un garde-fou par étape) ; la durée de
+  production manuelle (16 h) et la fenêtre de 8 jours sont dérivées du moteur.
+  Les durées de la vidéo (7 min 36) et du guide (6 minutes) sont lues dans
+  `docs/video/durees.json` et dans la section « Parcours de démonstration » du
+  guide, plus dans le moteur.
+- Documentation publiée : les comptes cités dans `docs/README.md`,
+  `docs/conformite/README.md`, `docs/conformite/PARCOURS-JURY.md`,
+  `docs/demonstration/GUIDE-DEMONSTRATION.md` et `docs/video/README.md` sont
+  confrontés à `RULES`, `PROMPTS`, au journal du run, au workflow n8n, au
+  support, aux 13 livrables métier et aux 20 séquences vidéo. L’en-tête du
+  contrôle et le README docs décrivent ce périmètre ; `check-claims.py` ne
+  vérifie plus le nombre de garde-fous (adossé aux étapes du moteur par
+  `check:dashboard`) et garde le total de 17 nœuds, sans autre invariant.
+- Dépendances : `ws` est forcé à 8.23.1 (`overrides`) pour corriger
+  GHSA-37g9-w4hg-h9qr, qui faisait échouer `bun audit` en CI via
+  `@cloudflare/vite-plugin` et `wrangler > miniflare`.
+- Dépendances : `wrangler` 4.171.0 et `@cloudflare/vite-plugin` 1.72.1 tirent
+  nativement `ws` 8.23.1 ; l’override est retiré et le lockfile ne contient
+  plus qu’une version de `ws`.
+- Documentation : le balayage des comptes couvre aussi `docs/workflow/`
+  (README, guides n8n, fiche L6), `docs/livrables/README.md` et
+  `docs/dossier-export/README.md`, avec leurs sous-ensembles de nœuds (SMTP,
+  Code, un par étape) et la chaîne documentaire en 11 étapes du dossier.
+- Tableau de bord enrichi ([`docs/dashboard/index.html`](docs/dashboard/index.html)) :
+  décomposition du chiffre d’affaires (achat, logistique, marge nette),
+  comparateur nominal / perturbé, chaîne des sept étapes L0–L6 avec leurs règles
+  et les deux garde-fous déclenchés en scénario perturbé, registre filtrable des
+  18 règles versionnées, navigation par sections et encart méthode, hypothèses et
+  limites. Les montants sont repris du moteur : la page n’en recalcule aucun.
 - Bibliothèque de documents publiée avec le tableau de bord
   ([`docs/documents/index.html`](docs/documents/index.html)) : les fichiers du
   dépôt classés en sept rubriques — dossier et documentation, pièces d’export et
@@ -53,6 +118,17 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
   refait une seconde passe, valide les formats (PDF, DOCX, XLSX, JSON, CSV) et le
   manifeste, puis échoue en nommant les fichiers divergents. Exécuté par
   `bun run check:livrables` et par le job `regeneration` de la CI.
+- Contrôle d'impression du support :
+  [`scripts/check-presentation-print.py`](scripts/check-presentation-print.py)
+  rend `docs/presentation/index.html` en PDF par Chrome headless puis mesure
+  chaque page — format 297 × 185,6 mm, une page par diapositive, numéro présent
+  sur la bonne page, aucun texte, image ou tracé hors de la feuille, filet de
+  pied de page présent, et moins de 30 mm de vide avant ce filet. Sans Chrome ni
+  PyMuPDF, le contrôle se déclare ignoré au lieu d'échouer. L'option
+  `--pdf CHEMIN` mesure un PDF déjà rendu (PDF de travail, export de la
+  production) au lieu de rendre la page source, et `--detail` affiche le vide
+  mesuré page par page. Exécuté par
+  `bun run check:impression` et par le job `documentation` de la CI.
 - Support de soutenance publié avec le tableau de bord sur le site Freebuff :
   [`livrables/build/sites/deploy.sh`](livrables/build/sites/deploy.sh) embarque
   `docs/presentation/index.html` et les cinq images qu'il affiche, vérifiés avant
@@ -90,6 +166,25 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
   diapositive 22, déjà pleines au format du dessin, sont exclues de
   l’agrandissement ; captures et logigramme sont plafonnés en hauteur pour ne
   jamais déborder. Impression papier : « ajuster à la page ».
+- Support de soutenance, bandes blanches à l'impression : les diapositives qui
+  se terminent par des cartes, un tableau ou un cadre déclarent ce bloc `fill`.
+  Il prend la hauteur laissée libre — cartes étirées, lignes de tableau
+  réparties, capture centrée, puces réparties sur la colonne, note recollée à sa
+  carte — et s'arrête à 10 px du pied de page. Douze diapositives portent la
+  classe — sommaire (2), cas fil rouge (4), architecture (9), sept étapes (10),
+  sourcing (12), L2/L4 (14), L5/L6 (15), traçabilité (20), dépôt (22), limites
+  (23), feuille de route (24), conclusion (25) — et le contrat d'API (19) étire
+  de même son panneau de code et sa table. Le vide maximal avant le pied passe
+  de 41 à 9 mm, la moyenne de 11 à 4 mm, pour un plafond de 30 mm : le contrôle
+  d'impression garde 21 mm de marge sur les polices d'une autre machine.
+- Contrôle d'impression, polices d'une autre machine : les diapositives 8
+  (réponse hybride) et 16 (jeu perturbé), les plus chargées du support, sont
+  composées à 1/1,12 et 1/1,10 au lieu de 1/1,14 (classes `dense` et `denser`).
+  Avec les polices de l'intégration continue, plus larges que celles du poste,
+  leur pied de page passait sous la feuille : le contrôle échouait sur ces deux
+  pages depuis sa mise en place. Le cadre de composition s'élargit d'autant et
+  le texte tient sur moins de lignes. Vérifié avec une police large
+  (Verdana/DejaVu) : vide maximal 7 mm, plus aucune page sans pied de page.
 - Mise en page à l’impression du support de soutenance : les quatre captures
   (diapositives 12, 13, 15 et 22) remplissent désormais leur cadre — le cadre se
   règle sur l’image et la légende reste collée dessous, au lieu de garder la

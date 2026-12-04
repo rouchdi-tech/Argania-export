@@ -4,5 +4,5 @@
     "lib": ["ES2023", "DOM"],
     "types": ["node"]
   },
-  "include": ["scripts/gen-nomenclature.ts"]
+  "include": ["scripts/gen-nomenclature.ts", "scripts/check-dashboard.ts"]
 }

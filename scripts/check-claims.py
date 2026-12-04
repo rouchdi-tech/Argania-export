@@ -4,7 +4,8 @@
 Contrôles structurels (aucune expression régulière sur la prose) :
 - le manifeste décrit exactement les fichiers présents dans `docs/livrables/` ;
 - la pièce n° 4 contient bien 13 fichiers (7 étapes, formats natifs) ;
-- le workflow n8n garde 17 nœuds et 7 garde-fous ;
+- le workflow n8n garde 17 nœuds (le nombre de garde-fous, adossé aux étapes
+  du moteur, est vérifié par `check:dashboard`) ;
 - les tables de conformité listent bien 9 pièces, côté README et côté docs/.
 """
 from __future__ import annotations
@@ -53,11 +54,8 @@ def main() -> int:
         Path('docs/workflow/n8n/argania-export-7-etapes.json').read_text(encoding='utf-8')
     )
     noeuds = workflow['nodes']
-    gardes = [n for n in noeuds if n['name'].endswith('· garde-fou')]
     if len(noeuds) != 17:
         ECHECS.append(f'workflow n8n : {len(noeuds)} nœuds au lieu de 17')
-    if len(gardes) != 7:
-        ECHECS.append(f'workflow n8n : {len(gardes)} garde-fous au lieu de 7')
 
     for chemin, attendu in ((Path('README.md'), 9), (Path('docs/conformite/README.md'), 9)):
         lignes = chemin.read_text(encoding='utf-8').splitlines()

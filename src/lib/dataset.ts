@@ -586,7 +586,7 @@ export const BENCHMARK: BenchmarkRow[] = [
   { id: 'BM3', label: 'Taux d’erreur de calcul', manual: '≈ 6 %', automated: '0 %', note: 'Moteur déterministe + contrôles bloquants (hypothèse de départ)' },
   { id: 'BM4', label: 'Coût de production (250 MAD/h)', manual: '4 000 MAD', automated: '525 MAD', note: 'Hypothèse de coût horaire chargé' },
   { id: 'BM5', label: 'Traçabilité des règles', manual: 'Partielle (mémoire)', automated: '18 règles versionnées', note: 'Journal d’exécution + export JSON' },
-  { id: 'BM6', label: 'Contrôles bloquants avant diffusion', manual: 'Aucun systématique', automated: '4 contrôles', note: 'Poids, quantités, documents, réconciliation' },
+  { id: 'BM6', label: 'Contrôles bloquants avant diffusion', manual: 'Aucun systématique', automated: '5 contrôles', note: 'Poids des critères, quantités, cohérence des poids, absence de DUM, réconciliation' },
 ]
 
 export const HYPOTHESES: string[] = [
