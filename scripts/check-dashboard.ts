@@ -453,9 +453,9 @@ claim('14', `${fr(nominal.l2.taxableKg, 0)} kg`)
 claim('14', `${fr(nominal.l2.saving)} EUR (−${fr(nominal.l2.savingPct, 1)} %)`)
 claim('14', `${fr(nominal.l4.delayH, 1)} h`)
 claim('14', `${fr(nominal.l4.transitDays, 1)} j`)
-claim('14', `${nominal.alerts.length}`)
+claim('14', `Alertes ${nominal.alerts.length}`)
 claim('14', `${nominal.l4.incidents} incidents`)
-claim('14', `${nominal.l4.duplicates.length}`)
+claim('14', `Doublons ${nominal.l4.duplicates.length}`)
 
 // --- diapositive 15 : finance et performance
 claim('15', `${fr(nominal.l5.exposure, 0)} €`)
@@ -492,10 +492,10 @@ claim(
 )
 
 // --- diapositive 20 : traçabilité
-claim('20', `${RULES.length}`)
-claim('20', `${PROMPTS.length}`)
-claim('20', `${nominal.logs.length}`)
-claim('20', `${nominal.anomalies.length}`)
+claim('20', `Règles versionnées ${RULES.length}`)
+claim('20', `Prompts encadrés ${PROMPTS.length}`)
+claim('20', `Journal ${nominal.logs.length}`)
+claim('20', `Anomalies ${nominal.anomalies.length}`)
 claim('20', `${nominal.anomalies.length} dont ${deckBlocked} bloquante`)
 claim('20', `${benchmark('BM1').manual} de production manuelle → ${benchmark('BM1').automated}`)
 claim('20', `${benchmark('BM4').manual} → ${benchmark('BM4').automated}`)
@@ -515,7 +515,7 @@ claim('21', benchmark('BM5').automated)
 
 // --- diapositive 25 : conclusion
 claim('25', benchmark('BM2').automated)
-claim('25', `${nominal.logs.length}`)
+claim('25', `Auditable ${nominal.logs.length}`)
 
 // --- identifiants de règles cités : chacun doit exister dans le moteur
 const knownRules = new Set(RULES.map((rule) => rule.id))
