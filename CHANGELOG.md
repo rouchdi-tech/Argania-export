@@ -54,7 +54,10 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
   `docs/conformite/README.md`, `docs/conformite/PARCOURS-JURY.md`,
   `docs/demonstration/GUIDE-DEMONSTRATION.md` et `docs/video/README.md` sont
   confrontés à `RULES`, `PROMPTS`, au journal du run, au workflow n8n, au
-  support, aux 13 livrables métier et aux 20 séquences vidéo.
+  support, aux 13 livrables métier et aux 20 séquences vidéo. L’en-tête du
+  contrôle et le README docs décrivent ce périmètre ; `check-claims.py` ne
+  vérifie plus le nombre de garde-fous (adossé aux étapes du moteur par
+  `check:dashboard`) et garde le total de 17 nœuds, sans autre invariant.
 - Tableau de bord enrichi ([`docs/dashboard/index.html`](docs/dashboard/index.html)) :
   décomposition du chiffre d’affaires (achat, logistique, marge nette),
   comparateur nominal / perturbé, chaîne des sept étapes L0–L6 avec leurs règles

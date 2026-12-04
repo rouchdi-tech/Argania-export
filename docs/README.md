@@ -47,7 +47,11 @@ et leurs chiffres sont recopiés dans `dashboard/index.html` et
 tableau de bord, aplatit le texte des 25 diapositives, exécute le moteur et échoue si
 une règle, un KPI des deux scénarios, une série de graphique, le registre des risques,
 le comparateur nominal / perturbé, un montant du support ou la décision du comité
-divergent de `src/lib/dataset.ts` et `src/lib/engine.ts`.
+divergent de `src/lib/dataset.ts` et `src/lib/engine.ts`. Il relit aussi la
+documentation publiée (`docs/README.md`, `conformite/`, `demonstration/`,
+`video/README.md`) et la confronte à ses sources : comptes de règles, d'étapes, de
+contrôles, de prompts, d'entrées de journal, de nœuds n8n, de diapositives, de
+livrables et de séquences vidéo, ainsi que la durée de la vidéo et du guide.
 
 Après toute retouche de la mise en page du support, `bun run check:impression`
 rend ce PDF par Chrome headless et échoue si une page déborde ou garde plus de

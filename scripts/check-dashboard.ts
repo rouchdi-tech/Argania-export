@@ -1,7 +1,8 @@
 /**
  * Vérifie que les documents publiés qui recopient le moteur restent alignés
- * sur lui : `docs/dashboard/index.html` (servi sans build) et
- * `docs/presentation/index.html` (support de soutenance).
+ * sur lui : `docs/dashboard/index.html` (servi sans build),
+ * `docs/presentation/index.html` (support de soutenance) et la documentation
+ * qui cite ses comptes.
  *
  * Tableau de bord : le contrôle lit son bloc de données, l'évalue sans
  * navigateur, puis compare les 18 règles, les 10 KPI et leurs écarts pour les
@@ -11,7 +12,15 @@
  * Support : le texte des 25 diapositives est aplati (balises retirées, entités
  * décodées, espaces supprimés) puis confronté aux mêmes chiffres du moteur :
  * volumes, scores, offres, douane, couverture, coûts, benchmark, décision
- * humaine et identifiants de règles cités.
+ * humaine, identifiants de règles cités, comptes de règles, d'étapes, de
+ * contrôles, de nœuds n8n et durées de la vidéo et du guide.
+ *
+ * Documentation publiée : `docs/README.md`, `docs/conformite/README.md`,
+ * `docs/conformite/PARCOURS-JURY.md`, `docs/demonstration/GUIDE-DEMONSTRATION.md`
+ * et `docs/video/README.md` sont relus de la même façon ; leurs comptes sont
+ * confrontés à `RULES`, `PROMPTS`, au journal du run, au workflow n8n, au
+ * support, aux livrables métier et aux séquences vidéo, et leurs durées à
+ * `docs/video/durees.json` et au guide.
  *
  * Il échoue avec le libellé exact de la valeur divergente.
  */
