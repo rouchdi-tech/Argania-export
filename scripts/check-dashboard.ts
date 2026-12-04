@@ -342,6 +342,13 @@ const ranking = nominal.l0.ranking.map((row) => {
 })
 const partner = (name: string) => source.partners.find((p) => p.name === name)!
 const benchmark = (id: string) => BENCHMARK.find((row) => row.id === id)!
+const NUMBER_WORDS = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix']
+
+/** Nombre de contrôles bloquants : une seule source, `RULES`, citée partout pareil. */
+const blockingRules = RULES.filter((rule) => rule.blocking).length
+const blockingWord = NUMBER_WORDS[blockingRules] ?? String(blockingRules)
+const blockingWordCap = blockingWord.charAt(0).toUpperCase() + blockingWord.slice(1)
+
 const criteriaLabels: Record<string, string> = {
   prix: 'prix',
   volume: 'volume',
@@ -350,6 +357,11 @@ const criteriaLabels: Record<string, string> = {
   logistique: 'logistique France',
   notoriete: 'référence marché',
 }
+
+// --- contrôles bloquants : benchmark et toutes les mentions du support
+check('benchmark BM6 · contrôles bloquants', benchmark('BM6').automated, `${blockingRules} contrôles`)
+claim('01', `${blockingWordCap} contrôles bloquants`)
+claim('08', `${blockingWord} sont bloquantes`)
 
 // --- diapositive 01 : identité de l'opération et volumétrie des preuves
 claim('01', op.id)
@@ -399,6 +411,7 @@ claim('10', `${fr(nominal.l5.coveragePct, 1)} % couvert`)
 claim('10', `${fr(nominal.l5.exposure, 0)} EUR`)
 claim('10', `+${fr(nominal.l6.variancePct, 1)} % budget`)
 claim('10', `marge ${fr(nominal.l6.marginPct, 1)} %`)
+claim('10', `${blockingWordCap} contrôles bloquants`)
 
 // --- diapositive 11 : indicateur clé par livrable
 claim('11', `${fr(ranking[0].final, 1)}/100`)
@@ -527,12 +540,15 @@ claim(
   '21',
   `Traçabilité des règles partielle, mémoire ${benchmark('BM5').automated}`,
 )
-// Le nombre de contrôles bloquants reste hors contrôle : le benchmark BM6 en
-// annonce 4, les diapositives 10 et 21 en affichent 5, la 25 en remet 4.
+claim(
+  '21',
+  `Contrôles bloquants avant diffusion aucun systématique ${blockingRules} contrôles`,
+)
 
 // --- diapositive 25 : conclusion
 claim('25', benchmark('BM2').automated)
 claim('25', `Auditable ${nominal.logs.length}`)
+claim('25', `Contrôlé ${blockingRules} contrôles bloquants`)
 
 // --- identifiants de règles cités : chacun doit exister dans le moteur
 const knownRules = new Set(RULES.map((rule) => rule.id))

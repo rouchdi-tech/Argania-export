@@ -19,6 +19,10 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
 - Support de soutenance corrigé : la diapositive 12 attribuait à tort la
   commande pilote à Naturelle Distribution le 10/11/2026 ; elle reprend la
   décision consignée dans le jeu de données (Botanique & Co, 06/10/2026).
+- Contrôles bloquants alignés sur le moteur : le benchmark BM6 et la
+  diapositive 25 annonçaient 4 contrôles alors que `RULES` en compte 5. Le
+  contrôle compare désormais le benchmark et chaque mention du support
+  (diapositives 01, 08, 10, 21, 25) au nombre de règles bloquantes.
 - Tableau de bord enrichi ([`docs/dashboard/index.html`](docs/dashboard/index.html)) :
   décomposition du chiffre d’affaires (achat, logistique, marge nette),
   comparateur nominal / perturbé, chaîne des sept étapes L0–L6 avec leurs règles
