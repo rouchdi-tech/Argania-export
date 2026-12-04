@@ -434,6 +434,9 @@ const partner = (name: string) => source.partners.find((p) => p.name === name)!
 const benchmark = (id: string) => BENCHMARK.find((row) => row.id === id)!
 const NUMBER_WORDS = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix']
 
+/** Compte d’étapes de la chaîne : une seule source, les étapes des règles du moteur. */
+const chainSteps = new Set(RULES.map((rule) => rule.step)).size
+
 /** Nombre de contrôles bloquants : une seule source, `RULES`, citée partout pareil. */
 const blockingRules = RULES.filter((rule) => rule.blocking).length
 const blockingWord = NUMBER_WORDS[blockingRules] ?? String(blockingRules)
@@ -446,6 +449,66 @@ const criteriaLabels: Record<string, string> = {
   conformite: 'conformité bio',
   logistique: 'logistique France',
   notoriete: 'référence marché',
+}
+
+// --- comptes du support : chiffres et nombres en lettres confrontés au moteur
+const slidesTotal = deck.size
+const readable = (fragment: string): string =>
+  decode(
+    fragment
+      .replace(/<!--[\s\S]*?-->/g, ' ')
+      .replace(/<(style|script)[\s\S]*?<\/\1>/gi, ' ')
+      .replace(/<[^>]+>/g, ' '),
+  ).replace(/\s+/g, ' ')
+const headerText = readable(deckHtml.slice(0, deckHtml.indexOf('<section class="slide')))
+const deckSections = deckHtml.split(/<section class="slide/).slice(1)
+const countCorpus: [string, string][] = [
+  ['en-tête', headerText],
+  ...deckSections.map((section, i): [string, string] => [
+    section.match(/class="page-no">\s*(\d{2})/)?.[1] ?? `#${i + 1}`,
+    readable(section),
+  ]),
+]
+const COUNT_WORDS: Record<string, number> = {
+  zéro: 0,
+  un: 1,
+  deux: 2,
+  trois: 3,
+  quatre: 4,
+  cinq: 5,
+  six: 6,
+  sept: 7,
+  huit: 8,
+  neuf: 9,
+  dix: 10,
+  'dix-huit': 18,
+  'vingt-cinq': 25,
+}
+const countPattern =
+  /\b(\d+|[Zz]éro|[Uu]n|[Dd]eux|[Tt]rois|[Qq]uatre|[Cc]inq|[Ss]ix|[Ss]ept|[Hh]uit|[Nn]euf|[Dd]ix|[Dd]ix-huit|[Vv]ingt-cinq)\s+(règles|étapes|diapositives|prompts|contrôles)\b/g
+const allowedCounts: Record<string, number[]> = {
+  règles: [RULES.length],
+  étapes: [chainSteps],
+  diapositives: [slidesTotal],
+  prompts: [PROMPTS.length],
+  contrôles: [blockingRules, conforme, nominal.l3.checks.length],
+}
+const parseCount = (token: string): number =>
+  /^\d+$/.test(token) ? Number(token) : COUNT_WORDS[token.toLowerCase()]
+const wrongCounts: string[] = []
+for (const [pageNo, text] of countCorpus) {
+  countPattern.lastIndex = 0
+  let match: RegExpExecArray | null
+  while ((match = countPattern.exec(text))) {
+    const [, token, noun] = match
+    if (!allowedCounts[noun].includes(parseCount(token))) {
+      wrongCounts.push(`page ${pageNo} · « ${match[0]} »`)
+    }
+  }
+}
+check('support · comptes figés (règles, étapes, contrôles, diapositives, prompts)', wrongCounts, [])
+for (const [pageNo, text] of deck) {
+  check(`support page ${pageNo} · numéro de diapositive`, text.includes(flat(`${pageNo} / ${slidesTotal}`)), true)
 }
 
 // --- contrôles bloquants : benchmark et toutes les mentions du support

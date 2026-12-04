@@ -34,6 +34,11 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
 - Compte d’étapes de la chaîne dérivé de `CHAIN` : le titre « sept étapes —
   L0 à L6 » et la note « Les deux jeux » sont calculés, et le contrôle échoue
   sur tout compte figé restant dans les textes du tableau de bord.
+- Supports : un balayage confronte chaque compte de règles, d’étapes, de
+  contrôles, de diapositives et de prompts du support de soutenance aux valeurs
+  du moteur (`RULES`, `PROMPTS`, étapes) et au nombre réel de diapositives.
+  « Les deux diapositives suivantes » devient « les diapositives suivantes »,
+  seul compte de diapositives qui ne pouvait pas être dérivé.
 - Tableau de bord enrichi ([`docs/dashboard/index.html`](docs/dashboard/index.html)) :
   décomposition du chiffre d’affaires (achat, logistique, marge nette),
   comparateur nominal / perturbé, chaîne des sept étapes L0–L6 avec leurs règles
