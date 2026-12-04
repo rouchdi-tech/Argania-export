@@ -200,7 +200,7 @@
   }
   .section-nav a:hover { background: var(--accent-soft); border-color: var(--accent-2); color: var(--accent-deep); }
 
-  /* Chaîne des sept étapes */
+  /* Chaîne des étapes */
   .chain { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
   .step-card {
     display: flex; flex-direction: column; gap: 6px;
@@ -396,10 +396,10 @@
       <div class="table-wrap">
         <table class="table compare" id="compareTable"></table>
       </div>
-      <p class="note">La colonne du scénario affiché est surlignée. Les deux jeux passent par le même moteur : seule l'entrée change.</p>
+      <p class="note" id="compareNote"></p>
     </div>
     <div class="card span-12" id="chaine">
-      <h3>Chaîne des sept étapes — L0 à L6</h3>
+      <h3 id="chainTitle">Chaîne des étapes</h3>
       <div class="chain" id="chainGrid"></div>
       <p class="note" id="chainNote"></p>
     </div>
@@ -668,11 +668,21 @@ const ruleTexts = (rules = RULES) => {
   };
 };
 
-function renderRuleCounts() {
+const chainTexts = (chain = CHAIN) => ({
+  title: `Chaîne des ${chain.length} étapes — ${chain[0].code} à ${chain[chain.length - 1].code}`,
+});
+
+const scenarioTexts = (data = DATA) => ({
+  note: `La colonne du scénario affiché est surlignée. Les ${Object.keys(data).length} jeux passent par le même moteur : seule l’entrée change.`,
+});
+
+function renderDerivedTexts() {
   const texts = ruleTexts();
   document.getElementById('navRulesLink').textContent = texts.nav;
   document.getElementById('rulesTitle').textContent = texts.title;
   document.getElementById('rulesNote').textContent = texts.note;
+  document.getElementById('chainTitle').textContent = chainTexts().title;
+  document.getElementById('compareNote').textContent = scenarioTexts().note;
 }
 
 let current = 'nominal';
@@ -904,7 +914,7 @@ function render() {
   renderCharts();
   renderValueChart();
   renderComparison();
-  renderRuleCounts();
+  renderDerivedTexts();
   renderChain();
   renderRules();
   renderEvents();

@@ -35,6 +35,8 @@ type Dashboard = {
     chainNominal: string
     caption: string
   }
+  chainTexts: (chain?: Dashboard['CHAIN']) => { title: string }
+  scenarioTexts: (data?: Record<string, unknown>) => { note: string }
   DATA: Record<
     'nominal' | 'perturbe',
     {
@@ -107,7 +109,7 @@ function loadDashboard(html: string): Dashboard {
   }
   const source = html.slice(start, end)
   const factory = new Function(
-    `${source}\nreturn { RULES, CHAIN, COMPARE, BLOCKED, DATA, ruleTexts };`,
+    `${source}\nreturn { RULES, CHAIN, COMPARE, BLOCKED, DATA, ruleTexts, chainTexts, scenarioTexts };`,
   ) as unknown as () => Dashboard
   return factory()
 }
@@ -349,9 +351,37 @@ check(
   shifted.chainNominal.includes(`${rulesBlocking + 1} règles peuvent arrêter la chaîne`),
   true,
 )
+const chainText = page.chainTexts()
+const extendedChain = [...page.CHAIN, { code: 'L7', job: 'Test', deliverable: 'Test' }]
 check(
-  'textes · plus aucun compte de règles en dur',
-  ['18 règles', 'dix-huit règles', 'Cinq règles', 'cinq règles'].filter((s) => html.includes(s)),
+  'textes · titre de la chaîne',
+  chainText.title,
+  `Chaîne des ${page.CHAIN.length} étapes — ${page.CHAIN[0].code} à ${page.CHAIN[page.CHAIN.length - 1].code}`,
+)
+check(
+  'textes · titre de chaîne dérivé de CHAIN',
+  page.chainTexts(extendedChain).title,
+  `Chaîne des ${extendedChain.length} étapes — L0 à L7`,
+)
+const scenarioText = page.scenarioTexts()
+const scenarioCount = Object.keys(page.DATA).length
+check('textes · note des scénarios', scenarioText.note.includes(`${scenarioCount} jeux`), true)
+check(
+  'textes · note des scénarios dérivée',
+  page.scenarioTexts({ ...page.DATA, extra: page.DATA.nominal }).note.includes(`${scenarioCount + 1} jeux`),
+  true,
+)
+check(
+  'textes · plus aucun compte figé',
+  [
+    '18 règles',
+    'dix-huit règles',
+    'Cinq règles',
+    'cinq règles',
+    'sept étapes',
+    'deux jeux',
+    'deux scénarios',
+  ].filter((s) => html.includes(s)),
   [],
 )
 
