@@ -41,11 +41,13 @@ Le bouton « Imprimer / PDF » du bandeau produit un PDF au format du support
 (297 × 185,6 mm, 16:10), une diapositive par page. À l'impression papier,
 choisir « ajuster à la page » pour le ramener au format de la feuille.
 
-Le tableau de bord est servi sans build : ses 18 règles et ses chiffres sont recopiés
-dans `dashboard/index.html`. `bun run check:dashboard` relit le bloc de données de la
-page, exécute le moteur et échoue si une règle, un KPI des deux scénarios, une série
-de graphique, le registre des risques ou le comparateur nominal / perturbé diverge de
-`src/lib/dataset.ts` et `src/lib/engine.ts`.
+Le tableau de bord et le support de soutenance sont servis sans build : leurs 18 règles
+et leurs chiffres sont recopiés dans `dashboard/index.html` et
+`presentation/index.html`. `bun run check:dashboard` relit le bloc de données du
+tableau de bord, aplatit le texte des 25 diapositives, exécute le moteur et échoue si
+une règle, un KPI des deux scénarios, une série de graphique, le registre des risques,
+le comparateur nominal / perturbé, un montant du support ou la décision du comité
+divergent de `src/lib/dataset.ts` et `src/lib/engine.ts`.
 
 Après toute retouche de la mise en page du support, `bun run check:impression`
 rend ce PDF par Chrome headless et échoue si une page déborde ou garde plus de

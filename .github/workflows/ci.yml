@@ -44,10 +44,11 @@ jobs:
       - name: Tests unitaires
         run: bun run test
 
-      # Le tableau de bord est servi sans build : ses règles et ses chiffres sont
-      # recopiés dans la page. Le contrôle les compare au moteur et échoue dès
-      # qu'un montant, une règle ou une ligne du comparateur diverge.
-      - name: Tableau de bord aligné sur le moteur
+      # Le tableau de bord et le support de soutenance sont servis sans build :
+      # leurs règles et leurs chiffres sont recopiés dans les pages. Le contrôle
+      # les compare au moteur et échoue dès qu'un montant, une règle, une ligne
+      # du comparateur ou une affirmation d'une diapositive diverge.
+      - name: Tableau de bord et support alignés sur le moteur
         run: bun run check:dashboard
 
       # Les deux démonstrateurs sont des pages autonomes, avec leurs propres

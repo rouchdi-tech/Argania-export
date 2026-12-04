@@ -9,12 +9,16 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
 
 ### Ajouté
 
-- Contrôle d’alignement du tableau de bord (`scripts/check-dashboard.ts`,
+- Contrôle d’alignement des documents publiés (`scripts/check-dashboard.ts`,
   `bun run check:dashboard`, exécuté en CI) : il relit le bloc de données de
-  `docs/dashboard/index.html`, exécute le moteur et échoue si les 18 règles, les
-  KPI des deux scénarios, les séries des graphiques, le registre des risques ou
-  le comparateur nominal / perturbé divergent de `src/lib/dataset.ts` et
-  `src/lib/engine.ts`.
+  `docs/dashboard/index.html`, aplatit le texte des 25 diapositives de
+  `docs/presentation/index.html`, exécute le moteur et échoue si les 18 règles,
+  les KPI des deux scénarios, les séries des graphiques, le registre des risques,
+  le comparateur nominal / perturbé, un montant du support ou la décision du
+  comité divergent de `src/lib/dataset.ts` et `src/lib/engine.ts`.
+- Support de soutenance corrigé : la diapositive 12 attribuait à tort la
+  commande pilote à Naturelle Distribution le 10/11/2026 ; elle reprend la
+  décision consignée dans le jeu de données (Botanique & Co, 06/10/2026).
 - Tableau de bord enrichi ([`docs/dashboard/index.html`](docs/dashboard/index.html)) :
   décomposition du chiffre d’affaires (achat, logistique, marge nette),
   comparateur nominal / perturbé, chaîne des sept étapes L0–L6 avec leurs règles
