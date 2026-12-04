@@ -217,6 +217,33 @@
        tiennent déjà la page au format du dessin : l'agrandissement les ferait
        déborder. */
     .slide:first-of-type, .slide.tight { width: 100%; height: 100vh; zoom: 1; }
+    /* Les deux diapositives les plus chargées (réponse hybride, jeu perturbé)
+       sont composées un peu plus petit : avec les polices d'une autre machine,
+       plus larges, leur pied de page passait sous la feuille et disparaissait.
+       Le cadre de composition s'élargit d'autant, donc le texte tient sur moins
+       de lignes. Contrôlé par scripts/check-presentation-print.py. */
+    .slide.dense { width: calc(100% / 1.12); height: calc(100vh / 1.12); zoom: 1.12; }
+    .slide.denser { width: calc(100% / 1.10); height: calc(100vh / 1.10); zoom: 1.10; }
+    /* Les diapositives qui se terminent par des cartes, un tableau ou un cadre
+       marquent ce bloc `fill` : il prend la hauteur laissée libre, ses cartes
+       s'étirent, et 10 px le séparent du filet de pied de page. Sans cela, cinq
+       diapositives gardaient 20 à 33 mm de bande blanche (mesuré par
+       scripts/check-presentation-print.py). Les diapositives déjà pleines ne
+       portent pas la classe : rien ne change pour elles. */
+    .slide > .fill { flex: 1 1 auto; margin-bottom: 10px; }
+    .slide > .fill > * { min-height: 0; }
+    /* Deux colonnes de listes trop courtes : les puces se répartissent sur la
+       hauteur au lieu de laisser un trou avant l'encadré. */
+    .fill ul.clean { flex: 1; display: flex; flex-direction: column; justify-content: space-around; }
+    /* Colonne de blocs plus courte que la page : la carte prend la hauteur
+       libre plutôt que de laisser une bande sous le dernier bloc, et la note
+       qui la suit reste collée à elle. La colonne doit être étirée par la
+       grille `fill` qui la contient. */
+    .fill .spread { display: flex; flex-direction: column; }
+    .fill .spread > .card { flex: 1 1 auto; }
+    /* Capture à côté d'une colonne de texte : elle garde sa hauteur (plafond de
+       340 px) et se centre dans la place libre plutôt que de flotter en haut. */
+    .fill .frame:not(.diagram) { align-self: center; }
     .slide:last-child { break-after: auto; page-break-after: auto; }
     .slide.light { border: 0; }
     /* La page a le ratio du support : les tailles de texte et les marges du
@@ -290,7 +317,7 @@
     <div class="page-no">02 / 25</div>
     <div class="kicker"><span class="dot"></span>Sommaire</div>
     <h2>Ce que ce support démontre</h2>
-    <div class="grid g2" style="margin-top:8px">
+    <div class="grid g2 fill" style="margin-top:8px">
       <div class="card"><h4>01 · Marché, problème et cas</h4><p>Un marché étroit et cher (526 t exportées, 37 % pour la France), sept métiers et des données dispersées. Cas fil rouge : Argania expédie 1 200 flacons d'huile d'argan à Lyon, avec trois arbitrages chiffrés.</p></div>
       <div class="card"><h4>02 · Réponse et architecture</h4><p>Règles déterministes, IA bornée à la rédaction, validation humaine consignée. Un moteur unique, une interface, une API.</p></div>
       <div class="card"><h4>03 · Les sept étapes</h4><p>Une fiche technique par étape, un livrable natif, des contrôles et des chiffres reproductibles.</p></div>
@@ -327,7 +354,7 @@
     <div class="page-no">04 / 25</div>
     <div class="kicker"><span class="dot"></span>Cas fil rouge</div>
     <h2>Argania expédie 1 200 flacons à Lyon</h2>
-    <div class="grid g2" style="margin-top:6px; align-items:start">
+    <div class="grid g2 fill" style="margin-top:6px">
       <div>
         <table>
           <tbody>
@@ -366,7 +393,7 @@
     </div>
     <div class="grid g2" style="margin-top:16px; align-items:start">
       <div class="card"><h4>Ce que disent les chiffres</h4><p>Le vrac part à <strong>19 EUR/kg</strong> à l'export ; le même litre, mis en flacon fini, se vend <strong>240 EUR</strong>. Les cosmétiques représentent 62 % de la valeur du marché mondial, l'Europe 34 %. Un intermédiaire concentre environ 70 % des volumes internationaux : la concurrence par le prix du vrac est perdue d'avance.</p></div>
-      <div class="card"><h4>Ce qu'on en fait</h4><p>Peu de volume, beaucoup de valeur : 1 200 flacons, 28 800 EUR, marge nette 50,2 %. Destination France, acheteur spécialisé, preuve documentaire (origine EUR.1, bio, lot) comme argument de vente. Conséquence directe : chaque euro de logistique, d'assurance et de paiement doit être justifié — c'est l'objet des deux diapositives suivantes.</p></div>
+      <div class="card"><h4>Ce qu'on en fait</h4><p>Peu de volume, beaucoup de valeur : 1 200 flacons, 28 800 EUR, marge nette 50,2 %. Destination France, acheteur spécialisé, preuve documentaire (origine EUR.1, bio, lot) comme argument de vente. Conséquence directe : chaque euro de logistique, d'assurance et de paiement doit être justifié — c'est l'objet des diapositives suivantes.</p></div>
     </div>
     <div class="foot"><span>Sources : Morocco Foodex (2024), Import Promotion Desk (2024), LesEco (05/2026), Mordor (2026), Médias24 (2025)</span><span>05 / 25</span></div>
   </section>
@@ -432,7 +459,7 @@
   </section>
 
   <!-- 08 ----------------------------------------------------------------->
-  <section class="slide light">
+  <section class="slide light dense">
     <div class="page-no">08 / 25</div>
     <div class="kicker"><span class="dot"></span>Réponse</div>
     <h2>Hybride : des règles, une IA bornée, un humain</h2>
@@ -476,7 +503,7 @@
       <div class="card"><h4>API</h4><p>Worker Hono : <code>POST /api/chain</code>, <code>GET /api/chain/:step</code>. Le même moteur que l'interface, pour les scripts et les orchestrateurs.</p></div>
       <div class="card"><h4>Orchestration</h4><p>n8n : 17 nœuds, un garde-fou par étape, validation humaine, notification et dossier archivable.</p></div>
     </div>
-    <div class="grid g4" style="margin-top:18px">
+    <div class="grid g4 fill" style="margin-top:18px">
       <div class="kpi"><div class="label">Dépendances ajoutées</div><div class="value">0</div><div class="note">XLSX et DOCX écrits à la main sur un socle ZIP</div></div>
       <div class="kpi"><div class="label">Bundle</div><div class="value">435 kB</div><div class="note">132 kB compressés</div></div>
       <div class="kpi"><div class="label">Build</div><div class="value">3 s</div><div class="note">typecheck strict inclus dans la CI</div></div>
@@ -499,7 +526,7 @@
       <div class="step"><div class="id">L5</div><div class="name">Financement</div><div class="meta">Finance<br>81,3 % couvert<br>20 160 EUR</div></div>
       <div class="step"><div class="id">L6</div><div class="name">Performance</div><div class="meta">Direction<br>+1,2 % budget<br>marge 50,2 %</div></div>
     </div>
-    <div class="grid g3" style="margin-top:20px">
+    <div class="grid g3 fill" style="margin-top:20px">
       <div class="card"><h4>Chaque étape reçoit</h4><p>Les sorties de la précédente plus l'identifiant d'opération : aucun ressaisie, aucune divergence de valeur.</p></div>
       <div class="card"><h4>Chaque étape produit</h4><p>Un livrable natif dans son format métier, un statut de validation et ses lignes de journal.</p></div>
       <div class="card"><h4>Chaque étape peut arrêter</h4><p>Cinq contrôles bloquants : poids des critères, quantités facture/colisage, cohérence poids, absence de DUM, réconciliation des coûts.</p></div>
@@ -533,7 +560,7 @@
     <div class="page-no">12 / 25</div>
     <div class="kicker"><span class="dot"></span>L0 · Sourcing</div>
     <h2>Scores calculés, décision humaine</h2>
-    <div class="grid g2" style="grid-template-columns: 1.05fr 1fr; align-items:start; margin-top:6px">
+    <div class="grid g2 fill" style="grid-template-columns: 1.05fr 1fr; align-items:start; margin-top:6px">
       <div>
         <table>
           <thead><tr><th>Partenaire</th><th class="num">Prix</th><th class="num">Volume</th><th class="num">Score</th></tr></thead>
@@ -544,7 +571,7 @@
           </tbody>
         </table>
         <p class="small muted" style="margin-top:10px">Six critères pondérés : prix 25 %, volume 20 %, solidité 20 %, conformité bio 15 %, logistique France 10 %, référence marché 10 %. Écart au deuxième : 9,4 points.</p>
-        <div class="callout" style="margin-top:12px">Le modèle rédige le commentaire et les vigilances ; il ne touche ni aux notes ni au classement. Le comité a retenu Naturelle Distribution le 10/11/2026.</div>
+        <div class="callout" style="margin-top:12px">Le modèle rédige le commentaire et les vigilances ; il ne touche ni aux notes ni au classement. Le comité a retenu Botanique &amp; Co le 06/10/2026.</div>
       </div>
       <div class="frame" style="height:440px; width:254px; justify-self:center"><img src="../images/02-sourcing.png" alt="Matrice de sélection L0"><div class="cap">L0.2 — matrice scorée, recommandation du moteur, validation humaine consignée</div></div>
     </div>
@@ -559,7 +586,7 @@
     <div class="grid g3" style="margin-top:8px">
       <div class="card"><h4>L1 · obligations</h4><p class="big">8</p><p class="small muted">applicables · 7 sourcées (87,5 %) · 2 confirmées · 6 à vérifier</p><p class="small" style="margin-top:8px">CPNP, étiquetage UE, ONSSA, EUR.1, transport : chaque ligne exige une source datée, sinon « non sourcé ».</p></div>
       <div class="card"><h4>L3 · valeur en douane</h4><p class="big">312 480<span class="unit">MAD</span></p><p class="small muted">28 800 EUR × 10,85 (hypothèse)</p><p class="small" style="margin-top:8px">12 champs sur 16 exploitables, 4 contrôles conformes sur 6, deux positions candidates à faire trancher.</p></div>
-      <div class="card"><h4>Garde-fou L3</h4><p class="big">4 contrôles</p><p class="small muted">quantité facture / colisage · poids brut / net · cohérence valeur · statut « préparatoire »</p><p class="small" style="margin-top:8px">Un écart de quantité arrête la chaîne : le dossier n'est pas diffusé.</p></div>
+      <div class="card"><h4>Garde-fou L3</h4><p class="big">6 contrôles</p><p class="small muted">quantité facture / colisage · poids net / brut · incoterm · origine · espèce tarifaire · valeur en douane</p><p class="small" style="margin-top:8px">Un écart de quantité arrête la chaîne : le dossier n'est pas diffusé.</p></div>
     </div>
     <div class="frame wide" style="height:272px; margin-top:14px"><img src="../images/04-douane.png" alt="Préparation douanière L3"><div class="cap">L3 — valeur en douane, champs exploitables, contrôles de cohérence et garde-fou « aucune DUM déposée »</div></div>
     <div class="foot"><span>DOCX natif paginé pour L1 et L3, avec en-tête d'opération et mention « données estimatives »</span><span>13 / 25</span></div>
@@ -570,10 +597,10 @@
     <div class="page-no">14 / 25</div>
     <div class="kicker"><span class="dot"></span>L2 · L4 · Transport et suivi</div>
     <h2>Arbitrer sur le coût complet, suivre sur les faits</h2>
-    <div class="grid g2" style="margin-top:8px">
-      <div>
+    <div class="grid g2 fill" style="margin-top:8px">
+      <div style="display:flex; flex-direction:column">
         <h3>L2 — comparateur</h3>
-        <table>
+        <table style="flex:1">
           <thead><tr><th>Poste</th><th class="num">Atlas Freight</th><th class="num">Maghreb Logistique</th></tr></thead>
           <tbody>
             <tr><td>Fret + BAF</td><td class="num">2 350,40</td><td class="num">2 480,00</td></tr>
@@ -585,9 +612,9 @@
         </table>
         <p class="small muted" style="margin-top:10px">Poids taxable = max(500 kg ; 7 m³ × 333) = <strong>2 331 kg</strong>. Économie retenue : 116,97 EUR (−4,5 %). Règle : au-delà de 2 % d'écart, le moins cher gagne ; en deçà, la rapidité tranche.</p>
       </div>
-      <div>
+      <div style="display:flex; flex-direction:column">
         <h3>L4 — suivi</h3>
-        <div class="grid g2" style="gap:10px">
+        <div class="grid g2" style="gap:10px; flex:1">
           <div class="kpi"><div class="label">Retard</div><div class="value">17,8 h</div><div class="note">vs ETA contractuelle</div></div>
           <div class="kpi"><div class="label">Transit</div><div class="value">8,1 j</div><div class="note">départ → réception</div></div>
           <div class="kpi"><div class="label">Alertes</div><div class="value">3</div><div class="note">dont 2 incidents</div></div>
@@ -604,9 +631,9 @@
     <div class="page-no">15 / 25</div>
     <div class="kicker"><span class="dot"></span>L5 · L6 · Finance et performance</div>
     <h2>Ce que l'opération a rapporté, et ce qu'elle a coûté</h2>
-    <div class="grid g2" style="margin-top:8px">
-      <div>
-        <div class="grid g2" style="gap:10px">
+    <div class="grid g2 fill" style="margin-top:8px">
+      <div style="display:flex; flex-direction:column">
+        <div class="grid g2" style="gap:10px; flex:1">
           <div class="kpi"><div class="label">Exposition</div><div class="value">20 160 €</div><div class="note">70 % du montant</div></div>
           <div class="kpi"><div class="label">Couverture</div><div class="value">81,3 %</div><div class="note">8 risques, 0 critique</div></div>
           <div class="kpi"><div class="label">Instrument</div><div class="value">LC</div><div class="note">coût 72 EUR (0,25 %)</div></div>
@@ -621,7 +648,7 @@
   </section>
 
   <!-- 13 ----------------------------------------------------------------->
-  <section class="slide">
+  <section class="slide denser">
     <div class="page-no">16 / 25</div>
     <div class="kicker"><span class="dot"></span>Garde-fous</div>
     <h2>Le jeu perturbé prouve la chaîne</h2>
@@ -711,9 +738,12 @@
     <div class="page-no">19 / 25</div>
     <div class="kicker"><span class="dot"></span>Contrat d'API</div>
     <h2>Deux routes, une vérité de calcul</h2>
-    <div class="grid g2" style="align-items:start; margin-top:8px">
-      <div>
-        <pre class="code"><span class="k">POST</span> /api/chain
+    <!-- Les deux colonnes occupent la hauteur laissée libre : le contrat et la
+         table s'étirent plutôt que de laisser une bande blanche au-dessus du
+         pied de page (contrôlée par scripts/check-presentation-print.py). -->
+    <div class="grid g2" style="align-items:stretch; margin-top:8px; flex:1; min-height:0">
+      <div style="display:flex">
+        <pre class="code" style="flex:1"><span class="k">POST</span> /api/chain
 { <span class="k">"scenario"</span>: <span class="s">"nominal"</span> | <span class="s">"perturbe"</span> }
 
 <span class="k">200</span> {
@@ -728,8 +758,8 @@
 <span class="k">GET</span> /api/chain/L3?scenario=perturbe
 → une étape + ses lignes de journal</pre>
       </div>
-      <div>
-        <table>
+      <div style="display:flex; flex-direction:column">
+        <table style="flex:1">
           <thead><tr><th>Code</th><th>Situation</th></tr></thead>
           <tbody>
             <tr><td class="num">200</td><td>Run exécuté ; le statut des étapes est dans le corps</td></tr>
@@ -755,7 +785,7 @@
       <div class="kpi"><div class="label">Journal</div><div class="value">26</div><div class="note">entrées horodatées</div></div>
       <div class="kpi"><div class="label">Anomalies</div><div class="value">4</div><div class="note">dont 0 bloquante</div></div>
     </div>
-    <div class="grid g2" style="margin-top:16px; align-items:start">
+    <div class="grid g2 fill" style="margin-top:16px">
       <div>
         <h3>Exemples de règles</h3>
         <table>
@@ -768,7 +798,7 @@
           </tbody>
         </table>
       </div>
-      <div>
+      <div class="spread">
         <h3>Preuve de régénération</h3>
         <p class="small">Changer une entrée ne demande aucun retraitement manuel : le moteur recalcule les sept étapes et réécrit le journal, au même identifiant d'opération.</p>
         <div class="card" style="margin-top:10px"><h4>Comparatif</h4><p>16 h de production manuelle → 2,1 h. Coût de production 4 000 MAD → 525 MAD. Traçabilité « mémoire » → 18 règles versionnées et un journal exportable.</p></div>
@@ -807,7 +837,7 @@
     <div class="page-no">22 / 25</div>
     <div class="kicker"><span class="dot"></span>Le dépôt</div>
     <h2>Sept livrables, et tout ce qui les explique</h2>
-    <div class="grid g2" style="margin-top:6px; align-items:start">
+    <div class="grid g2 fill" style="margin-top:6px">
       <div class="frame" style="height:300px"><img src="../images/01-cockpit.png" alt="Cockpit de la chaîne"><div class="cap">Cockpit — sept étapes, indicateurs du run, anomalies et accès au dossier</div></div>
       <div class="grid" style="gap:10px">
         <div class="card"><h4>Application</h4><p>Cockpit, sept pages d'étape, dossier de preuves, exports XLSX / DOCX / CSV / JSON / Markdown, impression PDF.</p></div>
@@ -824,8 +854,8 @@
     <div class="page-no">23 / 25</div>
     <div class="kicker"><span class="dot"></span>Limites</div>
     <h2>Ce que le dispositif ne prouve pas</h2>
-    <div class="grid g2" style="margin-top:8px; align-items:start">
-      <div>
+    <div class="grid g2 fill" style="margin-top:8px">
+      <div style="display:flex; flex-direction:column">
         <h3>Limites de fond</h3>
         <ul class="clean">
           <li><strong>Aucune connexion officielle</strong> : ni PortNet, ni ADII, ni CPNP, ni ONSSA.</li>
@@ -835,7 +865,7 @@
           <li><strong>Données fictives</strong> : prix, cotations, notes, taux et coûts sont estimés.</li>
         </ul>
       </div>
-      <div>
+      <div style="display:flex; flex-direction:column">
         <h3>Hypothèses de travail</h3>
         <ul class="clean">
           <li>Taux : 1 EUR = 10,85 MAD.</li>
@@ -863,7 +893,7 @@
       <div class="card"><h4>02 · Transport</h4><p><strong>BAF plafonné et départ camion fermé.</strong> Gain estimé 45 EUR par expédition et 1 à 2 jours de transit.</p></div>
       <div class="card"><h4>03 · Pilotage</h4><p><strong>Conserver chaque run comme preuve.</strong> Journal, anomalies et version des règles pour auditer toute décision.</p></div>
     </div>
-    <table style="margin-top:20px">
+    <table class="fill" style="margin-top:20px">
       <thead><tr><th style="width:14%">Phase</th><th style="width:30%">Contenu</th><th>Livrable de sortie</th></tr></thead>
       <tbody>
         <tr><td><strong>0 · Démo</strong></td><td>Chaîne complète sur données fictives, deux scénarios</td><td>Application, support, vidéo, workflow n8n</td></tr>
@@ -885,9 +915,9 @@
       produisent les chiffres et arrêtent la chaîne quand une donnée ne tient pas.
       L'humain valide, et sa décision est consignée au même endroit que la preuve.
     </p>
-    <div class="grid g3" style="margin-top:24px">
+    <div class="grid g3 fill" style="margin-top:24px">
       <div class="kpi"><div class="label">Reproductible</div><div class="value">&lt; 1 s</div><div class="note">sept livrables régénérés</div></div>
-      <div class="kpi"><div class="label">Contrôlé</div><div class="value">4</div><div class="note">contrôles bloquants</div></div>
+      <div class="kpi"><div class="label">Contrôlé</div><div class="value">5</div><div class="note">contrôles bloquants</div></div>
       <div class="kpi"><div class="label">Auditable</div><div class="value">26</div><div class="note">entrées de journal par run</div></div>
     </div>
     <div class="foot"><span>Merci — questions et démonstration en direct</span><span>github.com/rouchdi-tech/Argania-export</span></div>

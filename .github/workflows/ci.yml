@@ -44,6 +44,13 @@ jobs:
       - name: Tests unitaires
         run: bun run test
 
+      # Le tableau de bord et le support de soutenance sont servis sans build :
+      # leurs règles et leurs chiffres sont recopiés dans les pages. Le contrôle
+      # les compare au moteur et échoue dès qu'un montant, une règle, une ligne
+      # du comparateur ou une affirmation d'une diapositive diverge.
+      - name: Tableau de bord et support alignés sur le moteur
+        run: bun run check:dashboard
+
       # Les deux démonstrateurs sont des pages autonomes, avec leurs propres
       # tests Node : ils n'entrent pas dans le build Vite de l'application.
       - name: Tests des démonstrateurs
@@ -110,6 +117,14 @@ jobs:
 
       - name: Totaux dérivés de leur source
         run: python scripts/check-chiffres.py
+
+      # Le support est composé au ratio du canevas avec un `zoom` de 1,14 : un
+      # réglage trop fort pousse le pied de page hors de la feuille, et le défaut
+      # ne se voit qu'à l'impression. Le contrôle rend le PDF par Chrome headless.
+      - name: Support de soutenance imprimable
+        run: |
+          pip install pymupdf
+          python scripts/check-presentation-print.py
 
   regeneration:
     name: Régénération des livrables

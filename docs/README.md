@@ -17,7 +17,7 @@ l'automatisation et les preuves. L'application elle-même est décrite dans le
 | [`conformite/`](conformite/README.md) | Table de contrôle du cahier des charges : sept étapes et neuf pièces, reliées aux fichiers du dépôt | `conformite/README.md` |
 | [`conformite/PARCOURS-JURY.md`](conformite/PARCOURS-JURY.md) | Feuillet d'une page à imprimer : le cas, les sept étapes, les neuf pièces, trois commandes, cinq chiffres et trois pièges | `conformite/PARCOURS-JURY.md` |
 | [`scripts/analyse-kpi.R`](../scripts/analyse-kpi.R) | Analyse R des KPI logistique + graphiques PNG | `scripts/analyse-kpi.R` |
-| [`dashboard/`](dashboard/index.html) | Tableau de bord interactif (style Power BI) des KPI logistique de l'opération | `dashboard/index.html` |
+| [`dashboard/`](dashboard/index.html) | Tableau de bord interactif (style Power BI) : KPI, décomposition de la valeur, comparateur nominal / perturbé, chaîne L0–L6, registre filtrable des 18 règles, transport, coûts, risques, journal et livrables | `dashboard/index.html` |
 | [`documents/`](documents/index.html) | Bibliothèque publiée avec le site : tous les documents du dépôt classés en sept rubriques (dossier, pièces d'export, livrables, workflow, produit, pilotage, repères visuels). Tous y sont téléchargeables, y compris les versions web allégées du dossier d’export, de l’étude de marché, du rapport, des preuves des journaux et des visuels produit (`optimize-web.py`, originaux intacts dans le dépôt) ; les captures sont servies en PNG 256 couleurs | `documents/index.html` |
 | [`dossier-export/`](dossier-export/README.md) | Dossier d'export en 21 pages : catalogue de valeur, marché, arbitrages, coûts, chaîne documentaire en 11 étapes, chronologie, KPI, risques, conformité et annexes (DUM, facture, CMR, liste de colisage, certificat ONSSA) | `dossier-export/DOSSIER-EXPORT-Argania.pdf` |
 | [`livrables/`](livrables/README.md) | Huit des neuf pièces du dossier, générées par le moteur (n° 1–7 et 9) : rapport, cartographie, fiches techniques, sept livrables métier L0–L6, datasets, journaux et benchmark. La pièce n° 8, la vidéo, est dans [`video/`](video/README.md) | `livrables/README.md` |
@@ -40,6 +40,25 @@ python -m http.server 8099 --directory docs
 Le bouton « Imprimer / PDF » du bandeau produit un PDF au format du support
 (297 × 185,6 mm, 16:10), une diapositive par page. À l'impression papier,
 choisir « ajuster à la page » pour le ramener au format de la feuille.
+
+Le tableau de bord et le support de soutenance sont servis sans build : leurs 18 règles
+et leurs chiffres sont recopiés dans `dashboard/index.html` et
+`presentation/index.html`. `bun run check:dashboard` relit le bloc de données du
+tableau de bord, aplatit le texte des 25 diapositives, exécute le moteur et échoue si
+une règle, un KPI des deux scénarios, une série de graphique, le registre des risques,
+le comparateur nominal / perturbé, un montant du support ou la décision du comité
+divergent de `src/lib/dataset.ts` et `src/lib/engine.ts`. Il relit aussi la
+documentation publiée (`docs/README.md`, `conformite/`, `demonstration/`,
+`video/README.md`, `workflow/`, `livrables/README.md` et
+`dossier-export/README.md`) et la confronte à ses sources : comptes de règles, d'étapes, de
+contrôles, de prompts, d'entrées de journal, de nœuds n8n, de diapositives, de
+livrables et de séquences vidéo, ainsi que la durée de la vidéo et du guide.
+
+Après toute retouche de la mise en page du support, `bun run check:impression`
+rend ce PDF par Chrome headless et échoue si une page déborde ou garde plus de
+30 mm de vide avant son pied de page. L'option `--pdf CHEMIN` applique les mêmes
+règles à un PDF déjà rendu (export de la production, PDF de travail) au lieu de
+rendre la page source.
 
 ## Ordre de lecture conseillé
 
