@@ -58,6 +58,9 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
   contrôle et le README docs décrivent ce périmètre ; `check-claims.py` ne
   vérifie plus le nombre de garde-fous (adossé aux étapes du moteur par
   `check:dashboard`) et garde le total de 17 nœuds, sans autre invariant.
+- Dépendances : `ws` est forcé à 8.23.1 (`overrides`) pour corriger
+  GHSA-37g9-w4hg-h9qr, qui faisait échouer `bun audit` en CI via
+  `@cloudflare/vite-plugin` et `wrangler > miniflare`.
 - Tableau de bord enrichi ([`docs/dashboard/index.html`](docs/dashboard/index.html)) :
   décomposition du chiffre d’affaires (achat, logistique, marge nette),
   comparateur nominal / perturbé, chaîne des sept étapes L0–L6 avec leurs règles
