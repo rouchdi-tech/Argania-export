@@ -27,6 +27,7 @@ type Dashboard = {
   RULES: DashboardRule[]
   CHAIN: { code: string; job: string; deliverable: string }[]
   COMPARE: string[][]
+  BLOCKED: Record<'nominal' | 'perturbe', Record<string, string>>
   DATA: Record<
     'nominal' | 'perturbe',
     {
@@ -98,7 +99,9 @@ function loadDashboard(html: string): Dashboard {
     )
   }
   const source = html.slice(start, end)
-  const factory = new Function(`${source}\nreturn { RULES, CHAIN, COMPARE, DATA };`) as unknown as () => Dashboard
+  const factory = new Function(
+    `${source}\nreturn { RULES, CHAIN, COMPARE, BLOCKED, DATA };`,
+  ) as unknown as () => Dashboard
   return factory()
 }
 
@@ -308,6 +311,20 @@ for (const kind of ['nominal', 'perturbe'] as const) {
     check(`${label} · couverture`, row[6], risk.coverage)
   })
 }
+
+// ------------------------------------------------- chaîne bloquée (scénario)
+const l3Blocking = perturbe.l3.checks.filter((c) => c.status === 'bloquant').length
+check(
+  'chaîne perturbée · L3 : contrôles bloquants déclenchés',
+  page.BLOCKED.perturbe?.L3,
+  `${l3Blocking} contrôle${l3Blocking > 1 ? 's' : ''} bloquant${l3Blocking > 1 ? 's' : ''}`,
+)
+check('chaîne nominale · aucune étape bloquée', Object.keys(page.BLOCKED.nominal), [])
+check(
+  'chaîne perturbée · étapes bloquées',
+  Object.keys(page.BLOCKED.perturbe ?? {}).sort(),
+  [...new Set(perturbe.anomalies.filter((a) => a.severity === 'bloquant').map((a) => a.step))].sort(),
+)
 
 // ---------------------------------------------------------------- comparateur
 const expectedCompare = [compareValues(nominal), compareValues(perturbe)]

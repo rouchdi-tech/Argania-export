@@ -23,6 +23,10 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
   diapositive 25 annonçaient 4 contrôles alors que `RULES` en compte 5. Le
   contrôle compare désormais le benchmark et chaque mention du support
   (diapositives 01, 08, 10, 21, 25) au nombre de règles bloquantes.
+- Tableau de bord corrigé : la chaîne perturbée affichait « L3 : 2 contrôles
+  bloquants » alors qu’un seul contrôle L3 est bloquant dans le run (CH1,
+  `RG-L3-01`) ; le nombre de règles bloquantes de l’étape (3) reste affiché à
+  part. Le contrôle compare le badge aux contrôles bloquants du moteur.
 - Tableau de bord enrichi ([`docs/dashboard/index.html`](docs/dashboard/index.html)) :
   décomposition du chiffre d’affaires (achat, logistique, marge nette),
   comparateur nominal / perturbé, chaîne des sept étapes L0–L6 avec leurs règles
