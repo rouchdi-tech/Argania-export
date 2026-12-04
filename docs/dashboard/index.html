@@ -371,7 +371,7 @@
     <a href="#valeurs">Valeur</a>
     <a href="#comparaison">Scénarios</a>
     <a href="#chaine">Chaîne L0–L6</a>
-    <a href="#regles">18 règles</a>
+    <a href="#regles" id="navRulesLink">Règles</a>
     <a href="#transport">Transport</a>
     <a href="#couts">Coûts</a>
     <a href="#risques">Risques</a>
@@ -404,12 +404,12 @@
       <p class="note" id="chainNote"></p>
     </div>
     <div class="card span-12" id="regles">
-      <h3>Les 18 règles versionnées</h3>
+      <h3 id="rulesTitle">Règles versionnées</h3>
       <div class="filters" id="ruleFilters" role="group" aria-label="Filtrer les règles par étape"></div>
       <div class="table-wrap">
         <table class="table" id="rulesTable"></table>
       </div>
-      <p class="note">Cinq règles sont bloquantes : elles arrêtent la chaîne et empêchent la diffusion d'un dossier incohérent.</p>
+      <p class="note" id="rulesNote"></p>
     </div>
     <div class="card span-6">
       <h3 id="transport">Comparateur transport — coût complet (EUR)</h3>
@@ -656,6 +656,25 @@ const DATA = {
   },
 };
 
+const ruleTexts = (rules = RULES) => {
+  const total = rules.length;
+  const blocking = rules.filter((r) => r.blocking).length;
+  return {
+    nav: `${total} règles`,
+    title: `Les ${total} règles versionnées`,
+    note: `${blocking} règles sont bloquantes : elles arrêtent la chaîne et empêchent la diffusion d’un dossier incohérent.`,
+    chainNominal: `Chaque étape reçoit le travail de la précédente sans ressaisie ; ${blocking} règles peuvent arrêter la chaîne et empêcher la diffusion d’un dossier incohérent.`,
+    caption: `Les ${total} règles versionnées du moteur`,
+  };
+};
+
+function renderRuleCounts() {
+  const texts = ruleTexts();
+  document.getElementById('navRulesLink').textContent = texts.nav;
+  document.getElementById('rulesTitle').textContent = texts.title;
+  document.getElementById('rulesNote').textContent = texts.note;
+}
+
 let current = 'nominal';
 let eventFilter = 'tous';
 let ruleFilter = 'tous';
@@ -738,7 +757,7 @@ function renderChain() {
     </article>`;
   }).join('');
   document.getElementById('chainNote').textContent = current === 'nominal'
-    ? 'Chaque étape reçoit le travail de la précédente sans ressaisie ; cinq règles peuvent arrêter la chaîne et empêcher la diffusion d’un dossier incohérent.'
+    ? ruleTexts().chainNominal
     : 'Deux garde-fous se déclenchent : L0 (poids des critères à 110 %, scores non calculés) et L3 (1 200 flacons facturés contre 1 140 colisés, dossier non validé).';
 }
 
@@ -752,7 +771,7 @@ function renderRules() {
   ).join('');
   const rows = RULES.filter((r) => ruleFilter === 'tous' || (ruleFilter === 'bloquantes' ? r.blocking : r.step === ruleFilter));
   document.getElementById('rulesTable').innerHTML =
-    '<caption class="sr-only">Les dix-huit règles versionnées du moteur</caption>' +
+    `<caption class="sr-only">${ruleTexts().caption}</caption>` +
     '<thead><tr><th scope="col">Règle</th><th scope="col">Étape</th><th scope="col">Type</th><th scope="col">Expression</th><th scope="col">Portée</th></tr></thead><tbody>' +
     rows.map((r) =>
       `<tr><td><code class="rule">${r.id}</code></td><td>${r.step}</td><td>${r.type}</td><td class="rule-expr">${r.expression}</td>` +
@@ -885,6 +904,7 @@ function render() {
   renderCharts();
   renderValueChart();
   renderComparison();
+  renderRuleCounts();
   renderChain();
   renderRules();
   renderEvents();

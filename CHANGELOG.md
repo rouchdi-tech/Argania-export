@@ -27,6 +27,10 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
   bloquants » alors qu’un seul contrôle L3 est bloquant dans le run (CH1,
   `RG-L3-01`) ; le nombre de règles bloquantes de l’étape (3) reste affiché à
   part. Le contrôle compare le badge aux contrôles bloquants du moteur.
+- Comptes de règles du tableau de bord dérivés de `RULES` : navigation, titre
+  de section, note, note de chaîne et légende du tableau ne sont plus écrits en
+  dur (« 18 règles », « cinq règles »). Le contrôle vérifie que ces textes
+  suivent une règle ajoutée ou rendue bloquante.
 - Tableau de bord enrichi ([`docs/dashboard/index.html`](docs/dashboard/index.html)) :
   décomposition du chiffre d’affaires (achat, logistique, marge nette),
   comparateur nominal / perturbé, chaîne des sept étapes L0–L6 avec leurs règles

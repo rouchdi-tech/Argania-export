@@ -28,6 +28,13 @@ type Dashboard = {
   CHAIN: { code: string; job: string; deliverable: string }[]
   COMPARE: string[][]
   BLOCKED: Record<'nominal' | 'perturbe', Record<string, string>>
+  ruleTexts: (rules?: DashboardRule[]) => {
+    nav: string
+    title: string
+    note: string
+    chainNominal: string
+    caption: string
+  }
   DATA: Record<
     'nominal' | 'perturbe',
     {
@@ -100,7 +107,7 @@ function loadDashboard(html: string): Dashboard {
   }
   const source = html.slice(start, end)
   const factory = new Function(
-    `${source}\nreturn { RULES, CHAIN, COMPARE, BLOCKED, DATA };`,
+    `${source}\nreturn { RULES, CHAIN, COMPARE, BLOCKED, DATA, ruleTexts };`,
   ) as unknown as () => Dashboard
   return factory()
 }
@@ -311,6 +318,42 @@ for (const kind of ['nominal', 'perturbe'] as const) {
     check(`${label} · couverture`, row[6], risk.coverage)
   })
 }
+
+// ------------------------------------------------- comptes de règles du texte
+const rulesTotal = page.RULES.length
+const rulesBlocking = page.RULES.filter((r) => r.blocking).length
+const ruleText = page.ruleTexts()
+const augmented = [...page.RULES, { ...page.RULES[0], id: 'RG-TEST-01', blocking: true }]
+const shifted = page.ruleTexts(augmented)
+check('textes · lien de navigation', ruleText.nav, `${rulesTotal} règles`)
+check('textes · titre de section', ruleText.title, `Les ${rulesTotal} règles versionnées`)
+check(
+  'textes · note de section',
+  ruleText.note.startsWith(`${rulesBlocking} règles sont bloquantes`),
+  true,
+)
+check(
+  'textes · note de la chaîne nominale',
+  ruleText.chainNominal.includes(`${rulesBlocking} règles peuvent arrêter la chaîne`),
+  true,
+)
+check('textes · légende du tableau', ruleText.caption, `Les ${rulesTotal} règles versionnées du moteur`)
+check('textes · total dérivé de RULES', shifted.nav, `${rulesTotal + 1} règles`)
+check(
+  'textes · note dérivée de RULES',
+  shifted.note.startsWith(`${rulesBlocking + 1} règles sont bloquantes`),
+  true,
+)
+check(
+  'textes · note de chaîne dérivée de RULES',
+  shifted.chainNominal.includes(`${rulesBlocking + 1} règles peuvent arrêter la chaîne`),
+  true,
+)
+check(
+  'textes · plus aucun compte de règles en dur',
+  ['18 règles', 'dix-huit règles', 'Cinq règles', 'cinq règles'].filter((s) => html.includes(s)),
+  [],
+)
 
 // ------------------------------------------------- chaîne bloquée (scénario)
 const l3Blocking = perturbe.l3.checks.filter((c) => c.status === 'bloquant').length
