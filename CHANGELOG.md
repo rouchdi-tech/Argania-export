@@ -47,7 +47,9 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
   sont confrontés au workflow publié (`docs/workflow/n8n/…json` : 17 nœuds,
   2 nœuds SMTP, 2 réponses HTTP, un garde-fou par étape) ; la durée de
   production manuelle (16 h) et la fenêtre de 8 jours sont dérivées du moteur.
-  Les durées de vidéo et de guide restent hors moteur.
+  Les durées de la vidéo (7 min 36) et du guide (6 minutes) sont lues dans
+  `docs/video/durees.json` et dans la section « Parcours de démonstration » du
+  guide, plus dans le moteur.
 - Tableau de bord enrichi ([`docs/dashboard/index.html`](docs/dashboard/index.html)) :
   décomposition du chiffre d’affaires (achat, logistique, marge nette),
   comparateur nominal / perturbé, chaîne des sept étapes L0–L6 avec leurs règles

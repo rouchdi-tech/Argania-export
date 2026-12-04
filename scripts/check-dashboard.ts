@@ -58,6 +58,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const PAGE = join(ROOT, 'docs', 'dashboard', 'index.html')
 const PRESENTATION = join(ROOT, 'docs', 'presentation', 'index.html')
 const WORKFLOW = join(ROOT, 'docs', 'workflow', 'n8n', 'argania-export-7-etapes.json')
+const VIDEO_META = join(ROOT, 'docs', 'video', 'durees.json')
+const GUIDE = join(ROOT, 'docs', 'demonstration', 'GUIDE-DEMONSTRATION.md')
 
 /** Formate comme la page : espace insécable remplacé par une espace simple, virgule décimale. */
 const fr = (n: number, digits = 2): string =>
@@ -722,6 +724,22 @@ claim(
   '21',
   `Contrôles bloquants avant diffusion aucun systématique ${blockingRules} contrôles`,
 )
+
+// --- diapositive 22 : durées de la vidéo et du guide, lues dans leurs sources
+const videoSeconds = Math.round(
+  (JSON.parse(readFileSync(VIDEO_META, 'utf8')) as { total_s: number }).total_s,
+)
+const videoLabel = `${Math.floor(videoSeconds / 60)} min ${String(videoSeconds % 60).padStart(2, '0')}`
+const guideDuration = readFileSync(GUIDE, 'utf8').match(/Parcours de démonstration \((\d+) minutes\)/)
+if (!guideDuration) {
+  throw new Error(
+    'Durée du guide introuvable dans docs/demonstration/GUIDE-DEMONSTRATION.md : ' +
+      'la section doit s’intituler « Parcours de démonstration (N minutes) ».',
+  )
+}
+const guideMinutes = Number(guideDuration[1])
+claim('22', `${videoLabel}`)
+claim('22', `guide de démonstration de ${guideMinutes} minutes`)
 
 // --- diapositive 25 : conclusion
 claim('25', benchmark('BM2').automated)
