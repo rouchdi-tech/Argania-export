@@ -39,6 +39,10 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
   du moteur (`RULES`, `PROMPTS`, étapes) et au nombre réel de diapositives.
   « Les deux diapositives suivantes » devient « les diapositives suivantes »,
   seul compte de diapositives qui ne pouvait pas être dérivé.
+- Diapositive 13 : la carte « Garde-fou L3 » annonçait « 4 contrôles » (le nombre
+  de contrôles *conformes* du run nominal) et omettait l’incoterm, l’origine et
+  l’espèce. Elle affiche les 6 contrôles de cohérence du moteur, comme
+  `scripts/livrables/docs.ts`, avec le contrôle correspondant.
 - Tableau de bord enrichi ([`docs/dashboard/index.html`](docs/dashboard/index.html)) :
   décomposition du chiffre d’affaires (achat, logistique, marge nette),
   comparateur nominal / perturbé, chaîne des sept étapes L0–L6 avec leurs règles

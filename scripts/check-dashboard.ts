@@ -605,6 +605,9 @@ claim(
   `${nominal.l3.fieldsCorrect} champs sur ${nominal.l3.fieldsTotal} exploitables, ${conforme} contrôles conformes sur ${nominal.l3.checks.length}`,
 )
 
+// --- diapositive 13 : volumétrie des contrôles L3 (six contrôles de cohérence)
+claim('13', `${nominal.l3.checks.length} contrôles`)
+
 // --- diapositive 14 : comparateur L2 et suivi L4
 for (const carrier of ['Atlas Freight', 'Maghreb Logistique']) {
   const offer = nominal.l2.offers.find((o) => o.carrier === carrier)!
