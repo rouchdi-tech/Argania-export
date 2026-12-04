@@ -50,6 +50,11 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
   Les durées de la vidéo (7 min 36) et du guide (6 minutes) sont lues dans
   `docs/video/durees.json` et dans la section « Parcours de démonstration » du
   guide, plus dans le moteur.
+- Documentation publiée : les comptes cités dans `docs/README.md`,
+  `docs/conformite/README.md`, `docs/conformite/PARCOURS-JURY.md`,
+  `docs/demonstration/GUIDE-DEMONSTRATION.md` et `docs/video/README.md` sont
+  confrontés à `RULES`, `PROMPTS`, au journal du run, au workflow n8n, au
+  support, aux 13 livrables métier et aux 20 séquences vidéo.
 - Tableau de bord enrichi ([`docs/dashboard/index.html`](docs/dashboard/index.html)) :
   décomposition du chiffre d’affaires (achat, logistique, marge nette),
   comparateur nominal / perturbé, chaîne des sept étapes L0–L6 avec leurs règles

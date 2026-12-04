@@ -15,7 +15,7 @@
  *
  * Il échoue avec le libellé exact de la valeur divergente.
  */
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 import { BENCHMARK, PROMPTS, RULES, getDataset } from '../src/lib/dataset.ts'
@@ -485,6 +485,7 @@ const COUNT_WORDS: Record<string, number> = {
   neuf: 9,
   dix: 10,
   'dix-huit': 18,
+  vingt: 20,
   'vingt-cinq': 25,
 }
 const countPattern =
@@ -740,6 +741,66 @@ if (!guideDuration) {
 const guideMinutes = Number(guideDuration[1])
 claim('22', `${videoLabel}`)
 claim('22', `guide de démonstration de ${guideMinutes} minutes`)
+
+// --- autres documents publiés : comptes cités confrontés à leurs sources
+const livrablesCount = readdirSync(join(ROOT, 'docs', 'livrables', '04_LIVRABLES')).length
+const videoScenes = (
+  JSON.parse(readFileSync(join(ROOT, 'docs', 'video', 'script.json'), 'utf8')) as {
+    segments: unknown[]
+  }
+).segments.length
+const DOCUMENTS: [string, string][] = [
+  ['docs/README.md', 'README docs'],
+  ['docs/conformite/README.md', 'conformité'],
+  ['docs/conformite/PARCOURS-JURY.md', 'parcours jury'],
+  ['docs/demonstration/GUIDE-DEMONSTRATION.md', 'guide de démonstration'],
+  ['docs/video/README.md', 'README vidéo'],
+]
+const docCounts: Record<string, number[]> = {
+  règles: [RULES.length],
+  bloquantes: [blockingRules],
+  prompts: [PROMPTS.length],
+  entrées: [nominal.logs.length],
+  nœuds: [workflowNodes],
+  'garde-fous': [guardNodes],
+  diapositives: [slidesTotal],
+  étapes: [chainSteps],
+  fichiers: [livrablesCount],
+  séquences: [videoScenes],
+}
+const countWords = Object.keys(COUNT_WORDS)
+  .sort((a, b) => b.length - a.length)
+  .map((word) => word.replace('-', '\\-'))
+  .join('|')
+const docPattern = new RegExp(
+  `\\b(\\d+|${countWords})\\s+(règles|bloquantes|prompts|entrées|nœuds|garde-fous|diapositives|étapes|fichiers|séquences)\\b`,
+  'gi',
+)
+const wrongDocCounts: string[] = []
+for (const [path, label] of DOCUMENTS) {
+  for (const line of readFileSync(join(ROOT, path), 'utf8').split('\n')) {
+    // Une « chaîne documentaire en 11 étapes » n’est pas la chaîne L0–L6.
+    const skip = /documentaire/.test(line)
+    docPattern.lastIndex = 0
+    let match: RegExpExecArray | null
+    while ((match = docPattern.exec(line))) {
+      const [, token, noun] = match
+      const value = /^\d+$/.test(token) ? Number(token) : COUNT_WORDS[token.toLowerCase()]
+      if (skip && noun === 'étapes') continue
+      if (!docCounts[noun].includes(value)) {
+        wrongDocCounts.push(`${label} · « ${match[0]} »`)
+      }
+    }
+    for (const minutes of line.match(/\b(\d+) minutes\b/g) ?? []) {
+      if (Number(minutes.split(' ')[0]) !== guideMinutes) {
+        wrongDocCounts.push(`${label} · « ${minutes} »`)
+      }
+    }
+    const video = line.match(/\b\d+ min \d{2}\b/)
+    if (video && video[0] !== videoLabel) wrongDocCounts.push(`${label} · « ${video[0]} »`)
+  }
+}
+check('documents publiés · comptes cités et durées', wrongDocCounts, [])
 
 // --- diapositive 25 : conclusion
 claim('25', benchmark('BM2').automated)
