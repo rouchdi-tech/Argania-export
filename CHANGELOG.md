@@ -68,6 +68,9 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
   (README, guides n8n, fiche L6), `docs/livrables/README.md` et
   `docs/dossier-export/README.md`, avec leurs sous-ensembles de nœuds (SMTP,
   Code, un par étape) et la chaîne documentaire en 11 étapes du dossier.
+- Dossier d’export : `check-claims` compte les pages du PDF et confronte le
+  résultat au README (21 pages) et à la constante `PAGES` du générateur, qui
+  alimente désormais son pied de page.
 - Tableau de bord enrichi ([`docs/dashboard/index.html`](docs/dashboard/index.html)) :
   décomposition du chiffre d’affaires (achat, logistique, marge nette),
   comparateur nominal / perturbé, chaîne des sept étapes L0–L6 avec leurs règles

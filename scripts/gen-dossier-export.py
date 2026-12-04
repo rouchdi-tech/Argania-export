@@ -24,6 +24,7 @@ OUT_DIR = ROOT / "docs" / "dossier-export"
 ANNEX_DIR = OUT_DIR / "annexes"
 PRODUCT = ROOT / "docs" / "produit" / "images" / "01-flacon-hero.png"
 PDF = OUT_DIR / "DOSSIER-EXPORT-Argania.pdf"
+PAGES = 21
 
 VIOLET = colors.HexColor("#742774")
 VIOLET_DARK = colors.HexColor("#4a1950")
@@ -400,7 +401,7 @@ def draw_cover(canvas, doc):
     canvas.setFillColor(colors.HexColor("#c9c7d2"))
     canvas.setFont("Helvetica", 7)
     canvas.drawString(M, 1.55 * cm,
-                      "Données estimatives et fictives · document de préparation · 21 pages")
+                      f"Données estimatives et fictives · document de préparation · {PAGES} pages")
     canvas.restoreState()
 
 
@@ -421,7 +422,7 @@ def draw_page(canvas, doc):
     canvas.setFont("Helvetica", 7.4)
     canvas.drawString(M, 1.05 * cm, "AYMANE ROUCHDI · Apogée 24010384 · ENCG SETTAT")
     canvas.setFont("Helvetica-Bold", 7.4)
-    canvas.drawRightString(W - M, 1.05 * cm, f"Page {canvas.getPageNumber()} / 21")
+    canvas.drawRightString(W - M, 1.05 * cm, f"Page {canvas.getPageNumber()} / {PAGES}")
     canvas.restoreState()
 
 
