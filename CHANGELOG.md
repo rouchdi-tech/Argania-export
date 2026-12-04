@@ -61,6 +61,13 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
 - Dépendances : `ws` est forcé à 8.23.1 (`overrides`) pour corriger
   GHSA-37g9-w4hg-h9qr, qui faisait échouer `bun audit` en CI via
   `@cloudflare/vite-plugin` et `wrangler > miniflare`.
+- Dépendances : `wrangler` 4.171.0 et `@cloudflare/vite-plugin` 1.72.1 tirent
+  nativement `ws` 8.23.1 ; l’override est retiré et le lockfile ne contient
+  plus qu’une version de `ws`.
+- Documentation : le balayage des comptes couvre aussi `docs/workflow/`
+  (README, guides n8n, fiche L6), `docs/livrables/README.md` et
+  `docs/dossier-export/README.md`, avec leurs sous-ensembles de nœuds (SMTP,
+  Code, un par étape) et la chaîne documentaire en 11 étapes du dossier.
 - Tableau de bord enrichi ([`docs/dashboard/index.html`](docs/dashboard/index.html)) :
   décomposition du chiffre d’affaires (achat, logistique, marge nette),
   comparateur nominal / perturbé, chaîne des sept étapes L0–L6 avec leurs règles

@@ -49,7 +49,8 @@ une règle, un KPI des deux scénarios, une série de graphique, le registre des
 le comparateur nominal / perturbé, un montant du support ou la décision du comité
 divergent de `src/lib/dataset.ts` et `src/lib/engine.ts`. Il relit aussi la
 documentation publiée (`docs/README.md`, `conformite/`, `demonstration/`,
-`video/README.md`) et la confronte à ses sources : comptes de règles, d'étapes, de
+`video/README.md`, `workflow/`, `livrables/README.md` et
+`dossier-export/README.md`) et la confronte à ses sources : comptes de règles, d'étapes, de
 contrôles, de prompts, d'entrées de journal, de nœuds n8n, de diapositives, de
 livrables et de séquences vidéo, ainsi que la durée de la vidéo et du guide.
 

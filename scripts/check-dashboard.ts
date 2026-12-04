@@ -16,8 +16,10 @@
  * contrôles, de nœuds n8n et durées de la vidéo et du guide.
  *
  * Documentation publiée : `docs/README.md`, `docs/conformite/README.md`,
- * `docs/conformite/PARCOURS-JURY.md`, `docs/demonstration/GUIDE-DEMONSTRATION.md`
- * et `docs/video/README.md` sont relus de la même façon ; leurs comptes sont
+ * `docs/conformite/PARCOURS-JURY.md`, `docs/demonstration/GUIDE-DEMONSTRATION.md`,
+ * `docs/video/README.md`, `docs/workflow/` (README, guides n8n, fiche L6),
+ * `docs/livrables/README.md` et `docs/dossier-export/README.md` sont relus de
+ * la même façon ; leurs comptes sont
  * confrontés à `RULES`, `PROMPTS`, au journal du run, au workflow n8n, au
  * support, aux livrables métier et aux séquences vidéo, et leurs durées à
  * `docs/video/durees.json` et au guide.
@@ -631,6 +633,7 @@ const respondNodes = workflow.nodes.filter(
   (node) => node.type === 'n8n-nodes-base.respondToWebhook',
 ).length
 const guardNodes = workflow.nodes.filter((node) => /garde-fou/.test(node.name)).length
+const codeNodes = workflow.nodes.filter((node) => node.type === 'n8n-nodes-base.code').length
 const inWords = (value: number): string => NUMBER_WORDS[value] ?? String(value)
 check('workflow n8n · un garde-fou par étape', guardNodes, chainSteps)
 claim('09', `${workflowNodes} nœuds`)
@@ -758,12 +761,26 @@ const videoScenes = (
     segments: unknown[]
   }
 ).segments.length
-const DOCUMENTS: [string, string][] = [
+const DOCUMENTS: [string, string, Record<string, number[]>?][] = [
   ['docs/README.md', 'README docs'],
   ['docs/conformite/README.md', 'conformité'],
   ['docs/conformite/PARCOURS-JURY.md', 'parcours jury'],
   ['docs/demonstration/GUIDE-DEMONSTRATION.md', 'guide de démonstration'],
   ['docs/video/README.md', 'README vidéo'],
+  // Ces guides citent aussi des sous-ensembles de nœuds (SMTP, Code, un par étape).
+  ['docs/workflow/README.md', 'README workflow', { nœuds: [workflowNodes, smtpNodes] }],
+  [
+    'docs/workflow/n8n/README.md',
+    'README n8n',
+    { nœuds: [workflowNodes, smtpNodes, codeNodes, chainSteps] },
+  ],
+  ['docs/workflow/n8n/README-IMPORT.md', 'import n8n', { nœuds: [workflowNodes, smtpNodes] }],
+  ['docs/workflow/n8n/IMPORT-CHECKLIST.md', 'checklist import n8n', { nœuds: [workflowNodes, smtpNodes] }],
+  ['docs/workflow/etapes/L6.md', 'fiche L6'],
+  ['docs/livrables/README.md', 'README livrables'],
+  // Le dossier d'export décrit sa propre chaîne documentaire en 11 étapes,
+  // distincte des sept étapes L0–L6 du moteur.
+  ['docs/dossier-export/README.md', 'README dossier export', { étapes: [11] }],
 ]
 const docCounts: Record<string, number[]> = {
   règles: [RULES.length],
@@ -786,17 +803,19 @@ const docPattern = new RegExp(
   'gi',
 )
 const wrongDocCounts: string[] = []
-for (const [path, label] of DOCUMENTS) {
+for (const [path, label, extra] of DOCUMENTS) {
   for (const line of readFileSync(join(ROOT, path), 'utf8').split('\n')) {
-    // Une « chaîne documentaire en 11 étapes » n’est pas la chaîne L0–L6.
-    const skip = /documentaire/.test(line)
+    // « 5 étapes validées » et « chaîne documentaire en 11 étapes » ne comptent
+    // pas les étapes du moteur.
+    const skip = /valid|documentaire/i.test(line)
     docPattern.lastIndex = 0
     let match: RegExpExecArray | null
     while ((match = docPattern.exec(line))) {
       const [, token, noun] = match
       const value = /^\d+$/.test(token) ? Number(token) : COUNT_WORDS[token.toLowerCase()]
       if (skip && noun === 'étapes') continue
-      if (!docCounts[noun].includes(value)) {
+      const allowed = extra?.[noun] ?? docCounts[noun]
+      if (!allowed.includes(value)) {
         wrongDocCounts.push(`${label} · « ${match[0]} »`)
       }
     }
