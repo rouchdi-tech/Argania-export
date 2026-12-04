@@ -458,18 +458,23 @@ claim('14', `${nominal.l4.incidents} incidents`)
 claim('14', `Doublons ${nominal.l4.duplicates.length}`)
 
 // --- diapositive 15 : finance et performance
-claim('15', `${fr(nominal.l5.exposure, 0)} €`)
-claim('15', `${fr(nominal.l5.coveragePct, 1)} %`)
+claim('15', `Exposition ${fr(nominal.l5.exposure, 0)} €`)
+claim('15', `Couverture ${fr(nominal.l5.coveragePct, 1)} %`)
 claim('15', `${nominal.l5.risks.length} risques, ${nominal.l5.criticalCount} critique`)
 claim('15', `coût ${fr(lc.cost, 0)} EUR (${fr(lc.costRate * 100)} %)`)
-claim('15', `${fr(nominal.l6.marginPct, 1)} %`)
-claim('15', `${fr(nominal.l6.margin)} EUR`)
 claim(
   '15',
-  `${fr(nominal.l6.actualTotal)} EUR pour ${fr(nominal.l6.budgetTotal, 0)} EUR budgétés : ` +
+  `Marge nette ${fr(nominal.l6.marginPct, 1)} % ${fr(nominal.l6.margin)} EUR`,
+)
+claim(
+  '15',
+  `Coût complet ${fr(nominal.l6.actualTotal)} EUR pour ${fr(nominal.l6.budgetTotal, 0)} EUR budgétés : ` +
     `+${fr(nominal.l6.variance)} EUR (+${fr(nominal.l6.variancePct, 1)} %), soit ${fr(nominal.l6.costPerUnit)} EUR par flacon`,
 )
-claim('15', `${nominal.l6.manualHours} h → ${fr(nominal.l6.autoHours, 1)} h (−${fr(nominal.l6.timeSavedPct, 1)} %)`)
+claim(
+  '15',
+  `Gain de temps ${nominal.l6.manualHours} h → ${fr(nominal.l6.autoHours, 1)} h (−${fr(nominal.l6.timeSavedPct, 1)} %)`,
+)
 
 // --- diapositive 16 : jeu perturbé
 claim(
@@ -500,16 +505,28 @@ claim('20', `${nominal.anomalies.length} dont ${deckBlocked} bloquante`)
 claim('20', `${benchmark('BM1').manual} de production manuelle → ${benchmark('BM1').automated}`)
 claim('20', `${benchmark('BM4').manual} → ${benchmark('BM4').automated}`)
 
-// --- diapositive 21 : comparatif manuel / automatisé
-claim('21', benchmark('BM1').manual)
-claim('21', benchmark('BM1').automated)
-claim('21', `−${fr(nominal.l6.timeSavedPct, 1)} %`)
-claim('21', benchmark('BM2').automated)
-claim('21', benchmark('BM3').manual)
-claim('21', benchmark('BM3').automated)
-claim('21', `${benchmark('BM4').manual}`)
-claim('21', benchmark('BM4').automated)
-claim('21', benchmark('BM5').automated)
+// --- diapositive 21 : comparatif manuel / automatisé, ligne par ligne
+claim(
+  '21',
+  `Production des 7 livrables ${benchmark('BM1').manual} ${benchmark('BM1').automated} ` +
+    `−${fr(nominal.l6.timeSavedPct, 1)} %`,
+)
+claim(
+  '21',
+  `Régénération après changement d'entrée ${benchmark('BM2').manual} ${benchmark('BM2').automated}`,
+)
+claim(
+  '21',
+  `Taux d'erreur de calcul ${benchmark('BM3').manual} ${benchmark('BM3').automated}`,
+)
+claim(
+  '21',
+  `Coût de production (250 MAD/h) ${benchmark('BM4').manual} ${benchmark('BM4').automated}`,
+)
+claim(
+  '21',
+  `Traçabilité des règles partielle, mémoire ${benchmark('BM5').automated}`,
+)
 // Le nombre de contrôles bloquants reste hors contrôle : le benchmark BM6 en
 // annonce 4, les diapositives 10 et 21 en affichent 5, la 25 en remet 4.
 
