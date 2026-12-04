@@ -43,6 +43,11 @@ officiel (PortNet, ADII, CPNP, ONSSA) n'est connecté.
   de contrôles *conformes* du run nominal) et omettait l’incoterm, l’origine et
   l’espèce. Elle affiche les 6 contrôles de cohérence du moteur, comme
   `scripts/livrables/docs.ts`, avec le contrôle correspondant.
+- Supports, hors périmètre déjà couvert : les comptes de nœuds n8n du support
+  sont confrontés au workflow publié (`docs/workflow/n8n/…json` : 17 nœuds,
+  2 nœuds SMTP, 2 réponses HTTP, un garde-fou par étape) ; la durée de
+  production manuelle (16 h) et la fenêtre de 8 jours sont dérivées du moteur.
+  Les durées de vidéo et de guide restent hors moteur.
 - Tableau de bord enrichi ([`docs/dashboard/index.html`](docs/dashboard/index.html)) :
   décomposition du chiffre d’affaires (achat, logistique, marge nette),
   comparateur nominal / perturbé, chaîne des sept étapes L0–L6 avec leurs règles

@@ -57,6 +57,7 @@ type Dashboard = {
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const PAGE = join(ROOT, 'docs', 'dashboard', 'index.html')
 const PRESENTATION = join(ROOT, 'docs', 'presentation', 'index.html')
+const WORKFLOW = join(ROOT, 'docs', 'workflow', 'n8n', 'argania-export-7-etapes.json')
 
 /** Formate comme la page : espace insécable remplacé par une espace simple, virgule décimale. */
 const fr = (n: number, digits = 2): string =>
@@ -607,6 +608,27 @@ claim(
 
 // --- diapositive 13 : volumétrie des contrôles L3 (six contrôles de cohérence)
 claim('13', `${nominal.l3.checks.length} contrôles`)
+
+// --- orchestration n8n : compte réel des nœuds du workflow publié
+const workflow = JSON.parse(readFileSync(WORKFLOW, 'utf8')) as {
+  nodes: { name: string; type: string }[]
+}
+const workflowNodes = workflow.nodes.length
+const smtpNodes = workflow.nodes.filter((node) => node.type === 'n8n-nodes-base.emailSend').length
+const respondNodes = workflow.nodes.filter(
+  (node) => node.type === 'n8n-nodes-base.respondToWebhook',
+).length
+const guardNodes = workflow.nodes.filter((node) => /garde-fou/.test(node.name)).length
+const inWords = (value: number): string => NUMBER_WORDS[value] ?? String(value)
+check('workflow n8n · un garde-fou par étape', guardNodes, chainSteps)
+claim('09', `${workflowNodes} nœuds`)
+claim('17', `${workflowNodes} nœuds`)
+claim('22', `workflow n8n de ${workflowNodes} nœuds`)
+claim('17', `${smtpNodes} nœuds SMTP`)
+claim('17', `${inWords(guardNodes)} garde-fous`)
+claim('17', `${inWords(respondNodes)} réponses HTTP`)
+claim('03', `${nominal.l6.manualHours} h par opération`)
+claim('06', `${op.deadlineDays} jours`)
 
 // --- diapositive 14 : comparateur L2 et suivi L4
 for (const carrier of ['Atlas Freight', 'Maghreb Logistique']) {
