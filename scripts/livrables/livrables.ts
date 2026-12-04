@@ -851,7 +851,7 @@ export function benchmarkSheets(n: Result): SheetSpec[] {
         ['Temps de production (heures)', dec(n.l6.manualHours, 1), dec(n.l6.autoHours, 1), `−${pct(n.l6.timeSavedPct)}`],
         [`Coût de production (${rate} MAD/h)`, `${int.format(manualCost)} MAD`, `${int.format(autoCost)} MAD`, `−${pct(((manualCost - autoCost) / manualCost) * 100)}`],
         ['Régénération après changement', '2 à 4 h', 'moins d’une seconde', 'immédiat'],
-        ['Contrôles bloquants', '0 systématique', '4 contrôles', 'systématique'],
+        ['Contrôles bloquants', '0 systématique', '5 contrôles', 'systématique'],
         ['Règles tracées', 'partielle', `${RULES.length} règles versionnées`, 'exportable'],
         ['Livrables produits', '7 documents séparés', '7 fichiers natifs, un run', 'reproductible'],
       ],
